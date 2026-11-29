@@ -1318,9 +1318,9 @@ function show(v){if(window.EM_VOCALE)EM_VOCALE.ferma();view=v;$('#v-home').class
 
 /* ---------- quotazione: si carica solo quando serve ---------- */
 let caricamento=null;
-const carica=src=>new Promise((ok,ko)=>{const t=src.endsWith('.css')?Object.assign(document.createElement('link'),{rel:'stylesheet',href:src}):Object.assign(document.createElement('script'),{src});t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
+const carica=src=>new Promise((ok,ko)=>{const t=/\.css(\?|$)/.test(src)?Object.assign(document.createElement('link'),{rel:'stylesheet',href:src}):Object.assign(document.createElement('script'),{src});t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
 function caricaPreventivo(){if(window.EM_PREVENTIVO)return Promise.resolve();
-  if(!caricamento)caricamento=Promise.all(['css/preventivo.css','js/testi.js?v=3','js/flusso.js','js/listino.js','js/territorio.js'].map(f=>document.querySelector(`[src="${f}"]`)?null:carica(f))).then(()=>carica('js/preventivo.js')).catch(e=>{caricamento=null;throw e});
+  if(!caricamento)caricamento=Promise.all(['css/preventivo.css?v=3','js/testi.js?v=3','js/flusso.js','js/listino.js','js/territorio.js','js/computo-dati.js','js/computo.js?v=2'].map(f=>document.querySelector(`[src="${f}"]`)?null:carica(f))).then(()=>carica('js/preventivo.js?v=2')).catch(e=>{caricamento=null;throw e});
   return caricamento}
 let daPreventivo=false;
 function apriVocale(o={}){daPreventivo=!!o.daPreventivo;show('wizard');try{history.replaceState(null,'','#vocale')}catch(e){}const box=$('#wz-app');

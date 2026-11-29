@@ -169,7 +169,7 @@ function schermoQuotazioni() {
       ${i === 0 ? `<span class="bdg">${esc(Q.miglior)}</span>` : ''}<span class="av">${o.lettera}</span>
       <span><span class="nm">${esc(Q.impresa(o.lettera))}</span><span class="meta" style="display:block">${esc(Q.verificata)}</span></span>
       <span class="pr">${eur(o.prezzo)}<small class="${o.scarto < 0 ? 'dn' : o.scarto > 0 ? 'up' : ''}">${esc(Q.scarto(o.scarto))}</small></span></button>`).join('')}</div>
-    ${inclusi()}<div class="reassure"><span>${Q.rassicura}</span></div>`;
+    ${inclusi()}${window.EM_COMPUTO_UI && window.EM_COMPUTO ? window.EM_COMPUTO_UI.computo(S, C) + window.EM_COMPUTO_UI.crono(S, C, (off[S.scelta ?? 0] || off[0] || {}).prezzo) : ''}<div class="reassure"><span>${Q.rassicura}</span></div>`;
 }
 
 /* Incontro (semplificato il 09/10/2026): sopralluogo o chiamata, un tocco e si va avanti. Giorno e ora li fissa il referente quando ricontatta. */
