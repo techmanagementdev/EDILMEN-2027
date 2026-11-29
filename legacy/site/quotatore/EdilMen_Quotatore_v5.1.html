@@ -91,7 +91,7 @@ input[type=checkbox]{appearance:auto;background:#fff;accent-color:var(--green);w
 @media(max-width:860px){.hero.fx-cantiere{padding-bottom:170px}.fx-villa{top:auto;bottom:6px;transform:none;right:50%;margin-right:-150px;width:300px}}
 @media(prefers-reduced-motion:reduce){.fx-villa *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
 @media print{body *{visibility:hidden}#proTable,#proTable *{visibility:visible}#proTable{position:absolute;left:0;top:0;width:100%}#proTable .actions{display:none}}
-</style>
+.cosa{margin-top:9px;border-top:1px dashed #dbe3ef;padding-top:7px}.cosa summary{cursor:pointer;font-size:12px;font-weight:850;color:#1f5fbf;list-style:none}.cosa summary::-webkit-details-marker{display:none}.cosa summary:before{content:"▸ "}.cosa[open] summary:before{content:"▾ "}.cin{margin-top:7px;font-size:12px;color:#33476b}.cin h5{margin:9px 0 4px;font-size:12px}.cin .ci{color:#18763c}.cin .cv{color:#a15c00}.cin .cx{color:#b42318}.cin ul{margin:0;padding-left:17px}.cin li{margin:3px 0;line-height:1.35}.cin em{display:block;font-style:normal;color:#6a7a96;font-size:11px}.cin .cbase,.cin .cn{margin:0;color:#6a7a96;font-size:11px}.tnote{font-size:12px;color:#6a7a96;line-height:1.45}</style>
 </head>
 <body>
 <header class="top"><div class="nav"><div class="logo">edil<span>men</span></div><div class="badge">Computo prima · prezzi alla fine</div></div></header>
@@ -106,6 +106,7 @@ input[type=checkbox]{appearance:auto;background:#fff;accent-color:var(--green);w
 <script>
 (()=>{
 /* ===== Oggetto dati unico: groups + workPackages (generato dal file Excel EdilMen v1.1) ===== */
+const GLOBAL_NOTE="Vale per tutte le voci: prezzi IVA esclusa, posa compresa. Non sono compresi, salvo dove scritto: progettazione, direzione lavori, pratiche edilizie e oneri comunali, coordinamento della sicurezza quando obbligatorio, allacci e lavori dei gestori di rete, arredi. Le voci «solo se serve» si pagano solo se emergono al sopralluogo o in cantiere, a misura e ai prezzi unitari dichiarati dall'impresa, dopo una variante scritta firmata da te prima di eseguirle. Il prezzo è calcolato sulle quantità che inserisci e sullo scenario indicato: al sopralluogo si misurano le quantità reali e si conferma l'offerta.";
 const groups={"ristrutturazione": "Ristrutturazione", "bagno-cucina": "Bagno e cucina", "finiture": "Finiture", "impianti": "Impianti", "energia": "Energia", "esterni": "Esterni", "nuova": "Nuova costruzione"};
 const workPackages={
  "renovation": {
@@ -113,18 +114,19 @@ const workPackages={
   "group": "ristrutturazione",
   "emoji": "🏠",
   "name": "Ristrutturazione completa con impianti",
-  "description": "Tutta la casa rifatta: demolizioni, impianti nuovi, massetti e finiture.",
+  "description": "Rifacimento interno completo di un alloggio esistente: demolizioni, impianti elettrico e idrico nuovi, massetti e finiture. Non riguarda strutture, serramenti esterni e riscaldamento.",
   "operations": [
    "protezioni e allestimento cantiere",
-   "demolizioni e smaltimento",
-   "tracce e assistenze murarie",
-   "nuovo impianto elettrico",
-   "nuovo impianto idrico e scarichi",
-   "massetti e ripristini",
+   "demolizioni e smaltimento con FIR",
+   "tramezzi non portanti",
+   "tracce e ripristini",
+   "impianto elettrico nuovo",
+   "impianto idrico e scarichi",
+   "massetti",
    "pavimenti e rivestimenti",
    "porte interne",
    "pitture",
-   "collaudi e pulizia finale"
+   "pulizia finale"
   ],
   "durationMin": 8,
   "durationMax": 12,
@@ -138,42 +140,154 @@ const workPackages={
    "premium": 692
   },
   "included": [
-   "Allestimento cantiere, protezioni e pulizia finale",
-   "Rimozione sanitari, porte e impianti vecchi",
-   "Demolizione pavimenti e sottofondi",
-   "Demolizione rivestimenti e intonaci",
-   "Demolizione tramezzi non portanti",
-   "Nuovi tramezzi in laterizio",
-   "Tracce e ripristini per impianti",
-   "Massetto nuovo",
-   "Pavimento nuovo fornito e posato",
-   "Battiscopa",
-   "Rivestimenti bagno e cucina",
-   "Impermeabilizzazione zona doccia",
-   "Stuccature e preparazione superfici",
-   "Pitture pareti e soffitti (2 mani)",
-   "Porta interna completa",
-   "Impianto elettrico nuovo certificato",
-   "Impianto idrico e scarichi del bagno",
-   "Sanitari, rubinetti, doccia e box",
-   "Impianto idrico e scarico cucina",
-   "Controsoffitti in cartongesso"
+   "Allestimento cantiere, protezione delle parti comuni e pulizia finale",
+   "Smontaggio e smaltimento di sanitari, porte, tubazioni e linee elettriche non riutilizzabili",
+   "Demolizione di pavimenti e sottofondi fino a 8 cm, rivestimenti e intonaci ammalorati, con smaltimento in impianto autorizzato e formulario rifiuti (FIR)",
+   "Demolizione e ricostruzione di tramezzi non portanti secondo la nuova pianta",
+   "Impianto elettrico nuovo secondo norma CEI 64-8, con quadro e dichiarazione di conformità (DM 37/2008); dotazione fino a 0,8 punti per m²",
+   "Impianto idrico e scarichi di bagno e cucina dal contatore/colonna esistente ai punti di utilizzo",
+   "Massetto nuovo, pavimenti, battiscopa e rivestimenti di bagno e cucina, forniti e posati",
+   "Impermeabilizzazione della zona doccia",
+   "Sanitari, rubinetteria, piatto doccia e box del livello scelto",
+   "Porte interne battenti con telaio, coprifili e maniglia",
+   "Controsoffitti in cartongesso dove previsti dal progetto",
+   "Stuccature, preparazione delle superfici e pitture di pareti e soffitti (2 mani)"
   ],
   "variable": [
-   "Demolizione massetto oltre 8 cm",
-   "Spostamento colonna di scarico",
-   "Apertura in muro portante con cerchiatura",
-   "Sottofondo ammalorato da ricostruire",
-   "Punto luce o presa aggiuntivo",
-   "Adeguamento quadro e montante elettrico"
+   "Demolizione del sottofondo oltre 8 cm (solo se: sottofondo più spesso di 8 cm)",
+   "Ricostruzione del sottofondo ammalorato (solo se: sottofondo che si sbriciola)",
+   "Spostamento della colonna di scarico (solo se: sanitari spostati oltre 1,5 m dalla posizione attuale)",
+   "Punti luce o prese aggiuntivi (solo se: oltre 0,8 punti per m²)",
+   "Adeguamento quadro generale e montante (solo se: montante o contatore non adeguati)",
+   "Apertura in muro portante con cerchiatura (solo se: solo con progetto strutturale e titolo edilizio)"
   ],
   "excluded": [
-   "Serramenti esterni e oscuranti (pacchetto R10)",
-   "Caldaia/pompa di calore e radiatori (R13)",
-   "Mobili cucina ed elettrodomestici",
-   "Opere strutturali e muri portanti",
-   "Arredi e allacci utenze",
-   "Pratiche edilizie e progettazione (voce separata nel simulatore)"
+   "Opere strutturali e calcoli strutturali",
+   "Serramenti esterni e oscuranti",
+   "Generatore di calore (caldaia o pompa di calore) e radiatori",
+   "Mobili, cucina ed elettrodomestici",
+   "Impianto gas, se presente"
+  ],
+  "base": "appartamento di 85 m², 1–2 bagni, 1 cucina, impianti da rifare, nessun muro portante toccato",
+  "incl": [
+   {
+    "t": "Allestimento cantiere, protezione delle parti comuni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Smontaggio e smaltimento di sanitari, porte, tubazioni e linee elettriche non riutilizzabili",
+    "m": {
+     "standard": "Rimozione e smaltimento",
+     "medium": "Rimozione, smaltimento e recupero materiali riciclabili",
+     "premium": "Rimozione selettiva con recupero e certificazione"
+    }
+   },
+   {
+    "t": "Demolizione di pavimenti e sottofondi fino a 8 cm, rivestimenti e intonaci ammalorati, con smaltimento in impianto autorizzato e formulario rifiuti (FIR)",
+    "m": {
+     "standard": "Fino a 8 cm, smaltimento con FIR",
+     "medium": "Fino a 8 cm, smaltimento con FIR e separazione rifiuti",
+     "premium": "Fino a 8 cm, demolizione a basse vibrazioni/polveri"
+    }
+   },
+   {
+    "t": "Demolizione e ricostruzione di tramezzi non portanti secondo la nuova pianta",
+    "m": {
+     "standard": "Laterizio forato 8 cm",
+     "medium": "Laterizio 8-10 cm con fonoisolante perimetrale",
+     "premium": "Laterizio 10-12 cm o blocchi acustici"
+    }
+   },
+   {
+    "t": "Impianto elettrico nuovo secondo norma CEI 64-8, con quadro e dichiarazione di conformità (DM 37/2008); dotazione fino a 0,8 punti per m²",
+    "m": {
+     "standard": "CEI 64-8 livello 1, frutti BTicino Matix/Vimar Plana",
+     "medium": "CEI 64-8 livello 2, frutti BTicino Living Now/Vimar Arké",
+     "premium": "CEI 64-8 livello 3, comandi smart integrati"
+    }
+   },
+   {
+    "t": "Impianto idrico e scarichi di bagno e cucina dal contatore/colonna esistente ai punti di utilizzo",
+    "m": {
+     "standard": "Multistrato, scarichi PP",
+     "medium": "Multistrato, scarichi silenziati",
+     "premium": "Multistrato, scarichi silenziati, collettore dedicato"
+    }
+   },
+   {
+    "t": "Massetto nuovo, pavimenti, battiscopa e rivestimenti di bagno e cucina, forniti e posati",
+    "m": null
+   },
+   {
+    "t": "Impermeabilizzazione della zona doccia",
+    "m": {
+     "standard": "Cementizia bicomponente",
+     "medium": "Guaina liquida con bandelle",
+     "premium": "Sistema certificato completo a garanzia"
+    }
+   },
+   {
+    "t": "Sanitari, rubinetteria, piatto doccia e box del livello scelto",
+    "m": {
+     "standard": "Sanitari serie base, box cristallo 6 mm",
+     "medium": "Sospesi soft-close, Grohe/Hansgrohe, box 8 mm",
+     "premium": "Filo muro design, soffione a soffitto, box su misura"
+    }
+   },
+   {
+    "t": "Porte interne battenti con telaio, coprifili e maniglia",
+    "m": {
+     "standard": "Tamburata laminato",
+     "medium": "Laminato premium/pantografata",
+     "premium": "Legno impiallacciato o filomuro rasoparete"
+    }
+   },
+   {
+    "t": "Controsoffitti in cartongesso dove previsti dal progetto",
+    "m": {
+     "standard": "Piano, lastra standard",
+     "medium": "Piano con veletta/predisposizione faretti",
+     "premium": "Con gole luminose, botole e lastre idrorepellenti"
+    }
+   },
+   {
+    "t": "Stuccature, preparazione delle superfici e pitture di pareti e soffitti (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Demolizione del sottofondo oltre 8 cm",
+    "w": "sottofondo più spesso di 8 cm"
+   },
+   {
+    "t": "Ricostruzione del sottofondo ammalorato",
+    "w": "sottofondo che si sbriciola"
+   },
+   {
+    "t": "Spostamento della colonna di scarico",
+    "w": "sanitari spostati oltre 1,5 m dalla posizione attuale"
+   },
+   {
+    "t": "Punti luce o prese aggiuntivi",
+    "w": "oltre 0,8 punti per m²"
+   },
+   {
+    "t": "Adeguamento quadro generale e montante",
+    "w": "montante o contatore non adeguati"
+   },
+   {
+    "t": "Apertura in muro portante con cerchiatura",
+    "w": "solo con progetto strutturale e titolo edilizio"
+   }
   ]
  },
  "aesthetic": {
@@ -181,9 +295,10 @@ const workPackages={
   "group": "ristrutturazione",
   "emoji": "✨",
   "name": "Rinnovo estetico",
-  "description": "Casa rinnovata senza toccare gli impianti: pavimenti, pitture, porte.",
+  "description": "Rinnovo delle finiture senza rifare gli impianti: pavimento posato sopra l'esistente, porte interne, pitture. Gli impianti restano quelli attuali e devono essere già a norma.",
   "operations": [
    "protezioni",
+   "smontaggio porte e battiscopa",
    "preparazione supporti",
    "pavimento in sovrapposizione",
    "porte interne",
@@ -203,24 +318,98 @@ const workPackages={
   },
   "included": [
    "Allestimento cantiere, protezioni e pulizia finale",
-   "Rimozione sanitari, porte e impianti vecchi",
-   "Stuccature e preparazione superfici",
-   "Pitture pareti e soffitti (2 mani)",
-   "Pavimento in sovrapposizione",
-   "Battiscopa",
-   "Porta interna completa",
-   "Tracce e ripristini per impianti"
+   "Smontaggio e smaltimento di porte interne e battiscopa esistenti",
+   "Pavimento nuovo posato sopra quello esistente, senza demolire (alza il piano di pochi millimetri), con profili di raccordo alle soglie",
+   "Battiscopa nuovo",
+   "Porte interne battenti con telaio, coprifili e maniglia, adattate alla nuova quota del pavimento",
+   "Stuccatura delle piccole fessure, carteggiatura e fissativo",
+   "Pitture di pareti e soffitti (2 mani)",
+   "Spostamento di massimo 2 punti elettrici (prese o interruttori), con ripristino"
   ],
   "variable": [
-   "Rasatura completa di pareti irregolari",
-   "Trattamento antimuffa e risanamento",
-   "Demolizione massetto oltre 8 cm"
+   "Rasatura completa delle pareti (solo se: pareti molto irregolari)",
+   "Trattamento antimuffa e risanamento (solo se: muffa o umidità)",
+   "Demolizione del pavimento e del massetto (solo se: se il pavimento esistente non è adatto alla sovrapposizione)"
   ],
   "excluded": [
-   "Interventi sugli impianti oltre lo spostamento di 2 frutti",
+   "Interventi sugli impianti oltre lo spostamento di 2 punti elettrici",
+   "Bagno e cucina (pacchetti dedicati)",
    "Serramenti esterni",
-   "Demolizione massetti e opere strutturali",
-   "Cucina e arredi"
+   "Opere murarie e strutturali",
+   "Arredi"
+  ],
+  "base": "appartamento di 85 m², impianti a norma, pavimento esistente ben ancorato e in piano",
+  "incl": [
+   {
+    "t": "Allestimento cantiere, protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Smontaggio e smaltimento di porte interne e battiscopa esistenti",
+    "m": null
+   },
+   {
+    "t": "Pavimento nuovo posato sopra quello esistente, senza demolire (alza il piano di pochi millimetri), con profili di raccordo alle soglie",
+    "m": {
+     "standard": "LVT/SPC a click",
+     "medium": "Gres sottile 6 mm incollato",
+     "premium": "Gres sottile grandi lastre o parquet flottante premium"
+    }
+   },
+   {
+    "t": "Battiscopa nuovo",
+    "m": {
+     "standard": "Ceramica/MDF bianco",
+     "medium": "Coordinato al pavimento",
+     "premium": "Legno massello o filomuro"
+    }
+   },
+   {
+    "t": "Porte interne battenti con telaio, coprifili e maniglia, adattate alla nuova quota del pavimento",
+    "m": {
+     "standard": "Tamburata laminato",
+     "medium": "Laminato premium/pantografata",
+     "premium": "Legno impiallacciato o filomuro rasoparete"
+    }
+   },
+   {
+    "t": "Stuccatura delle piccole fessure, carteggiatura e fissativo",
+    "m": {
+     "standard": "Stuccature localizzate",
+     "medium": "Stuccatura diffusa + fissativo",
+     "premium": "Rasatura completa a stucco"
+    }
+   },
+   {
+    "t": "Pitture di pareti e soffitti (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   },
+   {
+    "t": "Spostamento di massimo 2 punti elettrici (prese o interruttori), con ripristino",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rasatura completa delle pareti",
+    "w": "pareti molto irregolari"
+   },
+   {
+    "t": "Trattamento antimuffa e risanamento",
+    "w": "muffa o umidità"
+   },
+   {
+    "t": "Demolizione del pavimento e del massetto",
+    "w": "se il pavimento esistente non è adatto alla sovrapposizione"
+   }
   ]
  },
  "strip": {
@@ -228,7 +417,7 @@ const workPackages={
   "group": "ristrutturazione",
   "emoji": "🧹",
   "name": "Sgombero / strip-out",
-  "description": "Casa svuotata e riportata al grezzo, pronta per i lavori.",
+  "description": "Svuotamento dell'alloggio e demolizioni interne non strutturali, con trasporto e smaltimento autorizzato dei rifiuti: l'immobile resta al grezzo, pronto per i lavori.",
   "operations": [
    "allestimento e protezioni",
    "sgombero arredi e materiali",
@@ -249,18 +438,64 @@ const workPackages={
    "premium": 58
   },
   "included": [
-   "Sgombero locali",
-   "Rimozione sanitari, porte e impianti vecchi",
-   "Demolizione pavimenti e sottofondi",
-   "Demolizione rivestimenti e intonaci",
-   "Demolizione tramezzi non portanti"
+   "Sgombero di arredi e materiali presenti",
+   "Smontaggio di sanitari, porte e vecchi impianti",
+   "Demolizione di pavimenti, sottofondi, rivestimenti e intonaci",
+   "Demolizione di tramezzi non portanti",
+   "Cernita, carico, trasporto e smaltimento in impianto autorizzato con formulario rifiuti (FIR)"
   ],
   "variable": [
-   "Bonifica amianto"
+   "Rimozione di materiali contenenti amianto, da ditta iscritta all'Albo gestori ambientali con piano di lavoro all'ASL/APSS (solo se: solo se viene trovato amianto (es. pavimenti in vinil-amianto))"
   ],
   "excluded": [
-   "Demolizioni strutturali",
-   "Bonifiche"
+   "Demolizioni di strutture e muri portanti",
+   "Bonifiche diverse dall'amianto (serbatoi, terreni, rifiuti pericolosi)",
+   "Ricostruzioni e finiture"
+  ],
+  "base": "alloggio di 85 m², senza amianto, accessibile con mezzi da cantiere",
+  "incl": [
+   {
+    "t": "Sgombero di arredi e materiali presenti",
+    "m": {
+     "standard": "Sgombero e conferimento",
+     "medium": "Sgombero, conferimento e pulizia",
+     "premium": "Sgombero, conferimento, pulizia e sanificazione"
+    }
+   },
+   {
+    "t": "Smontaggio di sanitari, porte e vecchi impianti",
+    "m": {
+     "standard": "Rimozione e smaltimento",
+     "medium": "Rimozione, smaltimento e recupero materiali riciclabili",
+     "premium": "Rimozione selettiva con recupero e certificazione"
+    }
+   },
+   {
+    "t": "Demolizione di pavimenti, sottofondi, rivestimenti e intonaci",
+    "m": {
+     "standard": "Fino a 8 cm, smaltimento con FIR",
+     "medium": "Fino a 8 cm, smaltimento con FIR e separazione rifiuti",
+     "premium": "Fino a 8 cm, demolizione a basse vibrazioni/polveri"
+    }
+   },
+   {
+    "t": "Demolizione di tramezzi non portanti",
+    "m": {
+     "standard": "Tramezzi fino a 12 cm",
+     "medium": "Tramezzi fino a 12 cm, ripristino raccordi",
+     "premium": "Tramezzi fino a 12 cm, ripristino raccordi a filo"
+    }
+   },
+   {
+    "t": "Cernita, carico, trasporto e smaltimento in impianto autorizzato con formulario rifiuti (FIR)",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rimozione di materiali contenenti amianto, da ditta iscritta all'Albo gestori ambientali con piano di lavoro all'ASL/APSS",
+    "w": "solo se viene trovato amianto (es. pavimenti in vinil-amianto)"
+   }
   ]
  },
  "layout": {
@@ -268,13 +503,13 @@ const workPackages={
   "group": "ristrutturazione",
   "emoji": "📐",
   "name": "Nuova distribuzione spazi",
-  "description": "Spostare o creare stanze demolendo e costruendo tramezzi.",
+  "description": "Spostamento di pareti interne non portanti: demolizione, nuove pareti in laterizio e ripristino delle finiture vicine. La natura non portante del muro va confermata al sopralluogo.",
   "operations": [
    "tracciamento nuove pareti",
    "demolizione tramezzi",
    "smaltimento",
    "nuove pareti in laterizio",
-   "passaggi impianti",
+   "tracce per impianti",
    "intonaco e rasatura",
    "ripristino finiture"
   ],
@@ -290,19 +525,73 @@ const workPackages={
    "premium": 205
   },
   "included": [
-   "Demolizione tramezzi non portanti",
+   "Demolizione di tramezzi non portanti e smaltimento",
    "Nuovi tramezzi in laterizio",
-   "Tracce e ripristini per impianti",
-   "Intonaco civile e rasature di ripristino",
-   "Pitture pareti e soffitti (2 mani)",
-   "Pavimento nuovo fornito e posato"
+   "Tracce e ripristini per spostare i punti elettrici sulle nuove pareti",
+   "Intonaco e rasatura delle nuove pareti",
+   "Ripresa del pavimento sotto le pareti demolite",
+   "Pitture delle pareti interessate (2 mani)"
   ],
   "variable": [
-   "Apertura in muro portante con cerchiatura"
+   "Apertura in muro portante con cerchiatura (solo se: se il muro risulta portante: serve progetto strutturale e titolo edilizio)"
   ],
   "excluded": [
-   "Muri portanti",
-   "Spostamento impianti oltre i punti elettrici previsti"
+   "Interventi su muri portanti e calcoli strutturali",
+   "Spostamento di impianti idraulici, scarichi e riscaldamento",
+   "Pratica edilizia (di norma CILA) e progettazione"
+  ],
+  "base": "20 m² di pareti da demolire e 20 m² da costruire",
+  "incl": [
+   {
+    "t": "Demolizione di tramezzi non portanti e smaltimento",
+    "m": {
+     "standard": "Tramezzi fino a 12 cm",
+     "medium": "Tramezzi fino a 12 cm, ripristino raccordi",
+     "premium": "Tramezzi fino a 12 cm, ripristino raccordi a filo"
+    }
+   },
+   {
+    "t": "Nuovi tramezzi in laterizio",
+    "m": {
+     "standard": "Laterizio forato 8 cm",
+     "medium": "Laterizio 8-10 cm con fonoisolante perimetrale",
+     "premium": "Laterizio 10-12 cm o blocchi acustici"
+    }
+   },
+   {
+    "t": "Tracce e ripristini per spostare i punti elettrici sulle nuove pareti",
+    "m": {
+     "standard": "Tracce e chiusure",
+     "medium": "Tracce, chiusure e rasatura",
+     "premium": "Tracce, chiusure, rasatura e controllo planarità"
+    }
+   },
+   {
+    "t": "Intonaco e rasatura delle nuove pareti",
+    "m": {
+     "standard": "Intonaco e rasatura base",
+     "medium": "Rasatura a gesso fine",
+     "premium": "Rasatura a stucco liscio ad alta planarità"
+    }
+   },
+   {
+    "t": "Ripresa del pavimento sotto le pareti demolite",
+    "m": null
+   },
+   {
+    "t": "Pitture delle pareti interessate (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Apertura in muro portante con cerchiatura",
+    "w": "se il muro risulta portante: serve progetto strutturale e titolo edilizio"
+   }
   ]
  },
  "drywall": {
@@ -310,14 +599,14 @@ const workPackages={
   "group": "ristrutturazione",
   "emoji": "🧱",
   "name": "Cartongesso",
-  "description": "Pareti e controsoffitti in cartongesso.",
+  "description": "Pareti divisorie e controsoffitti in cartongesso su struttura metallica, stuccati e pitturati.",
   "operations": [
    "tracciamento",
    "orditura metallica",
-   "isolante se previsto",
+   "isolante acustico se previsto dal livello",
    "posa lastre",
    "stuccatura giunti",
-   "rasatura e finitura"
+   "rasatura e pittura"
   ],
   "durationMin": 5,
   "durationMax": 9,
@@ -331,39 +620,64 @@ const workPackages={
    "premium": 100
   },
   "included": [
-   "Pareti in cartongesso",
+   "Pareti in cartongesso su orditura metallica",
    "Controsoffitti in cartongesso",
-   "Pitture pareti e soffitti (2 mani)"
+   "Stuccatura dei giunti, rasatura e pittura (2 mani)"
   ],
   "variable": [],
   "excluded": [
-   "Impianti dentro le pareti",
-   "Lastre antincendio certificate EI"
-  ]
+   "Impianti dentro pareti e controsoffitti (cavi, punti luce, faretti)",
+   "Lastre resistenti al fuoco certificate (EI)",
+   "Porte e telai nelle nuove pareti"
+  ],
+  "base": "25 m² di pareti e 15 m² di controsoffitto, lastre standard",
+  "incl": [
+   {
+    "t": "Pareti in cartongesso su orditura metallica",
+    "m": {
+     "standard": "Lastra standard, isolante 40 mm",
+     "medium": "Doppia lastra, isolante 50 mm",
+     "premium": "Lastre ad alta densità/acustiche, isolante 75 mm"
+    }
+   },
+   {
+    "t": "Controsoffitti in cartongesso",
+    "m": {
+     "standard": "Piano, lastra standard",
+     "medium": "Piano con veletta/predisposizione faretti",
+     "premium": "Con gole luminose, botole e lastre idrorepellenti"
+    }
+   },
+   {
+    "t": "Stuccatura dei giunti, rasatura e pittura (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": []
  },
  "bathroom": {
   "code": "R03",
   "group": "bagno-cucina",
   "emoji": "🛁",
   "name": "Bagno chiavi in mano",
-  "description": "Rifacimento completo del bagno con impianti, rivestimenti e finiture.",
+  "description": "Rifacimento completo di un bagno esistente: demolizioni, impianti idrico ed elettrico del bagno, impermeabilizzazione, rivestimenti, sanitari e finiture. Sanitari nella stessa posizione o entro 1,5 m.",
   "operations": [
    "protezioni e preparazione area",
    "demolizione bagno esistente",
-   "rimozione e smaltimento materiali",
+   "smaltimento con FIR",
    "tracce murarie",
-   "nuovo impianto idrico",
-   "nuovi scarichi",
-   "adeguamento elettrico",
+   "impianto idrico e scarichi",
+   "punti elettrici del bagno",
    "impermeabilizzazione",
-   "posa pavimenti",
-   "posa rivestimenti",
-   "sanitari",
-   "rubinetteria",
-   "box doccia / vasca",
-   "sigillature",
-   "collaudo",
-   "pulizia finale"
+   "massetto",
+   "pavimenti e rivestimenti",
+   "sanitari e rubinetteria",
+   "piatto doccia e box",
+   "collaudo e pulizia finale"
   ],
   "durationMin": 8,
   "durationMax": 12,
@@ -378,29 +692,123 @@ const workPackages={
   },
   "included": [
    "Allestimento cantiere, protezioni e pulizia finale",
-   "Rimozione sanitari, porte e impianti vecchi",
-   "Demolizione pavimenti e sottofondi",
-   "Demolizione rivestimenti e intonaci",
-   "Tracce e ripristini per impianti",
-   "Impianto idrico e scarichi del bagno",
-   "Impermeabilizzazione zona doccia",
+   "Demolizione di pavimento, sottofondo, rivestimenti e sanitari esistenti, con smaltimento autorizzato (FIR)",
+   "Impianto idrico e scarichi del bagno fino alla colonna esistente, con prova di tenuta",
+   "Impermeabilizzazione della zona doccia",
    "Massetto nuovo",
-   "Pavimento nuovo fornito e posato",
-   "Rivestimenti bagno e cucina",
-   "Sanitari, rubinetti, doccia e box",
+   "Pavimento e rivestimenti forniti e posati",
+   "Sanitari, rubinetteria, piatto doccia e box",
    "Scaldasalviette",
-   "Punto luce o presa aggiuntivo",
-   "Pitture pareti e soffitti (2 mani)"
+   "Adeguamento dei punti elettrici del bagno, con dichiarazione di conformità",
+   "Pitture di pareti e soffitto non rivestiti (2 mani)"
   ],
   "variable": [
-   "Spostamento colonna di scarico",
-   "Sottofondo ammalorato da ricostruire",
-   "Trattamento antimuffa e risanamento"
+   "Spostamento della colonna di scarico (solo se: sanitari spostati oltre 1,5 m)",
+   "Ricostruzione del sottofondo ammalorato (solo se: sottofondo ammalorato)",
+   "Trattamento antimuffa e risanamento (solo se: muffa dietro le piastrelle)"
   ],
   "excluded": [
-   "Spostamento colonne condominiali",
-   "Vasca idromassaggio e mobili bagno oltre capitolato",
-   "Finestra del bagno"
+   "Modifiche alle colonne condominiali",
+   "Mobile bagno e accessori oltre il livello scelto, vasca idromassaggio",
+   "Finestra del bagno",
+   "Ventilazione forzata, se il bagno è cieco (a preventivo)"
+  ],
+  "base": "bagno con 5 m² di pavimento e 18 m² di rivestimento, colonne condominiali invariate",
+  "incl": [
+   {
+    "t": "Allestimento cantiere, protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Demolizione di pavimento, sottofondo, rivestimenti e sanitari esistenti, con smaltimento autorizzato (FIR)",
+    "m": {
+     "standard": "Fino a 8 cm, smaltimento con FIR",
+     "medium": "Fino a 8 cm, smaltimento con FIR e separazione rifiuti",
+     "premium": "Fino a 8 cm, demolizione a basse vibrazioni/polveri"
+    }
+   },
+   {
+    "t": "Impianto idrico e scarichi del bagno fino alla colonna esistente, con prova di tenuta",
+    "m": {
+     "standard": "Multistrato, scarichi PP",
+     "medium": "Multistrato, scarichi silenziati",
+     "premium": "Multistrato, scarichi silenziati, collettore dedicato"
+    }
+   },
+   {
+    "t": "Impermeabilizzazione della zona doccia",
+    "m": {
+     "standard": "Cementizia bicomponente",
+     "medium": "Guaina liquida con bandelle",
+     "premium": "Sistema certificato completo a garanzia"
+    }
+   },
+   {
+    "t": "Massetto nuovo",
+    "m": {
+     "standard": "Sabbia-cemento tradizionale",
+     "medium": "Premiscelato a ritiro controllato",
+     "premium": "Autolivellante/anidritico ad alta planarità"
+    }
+   },
+   {
+    "t": "Pavimento e rivestimenti forniti e posati",
+    "m": {
+     "standard": "Ceramica 20x50 fascia base",
+     "medium": "Gres 30x60 effetto marmo/cemento",
+     "premium": "Grandi lastre o mosaico, tutta altezza zona doccia"
+    }
+   },
+   {
+    "t": "Sanitari, rubinetteria, piatto doccia e box",
+    "m": {
+     "standard": "Sanitari serie base, box cristallo 6 mm",
+     "medium": "Sospesi soft-close, Grohe/Hansgrohe, box 8 mm",
+     "premium": "Filo muro design, soffione a soffitto, box su misura"
+    }
+   },
+   {
+    "t": "Scaldasalviette",
+    "m": {
+     "standard": "Acciaio bianco",
+     "medium": "Acciaio colorato/elettrico misto",
+     "premium": "Design con cronotermostato"
+    }
+   },
+   {
+    "t": "Adeguamento dei punti elettrici del bagno, con dichiarazione di conformità",
+    "m": {
+     "standard": "Frutto base",
+     "medium": "Frutto serie media",
+     "premium": "Frutto serie alta/smart"
+    }
+   },
+   {
+    "t": "Pitture di pareti e soffitto non rivestiti (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Spostamento della colonna di scarico",
+    "w": "sanitari spostati oltre 1,5 m"
+   },
+   {
+    "t": "Ricostruzione del sottofondo ammalorato",
+    "w": "sottofondo ammalorato"
+   },
+   {
+    "t": "Trattamento antimuffa e risanamento",
+    "w": "muffa dietro le piastrelle"
+   }
   ]
  },
  "kitchen": {
@@ -408,16 +816,16 @@ const workPackages={
   "group": "bagno-cucina",
   "emoji": "🍳",
   "name": "Rifacimento cucina",
-  "description": "Impianti e finiture della cucina pronti per montare i mobili.",
+  "description": "Impianti e finiture della cucina pronti per il montaggio dei mobili: attacchi acqua e scarico, punti elettrici, pavimento, rivestimento a parete e pitture. Mobili esclusi.",
   "operations": [
    "rimozioni e protezioni",
-   "adeguamento elettrico",
    "attacchi acqua e scarico",
+   "punti elettrici dedicati",
    "ripristini murari",
+   "massetto e pavimento",
    "rivestimento parete",
-   "pavimento",
    "pitture",
-   "collegamenti finali"
+   "collaudo"
   ],
   "durationMin": 5,
   "durationMax": 8,
@@ -432,25 +840,82 @@ const workPackages={
   },
   "included": [
    "Allestimento cantiere, protezioni e pulizia finale",
-   "Demolizione pavimenti e sottofondi",
-   "Demolizione rivestimenti e intonaci",
-   "Tracce e ripristini per impianti",
-   "Impianto idrico e scarico cucina",
-   "Punto luce o presa aggiuntivo",
-   "Massetto nuovo",
-   "Pavimento nuovo fornito e posato",
-   "Battiscopa",
-   "Rivestimenti bagno e cucina",
-   "Stuccature e preparazione superfici",
-   "Pitture pareti e soffitti (2 mani)"
+   "Demolizione di pavimento, sottofondo e rivestimento esistenti, con smaltimento autorizzato",
+   "Attacchi acqua e scarico per lavello e lavastoviglie",
+   "Fino a 8 punti elettrici, con linee dedicate per forno e piano cottura, e dichiarazione di conformità",
+   "Massetto, pavimento e battiscopa",
+   "Rivestimento della parete attrezzata",
+   "Stuccature e pitture (2 mani)"
   ],
   "variable": [
-   "Spostamento colonna di scarico",
-   "Punto luce o presa aggiuntivo"
+   "Spostamento dello scarico (solo se: lavello spostato su un'altra parete)",
+   "Punti elettrici aggiuntivi (solo se: oltre gli 8 compresi)"
   ],
   "excluded": [
-   "Mobili, top ed elettrodomestici",
-   "Cappa con canna fumaria nuova in facciata"
+   "Mobili, top, elettrodomestici e loro montaggio",
+   "Impianto gas e sua certificazione",
+   "Cappa con nuova canna di esalazione in facciata"
+  ],
+  "base": "cucina di 10 m², attacchi nella stessa parete, fino a 8 punti elettrici",
+  "incl": [
+   {
+    "t": "Allestimento cantiere, protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Demolizione di pavimento, sottofondo e rivestimento esistenti, con smaltimento autorizzato",
+    "m": {
+     "standard": "Fino a 8 cm, smaltimento con FIR",
+     "medium": "Fino a 8 cm, smaltimento con FIR e separazione rifiuti",
+     "premium": "Fino a 8 cm, demolizione a basse vibrazioni/polveri"
+    }
+   },
+   {
+    "t": "Attacchi acqua e scarico per lavello e lavastoviglie",
+    "m": {
+     "standard": "Attacchi standard",
+     "medium": "Attacchi + predisposizione depuratore",
+     "premium": "Attacchi + depuratore + elettrovalvola antiallagamento"
+    }
+   },
+   {
+    "t": "Fino a 8 punti elettrici, con linee dedicate per forno e piano cottura, e dichiarazione di conformità",
+    "m": null
+   },
+   {
+    "t": "Massetto, pavimento e battiscopa",
+    "m": null
+   },
+   {
+    "t": "Rivestimento della parete attrezzata",
+    "m": {
+     "standard": "Ceramica 20x50 fascia base",
+     "medium": "Gres 30x60 effetto marmo/cemento",
+     "premium": "Grandi lastre o mosaico, tutta altezza zona doccia"
+    }
+   },
+   {
+    "t": "Stuccature e pitture (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Spostamento dello scarico",
+    "w": "lavello spostato su un'altra parete"
+   },
+   {
+    "t": "Punti elettrici aggiuntivi",
+    "w": "oltre gli 8 compresi"
+   }
   ]
  },
  "floors": {
@@ -458,11 +923,12 @@ const workPackages={
   "group": "finiture",
   "emoji": "🪵",
   "name": "Pavimenti",
-  "description": "Pavimento nuovo con demolizione di quello esistente.",
+  "description": "Sostituzione del pavimento: demolizione dell'esistente, ripristino del piano di posa, nuovo pavimento e battiscopa. Il massetto esistente viene mantenuto se sano.",
   "operations": [
    "protezione ambienti",
    "demolizione pavimento esistente",
-   "livellamento / massetto",
+   "smaltimento con FIR",
+   "rasatura autolivellante dove serve",
    "posa pavimento",
    "stuccatura",
    "battiscopa",
@@ -480,20 +946,70 @@ const workPackages={
    "premium": 170
   },
   "included": [
-   "Allestimento cantiere, protezioni e pulizia finale",
-   "Demolizione pavimenti e sottofondi",
-   "Intonaco civile e rasature di ripristino",
+   "Allestimento, protezioni e pulizia finale",
+   "Demolizione del pavimento esistente fino a 8 cm, con smaltimento autorizzato (FIR)",
+   "Ripristini e rasature del piano di posa",
    "Pavimento nuovo fornito e posato",
    "Battiscopa"
   ],
   "variable": [
-   "Demolizione massetto oltre 8 cm",
-   "Sottofondo ammalorato da ricostruire"
+   "Demolizione del sottofondo oltre 8 cm (solo se: sottofondo più spesso)",
+   "Ricostruzione del sottofondo ammalorato (solo se: sottofondo che si sbriciola)"
   ],
   "excluded": [
-   "Massetto nuovo completo",
+   "Massetto nuovo su tutta la superficie",
    "Riscaldamento a pavimento",
-   "Parquet massello oltre capitolato"
+   "Parquet in legno massello oltre il livello scelto",
+   "Rifilatura o sostituzione delle porte, se cambia la quota"
+  ],
+  "base": "85 m² di pavimento, demolizione fino a 8 cm, massetto esistente riutilizzabile",
+  "incl": [
+   {
+    "t": "Allestimento, protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Demolizione del pavimento esistente fino a 8 cm, con smaltimento autorizzato (FIR)",
+    "m": {
+     "standard": "Fino a 8 cm, smaltimento con FIR",
+     "medium": "Fino a 8 cm, smaltimento con FIR e separazione rifiuti",
+     "premium": "Fino a 8 cm, demolizione a basse vibrazioni/polveri"
+    }
+   },
+   {
+    "t": "Ripristini e rasature del piano di posa",
+    "m": {
+     "standard": "Intonaco e rasatura base",
+     "medium": "Rasatura a gesso fine",
+     "premium": "Rasatura a stucco liscio ad alta planarità"
+    }
+   },
+   {
+    "t": "Pavimento nuovo fornito e posato",
+    "m": null
+   },
+   {
+    "t": "Battiscopa",
+    "m": {
+     "standard": "Ceramica/MDF bianco",
+     "medium": "Coordinato al pavimento",
+     "premium": "Legno massello o filomuro"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Demolizione del sottofondo oltre 8 cm",
+    "w": "sottofondo più spesso"
+   },
+   {
+    "t": "Ricostruzione del sottofondo ammalorato",
+    "w": "sottofondo che si sbriciola"
+   }
   ]
  },
  "paint": {
@@ -501,12 +1017,12 @@ const workPackages={
   "group": "finiture",
   "emoji": "🎨",
   "name": "Pittura",
-  "description": "Pareti e soffitti ripresi e pitturati.",
+  "description": "Ripresa e pittura di pareti e soffitti interni con 2 mani, su supporti in condizioni normali.",
   "operations": [
-   "protezioni",
-   "ripristini e stuccature",
-   "rasatura dove serve",
-   "fondo",
+   "protezione arredi e pavimenti",
+   "stuccatura piccole fessure",
+   "carteggiatura",
+   "fissativo",
    "2 mani di pittura",
    "pulizia finale"
   ],
@@ -522,18 +1038,56 @@ const workPackages={
    "premium": 52
   },
   "included": [
-   "Allestimento cantiere, protezioni e pulizia finale",
-   "Stuccature e preparazione superfici",
-   "Pitture pareti e soffitti (2 mani)"
+   "Protezioni e pulizia finale",
+   "Stuccatura delle piccole fessure, carteggiatura e fissativo",
+   "Pittura di pareti e soffitti (2 mani)"
   ],
   "variable": [
-   "Rasatura completa di pareti irregolari",
-   "Trattamento antimuffa e risanamento"
+   "Rasatura completa (solo se: pareti molto irregolari)",
+   "Trattamento antimuffa e risanamento (solo se: muffa)"
   ],
   "excluded": [
-   "Rimozione carta da parati",
-   "Decorativi speciali",
-   "Ponteggi interni oltre 3,2 m"
+   "Rimozione della carta da parati",
+   "Finiture decorative speciali",
+   "Ponteggi interni per altezze oltre 3,2 m",
+   "Spostamento di arredi pesanti"
+  ],
+  "base": "85 m² calpestabili, pari a circa 270 m² di superficie da pitturare, altezza fino a 3,2 m",
+  "incl": [
+   {
+    "t": "Protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Stuccatura delle piccole fessure, carteggiatura e fissativo",
+    "m": {
+     "standard": "Stuccature localizzate",
+     "medium": "Stuccatura diffusa + fissativo",
+     "premium": "Rasatura completa a stucco"
+    }
+   },
+   {
+    "t": "Pittura di pareti e soffitti (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rasatura completa",
+    "w": "pareti molto irregolari"
+   },
+   {
+    "t": "Trattamento antimuffa e risanamento",
+    "w": "muffa"
+   }
   ]
  },
  "windows": {
@@ -541,13 +1095,14 @@ const workPackages={
   "group": "finiture",
   "emoji": "🪟",
   "name": "Serramenti",
-  "description": "Finestre e portefinestre nuove al posto delle vecchie.",
+  "description": "Sostituzione dei serramenti esterni: smontaggio dei vecchi, posa dei nuovi con sigillature a norma e ripristino delle spallette. Il vano resta della stessa misura.",
   "operations": [
    "rilievo misure",
-   "rimozione serramenti esistenti",
+   "smontaggio e smaltimento",
    "preparazione vani",
    "posa e fissaggio",
    "nastri e sigillature",
+   "ripristino spallette",
    "regolazione finale"
   ],
   "durationMin": 2,
@@ -562,17 +1117,56 @@ const workPackages={
    "premium": 701
   },
   "included": [
-   "Serramenti esterni posati",
-   "Intonaco civile e rasature di ripristino"
+   "Serramenti forniti e posati, con smontaggio e smaltimento dei vecchi",
+   "Posa con nastri e sigillature per tenuta all'aria e all'acqua",
+   "Ripristino di intonaco e rasatura delle spallette",
+   "Documentazione dei valori di isolamento (trasmittanza) del serramento fornito"
   ],
   "variable": [
-   "Oscuranti aggiuntivi",
-   "Trattamento antimuffa e risanamento"
+   "Oscuranti nuovi (tapparelle, scuri, frangisole) (solo se: se richiesti)",
+   "Trattamento antimuffa delle spallette (solo se: muffa sulle spallette)"
   ],
   "excluded": [
-   "Oscuranti (prezzati a parte)",
-   "Opere murarie per allargare i fori",
-   "Pratica paesaggistica in zona vincolata"
+   "Allargamento o modifica dei fori",
+   "Pratica paesaggistica nelle zone vincolate",
+   "Davanzali e soglie nuovi"
+  ],
+  "base": "15 m² di finestre e portefinestre, vani invariati",
+  "incl": [
+   {
+    "t": "Serramenti forniti e posati, con smontaggio e smaltimento dei vecchi",
+    "m": {
+     "standard": "PVC bianco, doppio vetro Uw~1,3",
+     "medium": "PVC pellicolato, triplo vetro Uw~1,0",
+     "premium": "PVC-alluminio, triplo vetro acustico Uw~0,9"
+    }
+   },
+   {
+    "t": "Posa con nastri e sigillature per tenuta all'aria e all'acqua",
+    "m": null
+   },
+   {
+    "t": "Ripristino di intonaco e rasatura delle spallette",
+    "m": {
+     "standard": "Intonaco e rasatura base",
+     "medium": "Rasatura a gesso fine",
+     "premium": "Rasatura a stucco liscio ad alta planarità"
+    }
+   },
+   {
+    "t": "Documentazione dei valori di isolamento (trasmittanza) del serramento fornito",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Oscuranti nuovi (tapparelle, scuri, frangisole)",
+    "w": "se richiesti"
+   },
+   {
+    "t": "Trattamento antimuffa delle spallette",
+    "w": "muffa sulle spallette"
+   }
   ]
  },
  "electric": {
@@ -580,14 +1174,15 @@ const workPackages={
   "group": "impianti",
   "emoji": "💡",
   "name": "Impianto elettrico",
-  "description": "Impianto elettrico nuovo e certificato.",
+  "description": "Rifacimento dell'impianto elettrico di un alloggio secondo la norma CEI 64-8, con quadro nuovo e dichiarazione di conformità (DM 37/2008).",
   "operations": [
    "rilievo e tracciamento",
+   "smontaggio vecchio impianto",
    "quadro elettrico",
    "tracce e tubazioni",
    "linee e cavi",
    "scatole e frutti",
-   "ripristini",
+   "ripristini murari",
    "prove e dichiarazione di conformità"
   ],
   "durationMin": 6,
@@ -602,17 +1197,57 @@ const workPackages={
    "premium": 132
   },
   "included": [
-   "Impianto elettrico nuovo certificato",
-   "Tracce e ripristini per impianti",
-   "Rimozione sanitari, porte e impianti vecchi"
+   "Impianto nuovo: quadro con protezioni, linee, tubazioni, scatole e frutti, circa 70 punti",
+   "Smontaggio e smaltimento delle vecchie linee",
+   "Tracce e ripristini murari (intonaco, pronti da pitturare)",
+   "Prove strumentali e dichiarazione di conformità (DM 37/2008)"
   ],
   "variable": [
-   "Adeguamento quadro e montante elettrico",
-   "Punto luce o presa aggiuntivo"
+   "Adeguamento quadro generale e montante (solo se: contatore o montante da adeguare)",
+   "Punti luce o prese aggiuntivi (solo se: oltre la dotazione prevista)"
   ],
   "excluded": [
-   "Domotica (R23)",
-   "Allaccio e aumento potenza presso il distributore"
+   "Domotica (pacchetto dedicato)",
+   "Aumento di potenza o nuovo allaccio presso il distributore",
+   "Pitture finali delle pareti",
+   "Corpi illuminanti (lampade)"
+  ],
+  "base": "alloggio di 85 m², quadro nuovo, circa 70 punti, contatore esistente",
+  "incl": [
+   {
+    "t": "Impianto nuovo: quadro con protezioni, linee, tubazioni, scatole e frutti, circa 70 punti",
+    "m": {
+     "standard": "CEI 64-8 livello 1, frutti BTicino Matix/Vimar Plana",
+     "medium": "CEI 64-8 livello 2, frutti BTicino Living Now/Vimar Arké",
+     "premium": "CEI 64-8 livello 3, comandi smart integrati"
+    }
+   },
+   {
+    "t": "Smontaggio e smaltimento delle vecchie linee",
+    "m": null
+   },
+   {
+    "t": "Tracce e ripristini murari (intonaco, pronti da pitturare)",
+    "m": {
+     "standard": "Tracce e chiusure",
+     "medium": "Tracce, chiusure e rasatura",
+     "premium": "Tracce, chiusure, rasatura e controllo planarità"
+    }
+   },
+   {
+    "t": "Prove strumentali e dichiarazione di conformità (DM 37/2008)",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Adeguamento quadro generale e montante",
+    "w": "contatore o montante da adeguare"
+   },
+   {
+    "t": "Punti luce o prese aggiuntivi",
+    "w": "oltre la dotazione prevista"
+   }
   ]
  },
  "plumbing": {
@@ -620,14 +1255,15 @@ const workPackages={
   "group": "impianti",
   "emoji": "🚰",
   "name": "Impianto idraulico",
-  "description": "Acqua e scarichi nuovi per bagno e cucina.",
+  "description": "Rifacimento delle tubazioni di acqua e scarico per un bagno e una cucina, fino alle colonne esistenti, con prova di tenuta. Sanitari esclusi.",
   "operations": [
    "tracciamento",
    "distribuzione acqua",
    "scarichi",
    "collettori e valvole",
-   "collegamenti apparecchi",
-   "prove di tenuta"
+   "attacchi per apparecchi",
+   "prove di tenuta",
+   "ripristini"
   ],
   "durationMin": 5,
   "durationMax": 8,
@@ -641,17 +1277,64 @@ const workPackages={
    "premium": 4485
   },
   "included": [
-   "Impianto idrico e scarichi del bagno",
-   "Impianto idrico e scarico cucina",
-   "Tracce e ripristini per impianti",
-   "Allestimento cantiere, protezioni e pulizia finale"
+   "Distribuzione acqua calda e fredda e scarichi del bagno",
+   "Attacchi acqua e scarico della cucina",
+   "Tracce e ripristini murari",
+   "Prova di tenuta e dichiarazione di conformità (DM 37/2008)",
+   "Protezioni e pulizia finale"
   ],
   "variable": [
-   "Spostamento colonna di scarico"
+   "Modifica o spostamento di una colonna di scarico (solo se: colonne da modificare)"
   ],
   "excluded": [
-   "Sanitari e rubinetteria (R03)",
-   "Colonne condominiali"
+   "Sanitari e rubinetteria (inclusi nel pacchetto Bagno)",
+   "Colonne condominiali",
+   "Pavimenti e rivestimenti da rifare oltre le tracce"
+  ],
+  "base": "1 bagno e 1 cucina, colonne condominiali invariate",
+  "incl": [
+   {
+    "t": "Distribuzione acqua calda e fredda e scarichi del bagno",
+    "m": {
+     "standard": "Multistrato, scarichi PP",
+     "medium": "Multistrato, scarichi silenziati",
+     "premium": "Multistrato, scarichi silenziati, collettore dedicato"
+    }
+   },
+   {
+    "t": "Attacchi acqua e scarico della cucina",
+    "m": {
+     "standard": "Attacchi standard",
+     "medium": "Attacchi + predisposizione depuratore",
+     "premium": "Attacchi + depuratore + elettrovalvola antiallagamento"
+    }
+   },
+   {
+    "t": "Tracce e ripristini murari",
+    "m": {
+     "standard": "Tracce e chiusure",
+     "medium": "Tracce, chiusure e rasatura",
+     "premium": "Tracce, chiusure, rasatura e controllo planarità"
+    }
+   },
+   {
+    "t": "Prova di tenuta e dichiarazione di conformità (DM 37/2008)",
+    "m": null
+   },
+   {
+    "t": "Protezioni e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Modifica o spostamento di una colonna di scarico",
+    "w": "colonne da modificare"
+   }
   ]
  },
  "heatpump": {
@@ -659,16 +1342,15 @@ const workPackages={
   "group": "impianti",
   "emoji": "♨️",
   "name": "Pompa di calore",
-  "description": "Pompa di calore al posto della caldaia, con acqua calda.",
+  "description": "Sostituzione della caldaia con una pompa di calore aria-acqua che produce anche l'acqua calda, collegata ai radiatori esistenti. L'idoneità dei radiatori va verificata al sopralluogo.",
   "operations": [
-   "verifica impianto esistente",
+   "verifica dell'impianto esistente",
    "rimozione caldaia",
    "posa unità esterna e interna",
-   "collegamenti idraulici",
-   "collegamenti elettrici",
    "accumulo acqua calda",
-   "avviamento",
-   "regolazione e collaudo"
+   "collegamenti idraulici ed elettrici",
+   "avviamento e regolazione",
+   "libretto di impianto"
   ],
   "durationMin": 3,
   "durationMax": 5,
@@ -682,17 +1364,56 @@ const workPackages={
    "premium": 17050
   },
   "included": [
-   "Pompa di calore aria-acqua con acqua calda",
-   "Tracce e ripristini per impianti",
-   "Punto luce o presa aggiuntivo"
+   "Pompa di calore aria-acqua con accumulo per l'acqua calda, fornita e posata",
+   "Smontaggio e smaltimento della caldaia esistente",
+   "Collegamenti idraulici ed elettrici, con tracce e ripristini",
+   "Avviamento, regolazione, libretto di impianto e dichiarazione di conformità"
   ],
   "variable": [
-   "Rifacimento distribuzione e radiatori",
-   "Adeguamento quadro e montante elettrico"
+   "Rifacimento della distribuzione o dei radiatori (solo se: radiatori non adatti alla bassa temperatura)",
+   "Aumento di potenza e adeguamento del quadro (solo se: potenza del contatore insufficiente)"
   ],
   "excluded": [
-   "Sostituzione radiatori (prezzata a parte)",
-   "Pannelli radianti"
+   "Pannelli radianti a pavimento",
+   "Opere per collocare l'unità esterna in condominio e relativa autorizzazione",
+   "Pratiche per incentivi e detrazioni"
+  ],
+  "base": "alloggio fino a 120 m² con radiatori esistenti adatti a funzionare a bassa temperatura",
+  "incl": [
+   {
+    "t": "Pompa di calore aria-acqua con accumulo per l'acqua calda, fornita e posata",
+    "m": {
+     "standard": "Monoblocco fascia commerciale",
+     "medium": "Split Daikin/Mitsubishi/Viessmann, accumulo 200 l",
+     "premium": "Alta efficienza, accumulo 300 l, regolazione smart"
+    }
+   },
+   {
+    "t": "Smontaggio e smaltimento della caldaia esistente",
+    "m": null
+   },
+   {
+    "t": "Collegamenti idraulici ed elettrici, con tracce e ripristini",
+    "m": {
+     "standard": "Tracce e chiusure",
+     "medium": "Tracce, chiusure e rasatura",
+     "premium": "Tracce, chiusure, rasatura e controllo planarità"
+    }
+   },
+   {
+    "t": "Avviamento, regolazione, libretto di impianto e dichiarazione di conformità",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rifacimento della distribuzione o dei radiatori",
+    "w": "radiatori non adatti alla bassa temperatura"
+   },
+   {
+    "t": "Aumento di potenza e adeguamento del quadro",
+    "w": "potenza del contatore insufficiente"
+   }
   ]
  },
  "ac": {
@@ -700,14 +1421,14 @@ const workPackages={
   "group": "impianti",
   "emoji": "❄️",
   "name": "Climatizzazione",
-  "description": "Climatizzatori con unità interne ed esterna.",
+  "description": "Climatizzatore a pompa di calore con unità interne e una esterna, installato da tecnico certificato per i gas refrigeranti (F-gas).",
   "operations": [
    "posizionamento unità",
    "fori e staffaggi",
    "linee frigorifere",
    "scarico condensa",
    "collegamenti elettrici",
-   "vuoto e collaudo"
+   "vuoto, carica e collaudo"
   ],
   "durationMin": 2,
   "durationMax": 3,
@@ -721,15 +1442,46 @@ const workPackages={
    "premium": 2090
   },
   "included": [
-   "Climatizzatore split posato",
-   "Linea elettrica e predisposizioni clima"
+   "Unità interne ed esterna fornite e posate",
+   "Linee frigorifere, scarico condensa e collegamento elettrico",
+   "Vuoto, collaudo e registrazione dell'impianto come previsto per i gas fluorurati"
   ],
   "variable": [
-   "Linea clima oltre 10 metri"
+   "Linee frigorifere oltre 10 m (solo se: percorsi più lunghi)"
   ],
   "excluded": [
-   "Opere murarie in facciata",
-   "Autorizzazione condominiale"
+   "Opere murarie e canaline in facciata oltre lo standard",
+   "Autorizzazione condominiale o paesaggistica",
+   "Staffaggi speciali o piattaforme aeree"
+  ],
+  "base": "3 unità interne e 1 esterna, linee frigorifere fino a 10 m in totale",
+  "incl": [
+   {
+    "t": "Unità interne ed esterna fornite e posate",
+    "m": {
+     "standard": "Inverter A++ fascia commerciale",
+     "medium": "Daikin/Mitsubishi A+++",
+     "premium": "Design/canalizzato, controllo smart"
+    }
+   },
+   {
+    "t": "Linee frigorifere, scarico condensa e collegamento elettrico",
+    "m": {
+     "standard": "Fino a 10 ml",
+     "medium": "Fino a 10 ml, canalina estetica",
+     "premium": "Fino a 10 ml, sottotraccia"
+    }
+   },
+   {
+    "t": "Vuoto, collaudo e registrazione dell'impianto come previsto per i gas fluorurati",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Linee frigorifere oltre 10 m",
+    "w": "percorsi più lunghi"
+   }
   ]
  },
  "vmc": {
@@ -737,9 +1489,9 @@ const workPackages={
   "group": "impianti",
   "emoji": "🌬️",
   "name": "VMC",
-  "description": "Ventilazione con recupero di calore nelle stanze.",
+  "description": "Ventilazione meccanica con recupero di calore a parete (decentralizzata), senza canali: un apparecchio per stanza.",
   "operations": [
-   "scelta posizioni",
+   "scelta delle posizioni",
    "carotaggi a parete",
    "posa apparecchi",
    "collegamenti elettrici",
@@ -758,28 +1510,57 @@ const workPackages={
    "premium": 1439
   },
   "included": [
-   "Ventilazione meccanica puntuale",
-   "Punto luce o presa aggiuntivo",
-   "Intonaco civile e rasature di ripristino"
+   "Apparecchi di ventilazione con recupero di calore forniti e posati, con carotaggi a parete",
+   "Collegamento elettrico di ogni apparecchio",
+   "Ripristini di intonaco intorno ai fori"
   ],
   "variable": [],
   "excluded": [
-   "VMC centralizzata canalizzata"
-  ]
+   "Ventilazione centralizzata con canali",
+   "Autorizzazioni per fori in facciata, se richieste (condominio, vincoli)"
+  ],
+  "base": "4 apparecchi decentralizzati (camere e soggiorno)",
+  "incl": [
+   {
+    "t": "Apparecchi di ventilazione con recupero di calore forniti e posati, con carotaggi a parete",
+    "m": {
+     "standard": "Decentralizzata base",
+     "medium": "Decentralizzata alta efficienza",
+     "premium": "Decentralizzata con sensori CO2/umidità"
+    }
+   },
+   {
+    "t": "Collegamento elettrico di ogni apparecchio",
+    "m": {
+     "standard": "Frutto base",
+     "medium": "Frutto serie media",
+     "premium": "Frutto serie alta/smart"
+    }
+   },
+   {
+    "t": "Ripristini di intonaco intorno ai fori",
+    "m": {
+     "standard": "Intonaco e rasatura base",
+     "medium": "Rasatura a gesso fine",
+     "premium": "Rasatura a stucco liscio ad alta planarità"
+    }
+   }
+  ],
+  "vari": []
  },
  "domotics": {
   "code": "R23",
   "group": "impianti",
   "emoji": "📱",
   "name": "Domotica",
-  "description": "Casa smart: luci, tapparelle e clima comandati dal telefono.",
+  "description": "Domotica su impianto elettrico già adeguato: luci, tapparelle e clima comandati da app e pulsanti, con programmazione e consegna al cliente.",
   "operations": [
-   "progetto funzioni",
+   "progetto delle funzioni",
    "centrale domotica",
    "attuatori e sensori",
    "cablaggi",
    "programmazione",
-   "app e prova con il cliente"
+   "prova con il cliente"
   ],
   "durationMin": 3,
   "durationMax": 6,
@@ -793,23 +1574,49 @@ const workPackages={
    "premium": 59
   },
   "included": [
-   "Domotica e casa smart",
-   "Tracce e ripristini per impianti"
+   "Centrale, attuatori e sensori del livello scelto, forniti e posati",
+   "Cablaggi, tracce e ripristini",
+   "Programmazione, app e prova finale con il cliente"
   ],
   "variable": [],
   "excluded": [
-   "Rifacimento impianto elettrico (R07)",
-   "Telecamere interne"
-  ]
+   "Rifacimento dell'impianto elettrico (pacchetto dedicato)",
+   "Telecamere interne e impianto di allarme",
+   "Tapparelle motorizzate, se oggi sono manuali"
+  ],
+  "base": "alloggio di 85 m² con impianto elettrico già a norma",
+  "incl": [
+   {
+    "t": "Centrale, attuatori e sensori del livello scelto, forniti e posati",
+    "m": {
+     "standard": "Kit wireless (sensori + hub)",
+     "medium": "Sistema integrato BTicino/Vimar smart",
+     "premium": "KNX o sistema professionale con supervisione"
+    }
+   },
+   {
+    "t": "Cablaggi, tracce e ripristini",
+    "m": {
+     "standard": "Tracce e chiusure",
+     "medium": "Tracce, chiusure e rasatura",
+     "premium": "Tracce, chiusure, rasatura e controllo planarità"
+    }
+   },
+   {
+    "t": "Programmazione, app e prova finale con il cliente",
+    "m": null
+   }
+  ],
+  "vari": []
  },
  "insulation": {
   "code": "R16",
   "group": "energia",
   "emoji": "🧥",
   "name": "Cappotto termico",
-  "description": "Isolamento esterno della casa con ponteggio.",
+  "description": "Cappotto termico esterno di una casa, con ponteggio. Spessore e materiale secondo il livello scelto e i requisiti di legge sulla trasmittanza.",
   "operations": [
-   "ponteggio e protezioni",
+   "ponteggio",
    "preparazione supporto",
    "posa pannelli isolanti",
    "tassellatura",
@@ -829,19 +1636,64 @@ const workPackages={
    "premium": 184
   },
   "included": [
-   "Ponteggio di facciata",
-   "Cappotto termico",
-   "Lattonerie",
-   "Intonaco civile e rasature di ripristino"
+   "Ponteggio di facciata, montaggio e smontaggio",
+   "Sistema a cappotto: pannelli, collante, tasselli, rete, rasatura e finitura",
+   "Raccordi a davanzali e lattonerie",
+   "Ripristini puntuali del supporto"
   ],
   "variable": [
-   "Trattamento antimuffa e risanamento",
-   "Bonifica amianto"
+   "Trattamento antimuffa e risanamento (solo se: facciata umida)",
+   "Rimozione di materiali con amianto (es. canne fumarie) da ditta autorizzata (solo se: solo se presenti)"
   ],
   "excluded": [
-   "Isolamento tetto e serramenti",
-   "Pratiche per deroga distanze",
-   "Condomini (Configuratore dedicato)"
+   "Isolamento del tetto e serramenti",
+   "Pratiche edilizie, deroghe sulle distanze e progetto energetico",
+   "Condomini (configuratore dedicato)"
+  ],
+  "base": "casa indipendente su 2 piani, 220 m² di facciata, supporto sano",
+  "incl": [
+   {
+    "t": "Ponteggio di facciata, montaggio e smontaggio",
+    "m": {
+     "standard": "Ponteggio a tubi/telai",
+     "medium": "Telai con mantovane e teli",
+     "premium": "Telai con teli, montacarichi e protezioni rinforzate"
+    }
+   },
+   {
+    "t": "Sistema a cappotto: pannelli, collante, tasselli, rete, rasatura e finitura",
+    "m": {
+     "standard": "EPS bianco 12 cm, finitura acrilica",
+     "medium": "EPS grafite 14 cm, finitura silossanica",
+     "premium": "EPS grafite 16 cm, silossanica antialga, davanzali coibentati"
+    }
+   },
+   {
+    "t": "Raccordi a davanzali e lattonerie",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   },
+   {
+    "t": "Ripristini puntuali del supporto",
+    "m": {
+     "standard": "Intonaco e rasatura base",
+     "medium": "Rasatura a gesso fine",
+     "premium": "Rasatura a stucco liscio ad alta planarità"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Trattamento antimuffa e risanamento",
+    "w": "facciata umida"
+   },
+   {
+    "t": "Rimozione di materiali con amianto (es. canne fumarie) da ditta autorizzata",
+    "w": "solo se presenti"
+   }
   ]
  },
  "attic": {
@@ -849,7 +1701,7 @@ const workPackages={
   "group": "energia",
   "emoji": "🏚️",
   "name": "Isolamento sottotetto",
-  "description": "Isolamento del solaio del sottotetto non abitato.",
+  "description": "Isolamento del solaio verso un sottotetto non abitato e accessibile, posato dall'alto.",
   "operations": [
    "pulizia del sottotetto",
    "barriera al vapore",
@@ -869,27 +1721,45 @@ const workPackages={
    "premium": 60
   },
   "included": [
-   "Isolamento sottotetto non abitato"
+   "Barriera al vapore e isolante posati sul solaio",
+   "Camminamento di servizio"
   ],
   "variable": [],
   "excluded": [
-   "Sottotetto abitabile (serve R17)"
-  ]
+   "Sottotetto abitato (serve isolare la falda: pacchetto Tetto)",
+   "Riparazione di infiltrazioni o del manto"
+  ],
+  "base": "100 m² di solaio, sottotetto praticabile e asciutto",
+  "incl": [
+   {
+    "t": "Barriera al vapore e isolante posati sul solaio",
+    "m": {
+     "standard": "Lana di vetro 16 cm",
+     "medium": "Lana di roccia 18 cm",
+     "premium": "Fibra di cellulosa/legno 22 cm"
+    }
+   },
+   {
+    "t": "Camminamento di servizio",
+    "m": null
+   }
+  ],
+  "vari": []
  },
  "solar": {
   "code": "R31",
   "group": "energia",
   "emoji": "☀️",
   "name": "Fotovoltaico",
-  "description": "Impianto fotovoltaico 6 kWp sul tetto.",
+  "description": "Impianto fotovoltaico da 6 kWp su tetto a falda, con inverter, pratiche di connessione alla rete e collaudo. Batteria esclusa.",
   "operations": [
    "sopralluogo tecnico",
+   "progetto",
    "strutture di fissaggio",
    "posa moduli",
-   "inverter",
-   "protezioni elettriche",
+   "inverter e protezioni",
    "connessione alla rete",
-   "pratiche e collaudo"
+   "collaudo"
   ],
   "durationMin": 2,
   "durationMax": 4,
@@ -903,15 +1773,47 @@ const workPackages={
    "premium": 11600
   },
   "included": [
-   "Progetto, quadro, pratiche e connessione",
-   "Moduli, inverter e strutture (per kWp)"
+   "Moduli, inverter e strutture di fissaggio forniti e posati",
+   "Progetto, protezioni elettriche, pratiche di connessione con il distributore e collaudo",
+   "Dichiarazione di conformità (DM 37/2008)"
   ],
   "variable": [
-   "Adeguamento quadro e montante elettrico"
+   "Adeguamento del quadro elettrico (solo se: quadro non adeguato)"
   ],
   "excluded": [
-   "Batteria (R32)",
-   "Rifacimento del tetto"
+   "Batteria di accumulo (pacchetto dedicato)",
+   "Rifacimento o riparazione del tetto",
+   "Ponteggio, se il tetto non è accessibile in sicurezza con altri mezzi",
+   "Incentivi e detrazioni: non inclusi né garantiti"
+  ],
+  "base": "6 kWp su tetto a falda sano e ben esposto, consumo di circa 4.000 kWh all'anno",
+  "incl": [
+   {
+    "t": "Moduli, inverter e strutture di fissaggio forniti e posati",
+    "m": {
+     "standard": "Moduli monocristallini 430 W, inverter stringa",
+     "medium": "Moduli full-black 450 W, inverter ibrido",
+     "premium": "Moduli premium, ottimizzatori, monitoraggio avanzato"
+    }
+   },
+   {
+    "t": "Progetto, protezioni elettriche, pratiche di connessione con il distributore e collaudo",
+    "m": {
+     "standard": "Pratica semplificata, monitoraggio base",
+     "medium": "Pratica + app di monitoraggio",
+     "premium": "Pratica + monitoraggio avanzato e gestione carichi"
+    }
+   },
+   {
+    "t": "Dichiarazione di conformità (DM 37/2008)",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Adeguamento del quadro elettrico",
+    "w": "quadro non adeguato"
+   }
   ]
  },
  "battery": {
@@ -919,12 +1821,13 @@ const workPackages={
   "group": "energia",
   "emoji": "🔋",
   "name": "Batteria",
-  "description": "Accumulo per l'impianto fotovoltaico esistente.",
+  "description": "Batteria di accumulo aggiunta a un impianto fotovoltaico esistente, se l'inverter è compatibile.",
   "operations": [
-   "verifica inverter",
+   "verifica dell'inverter",
    "posa batteria",
    "collegamenti",
    "configurazione",
+   "aggiornamento pratica",
    "collaudo"
   ],
   "durationMin": 1,
@@ -939,22 +1842,44 @@ const workPackages={
    "premium": 700
   },
   "included": [
-   "Batteria di accumulo"
+   "Batteria di accumulo fornita e posata",
+   "Collegamenti, configurazione e collaudo",
+   "Aggiornamento della pratica di connessione"
   ],
   "variable": [],
   "excluded": [
    "Impianto fotovoltaico",
-   "Sostituzione inverter non compatibile"
-  ]
+   "Sostituzione dell'inverter non compatibile"
+  ],
+  "base": "10 kWh su impianto esistente con inverter compatibile",
+  "incl": [
+   {
+    "t": "Batteria di accumulo fornita e posata",
+    "m": {
+     "standard": "LFP fascia commerciale",
+     "medium": "LFP marca primaria, garanzia 10 anni",
+     "premium": "LFP modulare con backup casa"
+    }
+   },
+   {
+    "t": "Collegamenti, configurazione e collaudo",
+    "m": null
+   },
+   {
+    "t": "Aggiornamento della pratica di connessione",
+    "m": null
+   }
+  ],
+  "vari": []
  },
  "wallbox": {
   "code": "R27",
   "group": "energia",
   "emoji": "🔌",
   "name": "Wallbox",
-  "description": "Stazione di ricarica per l'auto elettrica.",
+  "description": "Stazione di ricarica per auto elettrica con linea dedicata dal quadro, protezioni e collaudo.",
   "operations": [
-   "verifica potenza disponibile",
+   "verifica della potenza disponibile",
    "linea dal quadro",
    "protezioni dedicate",
    "posa wallbox",
@@ -973,16 +1898,47 @@ const workPackages={
    "premium": 2740
   },
   "included": [
-   "Stazione di ricarica auto (wallbox)",
-   "Linea elettrica dedicata"
+   "Wallbox fornita e posata",
+   "Linea dedicata fino a 15 m con protezioni",
+   "Configurazione, collaudo e dichiarazione di conformità"
   ],
   "variable": [
-   "Linea elettrica dedicata",
-   "Adeguamento quadro e montante elettrico"
+   "Linea oltre 15 m (solo se: percorso più lungo)",
+   "Aumento di potenza e adeguamento del quadro (solo se: potenza insufficiente)"
   ],
   "excluded": [
-   "Opere di scavo per linee interrate",
-   "Pratica condominiale"
+   "Scavi per linee interrate",
+   "Autorizzazione condominiale",
+   "Aumento di potenza presso il distributore"
+  ],
+  "base": "box o posto auto a 15 m dal quadro, potenza disponibile sufficiente",
+  "incl": [
+   {
+    "t": "Wallbox fornita e posata",
+    "m": {
+     "standard": "Wallbox 7,4 kW base",
+     "medium": "Wallbox con app e gestione dinamica dei carichi",
+     "premium": "Wallbox smart integrata con fotovoltaico"
+    }
+   },
+   {
+    "t": "Linea dedicata fino a 15 m con protezioni",
+    "m": null
+   },
+   {
+    "t": "Configurazione, collaudo e dichiarazione di conformità",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Linea oltre 15 m",
+    "w": "percorso più lungo"
+   },
+   {
+    "t": "Aumento di potenza e adeguamento del quadro",
+    "w": "potenza insufficiente"
+   }
   ]
  },
  "roof": {
@@ -990,11 +1946,11 @@ const workPackages={
   "group": "esterni",
   "emoji": "🏡",
   "name": "Rifacimento tetto",
-  "description": "Tetto rifatto con isolamento, manto e lattonerie nuove.",
+  "description": "Rifacimento del tetto sopra una struttura principale sana: rimozione del manto, isolamento, impermeabilizzazione, nuovo manto, lattonerie e linea vita.",
   "operations": [
    "ponteggio e sicurezza",
    "rimozione manto esistente",
-   "verifica struttura",
+   "verifica tavolato",
    "isolamento",
    "impermeabilizzazione",
    "nuovo manto",
@@ -1013,19 +1969,65 @@ const workPackages={
    "premium": 412
   },
   "included": [
-   "Rifacimento tetto con isolamento",
-   "Lattonerie",
-   "Linea vita in copertura",
-   "Ponteggio di facciata"
+   "Ponteggio con parapetti",
+   "Rimozione del manto esistente con smaltimento, isolamento, impermeabilizzazione e nuovo manto",
+   "Lattonerie (grondaie, pluviali, scossaline)",
+   "Linea vita (dispositivi anticaduta) dove obbligatoria"
   ],
   "variable": [
-   "Sostituzione travi o tavolato ammalorati",
-   "Bonifica amianto"
+   "Sostituzione di travetti o tavolato (solo se: legno marcio scoperto in cantiere)",
+   "Rimozione di coperture in amianto da ditta autorizzata (solo se: solo se presente)"
   ],
   "excluded": [
-   "Struttura principale (travi maestre)",
-   "Bonifica amianto (prezzata a parte)",
-   "Fotovoltaico (R19)"
+   "Sostituzione o rinforzo delle travi principali",
+   "Fotovoltaico",
+   "Lucernari e abbaini nuovi",
+   "Pratiche edilizie e paesaggistiche"
+  ],
+  "base": "tetto a due falde di 130 m², travi principali sane, senza amianto",
+  "incl": [
+   {
+    "t": "Ponteggio con parapetti",
+    "m": {
+     "standard": "Ponteggio a tubi/telai",
+     "medium": "Telai con mantovane e teli",
+     "premium": "Telai con teli, montacarichi e protezioni rinforzate"
+    }
+   },
+   {
+    "t": "Rimozione del manto esistente con smaltimento, isolamento, impermeabilizzazione e nuovo manto",
+    "m": {
+     "standard": "Isolante 14 cm, tegole cemento",
+     "medium": "Isolante 18 cm fibra di legno, tegole laterizio",
+     "premium": "Isolante 22 cm, coppi/lose o lamiera aggraffata"
+    }
+   },
+   {
+    "t": "Lattonerie (grondaie, pluviali, scossaline)",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   },
+   {
+    "t": "Linea vita (dispositivi anticaduta) dove obbligatoria",
+    "m": {
+     "standard": "Ancoraggi puntuali",
+     "medium": "Linea flessibile",
+     "premium": "Linea flessibile + accessi certificati"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Sostituzione di travetti o tavolato",
+    "w": "legno marcio scoperto in cantiere"
+   },
+   {
+    "t": "Rimozione di coperture in amianto da ditta autorizzata",
+    "w": "solo se presente"
+   }
   ]
  },
  "facade": {
@@ -1033,7 +2035,7 @@ const workPackages={
   "group": "esterni",
   "emoji": "🖌️",
   "name": "Facciata",
-  "description": "Facciata ripristinata e tinteggiata.",
+  "description": "Ripristino e tinteggiatura della facciata con ponteggio, senza isolamento.",
   "operations": [
    "ponteggio",
    "lavaggio e preparazione",
@@ -1055,16 +2057,54 @@ const workPackages={
   },
   "included": [
    "Ponteggio di facciata",
-   "Ripristino intonaci di facciata",
-   "Tinteggiatura esterna",
-   "Lattonerie"
+   "Ripristino dell'intonaco ammalorato fino al 15% della superficie",
+   "Lavaggio, fondo e tinteggiatura",
+   "Ripasso delle lattonerie"
   ],
   "variable": [
-   "Ripristino intonaci di facciata"
+   "Ripristino intonaco oltre il 15% (solo se: più danni del previsto)"
   ],
   "excluded": [
-   "Cappotto (R16)",
-   "Serramenti e oscuranti"
+   "Cappotto termico (pacchetto dedicato)",
+   "Serramenti e oscuranti",
+   "Ripristino di frontalini e cornicioni in cemento armato"
+  ],
+  "base": "220 m² di facciata, con fino al 15% di intonaco da ripristinare",
+  "incl": [
+   {
+    "t": "Ponteggio di facciata",
+    "m": {
+     "standard": "Ponteggio a tubi/telai",
+     "medium": "Telai con mantovane e teli",
+     "premium": "Telai con teli, montacarichi e protezioni rinforzate"
+    }
+   },
+   {
+    "t": "Ripristino dell'intonaco ammalorato fino al 15% della superficie",
+    "m": null
+   },
+   {
+    "t": "Lavaggio, fondo e tinteggiatura",
+    "m": {
+     "standard": "Acrilica per esterni",
+     "medium": "Acril-silossanica",
+     "premium": "Silossanica o ai silicati, anti-alga"
+    }
+   },
+   {
+    "t": "Ripasso delle lattonerie",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Ripristino intonaco oltre il 15%",
+    "w": "più danni del previsto"
+   }
   ]
  },
  "terrace": {
@@ -1072,12 +2112,12 @@ const workPackages={
   "group": "esterni",
   "emoji": "🌇",
   "name": "Terrazzo",
-  "description": "Terrazzo o balcone rifatto e impermeabilizzato.",
+  "description": "Rifacimento di terrazzo o balcone: demolizione del pavimento, impermeabilizzazione con risvolti e nuova pavimentazione.",
   "operations": [
    "demolizione pavimento",
    "verifica pendenze",
    "massetto",
-   "impermeabilizzazione",
+   "impermeabilizzazione con risvolti",
    "nuovo pavimento",
    "soglie e scossaline"
   ],
@@ -1093,15 +2133,41 @@ const workPackages={
    "premium": 244
   },
   "included": [
-   "Impermeabilizzazione terrazzo con nuova pavimentazione",
-   "Lattonerie"
+   "Demolizione, impermeabilizzazione con risvolti e nuova pavimentazione",
+   "Scossaline e lattonerie di bordo"
   ],
   "variable": [
-   "Sottofondo ammalorato da ricostruire"
+   "Ricostruzione del massetto di pendenza (solo se: massetto ammalorato)"
   ],
   "excluded": [
-   "Parapetti nuovi",
-   "Frontalini in c.a. da risanare"
+   "Parapetti e ringhiere nuovi",
+   "Risanamento di frontalini in cemento armato",
+   "Riparazione dei danni interni causati dalle infiltrazioni"
+  ],
+  "base": "terrazzo di 20 m² con pavimento da rifare, pendenze recuperabili",
+  "incl": [
+   {
+    "t": "Demolizione, impermeabilizzazione con risvolti e nuova pavimentazione",
+    "m": {
+     "standard": "Guaina bituminosa + gres esterno",
+     "medium": "Guaina liquida armata + gres R11",
+     "premium": "Sistema certificato + gres grandi lastre/WPC"
+    }
+   },
+   {
+    "t": "Scossaline e lattonerie di bordo",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Ricostruzione del massetto di pendenza",
+    "w": "massetto ammalorato"
+   }
   ]
  },
  "waterproof": {
@@ -1109,9 +2175,9 @@ const workPackages={
   "group": "esterni",
   "emoji": "💧",
   "name": "Impermeabilizzazione",
-  "description": "Impermeabilizzazione di balconi, terrazzi o coperture piane.",
+  "description": "Impermeabilizzazione di balconi, terrazzi o coperture piane con guaina o membrana liquida, con prova di tenuta.",
   "operations": [
-   "pulizia supporto",
+   "pulizia del supporto",
    "ripristino crepe",
    "primer",
    "guaina o membrana liquida",
@@ -1130,15 +2196,46 @@ const workPackages={
    "premium": 244
   },
   "included": [
-   "Impermeabilizzazione terrazzo con nuova pavimentazione",
-   "Lattonerie"
+   "Preparazione, primer e impermeabilizzazione con risvolti",
+   "Scossaline di bordo",
+   "Prova di tenuta"
   ],
   "variable": [
-   "Sottofondo ammalorato da ricostruire"
+   "Ricostruzione del massetto di pendenza (solo se: supporto ammalorato o pendenze errate)"
   ],
   "excluded": [
-   "Parapetti nuovi",
-   "Frontalini in c.a. da risanare"
+   "Parapetti e ringhiere",
+   "Risanamento di frontalini in cemento armato",
+   "Riparazione dei danni interni"
+  ],
+  "base": "superficie piana con supporto sano e pendenze esistenti",
+  "incl": [
+   {
+    "t": "Preparazione, primer e impermeabilizzazione con risvolti",
+    "m": {
+     "standard": "Guaina bituminosa + gres esterno",
+     "medium": "Guaina liquida armata + gres R11",
+     "premium": "Sistema certificato + gres grandi lastre/WPC"
+    }
+   },
+   {
+    "t": "Scossaline di bordo",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   },
+   {
+    "t": "Prova di tenuta",
+    "m": null
+   }
+  ],
+  "vari": [
+   {
+    "t": "Ricostruzione del massetto di pendenza",
+    "w": "supporto ammalorato o pendenze errate"
+   }
   ]
  },
  "outdoor": {
@@ -1146,14 +2243,15 @@ const workPackages={
   "group": "esterni",
   "emoji": "🌳",
   "name": "Sistemazioni esterne",
-  "description": "Vialetti, prato, recinzione e accessi.",
+  "description": "Sistemazione dell'area esterna: pavimentazioni, verde, recinzione e allacci alle reti.",
   "operations": [
    "tracciamento",
    "scavi e livellamenti",
    "sottofondi",
    "pavimentazioni esterne",
    "recinzione",
-   "prato e piantumazioni"
+   "prato e piantumazioni",
+   "allacci"
   ],
   "durationMin": 2,
   "durationMax": 4,
@@ -1167,17 +2265,59 @@ const workPackages={
    "premium": 155
   },
   "included": [
-   "Pavimentazione esterna",
-   "Prato e verde",
+   "Pavimentazioni esterne con sottofondo",
+   "Prato e piantumazioni",
    "Recinzione",
-   "Allacciamenti alle reti"
+   "Scavi e tubazioni per gli allacci alle reti"
   ],
   "variable": [
-   "Scavo in roccia"
+   "Scavo in roccia (solo se: roccia negli scavi)"
   ],
   "excluded": [
+   "Contributi e lavori dei gestori per gli allacci",
    "Piscina",
    "Impianto di irrigazione oltre il livello Premium"
+  ],
+  "base": "200 m² di area esterna: 40% pavimentata, 60% a verde, 50 m di recinzione, terreno scavabile",
+  "incl": [
+   {
+    "t": "Pavimentazioni esterne con sottofondo",
+    "m": {
+     "standard": "Autobloccanti cemento",
+     "medium": "Autobloccanti drenanti/effetto pietra",
+     "premium": "Pietra naturale (porfido/luserna)"
+    }
+   },
+   {
+    "t": "Prato e piantumazioni",
+    "m": {
+     "standard": "Semina",
+     "medium": "Semina + irrigazione base",
+     "premium": "Prato a rotoli + irrigazione automatica"
+    }
+   },
+   {
+    "t": "Recinzione",
+    "m": {
+     "standard": "Rete plastificata su muretto",
+     "medium": "Pannelli metallici su muretto",
+     "premium": "Doghe alluminio/acciaio corten su misura"
+    }
+   },
+   {
+    "t": "Scavi e tubazioni per gli allacci alle reti",
+    "m": {
+     "standard": "Allacci base",
+     "medium": "Allacci + vasca laminazione",
+     "premium": "Allacci + recupero acque piovane"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Scavo in roccia",
+    "w": "roccia negli scavi"
+   }
   ]
  },
  "nExcav": {
@@ -1185,14 +2325,14 @@ const workPackages={
   "group": "nuova",
   "emoji": "⛏️",
   "name": "Scavi e fondazioni",
-  "description": "Scavo, fondazioni in cemento armato e vespaio isolato.",
+  "description": "Scavo e fondazioni in cemento armato di una casa nuova senza interrato, con vespaio aerato e isolamento a terra, secondo il progetto strutturale.",
   "operations": [
    "picchettamento",
-   "scavo di sbancamento",
+   "scavo",
    "trasporto terre",
    "magrone",
    "fondazioni in cemento armato",
-   "vespaio aerato e isolamento a terra",
+   "vespaio aerato e isolamento",
    "rinterro"
   ],
   "durationMin": 3,
@@ -1207,18 +2347,60 @@ const workPackages={
    "premium": 309
   },
   "included": [
-   "Scavo e rinterro",
-   "Fondazioni in cemento armato",
+   "Scavo, trasporto delle terre e rinterro",
+   "Fondazioni in cemento armato secondo progetto",
    "Vespaio aerato e isolamento a terra"
   ],
   "variable": [
-   "Scavo in roccia",
-   "Consolidamento del terreno",
-   "Gestione acque di falda"
+   "Scavo in roccia (solo se: roccia nello scavo)",
+   "Consolidamento del terreno (solo se: terreno da consolidare)",
+   "Gestione delle acque di falda (solo se: falda superficiale)"
   ],
   "excluded": [
-   "Piano interrato (N13)",
-   "Relazione geologica"
+   "Relazione geologica, progetto strutturale e collaudo statico",
+   "Piano interrato (pacchetto dedicato)",
+   "Oneri di smaltimento per terre contaminate"
+  ],
+  "base": "impronta di 80 m², terreno sciolto, senza falda, senza interrato",
+  "incl": [
+   {
+    "t": "Scavo, trasporto delle terre e rinterro",
+    "m": {
+     "standard": "Terreno sciolto",
+     "medium": "Terreno sciolto + gestione terre e rocce",
+     "premium": "Terreno sciolto + caratterizzazione terre"
+    }
+   },
+   {
+    "t": "Fondazioni in cemento armato secondo progetto",
+    "m": {
+     "standard": "Platea c.a. sp. 40 cm",
+     "medium": "Platea c.a. 40-50 cm, impermeabilizzata",
+     "premium": "Platea c.a. con vasca bianca"
+    }
+   },
+   {
+    "t": "Vespaio aerato e isolamento a terra",
+    "m": {
+     "standard": "Igloo + 8 cm XPS",
+     "medium": "Igloo + 12 cm XPS",
+     "premium": "Igloo + 16 cm vetro cellulare"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Scavo in roccia",
+    "w": "roccia nello scavo"
+   },
+   {
+    "t": "Consolidamento del terreno",
+    "w": "terreno da consolidare"
+   },
+   {
+    "t": "Gestione delle acque di falda",
+    "w": "falda superficiale"
+   }
   ]
  },
  "nStructure": {
@@ -1226,12 +2408,12 @@ const workPackages={
   "group": "nuova",
   "emoji": "🏗️",
   "name": "Struttura e solai",
-  "description": "Struttura portante e solai della casa.",
+  "description": "Struttura portante e solai della casa, eseguiti secondo il progetto strutturale.",
   "operations": [
    "murature o telaio portante",
    "pilastri e cordoli",
    "solaio interpiano",
-   "scala",
+   "scala strutturale",
    "armature e getti",
    "disarmo"
   ],
@@ -1247,14 +2429,39 @@ const workPackages={
    "premium": 419
   },
   "included": [
-   "Struttura in elevazione",
+   "Struttura in elevazione secondo progetto",
    "Solai interpiano"
   ],
   "variable": [
-   "Rinforzo solaio o struttura"
+   "Rinforzi strutturali (solo se: prescrizioni sismiche o strutturali particolari)"
   ],
   "excluded": [
    "Calcoli strutturali e collaudo statico"
+  ],
+  "base": "150 m² su 2 piani, 1 solaio interpiano, 1 scala",
+  "incl": [
+   {
+    "t": "Struttura in elevazione secondo progetto",
+    "m": {
+     "standard": "Laterizio portante o telaio c.a. + tamponamento",
+     "medium": "Blocco termico portante o telaio legno",
+     "premium": "X-Lam o c.a. a vista con finiture architettoniche"
+    }
+   },
+   {
+    "t": "Solai interpiano",
+    "m": {
+     "standard": "Laterocemento 20+4",
+     "medium": "Laterocemento/predalle con isolamento acustico",
+     "premium": "Legno lamellare o X-Lam a vista"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rinforzi strutturali",
+    "w": "prescrizioni sismiche o strutturali particolari"
+   }
   ]
  },
  "nRoof": {
@@ -1262,7 +2469,7 @@ const workPackages={
   "group": "nuova",
   "emoji": "🏠",
   "name": "Copertura",
-  "description": "Tetto nuovo isolato con lattonerie e linea vita.",
+  "description": "Tetto della casa nuova: struttura, isolamento, impermeabilizzazione, manto, lattonerie e linea vita.",
   "operations": [
    "struttura del tetto",
    "isolamento",
@@ -1283,25 +2490,54 @@ const workPackages={
    "premium": 444
   },
   "included": [
-   "Copertura nuova isolata",
+   "Copertura completa e isolata",
    "Lattonerie",
-   "Linea vita in copertura"
+   "Linea vita"
   ],
   "variable": [],
   "excluded": [
-   "Fotovoltaico (N11)"
-  ]
+   "Fotovoltaico (pacchetto dedicato)",
+   "Lucernari e abbaini"
+  ],
+  "base": "tetto a falde di 100 m²",
+  "incl": [
+   {
+    "t": "Copertura completa e isolata",
+    "m": {
+     "standard": "Isolante 16 cm, tegole cemento",
+     "medium": "Isolante 20 cm fibra di legno, tegole laterizio",
+     "premium": "Isolante 24 cm, lamiera aggraffata/coppi"
+    }
+   },
+   {
+    "t": "Lattonerie",
+    "m": {
+     "standard": "Acciaio preverniciato",
+     "medium": "Alluminio preverniciato",
+     "premium": "Rame o titanio-zinco"
+    }
+   },
+   {
+    "t": "Linea vita",
+    "m": {
+     "standard": "Ancoraggi puntuali",
+     "medium": "Linea flessibile",
+     "premium": "Linea flessibile + accessi certificati"
+    }
+   }
+  ],
+  "vari": []
  },
  "nEnvelope": {
   "code": "N05",
   "group": "nuova",
   "emoji": "🧥",
   "name": "Involucro",
-  "description": "Cappotto termico e ponteggio di facciata.",
+  "description": "Cappotto termico e finitura delle facciate della casa nuova, con ponteggio.",
   "operations": [
    "ponteggio",
-   "tamponamenti",
    "posa pannelli isolanti",
+   "tassellatura",
    "rete e rasatura",
    "finitura colorata"
   ],
@@ -1318,24 +2554,44 @@ const workPackages={
   },
   "included": [
    "Ponteggio di facciata",
-   "Cappotto termico"
+   "Sistema a cappotto completo di finitura"
   ],
   "variable": [],
   "excluded": [
-   "Serramenti (N06)"
-  ]
+   "Serramenti (pacchetto dedicato)",
+   "Progetto energetico e APE"
+  ],
+  "base": "230 m² di facciata",
+  "incl": [
+   {
+    "t": "Ponteggio di facciata",
+    "m": {
+     "standard": "Ponteggio a tubi/telai",
+     "medium": "Telai con mantovane e teli",
+     "premium": "Telai con teli, montacarichi e protezioni rinforzate"
+    }
+   },
+   {
+    "t": "Sistema a cappotto completo di finitura",
+    "m": {
+     "standard": "EPS bianco 12 cm, finitura acrilica",
+     "medium": "EPS grafite 14 cm, finitura silossanica",
+     "premium": "EPS grafite 16 cm, silossanica antialga, davanzali coibentati"
+    }
+   }
+  ],
+  "vari": []
  },
  "nWindows": {
   "code": "N06",
   "group": "nuova",
   "emoji": "🪟",
   "name": "Serramenti",
-  "description": "Serramenti esterni e portoncino d'ingresso.",
+  "description": "Serramenti esterni e portoncino blindato della casa nuova, con controtelai e posa a tenuta.",
   "operations": [
    "controtelai",
    "posa serramenti",
-   "sigillature",
-   "oscuranti",
+   "nastri e sigillature",
    "portoncino blindato",
    "regolazioni"
   ],
@@ -1351,22 +2607,42 @@ const workPackages={
    "premium": 814
   },
   "included": [
-   "Serramenti esterni posati",
+   "Serramenti con controtelai, posati a tenuta",
    "Portoncino d'ingresso blindato"
   ],
   "variable": [],
   "excluded": [
    "Oscuranti (prezzati a parte)"
-  ]
+  ],
+  "base": "25 m² di serramenti e 1 portoncino",
+  "incl": [
+   {
+    "t": "Serramenti con controtelai, posati a tenuta",
+    "m": {
+     "standard": "PVC bianco, doppio vetro Uw~1,3",
+     "medium": "PVC pellicolato, triplo vetro Uw~1,0",
+     "premium": "PVC-alluminio, triplo vetro acustico Uw~0,9"
+    }
+   },
+   {
+    "t": "Portoncino d'ingresso blindato",
+    "m": {
+     "standard": "Classe 3, pannello liscio",
+     "medium": "Classe 3-4, isolato termico/acustico",
+     "premium": "Classe 4, pannelli design, serratura elettronica"
+    }
+   }
+  ],
+  "vari": []
  },
  "nElectric": {
   "code": "N07",
   "group": "nuova",
   "emoji": "💡",
   "name": "Impianto elettrico",
-  "description": "Impianto elettrico certificato con domotica di base.",
+  "description": "Impianto elettrico della casa nuova secondo norma CEI 64-8, con domotica di base e dichiarazione di conformità.",
   "operations": [
-   "tracce e tubazioni",
+   "tubazioni",
    "quadro elettrico",
    "linee e cavi",
    "frutti e punti luce",
@@ -1385,20 +2661,41 @@ const workPackages={
    "premium": 160
   },
   "included": [
-   "Impianto elettrico nuovo certificato",
-   "Domotica e casa smart"
+   "Impianto elettrico completo con dichiarazione di conformità (DM 37/2008)",
+   "Domotica di base"
   ],
   "variable": [],
   "excluded": [
-   "Allaccio presso il distributore"
-  ]
+   "Allaccio e contratto con il distributore",
+   "Corpi illuminanti"
+  ],
+  "base": "150 m², domotica di base",
+  "incl": [
+   {
+    "t": "Impianto elettrico completo con dichiarazione di conformità (DM 37/2008)",
+    "m": {
+     "standard": "CEI 64-8 livello 1, frutti BTicino Matix/Vimar Plana",
+     "medium": "CEI 64-8 livello 2, frutti BTicino Living Now/Vimar Arké",
+     "premium": "CEI 64-8 livello 3, comandi smart integrati"
+    }
+   },
+   {
+    "t": "Domotica di base",
+    "m": {
+     "standard": "Kit wireless (sensori + hub)",
+     "medium": "Sistema integrato BTicino/Vimar smart",
+     "premium": "KNX o sistema professionale con supervisione"
+    }
+   }
+  ],
+  "vari": []
  },
  "nPlumbing": {
   "code": "N09",
   "group": "nuova",
   "emoji": "🚰",
   "name": "Impianto idraulico",
-  "description": "Acqua, scarichi, bagni e cucina.",
+  "description": "Impianto idrico e scarichi della casa nuova, con sanitari di 2 bagni e attacchi della cucina.",
   "operations": [
    "distribuzione acqua",
    "scarichi",
@@ -1419,22 +2716,64 @@ const workPackages={
    "premium": 128
   },
   "included": [
-   "Impianto idrico e scarichi del bagno",
-   "Sanitari, rubinetti, doccia e box",
+   "Distribuzione acqua e scarichi",
+   "Sanitari, rubinetteria, piatti doccia e box",
    "Scaldasalviette",
-   "Impianto idrico e scarico cucina"
+   "Attacchi della cucina",
+   "Prove di tenuta e dichiarazione di conformità"
   ],
   "variable": [],
   "excluded": [
-   "Mobili bagno oltre capitolato"
-  ]
+   "Mobili bagno oltre il livello scelto",
+   "Allaccio all'acquedotto e alla fognatura (lavori del gestore)"
+  ],
+  "base": "2 bagni e 1 cucina",
+  "incl": [
+   {
+    "t": "Distribuzione acqua e scarichi",
+    "m": {
+     "standard": "Multistrato, scarichi PP",
+     "medium": "Multistrato, scarichi silenziati",
+     "premium": "Multistrato, scarichi silenziati, collettore dedicato"
+    }
+   },
+   {
+    "t": "Sanitari, rubinetteria, piatti doccia e box",
+    "m": {
+     "standard": "Sanitari serie base, box cristallo 6 mm",
+     "medium": "Sospesi soft-close, Grohe/Hansgrohe, box 8 mm",
+     "premium": "Filo muro design, soffione a soffitto, box su misura"
+    }
+   },
+   {
+    "t": "Scaldasalviette",
+    "m": {
+     "standard": "Acciaio bianco",
+     "medium": "Acciaio colorato/elettrico misto",
+     "premium": "Design con cronotermostato"
+    }
+   },
+   {
+    "t": "Attacchi della cucina",
+    "m": {
+     "standard": "Attacchi standard",
+     "medium": "Attacchi + predisposizione depuratore",
+     "premium": "Attacchi + depuratore + elettrovalvola antiallagamento"
+    }
+   },
+   {
+    "t": "Prove di tenuta e dichiarazione di conformità",
+    "m": null
+   }
+  ],
+  "vari": []
  },
  "nHeating": {
   "code": "N08-A",
   "group": "nuova",
   "emoji": "♨️",
   "name": "Riscaldamento",
-  "description": "Pompa di calore e pavimento radiante.",
+  "description": "Riscaldamento e raffrescamento della casa nuova: pompa di calore aria-acqua con acqua calda e pavimento radiante.",
   "operations": [
    "pompa di calore aria-acqua",
    "accumulo acqua calda",
@@ -1456,25 +2795,51 @@ const workPackages={
   },
   "included": [
    "Pompa di calore aria-acqua con acqua calda",
-   "Riscaldamento a pavimento",
-   "Ventilazione meccanica centralizzata"
+   "Pavimento radiante con collettori e termostati",
+   "Avviamento, libretto di impianto e dichiarazione di conformità"
   ],
   "variable": [],
   "excluded": [
-   "Camino/stufa a legna"
-  ]
+   "Ventilazione meccanica (voce VMC)",
+   "Camino o stufa a legna",
+   "Progetto termotecnico"
+  ],
+  "base": "150 m², pompa di calore aria-acqua e pavimento radiante",
+  "incl": [
+   {
+    "t": "Pompa di calore aria-acqua con acqua calda",
+    "m": {
+     "standard": "Monoblocco fascia commerciale",
+     "medium": "Split Daikin/Mitsubishi/Viessmann, accumulo 200 l",
+     "premium": "Alta efficienza, accumulo 300 l, regolazione smart"
+    }
+   },
+   {
+    "t": "Pavimento radiante con collettori e termostati",
+    "m": {
+     "standard": "Pannello liscio, termostati base",
+     "medium": "Pannello bugnato, termostati digitali",
+     "premium": "Basso spessore/raffrescamento, regolazione per stanza smart"
+    }
+   },
+   {
+    "t": "Avviamento, libretto di impianto e dichiarazione di conformità",
+    "m": null
+   }
+  ],
+  "vari": []
  },
  "nVmc": {
   "code": "N08-B",
   "group": "nuova",
   "emoji": "🌬️",
   "name": "VMC",
-  "description": "Ventilazione meccanica centralizzata con recupero di calore.",
+  "description": "Ventilazione meccanica centralizzata con recupero di calore e canali, per la casa nuova.",
   "operations": [
    "macchina VMC",
    "canali di mandata e ripresa",
    "bocchette",
-   "prese aria esterna",
+   "prese d'aria esterne",
    "bilanciamento",
    "collaudo"
   ],
@@ -1490,26 +2855,38 @@ const workPackages={
    "premium": 75
   },
   "included": [
-   "Pompa di calore aria-acqua con acqua calda",
-   "Riscaldamento a pavimento",
-   "Ventilazione meccanica centralizzata"
+   "Macchina, canali, bocchette e prese d'aria, con bilanciamento e collaudo"
   ],
   "variable": [],
   "excluded": [
-   "Camino/stufa a legna"
-  ]
+   "Progetto termotecnico"
+  ],
+  "base": "150 m², macchina centralizzata con canali",
+  "incl": [
+   {
+    "t": "Macchina, canali, bocchette e prese d'aria, con bilanciamento e collaudo",
+    "m": {
+     "standard": "Recupero ≥80%",
+     "medium": "Recupero ≥90%, filtri F7",
+     "premium": "Recupero ≥90%, entalpico, controllo smart"
+    }
+   }
+  ],
+  "vari": []
  },
  "nFinishes": {
   "code": "N10",
   "group": "nuova",
   "emoji": "🎨",
   "name": "Finiture",
-  "description": "Intonaci, massetti, pavimenti, porte, scala e pitture.",
+  "description": "Finiture interne della casa nuova: tramezzi, intonaci, massetti, pavimenti, rivestimenti, porte, scala e pitture.",
   "operations": [
+   "tramezzi",
    "intonaci",
    "massetti",
    "pavimenti",
    "rivestimenti",
+   "impermeabilizzazione docce",
    "porte interne",
    "scala interna",
    "pitture",
@@ -1527,36 +2904,116 @@ const workPackages={
    "premium": 496
   },
   "included": [
-   "Nuovi tramezzi in laterizio",
-   "Intonaci interni nuovi",
-   "Massetto nuovo",
-   "Pavimento nuovo fornito e posato",
-   "Battiscopa",
-   "Rivestimenti bagno e cucina",
-   "Impermeabilizzazione zona doccia",
-   "Pitture pareti e soffitti (2 mani)",
-   "Porta interna completa",
-   "Scala interna",
-   "Allestimento cantiere, protezioni e pulizia finale"
+   "Tramezzi in laterizio",
+   "Intonaci interni",
+   "Massetti",
+   "Pavimenti e battiscopa",
+   "Rivestimenti di bagni e cucina",
+   "Impermeabilizzazione delle docce",
+   "Porte interne",
+   "Rivestimento della scala interna",
+   "Pitture (2 mani)",
+   "Pulizia finale"
   ],
   "variable": [],
   "excluded": [
    "Arredi e cucina"
-  ]
+  ],
+  "base": "150 m², 9 porte interne, 1 scala interna",
+  "incl": [
+   {
+    "t": "Tramezzi in laterizio",
+    "m": {
+     "standard": "Laterizio forato 8 cm",
+     "medium": "Laterizio 8-10 cm con fonoisolante perimetrale",
+     "premium": "Laterizio 10-12 cm o blocchi acustici"
+    }
+   },
+   {
+    "t": "Intonaci interni",
+    "m": {
+     "standard": "Premiscelato a civile",
+     "medium": "Premiscelato + rasatura gesso",
+     "premium": "Rasatura a stucco di alta qualità"
+    }
+   },
+   {
+    "t": "Massetti",
+    "m": {
+     "standard": "Sabbia-cemento tradizionale",
+     "medium": "Premiscelato a ritiro controllato",
+     "premium": "Autolivellante/anidritico ad alta planarità"
+    }
+   },
+   {
+    "t": "Pavimenti e battiscopa",
+    "m": null
+   },
+   {
+    "t": "Rivestimenti di bagni e cucina",
+    "m": {
+     "standard": "Ceramica 20x50 fascia base",
+     "medium": "Gres 30x60 effetto marmo/cemento",
+     "premium": "Grandi lastre o mosaico, tutta altezza zona doccia"
+    }
+   },
+   {
+    "t": "Impermeabilizzazione delle docce",
+    "m": {
+     "standard": "Cementizia bicomponente",
+     "medium": "Guaina liquida con bandelle",
+     "premium": "Sistema certificato completo a garanzia"
+    }
+   },
+   {
+    "t": "Porte interne",
+    "m": {
+     "standard": "Tamburata laminato",
+     "medium": "Laminato premium/pantografata",
+     "premium": "Legno impiallacciato o filomuro rasoparete"
+    }
+   },
+   {
+    "t": "Rivestimento della scala interna",
+    "m": {
+     "standard": "C.a. rivestita in gres",
+     "medium": "Struttura metallica con gradini legno",
+     "premium": "Autoportante su misura design"
+    }
+   },
+   {
+    "t": "Pitture (2 mani)",
+    "m": {
+     "standard": "Idropittura traspirante bianca",
+     "medium": "Lavabile premium, colori a scelta",
+     "premium": "Lavabile top + max 2 pareti decorative"
+    }
+   },
+   {
+    "t": "Pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   }
+  ],
+  "vari": []
  },
  "nSolar": {
   "code": "N11",
   "group": "nuova",
   "emoji": "☀️",
   "name": "Fotovoltaico",
-  "description": "Fotovoltaico 6 kWp con accumulo da 10 kWh.",
+  "description": "Fotovoltaico da 6 kWp con batteria da 10 kWh per la casa nuova, con pratiche di connessione e collaudo.",
   "operations": [
+   "progetto",
    "strutture",
    "moduli",
    "inverter",
    "batteria",
    "connessione",
-   "pratiche e collaudo"
+   "collaudo"
   ],
   "durationMin": 1,
   "durationMax": 2,
@@ -1570,28 +3027,57 @@ const workPackages={
    "premium": 3100
   },
   "included": [
-   "Progetto, quadro, pratiche e connessione",
-   "Moduli, inverter e strutture (per kWp)",
-   "Batteria di accumulo"
+   "Moduli, inverter e strutture",
+   "Batteria di accumulo",
+   "Progetto, protezioni, pratiche di connessione e collaudo"
   ],
   "variable": [],
   "excluded": [
-   "Colonnina di ricarica auto"
-  ]
+   "Colonnina di ricarica auto",
+   "Incentivi e detrazioni: non inclusi né garantiti"
+  ],
+  "base": "6 kWp e 10 kWh di accumulo",
+  "incl": [
+   {
+    "t": "Moduli, inverter e strutture",
+    "m": {
+     "standard": "Moduli monocristallini 430 W, inverter stringa",
+     "medium": "Moduli full-black 450 W, inverter ibrido",
+     "premium": "Moduli premium, ottimizzatori, monitoraggio avanzato"
+    }
+   },
+   {
+    "t": "Batteria di accumulo",
+    "m": {
+     "standard": "LFP fascia commerciale",
+     "medium": "LFP marca primaria, garanzia 10 anni",
+     "premium": "LFP modulare con backup casa"
+    }
+   },
+   {
+    "t": "Progetto, protezioni, pratiche di connessione e collaudo",
+    "m": {
+     "standard": "Pratica semplificata, monitoraggio base",
+     "medium": "Pratica + app di monitoraggio",
+     "premium": "Pratica + monitoraggio avanzato e gestione carichi"
+    }
+   }
+  ],
+  "vari": []
  },
  "nGarage": {
   "code": "N13",
   "group": "nuova",
   "emoji": "🚗",
   "name": "Garage / interrato",
-  "description": "Piano interrato o garage.",
+  "description": "Piano interrato o garage: scavo, muri contro terra, impermeabilizzazione, solaio e drenaggi, secondo il progetto strutturale.",
   "operations": [
    "scavo profondo",
    "muri contro terra",
    "impermeabilizzazione",
-   "solaio",
    "drenaggi",
-   "finiture"
+   "solaio",
+   "finiture grezze"
   ],
   "durationMin": 6,
   "durationMax": 10,
@@ -1606,14 +3092,45 @@ const workPackages={
   },
   "included": [
    "Scavo e rinterro",
-   "Piano interrato o garage"
+   "Struttura interrata impermeabilizzata con drenaggi e solaio"
   ],
   "variable": [
-   "Scavo in roccia",
-   "Gestione acque di falda"
+   "Scavo in roccia (solo se: roccia)",
+   "Gestione delle acque di falda (solo se: falda)"
   ],
   "excluded": [
-   "Finiture abitabili (salvo Premium)"
+   "Finiture abitabili (salvo livello Premium)",
+   "Progetto strutturale e relazione geologica",
+   "Portone del garage"
+  ],
+  "base": "80 m² interrati, profondità 3 m, terreno sciolto",
+  "incl": [
+   {
+    "t": "Scavo e rinterro",
+    "m": {
+     "standard": "Terreno sciolto",
+     "medium": "Terreno sciolto + gestione terre e rocce",
+     "premium": "Terreno sciolto + caratterizzazione terre"
+    }
+   },
+   {
+    "t": "Struttura interrata impermeabilizzata con drenaggi e solaio",
+    "m": {
+     "standard": "C.a. + guaina bituminosa",
+     "medium": "C.a. + membrana + drenaggio",
+     "premium": "Vasca bianca + finiture abitabili"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Scavo in roccia",
+    "w": "roccia"
+   },
+   {
+    "t": "Gestione delle acque di falda",
+    "w": "falda"
+   }
   ]
  },
  "extension": {
@@ -1621,13 +3138,14 @@ const workPackages={
   "group": "nuova",
   "emoji": "➕",
   "name": "Ampliamento",
-  "description": "Ampliamento o sopraelevazione in legno.",
+  "description": "Ampliamento o sopraelevazione con struttura in legno, finito e impiantato, collegato all'edificio esistente. Richiede verifica strutturale e titolo edilizio.",
   "operations": [
    "demolizioni locali",
    "fondazioni o connessioni",
    "struttura in legno",
    "copertura",
-   "involucro",
+   "cappotto",
+   "serramenti",
    "impianti",
    "finiture e raccordi"
   ],
@@ -1643,25 +3161,99 @@ const workPackages={
    "premium": 1737
   },
   "included": [
-   "Allestimento cantiere, protezioni e pulizia finale",
-   "Struttura in elevazione",
-   "Copertura nuova isolata",
-   "Cappotto termico",
-   "Ponteggio di facciata",
-   "Serramenti esterni posati",
-   "Impianto elettrico nuovo certificato",
+   "Allestimento cantiere e pulizia finale",
+   "Struttura in legno",
+   "Copertura isolata",
+   "Cappotto e ponteggio",
+   "Serramenti",
+   "Impianto elettrico con dichiarazione di conformità",
    "Riscaldamento a pavimento",
-   "Intonaci interni nuovi",
-   "Pavimento nuovo fornito e posato",
-   "Pitture pareti e soffitti (2 mani)",
-   "Collegamenti e ripristini con l'esistente"
+   "Intonaci, pavimenti e pitture",
+   "Collegamenti e ripristini con l'edificio esistente"
   ],
   "variable": [
-   "Rinforzo solaio o struttura"
+   "Rinforzo della struttura esistente (solo se: se richiesto dalla verifica strutturale)"
   ],
   "excluded": [
-   "Verifica e adeguamento strutturale dell'esistente",
-   "Pratiche catastali"
+   "Verifica e adeguamento strutturale dell'edificio esistente",
+   "Progetto, titolo edilizio e pratiche catastali"
+  ],
+  "base": "40 m² in legno, con tetto, finiture e impianti",
+  "incl": [
+   {
+    "t": "Allestimento cantiere e pulizia finale",
+    "m": {
+     "standard": "Protezioni standard e pulizia finale",
+     "medium": "Protezioni rinforzate parti comuni + pulizia finale accurata",
+     "premium": "Protezioni integrali, pulizia post-cantiere con sanificazione"
+    }
+   },
+   {
+    "t": "Struttura in legno",
+    "m": {
+     "standard": "Laterizio portante o telaio c.a. + tamponamento",
+     "medium": "Blocco termico portante o telaio legno",
+     "premium": "X-Lam o c.a. a vista con finiture architettoniche"
+    }
+   },
+   {
+    "t": "Copertura isolata",
+    "m": {
+     "standard": "Isolante 16 cm, tegole cemento",
+     "medium": "Isolante 20 cm fibra di legno, tegole laterizio",
+     "premium": "Isolante 24 cm, lamiera aggraffata/coppi"
+    }
+   },
+   {
+    "t": "Cappotto e ponteggio",
+    "m": {
+     "standard": "EPS bianco 12 cm, finitura acrilica",
+     "medium": "EPS grafite 14 cm, finitura silossanica",
+     "premium": "EPS grafite 16 cm, silossanica antialga, davanzali coibentati"
+    }
+   },
+   {
+    "t": "Serramenti",
+    "m": {
+     "standard": "PVC bianco, doppio vetro Uw~1,3",
+     "medium": "PVC pellicolato, triplo vetro Uw~1,0",
+     "premium": "PVC-alluminio, triplo vetro acustico Uw~0,9"
+    }
+   },
+   {
+    "t": "Impianto elettrico con dichiarazione di conformità",
+    "m": {
+     "standard": "CEI 64-8 livello 1, frutti BTicino Matix/Vimar Plana",
+     "medium": "CEI 64-8 livello 2, frutti BTicino Living Now/Vimar Arké",
+     "premium": "CEI 64-8 livello 3, comandi smart integrati"
+    }
+   },
+   {
+    "t": "Riscaldamento a pavimento",
+    "m": {
+     "standard": "Pannello liscio, termostati base",
+     "medium": "Pannello bugnato, termostati digitali",
+     "premium": "Basso spessore/raffrescamento, regolazione per stanza smart"
+    }
+   },
+   {
+    "t": "Intonaci, pavimenti e pitture",
+    "m": null
+   },
+   {
+    "t": "Collegamenti e ripristini con l'edificio esistente",
+    "m": {
+     "standard": "Collegamento base",
+     "medium": "Collegamento + giunto tecnico",
+     "premium": "Collegamento + adeguamento esistente"
+    }
+   }
+  ],
+  "vari": [
+   {
+    "t": "Rinforzo della struttura esistente",
+    "w": "se richiesto dalla verifica strutturale"
+   }
   ]
  }
 };
@@ -1669,6 +3261,11 @@ const workPackages={
 /* coefficienti territoriali (foglio PARAMETRI del file Excel, Trento = 1,00) */
 const geo=[[/bolzano|bozen|merano|bressanone|brunico|alto adige|sudtirol/i,1.10,'Alto Adige'],[/verona/i,.96,'Verona'],[/vicenza/i,.95,'Vicenza'],[/padova/i,.95,'Padova'],[/treviso/i,.95,'Treviso'],[/venezia|mestre/i,1.02,'Venezia'],[/belluno|cortina/i,.98,'Belluno'],[/udine|trieste|pordenone|gorizia|friuli/i,.96,'Friuli Venezia Giulia'],[/madonna di campiglio|canazei|moena|cavalese|pinzolo|andalo|folgaria/i,1.06,'Trentino turistico']];
 const LEVELS={standard:'Standard',medium:'Medio',premium:'Premium'};
+function cosa(P){const L=state.finish,lev=L?LEVELS[L]:'';
+  const inc=P.incl.map(x=>`<li>${x.t}${x.m&&L&&x.m[L]?`<em>Livello ${lev}: ${x.m[L]}</em>`:''}</li>`).join('');
+  const va=P.vari.length?`<h5 class="cv">± Solo se serve</h5><p class="cn">Si pagano a parte, a misura, solo se emergono e solo dopo una variante scritta firmata da te.</p><ul>${P.vari.map(x=>`<li>${x.t}<em>Quando: ${x.w}</em></li>`).join('')}</ul>`:'';
+  const ex=P.excluded.length?`<h5 class="cx">✖ Non compreso</h5><ul>${P.excluded.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+  return `<details class="cosa"><summary>Cosa è compreso e cosa no</summary><div class="cin"><p class="cbase">📐 Prezzo calcolato su: ${P.base}. Le quantità le correggi qui accanto.</p><h5 class="ci">✔ Compreso</h5><ul>${inc}</ul>${va}${ex}</div></details>`}
 const KINDS={renovation:'Ristrutturazione',single:'Singolo intervento',new:'Nuova costruzione'};
 const PROPS={apt:'Appartamento',house:'Casa indipendente',villa:'Villa',commercial:'Locale / ufficio',semi:'Bifamiliare',prefab:'Prefabbricata / legno'};
 /* pacchetti inclusi nella ristrutturazione completa (R01): restano nel computo ma non si pagano due volte */
@@ -1816,8 +3413,8 @@ function stepAssets(){const n=pos('assets');
 
 function stepComputo(){const n=pos('computo');
   const rows=state.scope.map(k=>{const P=workPackages[k],on=!state.off.includes(k),inc=included(k);
-    return `<div class="boqrow${on?'':' offrow'}"><label class="chk"><input type="checkbox" data-on="${k}" ${on?'checked':''} aria-label="Includi ${esc(P.name)}"></label><div class="bmain"><b>${P.emoji} ${P.name}</b><small>${P.description}</small>${inc?'<span class="inr01">Compreso nella ristrutturazione completa</span>':''}<div class="ops">${P.operations.slice(0,8).map(o=>`<span class="opchip">${o}</span>`).join('')}${P.operations.length>8?`<span class="opchip">+${P.operations.length-8}</span>`:''}</div><span class="timechip">◷ ${duration(k)}</span></div><div class="qbox"><input type="number" min="0" step="1" value="${num(qtyOf(k)).replace(/\./g,'')}" data-q="${k}" aria-label="Quantità ${esc(P.name)}"><span>${P.unit}</span></div><button type="button" class="del" data-key="${k}" aria-label="Elimina ${esc(P.name)}">Elimina</button></div>`}).join('');
-  question.innerHTML=head(n,'Computo','Controlla cosa è incluso.','Questo perimetro verrà inviato identico alle imprese. Correggi le quantità, togli la spunta o elimina una voce. Nessun prezzo è ancora visibile.')+`<div class="computo"><h3 style="margin:0">📋 Computo dettagliato</h3>${rows?`<div class="boq">${rows}</div>`:'<div class="empty">Nessuna voce: torna indietro e scegli almeno una lavorazione.</div>'}<p class="tnote">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p></div>`+nav(true,true,'Confronta le imprese →');
+    return `<div class="boqrow${on?'':' offrow'}"><label class="chk"><input type="checkbox" data-on="${k}" ${on?'checked':''} aria-label="Includi ${esc(P.name)}"></label><div class="bmain"><b>${P.emoji} ${P.name}</b><small>${P.description}</small>${inc?'<span class="inr01">Compreso nella ristrutturazione completa</span>':''}<div class="ops">${P.operations.slice(0,8).map(o=>`<span class="opchip">${o}</span>`).join('')}${P.operations.length>8?`<span class="opchip">+${P.operations.length-8}</span>`:''}</div><span class="timechip">◷ ${duration(k)}</span>${cosa(P)}</div><div class="qbox"><input type="number" min="0" step="1" value="${num(qtyOf(k)).replace(/\./g,'')}" data-q="${k}" aria-label="Quantità ${esc(P.name)}"><span>${P.unit}</span></div><button type="button" class="del" data-key="${k}" aria-label="Elimina ${esc(P.name)}">Elimina</button></div>`}).join('');
+  question.innerHTML=head(n,'Computo','Controlla cosa è incluso.','Questo perimetro verrà inviato identico alle imprese. Correggi le quantità, togli la spunta o elimina una voce. Nessun prezzo è ancora visibile.')+`<div class="computo"><h3 style="margin:0">📋 Computo dettagliato</h3>${rows?`<div class="boq">${rows}</div>`:'<div class="empty">Nessuna voce: torna indietro e scegli almeno una lavorazione.</div>'}<p class="tnote">${GLOBAL_NOTE}</p><p class="tnote">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p></div>`+nav(true,true,'Confronta le imprese →');
   question.querySelectorAll('[data-on]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.on;state.off=c.checked?state.off.filter(x=>x!==k):[...state.off,k];stepComputo();updateLive()}));
   question.querySelectorAll('[data-q]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,Number(String(i.value).replace(',','.'))||0);state.qty[i.dataset.q]=v;stepComputo();updateLive()}));
   question.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>removeScope(b.dataset.key)));
