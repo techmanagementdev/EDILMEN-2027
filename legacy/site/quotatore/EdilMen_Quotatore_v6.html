@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it">
-<head><meta name="robots" content="noindex">
+<head><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="light" />
@@ -126,12 +126,56 @@ body.is-compare .hero{display:none}
 body.is-compare .quality{display:grid;grid-template-columns:repeat(3,1fr)!important;gap:6px}
 @media(max-width:640px){.gantt th:first-child{width:42%}.gantt thead th{font-size:8px;padding:4px 0}.gantt tbody th{font-size:11px}.lockwrap .ctab td{font-size:12.5px;white-space:normal}.lockwrap .ctab td:nth-child(2){width:62px}.lockwrap .ctab td:nth-child(3){width:52px}body.is-compare .qtab{padding:9px 4px;font-size:13px}}
 .lockwrap .ctab td.blur{white-space:nowrap}
+/* ===== Tema EdilMen chiaro (29/11/2026): crema, serif, verde ===== */
+:root{--navy:#1F2723;--blue:#1F7A4D;--green:#1F7A4D;--orange:#1F7A4D;--bg:#F6F3EC;--line:#E6E0D4;--muted:#6B6A63;--red:#B4472F;--cream:#F6F3EC;--card:#fff;--soft:#EEF5EF;--serif:'Fraunces',Georgia,'Times New Roman',serif}
+body{background:var(--bg);color:var(--navy);font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.top{background:#FBF9F4!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}.top .nav{height:64px}
+.logo2{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1C9A8E;font-weight:700;font-size:22px;letter-spacing:-.01em}.badge2{font-size:13px;color:var(--muted)}
+.hero2{max-width:1180px;margin:0 auto;padding:34px 22px 6px}.kick2{font-size:13px;color:var(--muted)}.hero2 h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.015em;margin:10px 0 10px;max-width:820px}
+.hero2 h1 em{font-style:normal;color:#2E8B5E}.hero2 p{color:var(--muted);font-size:17px;max-width:680px;margin:0;line-height:1.55}
+.card{border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:none!important;background:#fff}
+.qtitle,.sec,.pro h3,.crono h3,.side h3{font-family:var(--serif);font-weight:500!important;letter-spacing:-.01em}.qtitle{font-size:30px!important;line-height:1.15}
+.kicker{color:#2E8B5E!important;letter-spacing:.08em}.hint,.mini{color:var(--muted)!important}
+.progress{background:#EDE8DD!important}.progress span{background:#1F7A4D!important}
+.opt{border:1px solid var(--line)!important;border-radius:16px!important;background:#fff!important;color:var(--navy)!important;transition:border-color .15s,box-shadow .15s,transform .15s}
+.opt:hover{border-color:#BFD8C7!important;box-shadow:0 6px 18px rgba(31,39,35,.06);transform:translateY(-1px)}
+.opt.active{border:2px solid #1F7A4D!important;background:#F3F9F4!important}
+.optph{padding:0!important;overflow:hidden;display:flex!important;flex-direction:column;align-items:stretch;text-align:left;min-height:0!important}
+.optph .ph{display:block;height:112px;background-size:cover;background-position:center;background-color:#EDE8DD}
+.optph .otx{padding:12px 14px 14px;font-weight:700}.optph small{font-weight:500}
+.big .optph .ph{height:150px}
+.btn{border-radius:12px!important}.next{background:#1F7A4D!important;color:#fff!important}.next:hover{background:#18653F!important}.back{background:#fff!important;border:1px solid var(--line)!important;color:var(--navy)!important}
+.mode{background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;color:var(--navy)!important;box-shadow:none!important;text-align:left}
+.mode b{font-family:Inter,system-ui,sans-serif;font-size:19px}.mode span:not(.mode-e){color:var(--muted)!important}.mode em{color:#2E8B5E!important}.mode .go{display:block;margin-top:10px;color:#1F7A4D;font-style:normal;font-weight:700}
+.mode.active{border:2px solid #1F7A4D!important;background:#F3F9F4!important}
+.side{background:#fff}.scope-item{background:#FBF9F4!important;border-color:var(--line)!important}.opchip{border-color:var(--line)!important;color:#4A5A50!important}.timechip{background:#EEF5EF!important;color:#1F7A4D!important}
+.info,.note{background:#F3EFE6!important;color:#4A4A43!important}.pill{background:#F3EFE6!important}
+.qtab{border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important}.qtab.active{border:2px solid #1F7A4D!important;background:#F3F9F4!important;color:#1F7A4D}
+.glance .gl{border-radius:18px;border-color:var(--line)}.gl-p{background:#F3F9F4!important;border-color:#CFE5D6!important}.gl-p strong{color:#1F7A4D!important}.gl strong{font-family:var(--serif);font-weight:600}
+.company{border-color:var(--line)!important;border-radius:16px!important}.company.best{border:2px solid #1F7A4D!important}.besttag{background:#1F7A4D!important}.letter{background:#F3EFE6!important;color:#1F2723!important}
+.delta.good,.good{color:#1F7A4D!important}.delta.bad,.bad{color:#B4472F!important}
+.chipx{background:#FBF9F4;border-color:var(--line)}
+.gantt tbody th span{background:#EEF5EF!important;color:#1F7A4D!important}.gbar i{background:#2E8B5E!important}.gend{color:#1F7A4D!important}
+.salbar div{background:#F3EFE6!important}.salbar div:nth-child(2),.salbar div:nth-child(3){background:#EEF5EF!important}
+.more{border-color:var(--line)!important}.lockbox{background:#F3F9F4!important;border:1px solid #CFE5D6!important}.ctab .ccap td{background:#F3EFE6!important;color:#1F2723!important}.pref{color:#2E8B5E!important}
+.computo{border-color:var(--line)!important}.boqrow{background:#FBF9F4!important;border-color:var(--line)!important}
+#drawerBtn{background:#1F7A4D!important}
+@media(max-width:640px){.hero2{padding-top:22px}.qtitle{font-size:25px!important}.optph .ph{height:96px}.big .optph .ph{height:120px}}
+body.is-compare .hero2{display:none}
+.grid3:not(.big) .optph{flex-direction:row!important;align-items:center;min-height:76px!important}.grid3:not(.big) .optph .ph{width:76px;min-width:76px;height:auto;align-self:stretch}.grid3:not(.big) .optph .otx{padding:10px 12px;font-size:14px;line-height:1.25}
+.grid3:not(.big){gap:8px}
+.otx{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.grid3:not(.big) .optph .ph{width:64px;min-width:64px}.grid3:not(.big) .optph .otx{font-size:13.5px}
+.gbar i.gp{background:repeating-linear-gradient(45deg,#D9E9DE 0 4px,#fff 4px 8px)!important;border:1px solid #9CC5AA}.gleg{background:repeating-linear-gradient(45deg,#D9E9DE 0 4px,#fff 4px 8px)!important;border-color:#9CC5AA!important}
+@media(max-width:640px){.badge2{display:none}.big{grid-template-columns:1fr!important}.big .optph{flex-direction:row!important;align-items:center}.big .optph .ph{width:110px;min-width:110px;height:auto!important;align-self:stretch;min-height:84px}.grid3:not(.big){grid-template-columns:1fr 1fr!important}}
+.otx{hyphens:manual!important;-webkit-hyphens:manual!important}
+@media(max-width:640px){.grid3:not(.big){grid-template-columns:1fr!important}.grid3:not(.big) .optph{min-height:60px!important}.grid3:not(.big) .optph .ph{width:72px;min-width:72px}}
+.optph{justify-content:flex-start!important;text-align:left!important}.optph .otx{text-align:left;flex:1}
 </style>
 </head>
 <body>
-<header class="top"><div class="nav"><div class="logo">edil<span>men</span></div><div class="badge">Computo prima · prezzi alla fine</div></div></header>
+<header class="top"><div class="nav"><a class="logo2" href="/" aria-label="EdilMen"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linejoin="round"/><path d="m10.5 17.5 4 4 7-8" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EdilMen</span></a><div class="badge2">🇮🇹 Imprese verificate · Gratis per te</div></div></header>
 <main class="wrap">
-<section class="hero"><div class="kicker">Quotazione standardizzata EdilMen</div><h1>Definisci il lavoro. Poi confronta i prezzi.</h1><p>Durante il questionario vedi solo le lavorazioni incluse. I prezzi compaiono esclusivamente nel confronto finale tra imprese associate.</p></section>
+<section class="hero2"><div class="kick2">🇮🇹 Quotazione standardizzata EdilMen</div><h1>Il prezzo giusto per i tuoi lavori, <em>in 2 minuti</em></h1><p>Scegli il lavoro e rispondi a poche domande. Alla fine confronti le imprese verificate sullo stesso capitolato. Gratis e senza impegno.</p></section>
 <div class="shell">
 <section class="card main"><div class="progress"><span id="progressBar"></span></div><div id="question"></div><div id="result" class="hidden"></div></section>
 <aside class="card side" id="side" aria-label="Computo in costruzione"><button type="button" id="closeDrawer">Chiudi ✕</button><div class="kicker">Computo in costruzione</div><h3 style="margin:6px 0">Il tuo progetto</h3><p style="color:var(--muted);font-size:13px;margin:0">Le lavorazioni si aggiornano in tempo reale in base alle tue scelte. Puoi eliminare ciò che non vuoi includere.</p><div style="display:flex;justify-content:space-between;margin-top:14px"><b>Voci incluse</b><span id="count" style="font-size:12px;color:var(--muted)">0 voci</span></div><div id="liveScope" class="scope-list"></div><div id="empty" class="empty">Le lavorazioni compariranno qui man mano che rispondi.</div><p id="tnoteSide">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p><div class="info">Nessun prezzo in questa fase. Tutte le imprese riceveranno lo stesso computo.</div><div id="pills" class="pills"></div></aside>
@@ -3359,7 +3403,13 @@ const FLOW={renovation:['mode','kind','location','property','area','scope','fini
 const flow=()=>FLOW[state.kind]||FLOW.renovation;
 const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,timing:stepTiming,assets:stepAssets,computo:stepComputo};
 
-function opt(label,val,small='',emoji='',active=false){return `<button type="button" class="opt${active?' active':''}" data-v="${val}">${emoji?`<span class="em" aria-hidden="true">${emoji}</span>`:''}<span>${label}${small?`<small>${small}</small>`:''}</span></button>`}
+const IMG=(location.protocol==='file:'?'https://www.edilmen.it':'')+'/img/prezzi/';
+const PHOTO={apt:'interni-1',house:'involucro-0',villa:'involucro-2',semi:'involucro-1',commercial:'interni-0',prefab:'nuova-1',renovation:'interni-1',single:'bagno-1',new:'nuova-1',standard:'interni-0',medium:'interni-1',premium:'interni-2',
+  aesthetic:'interni-0',strip:'interni-0',layout:'interni-2',drywall:'interni-1',bathroom:'bagno-0',kitchen:'cucina-0',floors:'interni-2',paint:'interni-0',windows:'serramenti-0',
+  electric:'impianti-0',plumbing:'impianti-1',heatpump:'impianti-1',ac:'impianti-2',vmc:'impianti-0',domotics:'impianti-2',insulation:'involucro-0',attic:'involucro-1',
+  solar:'fotovoltaico-0',battery:'fotovoltaico-2',wallbox:'fotovoltaico-1',roof:'involucro-2',facade:'involucro-1',terrace:'esterni-1',waterproof:'esterni-0',outdoor:'esterni-2',
+  nExcav:'nuova-0',nStructure:'nuova-0',nRoof:'nuova-1',nEnvelope:'involucro-1',nWindows:'serramenti-2',nElectric:'impianti-0',nPlumbing:'bagno-1',nHeating:'impianti-1',nVmc:'impianti-2',nFinishes:'interni-2',nSolar:'fotovoltaico-1',nGarage:'nuova-2',extension:'nuova-2'};
+function opt(label,val,small='',emoji='',active=false){const ph=PHOTO[val];return `<button type="button" class="opt${ph?' optph':''}${active?' active':''}" data-v="${val}">${ph?`<span class="ph" style="background-image:url('${IMG}${ph}.webp')" aria-hidden="true"></span>`:emoji?`<span class="em" aria-hidden="true">${emoji}</span>`:''}<span class="otx">${label}${small?`<small>${small}</small>`:''}</span></button>`}
 const pos=k=>flow().indexOf(k);
 function nav(back=true,next=true,label='Continua →'){return `<div class="actions">${back?'<button type="button" class="btn back" id="back">← Indietro</button>':''}${next?`<button type="button" class="btn next" id="next">${label}</button>`:''}</div>`}
 function head(n,kicker,title,hint=''){return `<div class="kicker">${n} · ${kicker}</div><div class="qtitle">${title}</div>${hint?`<div class="hint">${hint}</div>`:''}`}
@@ -3371,8 +3421,8 @@ function bindSingle(cb){question.querySelectorAll('.opt').forEach(btn=>btn.addEv
 
 function stepMode(){
   question.innerHTML=`<div class="kicker">Come preferisci?</div><div class="qtitle">Scegli come chiederci il prezzo.</div><div class="hint">Due strade, stesso risultato: un computo uguale per tutte le imprese.</div>
-  <div class="modes"><button type="button" class="mode mode-voc${state.mode==='voice'?' active':''}" data-v="voice"><span class="mode-e" aria-hidden="true">🎙️</span><b>Mandaci un vocale</b><span>Racconta il lavoro dal telefono, come lo spiegheresti a un geometra.</span><em>⏱ Quotazione entro 60 minuti, oppure ti chiediamo cosa manca</em></button>
-  <button type="button" class="mode mode-gui${state.mode==='guided'?' active':''}" data-v="guided"><span class="mode-e" aria-hidden="true">🧭</span><b>Procedura guidata</b><span>Qualche domanda con le schede: il computo si costruisce mentre rispondi.</span><em>⚡ Prezzi delle imprese alla fine, in 2–3 minuti</em></button></div>`;
+  <div class="modes"><button type="button" class="mode mode-voc${state.mode==='voice'?' active':''}" data-v="voice"><span class="mode-e" aria-hidden="true">🎙️</span><b>Mandaci un vocale</b><span>Racconta il lavoro dal telefono, come lo spiegheresti a un geometra.</span><em>⏱ Quotazione entro 60 minuti</em><i class="go">Inizia →</i></button>
+  <button type="button" class="mode mode-gui${state.mode==='guided'?' active':''}" data-v="guided"><span class="mode-e" aria-hidden="true">🧭</span><b>Procedura guidata</b><span>Qualche domanda con le schede: il computo si costruisce mentre rispondi.</span><em>⚡ Prezzi delle imprese in 2–3 minuti</em><i class="go">Inizia →</i></button></div>`;
   question.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.v==='voice'?'voice':'guided';if(state.mode==='voice')showVoice();else go(1)}))}
 
 /* ---------- percorso vocale: registra dal telefono, risposta entro 60 minuti ---------- */
