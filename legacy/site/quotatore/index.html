@@ -1,0 +1,1927 @@
+<!doctype html>
+<html lang="it">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>EdilMen Quotatore v5 — computo prima, prezzi alla fine</title>
+<style>
+:root{--navy:#102c63;--blue:#1559f6;--green:#159447;--orange:#ff672b;--bg:#f6f8fd;--line:#dfe6f2;--muted:#68799d;--red:#d73227}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--navy)}button,input{font:inherit}.top{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:27px;font-weight:950}.logo span{color:var(--green)}.badge{padding:7px 10px;border-radius:999px;background:#eaf8ef;color:#18763c;font-size:12px;font-weight:850}.wrap{max-width:1180px;margin:auto;padding:22px}.hero h1{font-family:Georgia,serif;font-size:46px;letter-spacing:-.03em;margin:12px 0 7px}.hero p{color:var(--muted);margin:0;font-size:17px}.shell{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:20px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 40px rgba(22,48,103,.07)}.main{padding:22px}.side{padding:18px;position:sticky;top:16px}.progress{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:7px 0 22px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));width:11%;transition:.2s}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--green);font-weight:900}.qtitle{font-size:28px;font-weight:950;margin:6px 0}.hint{color:var(--muted);font-size:14px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.opt{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px;text-align:left;font-weight:850;color:var(--navy);cursor:pointer;min-height:70px}.opt small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.opt.active{border:2px solid var(--green);background:#f1fbf4}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:5px}.field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font-size:16px}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer}.back{background:#eef2f8;color:var(--navy)}.next{background:var(--orange);color:#fff;margin-left:auto}.next:disabled{opacity:.4;cursor:not-allowed}.scope-list{display:grid;gap:8px;margin-top:12px}.scope-item{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px;border-radius:12px;background:#f8fafd;border:1px solid #edf1f6}.ico{width:30px;height:30px;border-radius:8px;background:#edf4ff;display:grid;place-items:center}.scope-item b{font-size:13px}.scope-item small{display:block;color:var(--muted);margin-top:3px}.ops{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.opchip{font-size:10px;padding:4px 6px;border-radius:999px;background:#fff;border:1px solid #e2e8f2;color:#425b89}.timechip{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;font-weight:850;color:#18763c;background:#eaf8ef;padding:5px 7px;border-radius:999px}.scope-item{align-items:flex-start}.scope-item .remove{margin-top:1px}.remove{border:0;background:#fff;color:var(--red);border-radius:8px;width:30px;height:30px}.empty{padding:18px;border:1px dashed #cfd9e8;border-radius:12px;color:var(--muted);text-align:center;margin-top:12px}.info{margin-top:12px;padding:11px;border-radius:10px;background:#eef4ff;color:#425b89;font-size:13px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{padding:6px 9px;border-radius:999px;background:#eef4ff;font-size:11px}.computo{border:1px solid var(--line);border-radius:16px;padding:16px}.boq{display:grid;gap:8px;margin-top:13px}.boqrow{display:grid;grid-template-columns:1fr .45fr auto;gap:10px;align-items:center;padding:11px;background:#f8fafd;border:1px solid #edf1f6;border-radius:10px}.boqrow b{font-size:13px}.boqrow small{display:block;color:var(--muted);margin-top:3px}.del{border:0;background:#fff;color:var(--red);border-radius:8px;padding:8px 10px}.hidden{display:none!important}.quality{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.qtab{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:900}.qtab.active{border:2px solid var(--blue);background:#eef3ff}.market3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.marketbox{padding:13px;text-align:center;border-radius:12px;border:1px solid var(--line)}.low{background:#eaf8ef}.mid{background:#eef3ff}.high{background:#fff0eb}.marketbox small{display:block;color:var(--muted)}.marketbox strong{display:block;font-size:21px;margin-top:4px}.note{background:#eef3ff;border-radius:10px;padding:11px 13px;color:#435b89;font-size:13px;margin:10px 0}.company-list{display:grid;gap:10px}.company{position:relative;display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px}.company.best{border:1.5px solid #78c895}.besttag{position:absolute;left:12px;top:-10px;background:var(--green);color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900}.letter{width:46px;height:46px;border-radius:12px;background:#eef3ff;color:var(--blue);display:grid;place-items:center;font-weight:950}.company h4{margin:0 0 3px}.company p{margin:0;color:var(--muted);font-size:12px}.cprice{text-align:right}.cprice strong{font-size:21px}.delta{font-size:12px;font-weight:850}.good{color:var(--green)}.bad{color:var(--red)}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static}.grid,.grid3,.quality,.market3{grid-template-columns:1fr}.hero h1{font-size:37px}.boqrow{grid-template-columns:1fr auto}.boqrow span{display:none}}
+
+/* ===== v5: computo dinamico, prezzi solo alla fine (26/11/2026) ===== */
+.opt{display:flex;align-items:center;gap:12px}.opt .em{font-size:26px;line-height:1;flex:none}.big .opt{min-height:86px;font-size:16px}
+.gtitle{margin:16px 0 8px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.gtitle:first-of-type{margin-top:4px}
+.ico{font-size:17px}.scope-item.offrow,.boqrow.offrow{opacity:.5}
+.inr01{display:inline-block;margin-top:6px;font-size:11px;font-weight:850;color:#18763c;background:#eaf8ef;border-radius:999px;padding:3px 8px}
+.boqrow{grid-template-columns:26px 1fr auto auto;align-items:start}.chk{padding-top:2px}.chk input{width:18px;height:18px;accent-color:var(--green)}
+.bmain .ops{margin-top:8px}.qbox{display:flex;align-items:center;gap:6px;white-space:nowrap}.qbox input{width:78px;padding:8px;border:1px solid var(--line);border-radius:9px;font-size:15px;text-align:right}.qbox span{font-size:12px;color:var(--muted)}
+.tnote,#tnoteSide{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.45}
+.qtab{color:var(--navy);cursor:pointer}.verif{color:#18763c;font-weight:850}
+.okbox{margin-top:14px;padding:13px 15px;border-radius:12px;background:#eaf8ef;color:#18763c;font-weight:800}
+details.voci{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}details.voci summary{cursor:pointer;font-weight:850}.vrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f8;font-size:14px}
+.pro{margin-top:26px;padding:18px;border-radius:16px;background:linear-gradient(180deg,#f4f8ff,#fff);border:1px solid var(--line)}.pro h3{margin:6px 0}
+.shell>*{min-width:0}.protable{margin-top:14px;overflow-x:auto;max-width:100%}.protable td:nth-child(4),.protable th:nth-child(4){text-align:left}.protable table{width:100%;border-collapse:collapse;font-size:13px}.protable th{background:var(--navy);color:#fff;text-align:left;padding:8px}.protable td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}.protable td:nth-child(n+3){white-space:nowrap;text-align:right}.protable tfoot td{font-weight:950;background:#f6f8fd}.pd{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.45;white-space:normal}
+#drawerBtn,#closeDrawer,#shade{display:none}
+@media(max-width:860px){
+  .side{display:none}
+  body.drawer-open .side{display:block;position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;z-index:60;border-radius:20px 20px 0 0;margin:0;box-shadow:0 -20px 50px rgba(16,44,99,.25)}
+  #drawerBtn{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;border:0;border-radius:14px;padding:15px;background:var(--navy);color:#fff;font-weight:900;font-size:15px;box-shadow:0 12px 30px rgba(16,44,99,.3)}
+  body.drawer-open #drawerBtn{display:none}
+  #closeDrawer{display:block;position:sticky;top:0;margin-left:auto;border:0;background:#eef2f8;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:900}
+  body.drawer-open #shade{display:block;position:fixed;inset:0;background:rgba(16,44,99,.35);z-index:55}
+  .grid,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{padding:12px;gap:8px;min-height:62px;font-size:14px;min-width:0}.opt{flex-direction:column;align-items:flex-start;justify-content:center}.opt>span:last-child{min-width:0;overflow-wrap:break-word}.opt .em{font-size:22px}.protable table{min-width:560px}
+  main.wrap{padding-bottom:90px}.hero h1{font-size:32px}.qtitle{font-size:24px}
+  .boqrow{grid-template-columns:24px 1fr;gap:8px}.boqrow .qbox{grid-column:2}.boqrow .del{grid-column:2;justify-self:start}
+  .company{grid-template-columns:40px 1fr}.company .cprice{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:baseline}
+  .actions{flex-wrap:wrap}.actions .btn{flex:1 1 auto}.big .opt{min-height:70px}
+}
+
+/* ===== v5.1: scelta iniziale vocale / guidata + stile futuristico (26/11/2026) ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.mode{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border-radius:18px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--navy);font:inherit;transition:transform .16s,box-shadow .16s,border-color .16s}
+.mode:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 16px 40px -18px rgba(21,89,246,.45)}
+.mode .mode-e{font-size:40px;line-height:1;color:inherit}.mode b{font-size:20px;font-weight:950}.mode span{color:var(--muted);font-size:14px}.mode em{font-style:normal;font-weight:850;font-size:13px;color:#18763c;background:#eaf8ef;border-radius:999px;padding:6px 10px;align-self:flex-start}
+.mode-voc{background:linear-gradient(140deg,#eef7ff,#f1fbf4)}.mode-voc .mode-e{animation:qpulse 2.2s ease-in-out infinite}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.recbox{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:#f8fafd}
+.recbtn{flex:none;width:72px;height:72px;border-radius:50%;border:0;font-size:30px;cursor:pointer;background:radial-gradient(circle at 30% 30%,#ff8a5c,var(--orange));color:#fff;box-shadow:0 0 0 6px rgba(255,103,43,.15),0 10px 24px -8px rgba(255,103,43,.7)}
+.recbtn.on{animation:qrec 1.2s ease-in-out infinite;background:radial-gradient(circle at 30% 30%,#ff6b6b,var(--red))}
+@keyframes qrec{0%,100%{box-shadow:0 0 0 6px rgba(215,50,39,.18)}50%{box-shadow:0 0 0 14px rgba(215,50,39,.05)}}
+.rect{color:var(--muted);font-size:13px;margin-top:3px}
+.field textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;font-size:16px;resize:vertical}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:12px}.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.next:disabled{opacity:.4}
+/* testata e apertura futuristiche: notte, anello al neon e vortice */
+.top{background:rgba(4,10,24,.92);border-bottom:1px solid rgba(51,198,244,.25)}.top .logo{color:#fff}.top .badge{background:rgba(41,160,78,.18);color:#7BE3A0}
+.hero{position:relative;margin:-22px -22px 0;padding:34px 22px 30px;border-radius:0 0 28px 28px;overflow:hidden;background:radial-gradient(900px 420px at 80% 50%,#0B2150,#0A1630 50%,#040A18);color:#fff}
+.hero>*:not(canvas):not(.fx-villa){position:relative;z-index:1}.hero h1{color:#fff}.hero p{color:#C9D6EE}.hero .kicker{color:#7BE3A0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:860px){.modes{grid-template-columns:1fr}.mode{padding:16px}.mode .mode-e{font-size:32px}.recbtn{width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.mode-voc .mode-e,.recbtn.on{animation:none}}
+
+/* tema chiaro sempre: campi, aree di testo e caselle non diventano scuri con il tema scuro del dispositivo */
+:root{color-scheme:light}
+input,textarea,select{background:#fff;color:var(--navy);-webkit-text-fill-color:var(--navy)}
+input::placeholder,textarea::placeholder{color:#8a99b8;-webkit-text-fill-color:#8a99b8;opacity:1}
+input[type=checkbox]{appearance:auto;background:#fff;accent-color:var(--green);width:18px;height:18px}
+.field input,.field textarea,.qbox input{background:#fff;border:1px solid var(--line)}
+.field input:focus,.field textarea:focus,.qbox input:focus{outline:2px solid #9ec5ff;outline-offset:1px;border-color:var(--blue)}
+/* villa in costruzione animata nell'apertura */
+.hero>.fx-villa{position:absolute}
+@media(min-width:861px){.hero.fx-cantiere{padding-right:min(40%,420px)}}
+.fx-villa{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:min(42%,440px);height:auto;max-height:92%;z-index:0;overflow:visible}
+.fx-villa .d{fill:none;stroke:url(#fxg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px rgba(51,198,244,.6));animation:fx-disegna 1.4s cubic-bezier(.6,0,.2,1) forwards}
+.fx-villa .q{stroke-width:1;opacity:.6}
+.fx-villa .d1{animation-delay:.1s}.fx-villa .d2{animation-delay:.6s}.fx-villa .d3{animation-delay:1.1s}.fx-villa .d4{animation-delay:1.7s}.fx-villa .d5{animation-delay:2.3s}.fx-villa .d6{animation-delay:2.8s}
+@keyframes fx-disegna{to{stroke-dashoffset:0}}
+.fx-villa .t{fill:#9FC7E8;font:600 10px/1 ui-monospace,monospace;opacity:0;animation:fx-appare .6s 1s forwards}
+.fx-villa .w{fill:rgba(51,198,244,.06);stroke:rgba(159,227,255,.55);stroke-width:1;opacity:0;animation:fx-appare .5s forwards,fx-luce-finestra 6s ease-in-out infinite}
+.fx-villa .w1{animation-delay:3.1s,4s}.fx-villa .w2{animation-delay:3.3s,5.2s}.fx-villa .w3{animation-delay:3.5s,4.6s}.fx-villa .w4{animation-delay:3.7s,5.8s}.fx-villa .w5{animation-delay:3.9s,6.4s}
+@keyframes fx-appare{to{opacity:1}}
+@keyframes fx-luce-finestra{0%,100%{fill:rgba(51,198,244,.06)}45%,60%{fill:rgba(255,214,120,.55);filter:drop-shadow(0 0 8px rgba(255,200,90,.8))}}
+.fx-villa .cw{fill:none;stroke:#4FD88A;stroke-width:1.5}
+.fx-villa .gru{transform-origin:370px 30px;animation:fx-gru 7s ease-in-out 1.5s infinite}
+@keyframes fx-gru{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.2deg)}}
+.fx-villa .cavo{stroke:#9FE3FF;stroke-width:1.2}
+.fx-villa .pacco{fill:rgba(79,216,138,.25);stroke:#4FD88A;stroke-width:1.4}
+.fx-villa .gancio{animation:fx-gancio 7s ease-in-out 1.5s infinite}
+@keyframes fx-gancio{0%,100%{transform:translate(0,0)}40%{transform:translate(-40px,26px)}60%{transform:translate(-40px,26px)}}
+@media(max-width:860px){.hero.fx-cantiere{padding-bottom:170px}.fx-villa{top:auto;bottom:6px;transform:none;right:50%;margin-right:-150px;width:300px}}
+@media(prefers-reduced-motion:reduce){.fx-villa *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+@media print{body *{visibility:hidden}#proTable,#proTable *{visibility:visible}#proTable{position:absolute;left:0;top:0;width:100%}#proTable .actions{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav"><div class="logo">edil<span>men</span></div><div class="badge">Computo prima · prezzi alla fine</div></div></header>
+<main class="wrap">
+<section class="hero"><div class="kicker">Quotazione standardizzata EdilMen</div><h1>Definisci il lavoro. Poi confronta i prezzi.</h1><p>Durante il questionario vedi solo le lavorazioni incluse. I prezzi compaiono esclusivamente nel confronto finale tra imprese associate.</p></section>
+<div class="shell">
+<section class="card main"><div class="progress"><span id="progressBar"></span></div><div id="question"></div><div id="result" class="hidden"></div></section>
+<aside class="card side" id="side" aria-label="Computo in costruzione"><button type="button" id="closeDrawer">Chiudi ✕</button><div class="kicker">Computo in costruzione</div><h3 style="margin:6px 0">Il tuo progetto</h3><p style="color:var(--muted);font-size:13px;margin:0">Le lavorazioni si aggiornano in tempo reale in base alle tue scelte. Puoi eliminare ciò che non vuoi includere.</p><div style="display:flex;justify-content:space-between;margin-top:14px"><b>Voci incluse</b><span id="count" style="font-size:12px;color:var(--muted)">0 voci</span></div><div id="liveScope" class="scope-list"></div><div id="empty" class="empty">Le lavorazioni compariranno qui man mano che rispondi.</div><p id="tnoteSide">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p><div class="info">Nessun prezzo in questa fase. Tutte le imprese riceveranno lo stesso computo.</div><div id="pills" class="pills"></div></aside>
+</div></main>
+<button type="button" id="drawerBtn">📋 Vedi il computo (0 voci)</button><div id="shade"></div>
+
+<script>
+(()=>{
+/* ===== Oggetto dati unico: groups + workPackages (generato dal file Excel EdilMen v1.1) ===== */
+const groups={"ristrutturazione": "Ristrutturazione", "bagno-cucina": "Bagno e cucina", "finiture": "Finiture", "impianti": "Impianti", "energia": "Energia", "esterni": "Esterni", "nuova": "Nuova costruzione"};
+const workPackages={
+ "renovation": {
+  "code": "R01",
+  "group": "ristrutturazione",
+  "emoji": "🏠",
+  "name": "Ristrutturazione completa con impianti",
+  "description": "Tutta la casa rifatta: demolizioni, impianti nuovi, massetti e finiture.",
+  "operations": [
+   "protezioni e allestimento cantiere",
+   "demolizioni e smaltimento",
+   "tracce e assistenze murarie",
+   "nuovo impianto elettrico",
+   "nuovo impianto idrico e scarichi",
+   "massetti e ripristini",
+   "pavimenti e rivestimenti",
+   "porte interne",
+   "pitture",
+   "collaudi e pulizia finale"
+  ],
+  "durationMin": 8,
+  "durationMax": 12,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 374,
+   "medium": 483,
+   "premium": 692
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Rimozione sanitari, porte e impianti vecchi",
+   "Demolizione pavimenti e sottofondi",
+   "Demolizione rivestimenti e intonaci",
+   "Demolizione tramezzi non portanti",
+   "Nuovi tramezzi in laterizio",
+   "Tracce e ripristini per impianti",
+   "Massetto nuovo",
+   "Pavimento nuovo fornito e posato",
+   "Battiscopa",
+   "Rivestimenti bagno e cucina",
+   "Impermeabilizzazione zona doccia",
+   "Stuccature e preparazione superfici",
+   "Pitture pareti e soffitti (2 mani)",
+   "Porta interna completa",
+   "Impianto elettrico nuovo certificato",
+   "Impianto idrico e scarichi del bagno",
+   "Sanitari, rubinetti, doccia e box",
+   "Impianto idrico e scarico cucina",
+   "Controsoffitti in cartongesso"
+  ],
+  "variable": [
+   "Demolizione massetto oltre 8 cm",
+   "Spostamento colonna di scarico",
+   "Apertura in muro portante con cerchiatura",
+   "Sottofondo ammalorato da ricostruire",
+   "Punto luce o presa aggiuntivo",
+   "Adeguamento quadro e montante elettrico"
+  ],
+  "excluded": [
+   "Serramenti esterni e oscuranti (pacchetto R10)",
+   "Caldaia/pompa di calore e radiatori (R13)",
+   "Mobili cucina ed elettrodomestici",
+   "Opere strutturali e muri portanti",
+   "Arredi e allacci utenze",
+   "Pratiche edilizie e progettazione (voce separata nel simulatore)"
+  ]
+ },
+ "aesthetic": {
+  "code": "R02",
+  "group": "ristrutturazione",
+  "emoji": "✨",
+  "name": "Rinnovo estetico",
+  "description": "Casa rinnovata senza toccare gli impianti: pavimenti, pitture, porte.",
+  "operations": [
+   "protezioni",
+   "preparazione supporti",
+   "pavimento in sovrapposizione",
+   "porte interne",
+   "stuccature e pitture",
+   "pulizia finale"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 128,
+   "medium": 171,
+   "premium": 251
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Rimozione sanitari, porte e impianti vecchi",
+   "Stuccature e preparazione superfici",
+   "Pitture pareti e soffitti (2 mani)",
+   "Pavimento in sovrapposizione",
+   "Battiscopa",
+   "Porta interna completa",
+   "Tracce e ripristini per impianti"
+  ],
+  "variable": [
+   "Rasatura completa di pareti irregolari",
+   "Trattamento antimuffa e risanamento",
+   "Demolizione massetto oltre 8 cm"
+  ],
+  "excluded": [
+   "Interventi sugli impianti oltre lo spostamento di 2 frutti",
+   "Serramenti esterni",
+   "Demolizione massetti e opere strutturali",
+   "Cucina e arredi"
+  ]
+ },
+ "strip": {
+  "code": "R24",
+  "group": "ristrutturazione",
+  "emoji": "🧹",
+  "name": "Sgombero / strip-out",
+  "description": "Casa svuotata e riportata al grezzo, pronta per i lavori.",
+  "operations": [
+   "allestimento e protezioni",
+   "sgombero arredi e materiali",
+   "demolizioni interne non strutturali",
+   "cernita dei rifiuti",
+   "carico e trasporto",
+   "smaltimento autorizzato con FIR"
+  ],
+  "durationMin": 4,
+  "durationMax": 8,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 44,
+   "medium": 51,
+   "premium": 58
+  },
+  "included": [
+   "Sgombero locali",
+   "Rimozione sanitari, porte e impianti vecchi",
+   "Demolizione pavimenti e sottofondi",
+   "Demolizione rivestimenti e intonaci",
+   "Demolizione tramezzi non portanti"
+  ],
+  "variable": [
+   "Bonifica amianto"
+  ],
+  "excluded": [
+   "Demolizioni strutturali",
+   "Bonifiche"
+  ]
+ },
+ "layout": {
+  "code": "R12",
+  "group": "ristrutturazione",
+  "emoji": "📐",
+  "name": "Nuova distribuzione spazi",
+  "description": "Spostare o creare stanze demolendo e costruendo tramezzi.",
+  "operations": [
+   "tracciamento nuove pareti",
+   "demolizione tramezzi",
+   "smaltimento",
+   "nuove pareti in laterizio",
+   "passaggi impianti",
+   "intonaco e rasatura",
+   "ripristino finiture"
+  ],
+  "durationMin": 5,
+  "durationMax": 10,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² di parete",
+  "refQty": 20,
+  "price": {
+   "standard": 139,
+   "medium": 164,
+   "premium": 205
+  },
+  "included": [
+   "Demolizione tramezzi non portanti",
+   "Nuovi tramezzi in laterizio",
+   "Tracce e ripristini per impianti",
+   "Intonaco civile e rasature di ripristino",
+   "Pitture pareti e soffitti (2 mani)",
+   "Pavimento nuovo fornito e posato"
+  ],
+  "variable": [
+   "Apertura in muro portante con cerchiatura"
+  ],
+  "excluded": [
+   "Muri portanti",
+   "Spostamento impianti oltre i punti elettrici previsti"
+  ]
+ },
+ "drywall": {
+  "code": "R11",
+  "group": "ristrutturazione",
+  "emoji": "🧱",
+  "name": "Cartongesso",
+  "description": "Pareti e controsoffitti in cartongesso.",
+  "operations": [
+   "tracciamento",
+   "orditura metallica",
+   "isolante se previsto",
+   "posa lastre",
+   "stuccatura giunti",
+   "rasatura e finitura"
+  ],
+  "durationMin": 5,
+  "durationMax": 9,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m²",
+  "refQty": 40,
+  "price": {
+   "standard": 60,
+   "medium": 74,
+   "premium": 100
+  },
+  "included": [
+   "Pareti in cartongesso",
+   "Controsoffitti in cartongesso",
+   "Pitture pareti e soffitti (2 mani)"
+  ],
+  "variable": [],
+  "excluded": [
+   "Impianti dentro le pareti",
+   "Lastre antincendio certificate EI"
+  ]
+ },
+ "bathroom": {
+  "code": "R03",
+  "group": "bagno-cucina",
+  "emoji": "🛁",
+  "name": "Bagno chiavi in mano",
+  "description": "Rifacimento completo del bagno con impianti, rivestimenti e finiture.",
+  "operations": [
+   "protezioni e preparazione area",
+   "demolizione bagno esistente",
+   "rimozione e smaltimento materiali",
+   "tracce murarie",
+   "nuovo impianto idrico",
+   "nuovi scarichi",
+   "adeguamento elettrico",
+   "impermeabilizzazione",
+   "posa pavimenti",
+   "posa rivestimenti",
+   "sanitari",
+   "rubinetteria",
+   "box doccia / vasca",
+   "sigillature",
+   "collaudo",
+   "pulizia finale"
+  ],
+  "durationMin": 8,
+  "durationMax": 12,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "bagno",
+  "refQty": 1,
+  "price": {
+   "standard": 6324,
+   "medium": 8546,
+   "premium": 13141
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Rimozione sanitari, porte e impianti vecchi",
+   "Demolizione pavimenti e sottofondi",
+   "Demolizione rivestimenti e intonaci",
+   "Tracce e ripristini per impianti",
+   "Impianto idrico e scarichi del bagno",
+   "Impermeabilizzazione zona doccia",
+   "Massetto nuovo",
+   "Pavimento nuovo fornito e posato",
+   "Rivestimenti bagno e cucina",
+   "Sanitari, rubinetti, doccia e box",
+   "Scaldasalviette",
+   "Punto luce o presa aggiuntivo",
+   "Pitture pareti e soffitti (2 mani)"
+  ],
+  "variable": [
+   "Spostamento colonna di scarico",
+   "Sottofondo ammalorato da ricostruire",
+   "Trattamento antimuffa e risanamento"
+  ],
+  "excluded": [
+   "Spostamento colonne condominiali",
+   "Vasca idromassaggio e mobili bagno oltre capitolato",
+   "Finestra del bagno"
+  ]
+ },
+ "kitchen": {
+  "code": "R04",
+  "group": "bagno-cucina",
+  "emoji": "🍳",
+  "name": "Rifacimento cucina",
+  "description": "Impianti e finiture della cucina pronti per montare i mobili.",
+  "operations": [
+   "rimozioni e protezioni",
+   "adeguamento elettrico",
+   "attacchi acqua e scarico",
+   "ripristini murari",
+   "rivestimento parete",
+   "pavimento",
+   "pitture",
+   "collegamenti finali"
+  ],
+  "durationMin": 5,
+  "durationMax": 8,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "cucina",
+  "refQty": 1,
+  "price": {
+   "standard": 3462,
+   "medium": 4261,
+   "premium": 5740
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Demolizione pavimenti e sottofondi",
+   "Demolizione rivestimenti e intonaci",
+   "Tracce e ripristini per impianti",
+   "Impianto idrico e scarico cucina",
+   "Punto luce o presa aggiuntivo",
+   "Massetto nuovo",
+   "Pavimento nuovo fornito e posato",
+   "Battiscopa",
+   "Rivestimenti bagno e cucina",
+   "Stuccature e preparazione superfici",
+   "Pitture pareti e soffitti (2 mani)"
+  ],
+  "variable": [
+   "Spostamento colonna di scarico",
+   "Punto luce o presa aggiuntivo"
+  ],
+  "excluded": [
+   "Mobili, top ed elettrodomestici",
+   "Cappa con canna fumaria nuova in facciata"
+  ]
+ },
+ "floors": {
+  "code": "R05",
+  "group": "finiture",
+  "emoji": "🪵",
+  "name": "Pavimenti",
+  "description": "Pavimento nuovo con demolizione di quello esistente.",
+  "operations": [
+   "protezione ambienti",
+   "demolizione pavimento esistente",
+   "livellamento / massetto",
+   "posa pavimento",
+   "stuccatura",
+   "battiscopa",
+   "pulizia"
+  ],
+  "durationMin": 6,
+  "durationMax": 10,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m²",
+  "refQty": 85,
+  "price": {
+   "standard": 94,
+   "medium": 120,
+   "premium": 170
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Demolizione pavimenti e sottofondi",
+   "Intonaco civile e rasature di ripristino",
+   "Pavimento nuovo fornito e posato",
+   "Battiscopa"
+  ],
+  "variable": [
+   "Demolizione massetto oltre 8 cm",
+   "Sottofondo ammalorato da ricostruire"
+  ],
+  "excluded": [
+   "Massetto nuovo completo",
+   "Riscaldamento a pavimento",
+   "Parquet massello oltre capitolato"
+  ]
+ },
+ "paint": {
+  "code": "R06",
+  "group": "finiture",
+  "emoji": "🎨",
+  "name": "Pittura",
+  "description": "Pareti e soffitti ripresi e pitturati.",
+  "operations": [
+   "protezioni",
+   "ripristini e stuccature",
+   "rasatura dove serve",
+   "fondo",
+   "2 mani di pittura",
+   "pulizia finale"
+  ],
+  "durationMin": 4,
+  "durationMax": 7,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 27,
+   "medium": 36,
+   "premium": 52
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Stuccature e preparazione superfici",
+   "Pitture pareti e soffitti (2 mani)"
+  ],
+  "variable": [
+   "Rasatura completa di pareti irregolari",
+   "Trattamento antimuffa e risanamento"
+  ],
+  "excluded": [
+   "Rimozione carta da parati",
+   "Decorativi speciali",
+   "Ponteggi interni oltre 3,2 m"
+  ]
+ },
+ "windows": {
+  "code": "R10",
+  "group": "finiture",
+  "emoji": "🪟",
+  "name": "Serramenti",
+  "description": "Finestre e portefinestre nuove al posto delle vecchie.",
+  "operations": [
+   "rilievo misure",
+   "rimozione serramenti esistenti",
+   "preparazione vani",
+   "posa e fissaggio",
+   "nastri e sigillature",
+   "regolazione finale"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² serramento",
+  "refQty": 15,
+  "price": {
+   "standard": 437,
+   "medium": 579,
+   "premium": 701
+  },
+  "included": [
+   "Serramenti esterni posati",
+   "Intonaco civile e rasature di ripristino"
+  ],
+  "variable": [
+   "Oscuranti aggiuntivi",
+   "Trattamento antimuffa e risanamento"
+  ],
+  "excluded": [
+   "Oscuranti (prezzati a parte)",
+   "Opere murarie per allargare i fori",
+   "Pratica paesaggistica in zona vincolata"
+  ]
+ },
+ "electric": {
+  "code": "R07",
+  "group": "impianti",
+  "emoji": "💡",
+  "name": "Impianto elettrico",
+  "description": "Impianto elettrico nuovo e certificato.",
+  "operations": [
+   "rilievo e tracciamento",
+   "quadro elettrico",
+   "tracce e tubazioni",
+   "linee e cavi",
+   "scatole e frutti",
+   "ripristini",
+   "prove e dichiarazione di conformità"
+  ],
+  "durationMin": 6,
+  "durationMax": 10,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 82,
+   "medium": 101,
+   "premium": 132
+  },
+  "included": [
+   "Impianto elettrico nuovo certificato",
+   "Tracce e ripristini per impianti",
+   "Rimozione sanitari, porte e impianti vecchi"
+  ],
+  "variable": [
+   "Adeguamento quadro e montante elettrico",
+   "Punto luce o presa aggiuntivo"
+  ],
+  "excluded": [
+   "Domotica (R23)",
+   "Allaccio e aumento potenza presso il distributore"
+  ]
+ },
+ "plumbing": {
+  "code": "R08",
+  "group": "impianti",
+  "emoji": "🚰",
+  "name": "Impianto idraulico",
+  "description": "Acqua e scarichi nuovi per bagno e cucina.",
+  "operations": [
+   "tracciamento",
+   "distribuzione acqua",
+   "scarichi",
+   "collettori e valvole",
+   "collegamenti apparecchi",
+   "prove di tenuta"
+  ],
+  "durationMin": 5,
+  "durationMax": 8,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "alloggio",
+  "refQty": 1,
+  "price": {
+   "standard": 2905,
+   "medium": 3530,
+   "premium": 4485
+  },
+  "included": [
+   "Impianto idrico e scarichi del bagno",
+   "Impianto idrico e scarico cucina",
+   "Tracce e ripristini per impianti",
+   "Allestimento cantiere, protezioni e pulizia finale"
+  ],
+  "variable": [
+   "Spostamento colonna di scarico"
+  ],
+  "excluded": [
+   "Sanitari e rubinetteria (R03)",
+   "Colonne condominiali"
+  ]
+ },
+ "heatpump": {
+  "code": "R13",
+  "group": "impianti",
+  "emoji": "♨️",
+  "name": "Pompa di calore",
+  "description": "Pompa di calore al posto della caldaia, con acqua calda.",
+  "operations": [
+   "verifica impianto esistente",
+   "rimozione caldaia",
+   "posa unità esterna e interna",
+   "collegamenti idraulici",
+   "collegamenti elettrici",
+   "accumulo acqua calda",
+   "avviamento",
+   "regolazione e collaudo"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "alloggio",
+  "refQty": 1,
+  "price": {
+   "standard": 9992,
+   "medium": 13014,
+   "premium": 17050
+  },
+  "included": [
+   "Pompa di calore aria-acqua con acqua calda",
+   "Tracce e ripristini per impianti",
+   "Punto luce o presa aggiuntivo"
+  ],
+  "variable": [
+   "Rifacimento distribuzione e radiatori",
+   "Adeguamento quadro e montante elettrico"
+  ],
+  "excluded": [
+   "Sostituzione radiatori (prezzata a parte)",
+   "Pannelli radianti"
+  ]
+ },
+ "ac": {
+  "code": "R14",
+  "group": "impianti",
+  "emoji": "❄️",
+  "name": "Climatizzazione",
+  "description": "Climatizzatori con unità interne ed esterna.",
+  "operations": [
+   "posizionamento unità",
+   "fori e staffaggi",
+   "linee frigorifere",
+   "scarico condensa",
+   "collegamenti elettrici",
+   "vuoto e collaudo"
+  ],
+  "durationMin": 2,
+  "durationMax": 3,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "split",
+  "refQty": 3,
+  "price": {
+   "standard": 1043,
+   "medium": 1460,
+   "premium": 2090
+  },
+  "included": [
+   "Climatizzatore split posato",
+   "Linea elettrica e predisposizioni clima"
+  ],
+  "variable": [
+   "Linea clima oltre 10 metri"
+  ],
+  "excluded": [
+   "Opere murarie in facciata",
+   "Autorizzazione condominiale"
+  ]
+ },
+ "vmc": {
+  "code": "R15",
+  "group": "impianti",
+  "emoji": "🌬️",
+  "name": "VMC",
+  "description": "Ventilazione con recupero di calore nelle stanze.",
+  "operations": [
+   "scelta posizioni",
+   "carotaggi a parete",
+   "posa apparecchi",
+   "collegamenti elettrici",
+   "regolazione",
+   "collaudo"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "apparecchio",
+  "refQty": 4,
+  "price": {
+   "standard": 749,
+   "medium": 996,
+   "premium": 1439
+  },
+  "included": [
+   "Ventilazione meccanica puntuale",
+   "Punto luce o presa aggiuntivo",
+   "Intonaco civile e rasature di ripristino"
+  ],
+  "variable": [],
+  "excluded": [
+   "VMC centralizzata canalizzata"
+  ]
+ },
+ "domotics": {
+  "code": "R23",
+  "group": "impianti",
+  "emoji": "📱",
+  "name": "Domotica",
+  "description": "Casa smart: luci, tapparelle e clima comandati dal telefono.",
+  "operations": [
+   "progetto funzioni",
+   "centrale domotica",
+   "attuatori e sensori",
+   "cablaggi",
+   "programmazione",
+   "app e prova con il cliente"
+  ],
+  "durationMin": 3,
+  "durationMax": 6,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m² calpestabili",
+  "refQty": 85,
+  "price": {
+   "standard": 17,
+   "medium": 31,
+   "premium": 59
+  },
+  "included": [
+   "Domotica e casa smart",
+   "Tracce e ripristini per impianti"
+  ],
+  "variable": [],
+  "excluded": [
+   "Rifacimento impianto elettrico (R07)",
+   "Telecamere interne"
+  ]
+ },
+ "insulation": {
+  "code": "R16",
+  "group": "energia",
+  "emoji": "🧥",
+  "name": "Cappotto termico",
+  "description": "Isolamento esterno della casa con ponteggio.",
+  "operations": [
+   "ponteggio e protezioni",
+   "preparazione supporto",
+   "posa pannelli isolanti",
+   "tassellatura",
+   "rete e rasatura",
+   "finitura colorata",
+   "lattonerie e raccordi"
+  ],
+  "durationMin": 4,
+  "durationMax": 7,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² facciata",
+  "refQty": 220,
+  "price": {
+   "standard": 129,
+   "medium": 153,
+   "premium": 184
+  },
+  "included": [
+   "Ponteggio di facciata",
+   "Cappotto termico",
+   "Lattonerie",
+   "Intonaco civile e rasature di ripristino"
+  ],
+  "variable": [
+   "Trattamento antimuffa e risanamento",
+   "Bonifica amianto"
+  ],
+  "excluded": [
+   "Isolamento tetto e serramenti",
+   "Pratiche per deroga distanze",
+   "Condomini (Configuratore dedicato)"
+  ]
+ },
+ "attic": {
+  "code": "R18",
+  "group": "energia",
+  "emoji": "🏚️",
+  "name": "Isolamento sottotetto",
+  "description": "Isolamento del solaio del sottotetto non abitato.",
+  "operations": [
+   "pulizia del sottotetto",
+   "barriera al vapore",
+   "posa isolante",
+   "camminamento di servizio",
+   "verifica finale"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m²",
+  "refQty": 100,
+  "price": {
+   "standard": 32,
+   "medium": 45,
+   "premium": 60
+  },
+  "included": [
+   "Isolamento sottotetto non abitato"
+  ],
+  "variable": [],
+  "excluded": [
+   "Sottotetto abitabile (serve R17)"
+  ]
+ },
+ "solar": {
+  "code": "R31",
+  "group": "energia",
+  "emoji": "☀️",
+  "name": "Fotovoltaico",
+  "description": "Impianto fotovoltaico 6 kWp sul tetto.",
+  "operations": [
+   "sopralluogo tecnico",
+   "strutture di fissaggio",
+   "posa moduli",
+   "inverter",
+   "protezioni elettriche",
+   "connessione alla rete",
+   "pratiche e collaudo"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "impianto",
+  "refQty": 1,
+  "price": {
+   "standard": 8700,
+   "medium": 9800,
+   "premium": 11600
+  },
+  "included": [
+   "Progetto, quadro, pratiche e connessione",
+   "Moduli, inverter e strutture (per kWp)"
+  ],
+  "variable": [
+   "Adeguamento quadro e montante elettrico"
+  ],
+  "excluded": [
+   "Batteria (R32)",
+   "Rifacimento del tetto"
+  ]
+ },
+ "battery": {
+  "code": "R20",
+  "group": "energia",
+  "emoji": "🔋",
+  "name": "Batteria",
+  "description": "Accumulo per l'impianto fotovoltaico esistente.",
+  "operations": [
+   "verifica inverter",
+   "posa batteria",
+   "collegamenti",
+   "configurazione",
+   "collaudo"
+  ],
+  "durationMin": 1,
+  "durationMax": 2,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "kWh",
+  "refQty": 10,
+  "price": {
+   "standard": 450,
+   "medium": 550,
+   "premium": 700
+  },
+  "included": [
+   "Batteria di accumulo"
+  ],
+  "variable": [],
+  "excluded": [
+   "Impianto fotovoltaico",
+   "Sostituzione inverter non compatibile"
+  ]
+ },
+ "wallbox": {
+  "code": "R27",
+  "group": "energia",
+  "emoji": "🔌",
+  "name": "Wallbox",
+  "description": "Stazione di ricarica per l'auto elettrica.",
+  "operations": [
+   "verifica potenza disponibile",
+   "linea dal quadro",
+   "protezioni dedicate",
+   "posa wallbox",
+   "configurazione",
+   "collaudo"
+  ],
+  "durationMin": 1,
+  "durationMax": 2,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": false,
+  "unit": "punto di ricarica",
+  "refQty": 1,
+  "price": {
+   "standard": 1430,
+   "medium": 1920,
+   "premium": 2740
+  },
+  "included": [
+   "Stazione di ricarica auto (wallbox)",
+   "Linea elettrica dedicata"
+  ],
+  "variable": [
+   "Linea elettrica dedicata",
+   "Adeguamento quadro e montante elettrico"
+  ],
+  "excluded": [
+   "Opere di scavo per linee interrate",
+   "Pratica condominiale"
+  ]
+ },
+ "roof": {
+  "code": "R17",
+  "group": "esterni",
+  "emoji": "🏡",
+  "name": "Rifacimento tetto",
+  "description": "Tetto rifatto con isolamento, manto e lattonerie nuove.",
+  "operations": [
+   "ponteggio e sicurezza",
+   "rimozione manto esistente",
+   "verifica struttura",
+   "isolamento",
+   "impermeabilizzazione",
+   "nuovo manto",
+   "lattonerie",
+   "linea vita"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² falda",
+  "refQty": 130,
+  "price": {
+   "standard": 259,
+   "medium": 321,
+   "premium": 412
+  },
+  "included": [
+   "Rifacimento tetto con isolamento",
+   "Lattonerie",
+   "Linea vita in copertura",
+   "Ponteggio di facciata"
+  ],
+  "variable": [
+   "Sostituzione travi o tavolato ammalorati",
+   "Bonifica amianto"
+  ],
+  "excluded": [
+   "Struttura principale (travi maestre)",
+   "Bonifica amianto (prezzata a parte)",
+   "Fotovoltaico (R19)"
+  ]
+ },
+ "facade": {
+  "code": "R21",
+  "group": "esterni",
+  "emoji": "🖌️",
+  "name": "Facciata",
+  "description": "Facciata ripristinata e tinteggiata.",
+  "operations": [
+   "ponteggio",
+   "lavaggio e preparazione",
+   "ripristino intonaco",
+   "rasatura",
+   "fondo",
+   "tinteggiatura"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² facciata",
+  "refQty": 220,
+  "price": {
+   "standard": 42,
+   "medium": 52,
+   "premium": 66
+  },
+  "included": [
+   "Ponteggio di facciata",
+   "Ripristino intonaci di facciata",
+   "Tinteggiatura esterna",
+   "Lattonerie"
+  ],
+  "variable": [
+   "Ripristino intonaci di facciata"
+  ],
+  "excluded": [
+   "Cappotto (R16)",
+   "Serramenti e oscuranti"
+  ]
+ },
+ "terrace": {
+  "code": "R22",
+  "group": "esterni",
+  "emoji": "🌇",
+  "name": "Terrazzo",
+  "description": "Terrazzo o balcone rifatto e impermeabilizzato.",
+  "operations": [
+   "demolizione pavimento",
+   "verifica pendenze",
+   "massetto",
+   "impermeabilizzazione",
+   "nuovo pavimento",
+   "soglie e scossaline"
+  ],
+  "durationMin": 5,
+  "durationMax": 8,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m²",
+  "refQty": 20,
+  "price": {
+   "standard": 143,
+   "medium": 180,
+   "premium": 244
+  },
+  "included": [
+   "Impermeabilizzazione terrazzo con nuova pavimentazione",
+   "Lattonerie"
+  ],
+  "variable": [
+   "Sottofondo ammalorato da ricostruire"
+  ],
+  "excluded": [
+   "Parapetti nuovi",
+   "Frontalini in c.a. da risanare"
+  ]
+ },
+ "waterproof": {
+  "code": "R22-I",
+  "group": "esterni",
+  "emoji": "💧",
+  "name": "Impermeabilizzazione",
+  "description": "Impermeabilizzazione di balconi, terrazzi o coperture piane.",
+  "operations": [
+   "pulizia supporto",
+   "ripristino crepe",
+   "primer",
+   "guaina o membrana liquida",
+   "risvolti e scossaline",
+   "prova di tenuta"
+  ],
+  "durationMin": 3,
+  "durationMax": 6,
+  "durationUnit": "giorni lavorativi",
+  "scaleWithQty": true,
+  "unit": "m²",
+  "refQty": 20,
+  "price": {
+   "standard": 143,
+   "medium": 180,
+   "premium": 244
+  },
+  "included": [
+   "Impermeabilizzazione terrazzo con nuova pavimentazione",
+   "Lattonerie"
+  ],
+  "variable": [
+   "Sottofondo ammalorato da ricostruire"
+  ],
+  "excluded": [
+   "Parapetti nuovi",
+   "Frontalini in c.a. da risanare"
+  ]
+ },
+ "outdoor": {
+  "code": "N12",
+  "group": "esterni",
+  "emoji": "🌳",
+  "name": "Sistemazioni esterne",
+  "description": "Vialetti, prato, recinzione e accessi.",
+  "operations": [
+   "tracciamento",
+   "scavi e livellamenti",
+   "sottofondi",
+   "pavimentazioni esterne",
+   "recinzione",
+   "prato e piantumazioni"
+  ],
+  "durationMin": 2,
+  "durationMax": 4,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² area esterna",
+  "refQty": 200,
+  "price": {
+   "standard": 87,
+   "medium": 113,
+   "premium": 155
+  },
+  "included": [
+   "Pavimentazione esterna",
+   "Prato e verde",
+   "Recinzione",
+   "Allacciamenti alle reti"
+  ],
+  "variable": [
+   "Scavo in roccia"
+  ],
+  "excluded": [
+   "Piscina",
+   "Impianto di irrigazione oltre il livello Premium"
+  ]
+ },
+ "nExcav": {
+  "code": "N02",
+  "group": "nuova",
+  "emoji": "⛏️",
+  "name": "Scavi e fondazioni",
+  "description": "Scavo, fondazioni in cemento armato e vespaio isolato.",
+  "operations": [
+   "picchettamento",
+   "scavo di sbancamento",
+   "trasporto terre",
+   "magrone",
+   "fondazioni in cemento armato",
+   "vespaio aerato e isolamento a terra",
+   "rinterro"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² impronta",
+  "refQty": 80,
+  "price": {
+   "standard": 227,
+   "medium": 264,
+   "premium": 309
+  },
+  "included": [
+   "Scavo e rinterro",
+   "Fondazioni in cemento armato",
+   "Vespaio aerato e isolamento a terra"
+  ],
+  "variable": [
+   "Scavo in roccia",
+   "Consolidamento del terreno",
+   "Gestione acque di falda"
+  ],
+  "excluded": [
+   "Piano interrato (N13)",
+   "Relazione geologica"
+  ]
+ },
+ "nStructure": {
+  "code": "N03",
+  "group": "nuova",
+  "emoji": "🏗️",
+  "name": "Struttura e solai",
+  "description": "Struttura portante e solai della casa.",
+  "operations": [
+   "murature o telaio portante",
+   "pilastri e cordoli",
+   "solaio interpiano",
+   "scala",
+   "armature e getti",
+   "disarmo"
+  ],
+  "durationMin": 6,
+  "durationMax": 10,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 274,
+   "medium": 334,
+   "premium": 419
+  },
+  "included": [
+   "Struttura in elevazione",
+   "Solai interpiano"
+  ],
+  "variable": [
+   "Rinforzo solaio o struttura"
+  ],
+  "excluded": [
+   "Calcoli strutturali e collaudo statico"
+  ]
+ },
+ "nRoof": {
+  "code": "N04",
+  "group": "nuova",
+  "emoji": "🏠",
+  "name": "Copertura",
+  "description": "Tetto nuovo isolato con lattonerie e linea vita.",
+  "operations": [
+   "struttura del tetto",
+   "isolamento",
+   "impermeabilizzazione",
+   "manto di copertura",
+   "lattonerie",
+   "linea vita"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² copertura",
+  "refQty": 100,
+  "price": {
+   "standard": 278,
+   "medium": 341,
+   "premium": 444
+  },
+  "included": [
+   "Copertura nuova isolata",
+   "Lattonerie",
+   "Linea vita in copertura"
+  ],
+  "variable": [],
+  "excluded": [
+   "Fotovoltaico (N11)"
+  ]
+ },
+ "nEnvelope": {
+  "code": "N05",
+  "group": "nuova",
+  "emoji": "🧥",
+  "name": "Involucro",
+  "description": "Cappotto termico e ponteggio di facciata.",
+  "operations": [
+   "ponteggio",
+   "tamponamenti",
+   "posa pannelli isolanti",
+   "rete e rasatura",
+   "finitura colorata"
+  ],
+  "durationMin": 4,
+  "durationMax": 6,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² facciata",
+  "refQty": 230,
+  "price": {
+   "standard": 123,
+   "medium": 144,
+   "premium": 171
+  },
+  "included": [
+   "Ponteggio di facciata",
+   "Cappotto termico"
+  ],
+  "variable": [],
+  "excluded": [
+   "Serramenti (N06)"
+  ]
+ },
+ "nWindows": {
+  "code": "N06",
+  "group": "nuova",
+  "emoji": "🪟",
+  "name": "Serramenti",
+  "description": "Serramenti esterni e portoncino d'ingresso.",
+  "operations": [
+   "controtelai",
+   "posa serramenti",
+   "sigillature",
+   "oscuranti",
+   "portoncino blindato",
+   "regolazioni"
+  ],
+  "durationMin": 1,
+  "durationMax": 2,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² serramento",
+  "refQty": 25,
+  "price": {
+   "standard": 484,
+   "medium": 648,
+   "premium": 814
+  },
+  "included": [
+   "Serramenti esterni posati",
+   "Portoncino d'ingresso blindato"
+  ],
+  "variable": [],
+  "excluded": [
+   "Oscuranti (prezzati a parte)"
+  ]
+ },
+ "nElectric": {
+  "code": "N07",
+  "group": "nuova",
+  "emoji": "💡",
+  "name": "Impianto elettrico",
+  "description": "Impianto elettrico certificato con domotica di base.",
+  "operations": [
+   "tracce e tubazioni",
+   "quadro elettrico",
+   "linee e cavi",
+   "frutti e punti luce",
+   "domotica di base",
+   "dichiarazione di conformità"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 76,
+   "medium": 106,
+   "premium": 160
+  },
+  "included": [
+   "Impianto elettrico nuovo certificato",
+   "Domotica e casa smart"
+  ],
+  "variable": [],
+  "excluded": [
+   "Allaccio presso il distributore"
+  ]
+ },
+ "nPlumbing": {
+  "code": "N09",
+  "group": "nuova",
+  "emoji": "🚰",
+  "name": "Impianto idraulico",
+  "description": "Acqua, scarichi, bagni e cucina.",
+  "operations": [
+   "distribuzione acqua",
+   "scarichi",
+   "collettori",
+   "sanitari e rubinetteria",
+   "attacchi cucina",
+   "prove di tenuta"
+  ],
+  "durationMin": 3,
+  "durationMax": 4,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 57,
+   "medium": 80,
+   "premium": 128
+  },
+  "included": [
+   "Impianto idrico e scarichi del bagno",
+   "Sanitari, rubinetti, doccia e box",
+   "Scaldasalviette",
+   "Impianto idrico e scarico cucina"
+  ],
+  "variable": [],
+  "excluded": [
+   "Mobili bagno oltre capitolato"
+  ]
+ },
+ "nHeating": {
+  "code": "N08-A",
+  "group": "nuova",
+  "emoji": "♨️",
+  "name": "Riscaldamento",
+  "description": "Pompa di calore e pavimento radiante.",
+  "operations": [
+   "pompa di calore aria-acqua",
+   "accumulo acqua calda",
+   "collettori",
+   "pannelli radianti",
+   "termostati",
+   "avviamento e collaudo"
+  ],
+  "durationMin": 3,
+  "durationMax": 5,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 102,
+   "medium": 132,
+   "premium": 174
+  },
+  "included": [
+   "Pompa di calore aria-acqua con acqua calda",
+   "Riscaldamento a pavimento",
+   "Ventilazione meccanica centralizzata"
+  ],
+  "variable": [],
+  "excluded": [
+   "Camino/stufa a legna"
+  ]
+ },
+ "nVmc": {
+  "code": "N08-B",
+  "group": "nuova",
+  "emoji": "🌬️",
+  "name": "VMC",
+  "description": "Ventilazione meccanica centralizzata con recupero di calore.",
+  "operations": [
+   "macchina VMC",
+   "canali di mandata e ripresa",
+   "bocchette",
+   "prese aria esterna",
+   "bilanciamento",
+   "collaudo"
+  ],
+  "durationMin": 1,
+  "durationMax": 2,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 44,
+   "medium": 57,
+   "premium": 75
+  },
+  "included": [
+   "Pompa di calore aria-acqua con acqua calda",
+   "Riscaldamento a pavimento",
+   "Ventilazione meccanica centralizzata"
+  ],
+  "variable": [],
+  "excluded": [
+   "Camino/stufa a legna"
+  ]
+ },
+ "nFinishes": {
+  "code": "N10",
+  "group": "nuova",
+  "emoji": "🎨",
+  "name": "Finiture",
+  "description": "Intonaci, massetti, pavimenti, porte, scala e pitture.",
+  "operations": [
+   "intonaci",
+   "massetti",
+   "pavimenti",
+   "rivestimenti",
+   "porte interne",
+   "scala interna",
+   "pitture",
+   "pulizia finale"
+  ],
+  "durationMin": 8,
+  "durationMax": 12,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² costruiti",
+  "refQty": 150,
+  "price": {
+   "standard": 265,
+   "medium": 343,
+   "premium": 496
+  },
+  "included": [
+   "Nuovi tramezzi in laterizio",
+   "Intonaci interni nuovi",
+   "Massetto nuovo",
+   "Pavimento nuovo fornito e posato",
+   "Battiscopa",
+   "Rivestimenti bagno e cucina",
+   "Impermeabilizzazione zona doccia",
+   "Pitture pareti e soffitti (2 mani)",
+   "Porta interna completa",
+   "Scala interna",
+   "Allestimento cantiere, protezioni e pulizia finale"
+  ],
+  "variable": [],
+  "excluded": [
+   "Arredi e cucina"
+  ]
+ },
+ "nSolar": {
+  "code": "N11",
+  "group": "nuova",
+  "emoji": "☀️",
+  "name": "Fotovoltaico",
+  "description": "Fotovoltaico 6 kWp con accumulo da 10 kWh.",
+  "operations": [
+   "strutture",
+   "moduli",
+   "inverter",
+   "batteria",
+   "connessione",
+   "pratiche e collaudo"
+  ],
+  "durationMin": 1,
+  "durationMax": 2,
+  "durationUnit": "settimane",
+  "scaleWithQty": false,
+  "unit": "kWp",
+  "refQty": 6,
+  "price": {
+   "standard": 2200,
+   "medium": 2550,
+   "premium": 3100
+  },
+  "included": [
+   "Progetto, quadro, pratiche e connessione",
+   "Moduli, inverter e strutture (per kWp)",
+   "Batteria di accumulo"
+  ],
+  "variable": [],
+  "excluded": [
+   "Colonnina di ricarica auto"
+  ]
+ },
+ "nGarage": {
+  "code": "N13",
+  "group": "nuova",
+  "emoji": "🚗",
+  "name": "Garage / interrato",
+  "description": "Piano interrato o garage.",
+  "operations": [
+   "scavo profondo",
+   "muri contro terra",
+   "impermeabilizzazione",
+   "solaio",
+   "drenaggi",
+   "finiture"
+  ],
+  "durationMin": 6,
+  "durationMax": 10,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² interrato",
+  "refQty": 80,
+  "price": {
+   "standard": 702,
+   "medium": 808,
+   "premium": 977
+  },
+  "included": [
+   "Scavo e rinterro",
+   "Piano interrato o garage"
+  ],
+  "variable": [
+   "Scavo in roccia",
+   "Gestione acque di falda"
+  ],
+  "excluded": [
+   "Finiture abitabili (salvo Premium)"
+  ]
+ },
+ "extension": {
+  "code": "N15",
+  "group": "nuova",
+  "emoji": "➕",
+  "name": "Ampliamento",
+  "description": "Ampliamento o sopraelevazione in legno.",
+  "operations": [
+   "demolizioni locali",
+   "fondazioni o connessioni",
+   "struttura in legno",
+   "copertura",
+   "involucro",
+   "impianti",
+   "finiture e raccordi"
+  ],
+  "durationMin": 8,
+  "durationMax": 14,
+  "durationUnit": "settimane",
+  "scaleWithQty": true,
+  "unit": "m² ampliamento",
+  "refQty": 40,
+  "price": {
+   "standard": 1093,
+   "medium": 1347,
+   "premium": 1737
+  },
+  "included": [
+   "Allestimento cantiere, protezioni e pulizia finale",
+   "Struttura in elevazione",
+   "Copertura nuova isolata",
+   "Cappotto termico",
+   "Ponteggio di facciata",
+   "Serramenti esterni posati",
+   "Impianto elettrico nuovo certificato",
+   "Riscaldamento a pavimento",
+   "Intonaci interni nuovi",
+   "Pavimento nuovo fornito e posato",
+   "Pitture pareti e soffitti (2 mani)",
+   "Collegamenti e ripristini con l'esistente"
+  ],
+  "variable": [
+   "Rinforzo solaio o struttura"
+  ],
+  "excluded": [
+   "Verifica e adeguamento strutturale dell'esistente",
+   "Pratiche catastali"
+  ]
+ }
+};
+
+/* coefficienti territoriali (foglio PARAMETRI del file Excel, Trento = 1,00) */
+const geo=[[/bolzano|bozen|merano|bressanone|brunico|alto adige|sudtirol/i,1.10,'Alto Adige'],[/verona/i,.96,'Verona'],[/vicenza/i,.95,'Vicenza'],[/padova/i,.95,'Padova'],[/treviso/i,.95,'Treviso'],[/venezia|mestre/i,1.02,'Venezia'],[/belluno|cortina/i,.98,'Belluno'],[/udine|trieste|pordenone|gorizia|friuli/i,.96,'Friuli Venezia Giulia'],[/madonna di campiglio|canazei|moena|cavalese|pinzolo|andalo|folgaria/i,1.06,'Trentino turistico']];
+const LEVELS={standard:'Standard',medium:'Medio',premium:'Premium'};
+const KINDS={renovation:'Ristrutturazione',single:'Singolo intervento',new:'Nuova costruzione'};
+const PROPS={apt:'Appartamento',house:'Casa indipendente',villa:'Villa',commercial:'Locale / ufficio',semi:'Bifamiliare',prefab:'Prefabbricata / legno'};
+/* pacchetti inclusi nella ristrutturazione completa (R01): restano nel computo ma non si pagano due volte */
+const INSIDE_R01=['bathroom','kitchen','floors','paint','electric','plumbing','drywall'];
+const NEW_PRESET={turnkey:['nExcav','nStructure','nRoof','nEnvelope','nWindows','nElectric','nPlumbing','nHeating','nVmc','nFinishes'],rough:['nExcav','nStructure','nRoof','nEnvelope','nWindows'],extension:['extension'],phases:[]};
+const NEW_OPTIONAL=['nVmc','nSolar','nGarage','outdoor'];
+const NEW_PHASES=['nExcav','nStructure','nRoof','nEnvelope','nWindows','nElectric','nPlumbing','nHeating','nVmc','nFinishes','nSolar','nGarage','outdoor','extension'];
+const RENO_CHOICES={ristrutturazione:['renovation','aesthetic','strip','layout','drywall'],'bagno-cucina':['bathroom','kitchen'],finiture:['floors','paint','windows'],impianti:['electric','plumbing','heatpump','ac','vmc','domotics'],energia:['insulation','attic','solar','battery','wallbox'],esterni:['roof','facade','terrace','waterproof','outdoor']};
+
+const state={step:0,mode:null,voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false},kind:null,location:'',property:null,area:100,floors:2,newLevel:null,scope:[],off:[],qty:{},finish:'medium',timing:null,assets:null,view:'quiz',pro:false,booked:false};
+const $=id=>document.getElementById(id);
+const question=$('question'),result=$('result'),bar=$('progressBar');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const num=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:1}).format(n);
+
+/* ---------- quantità, tempi, prezzi (tutti letti da workPackages) ---------- */
+function footprint(){return Math.max(30,state.area/Math.max(1,state.floors))}
+function autoQty(key){
+  const a=state.area, P=workPackages[key];
+  switch(key){
+    case 'layout': return Math.max(10,Math.round(a*.25));
+    case 'drywall': return Math.max(15,Math.round(a*.45));
+    case 'windows': return Math.max(6,Math.round(a*.17));
+    case 'insulation': case 'facade': return Math.round(a*(state.kind==='renovation'&&state.property==='apt'?.9:1.4));
+    case 'roof': return Math.round(a*.9);
+    case 'attic': return Math.round(a*.8);
+    case 'terrace': case 'waterproof': return 20;
+    case 'outdoor': return state.kind==='new'?Math.round(footprint()*2):100;
+    case 'nExcav': case 'nGarage': return Math.round(footprint());
+    case 'nRoof': return Math.round(footprint()*1.25);
+    case 'nEnvelope': return Math.round(4*Math.sqrt(footprint())*1.1*state.floors*3);
+    case 'nWindows': return Math.max(12,Math.round(a*.17));
+    case 'nSolar': return 6;
+    case 'extension': return Math.min(a,60);
+  }
+  if(/m²|m2/.test(P.unit))return a;
+  return P.refQty&&!/m²/.test(P.unit)&&['ac','vmc','battery'].includes(key)?P.refQty:1;
+}
+function qtyOf(key){return state.qty[key]!=null?state.qty[key]:autoQty(key)}
+function duration(key){
+  const P=workPackages[key];let mn=P.durationMin,mx=P.durationMax;
+  if(P.scaleWithQty&&P.refQty){const f=Math.min(3,Math.max(.5,qtyOf(key)/P.refQty))**.6;mn=Math.max(1,Math.round(mn*f));mx=Math.max(mn+1,Math.round(mx*f))}
+  return P.durationUnit==='settimane'?`Durata indicativa: ${mn}–${mx} settimane`:`Tempo stimato: ${mn}–${mx} giorni lavorativi`;
+}
+function geoCoef(){for(const [re,c,n] of geo)if(re.test(state.location))return {c,n};return {c:1,n:'Trentino'}}
+function included(key){return state.scope.includes('renovation')&&key!=='renovation'&&INSIDE_R01.includes(key)}
+function activeKeys(){return state.scope.filter(k=>!state.off.includes(k))}
+function lineTotal(key,level){return included(key)?0:qtyOf(key)*workPackages[key].price[level]*geoCoef().c}
+function total(level){return activeKeys().reduce((s,k)=>s+lineTotal(k,level),0)}
+
+/* ---------- passi del questionario ---------- */
+const FLOW={renovation:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],single:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],new:['mode','kind','location','property','area','level','extras','finish','timing','assets','computo']};
+const flow=()=>FLOW[state.kind]||FLOW.renovation;
+const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,timing:stepTiming,assets:stepAssets,computo:stepComputo};
+
+function opt(label,val,small='',emoji='',active=false){return `<button type="button" class="opt${active?' active':''}" data-v="${val}">${emoji?`<span class="em" aria-hidden="true">${emoji}</span>`:''}<span>${label}${small?`<small>${small}</small>`:''}</span></button>`}
+const pos=k=>flow().indexOf(k);
+function nav(back=true,next=true,label='Continua →'){return `<div class="actions">${back?'<button type="button" class="btn back" id="back">← Indietro</button>':''}${next?`<button type="button" class="btn next" id="next">${label}</button>`:''}</div>`}
+function head(n,kicker,title,hint=''){return `<div class="kicker">${n} · ${kicker}</div><div class="qtitle">${title}</div>${hint?`<div class="hint">${hint}</div>`:''}`}
+function go(d){const f=flow();state.step=Math.max(0,Math.min(f.length-1,state.step+d));render();window.scrollTo({top:0,behavior:'smooth'})}
+function wireNav(ok=true){const b=$('back'),n=$('next');if(b)b.onclick=()=>go(-1);if(n){n.disabled=!ok;n.onclick=()=>go(1)}}
+function enableNext(ok){const n=$('next');if(n)n.disabled=!ok}
+function bindSingle(cb){question.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{question.querySelectorAll('.opt').forEach(x=>x.classList.remove('active'));btn.classList.add('active');cb(btn.dataset.v);updateLive();enableNext(true)}))}
+
+
+function stepMode(){
+  question.innerHTML=`<div class="kicker">Come preferisci?</div><div class="qtitle">Scegli come chiederci il prezzo.</div><div class="hint">Due strade, stesso risultato: un computo uguale per tutte le imprese.</div>
+  <div class="modes"><button type="button" class="mode mode-voc${state.mode==='voice'?' active':''}" data-v="voice"><span class="mode-e" aria-hidden="true">🎙️</span><b>Mandaci un vocale</b><span>Racconta il lavoro dal telefono, come lo spiegheresti a un geometra.</span><em>⏱ Quotazione entro 60 minuti, oppure ti chiediamo cosa manca</em></button>
+  <button type="button" class="mode mode-gui${state.mode==='guided'?' active':''}" data-v="guided"><span class="mode-e" aria-hidden="true">🧭</span><b>Procedura guidata</b><span>Qualche domanda con le schede: il computo si costruisce mentre rispondi.</span><em>⚡ Prezzi delle imprese alla fine, in 2–3 minuti</em></button></div>`;
+  question.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.v==='voice'?'voice':'guided';if(state.mode==='voice')showVoice();else go(1)}))}
+
+/* ---------- percorso vocale: registra dal telefono, risposta entro 60 minuti ---------- */
+let rec=null,recChunks=[],recTimer=null,recSec=0;
+function showVoice(){
+  state.view='voice';bar.style.width='50%';const V=state.voice;
+  if(V.sent){question.innerHTML=`<div class="kicker">Richiesta inviata</div><div class="qtitle">✅ Fatto, grazie ${esc(V.name)}!</div><div class="okbox">Entro 60 minuti ti mandiamo la quotazione al numero ${esc(V.phone)}. Se mancano informazioni, ti scriviamo per chiederle.</div><div class="actions"><button type="button" class="btn back" id="vbHome">← Torna all’inizio</button></div>`;$('vbHome').onclick=resetAll;return}
+  question.innerHTML=`<div class="kicker">🎙️ Mandaci un vocale</div><div class="qtitle">Raccontaci il lavoro.</div><div class="hint">Dove si trova, che cosa vuoi fare, quanto è grande, che finiture ti piacciono. Massimo 3 minuti.</div>
+  <div class="recbox"><button type="button" class="recbtn${rec?' on':''}" id="recBtn" aria-label="${rec?'Ferma la registrazione':'Registra un vocale'}">${rec?'⏹':'🎙️'}</button><div><b id="recLbl">${rec?'Sto registrando… tocca per fermare':V.blob?'Vocale pronto ✅':'Tocca per registrare'}</b><div id="recT" class="rect">${fmt(recSec)} di 3:00</div>${V.url?`<audio controls src="${V.url}" style="width:100%;margin-top:8px"></audio>`:''}</div></div>
+  <div class="field" style="margin-top:12px"><label for="vText">✍️ Oppure scrivi due righe</label><textarea id="vText" rows="3" placeholder="Es. Bagno di 6 m² a Trento da rifare tutto, con doccia al posto della vasca">${esc(V.text)}</textarea></div>
+  <div class="grid"><div class="field"><label for="vName">👤 Nome</label><input id="vName" value="${esc(V.name)}" autocomplete="given-name"></div><div class="field"><label for="vPhone">📱 Telefono o WhatsApp</label><input id="vPhone" type="tel" inputmode="tel" value="${esc(V.phone)}" autocomplete="tel"></div></div>
+  <label class="consent"><input type="checkbox" id="vOk" ${V.ok?'checked':''}> Ho letto l’informativa privacy: usate i miei dati solo per rispondere a questa richiesta.</label>
+  <div class="actions"><button type="button" class="btn back" id="vBack">← Indietro</button><button type="button" class="btn next" id="vSend">Invia il vocale →</button></div><p class="tnote" id="vErr" role="alert"></p>`;
+  const ok=()=>{$('vSend').disabled=!((V.blob||V.text.trim().length>=10)&&V.name.trim()&&V.phone.replace(/\D/g,'').length>=6&&V.ok)};
+  $('vText').oninput=e=>{V.text=e.target.value;ok()};$('vName').oninput=e=>{V.name=e.target.value;ok()};$('vPhone').oninput=e=>{V.phone=e.target.value;ok()};$('vOk').onchange=e=>{V.ok=e.target.checked;ok()};ok();
+  $('vBack').onclick=()=>{stopRec();state.mode=null;state.step=0;render()};
+  $('vSend').onclick=()=>{V.sent=true;stopRec();showVoice();updateLive()};
+  $('recBtn').onclick=()=>rec?stopRec():startRec();
+  updateLive()}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+async function startRec(){
+  const V=state.voice;
+  try{
+    if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('no');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+    rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());V.blob=new Blob(recChunks,{type:rec&&rec.mimeType||'audio/webm'});if(V.url)URL.revokeObjectURL(V.url);V.url=URL.createObjectURL(V.blob);rec=null;clearInterval(recTimer);showVoice()};
+    rec.start();recSec=0;showVoice();recTimer=setInterval(()=>{recSec++;const t=$('recT');if(t)t.textContent=fmt(recSec)+' di 3:00';if(recSec>=180)stopRec()},1000);
+  }catch(e){const er=$('vErr');if(er)er.textContent='Non riesco a usare il microfono: permettilo nelle impostazioni del browser, oppure scrivi due righe qui sopra.'}}
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop();clearInterval(recTimer)}
+function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
+function stepKind(){
+  question.innerHTML=head(pos('kind'),'Tipo di progetto','Che lavoro devi fare?','Scegli il gruppo principale.')+`<div class="grid3 big">${opt('Ristrutturazione','renovation','Più lavori nella stessa casa','🏠',state.kind==='renovation')}${opt('Singolo intervento','single','Un lavoro solo','🔧',state.kind==='single')}${opt('Nuova costruzione','new','Dalle fondazioni alle finiture','🏗️',state.kind==='new')}</div>`+nav(true,true);
+  bindSingle(v=>{if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null}});wireNav(!!state.kind)}
+function stepLocation(){
+  question.innerHTML=head(pos('location'),'Zona','Dove si trova il progetto?','Serve per applicare i prezzi della tua zona alla fine.')+`<div class="field"><label for="loc">📍 Comune o CAP</label><input id="loc" placeholder="Es. Trento 38122" value="${esc(state.location)}" autocomplete="address-level2"></div>`+nav();
+  $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();enableNext(state.location.trim().length>1)});wireNav(state.location.trim().length>1)}
+function stepProperty(){
+  const o=state.kind==='new'?[['house','Casa unifamiliare','🏡'],['villa','Villa','🏰'],['semi','Bifamiliare','🏘️'],['prefab','Prefabbricata / legno','🌲']]:[['apt','Appartamento','🏢'],['house','Casa indipendente','🏡'],['villa','Villa','🏰'],['commercial','Locale / ufficio','🏬']];
+  question.innerHTML=head(pos('property'),'Immobile',state.kind==='new'?'Che cosa vuoi costruire?':'Che immobile è?')+`<div class="grid big">${o.map(([v,l,e])=>opt(l,v,'',e,state.property===v)).join('')}</div>`+nav();
+  bindSingle(v=>state.property=v);wireNav(!!state.property)}
+function stepArea(){
+  const isNew=state.kind==='new';
+  question.innerHTML=head(pos('area'),'Dimensioni',isNew?'Quanti m² vuoi costruire?':'Quanto è grande l’immobile?','Basta un valore indicativo: le quantità si possono correggere nel computo.')+`<div class="${isNew?'grid':''}"><div class="field"><label for="area">📏 Superficie (m²)</label><input id="area" type="number" inputmode="numeric" min="10" max="2000" value="${state.area}"></div>${isNew?`<div class="field"><label for="floors">🏢 Numero di piani</label><input id="floors" type="number" inputmode="numeric" min="1" max="4" value="${state.floors}"></div>`:''}</div>`+nav();
+  $('area').addEventListener('input',e=>{state.area=Math.max(10,Math.min(2000,Number(e.target.value)||10));updateLive()});
+  if(isNew)$('floors').addEventListener('input',e=>{state.floors=Math.max(1,Math.min(4,Math.round(Number(e.target.value)||1)));updateLive()});
+  wireNav(true)}
+function choiceGrid(keys,multi){return `<div class="grid3">${keys.map(k=>{const P=workPackages[k];return opt(P.name,k,'',P.emoji,state.scope.includes(k))}).join('')}</div>`}
+function stepScope(){
+  if(state.kind==='single'){
+    question.innerHTML=head(pos('scope'),'Intervento','Quale lavoro vuoi quotare?','Scegli un intervento: a destra vedi subito cosa comprende.')+Object.entries(RENO_CHOICES).filter(([g])=>g!=='ristrutturazione').map(([g,keys])=>`<div class="gtitle">${groups[g]}</div>`+choiceGrid(keys)).join('')+nav();
+    bindSingle(v=>{state.scope=[v];state.off=[];});wireNav(state.scope.length>0);return}
+  question.innerHTML=head(pos('scope'),'Perimetro','Cosa vuoi rifare?','Seleziona più voci. Il computo a destra si aggiorna senza mostrare prezzi.')+Object.entries(RENO_CHOICES).map(([g,keys])=>`<div class="gtitle">${groups[g]}</div>`+choiceGrid(keys)).join('')+nav();
+  question.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{toggleScope(btn.dataset.v);btn.classList.toggle('active',state.scope.includes(btn.dataset.v));enableNext(state.scope.length>0)}));
+  wireNav(state.scope.length>0)}
+function toggleScope(k){if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else{state.scope.push(k);state.off=state.off.filter(x=>x!==k)}updateLive()}
+function stepLevel(){
+  question.innerHTML=head(pos('level'),'Livello di consegna','A che livello vuoi la casa?','Il computo si compone delle singole fasi costruttive.')+`<div class="grid big">${opt('Chiavi in mano','turnkey','Struttura, impianti e finiture complete','🔑',state.newLevel==='turnkey')}${opt('Grezzo avanzato','rough','Struttura + involucro + serramenti','🧱',state.newLevel==='rough')}${opt('Ampliamento','extension','Nuovo volume su edificio esistente','➕',state.newLevel==='extension')}${opt('Solo alcune fasi','phases','Scegli tu le fasi','🧩',state.newLevel==='phases')}</div>`+nav();
+  bindSingle(v=>{state.newLevel=v;state.scope=[...NEW_PRESET[v]];state.off=[];});wireNav(!!state.newLevel)}
+function stepExtras(){
+  const keys=state.newLevel==='phases'?NEW_PHASES:NEW_OPTIONAL;
+  const t=state.newLevel==='phases'?'Quali fasi vuoi quotare?':'Vuoi aggiungere qualcosa?';
+  question.innerHTML=head(pos('extras'),state.newLevel==='phases'?'Fasi':'Opzioni',t,state.newLevel==='phases'?'Seleziona tutte le fasi che ti servono.':'Seleziona o togli le opzioni. La VMC è già prevista nella casa chiavi in mano.')+choiceGrid(keys)+nav();
+  question.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{toggleScope(btn.dataset.v);btn.classList.toggle('active',state.scope.includes(btn.dataset.v));enableNext(state.scope.length>0)}));
+  wireNav(state.scope.length>0)}
+function stepFinish(){const n=pos('finish');
+  question.innerHTML=head(n,'Finiture','Che livello vuoi?','Cambia i materiali, non le lavorazioni. Potrai confrontare i livelli alla fine.')+`<div class="grid3 big">${opt('Standard','standard','Funzionale','🟢',state.finish==='standard')}${opt('Medio','medium','Miglior equilibrio','🔵',state.finish==='medium')}${opt('Premium','premium','Fascia alta','💎',state.finish==='premium')}</div>`+nav();
+  bindSingle(v=>state.finish=v);wireNav(!!state.finish)}
+function stepTiming(){const n=pos('timing');
+  question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>`+nav();
+  bindSingle(v=>state.timing=v);wireNav(!!state.timing)}
+function stepAssets(){const n=pos('assets');
+  question.innerHTML=head(n,'Precisione','Hai foto o planimetria?','Servono al sopralluogo: le carichi dopo, non adesso.')+`<div class="grid big">${[['photo','Ho delle foto','📷'],['plan','Ho una planimetria','🗺️'],['both','Ho entrambe','🗂️'],['none','Continua senza','➡️']].map(([v,l,e])=>opt(l,v,'',e,state.assets===v)).join('')}</div>`+nav();
+  bindSingle(v=>state.assets=v);wireNav(!!state.assets)}
+
+function stepComputo(){const n=pos('computo');
+  const rows=state.scope.map(k=>{const P=workPackages[k],on=!state.off.includes(k),inc=included(k);
+    return `<div class="boqrow${on?'':' offrow'}"><label class="chk"><input type="checkbox" data-on="${k}" ${on?'checked':''} aria-label="Includi ${esc(P.name)}"></label><div class="bmain"><b>${P.emoji} ${P.name}</b><small>${P.description}</small>${inc?'<span class="inr01">Compreso nella ristrutturazione completa</span>':''}<div class="ops">${P.operations.slice(0,8).map(o=>`<span class="opchip">${o}</span>`).join('')}${P.operations.length>8?`<span class="opchip">+${P.operations.length-8}</span>`:''}</div><span class="timechip">◷ ${duration(k)}</span></div><div class="qbox"><input type="number" min="0" step="1" value="${num(qtyOf(k)).replace(/\./g,'')}" data-q="${k}" aria-label="Quantità ${esc(P.name)}"><span>${P.unit}</span></div><button type="button" class="del" data-key="${k}" aria-label="Elimina ${esc(P.name)}">Elimina</button></div>`}).join('');
+  question.innerHTML=head(n,'Computo','Controlla cosa è incluso.','Questo perimetro verrà inviato identico alle imprese. Correggi le quantità, togli la spunta o elimina una voce. Nessun prezzo è ancora visibile.')+`<div class="computo"><h3 style="margin:0">📋 Computo dettagliato</h3>${rows?`<div class="boq">${rows}</div>`:'<div class="empty">Nessuna voce: torna indietro e scegli almeno una lavorazione.</div>'}<p class="tnote">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p></div>`+nav(true,true,'Confronta le imprese →');
+  question.querySelectorAll('[data-on]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.on;state.off=c.checked?state.off.filter(x=>x!==k):[...state.off,k];stepComputo();updateLive()}));
+  question.querySelectorAll('[data-q]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,Number(String(i.value).replace(',','.'))||0);state.qty[i.dataset.q]=v;stepComputo();updateLive()}));
+  question.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>removeScope(b.dataset.key)));
+  $('back').onclick=()=>go(-1);const nx=$('next');nx.disabled=activeKeys().length===0;nx.onclick=showCompare}
+
+/* ---------- rimozione da qualsiasi punto: aggiorna laterale, computo e confronto ---------- */
+function removeScope(k){state.scope=state.scope.filter(x=>x!==k);state.off=state.off.filter(x=>x!==k);delete state.qty[k];
+  if(state.view==='compare'){if(activeKeys().length===0){state.view='quiz';render();return}showCompare()}else renderCurrent();updateLive()}
+function renderCurrent(){const s=flow()[state.step];if(['scope','extras','computo'].includes(s))STEPS[s]()}
+
+/* ---------- colonna destra ---------- */
+function updateLive(){
+  const keys=state.scope,box=$('liveScope'),empty=$('empty');
+  box.innerHTML=keys.map(k=>{const P=workPackages[k],on=!state.off.includes(k);return `<div class="scope-item${on?'':' offrow'}"><div class="ico" aria-hidden="true">${P.emoji}</div><div><b>${P.name}</b><small>${P.description}</small>${included(k)?'<span class="inr01">Compreso nella ristrutturazione completa</span>':''}<div class="ops">${P.operations.map(o=>`<span class="opchip">${o}</span>`).join('')}</div><span class="timechip">◷ ${duration(k)}</span></div><button type="button" class="remove" data-rm="${k}" aria-label="Elimina ${esc(P.name)}">×</button></div>`}).join('');
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeScope(b.dataset.rm));
+  empty.style.display=keys.length?'none':'block';
+  empty.textContent=state.mode==='voice'?'Con il vocale il computo lo prepariamo noi: lo ricevi insieme alla quotazione.':'Le lavorazioni compariranno qui man mano che rispondi.';
+  const c=activeKeys().length;$('count').textContent=`${c} ${c===1?'voce':'voci'}`;
+  $('drawerBtn').textContent=`📋 Vedi il computo (${c} ${c===1?'voce':'voci'})`;$('drawerBtn').style.visibility=c?'visible':'hidden';
+  $('tnoteSide').style.display=keys.length?'block':'none';
+  $('pills').innerHTML=[state.kind&&KINDS[state.kind],state.location&&'📍 '+state.location,state.property&&PROPS[state.property],state.area&&state.area+' m²',state.kind==='new'&&state.floors+' piani',state.finish&&'Finiture '+LEVELS[state.finish]].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}
+
+function render(){if(state.mode==='voice'&&state.step===0&&state.view==='voice'){showVoice();return}state.view='quiz';result.classList.add('hidden');question.classList.remove('hidden');const f=flow();bar.style.width=Math.round((state.step+1)/(f.length+1)*100)+'%';STEPS[f[state.step]]();updateLive()}
+
+/* ---------- confronto finale: l'unico punto con i prezzi ---------- */
+const COMPANIES=[{l:'A',m:.93,r:4.9},{l:'B',m:1,r:4.8},{l:'C',m:1.04,r:4.8},{l:'D',m:1.08,r:4.7}];
+function showCompare(){
+  state.view='compare';question.classList.add('hidden');result.classList.remove('hidden');bar.style.width='100%';
+  const base=total(state.finish),vals=COMPANIES.map(c=>Math.round(base*c.m/10)*10),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+  const minV=Math.min(...vals),maxV=Math.max(...vals);
+  const bestI=vals.indexOf(Math.min(...vals.filter((v,i)=>COMPANIES[i].r>=4.8)));
+  const g=geoCoef();
+  result.innerHTML=`<div class="kicker">Confronto finale</div><div class="qtitle">Ora vedi i prezzi delle imprese.</div><div class="hint">Le imprese stanno quotando lo stesso capitolato EdilMen. In questo modo i prezzi sono realmente confrontabili.</div>
+  <div class="quality" role="tablist" aria-label="Livello di finiture">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" role="tab" class="qtab${state.finish===k?' active':''}" data-lv="${k}" aria-selected="${state.finish===k}">${l}</button>`).join('')}</div>
+  <div class="market3"><div class="marketbox low"><small>Più basso</small><strong>${money(minV)}</strong></div><div class="marketbox mid"><small>Media della zona</small><strong>${money(avg)}</strong></div><div class="marketbox high"><small>Più alto</small><strong>${money(maxV)}</strong></div></div>
+  <div class="note">Prezzi IVA esclusa, posa inclusa, calcolati sul listino EdilMen 2026 (base Trento, zona: ${esc(g.n)}). L’offerta definitiva viene confermata dopo il sopralluogo e può solo scendere.</div>
+  <div class="company-list">${COMPANIES.map((c,i)=>{const d=Math.round((vals[i]/avg-1)*100);return `<div class="company${i===bestI?' best':''}">${i===bestI?'<span class="besttag">⭐ Miglior scelta</span>':''}<div class="letter">${c.l}</div><div><h4>Impresa verificata ${c.l}</h4><p><span class="verif">✓ Verificata EdilMen</span> · Rating ${String(c.r).replace('.',',')} ★</p></div><div class="cprice"><strong>${money(vals[i])}</strong><div class="delta ${d<=0?'good':'bad'}">${d===0?'prezzo medio':(d>0?'+':'')+d+'% sulla media'}</div></div></div>`}).join('')}</div>
+  <details class="voci"><summary>Vedi il dettaglio per voce (${activeKeys().length})</summary>${activeKeys().map(k=>`<div class="vrow"><span>${workPackages[k].emoji} ${workPackages[k].name}</span><b>${included(k)?'compreso':money(lineTotal(k,state.finish))}</b></div>`).join('')}</details>
+  <div id="booking"></div>
+  <div class="actions"><button type="button" class="btn back" id="edit">✏️ Modifica computo</button><button type="button" class="btn next" id="meet">Prenota l’incontro →</button></div>
+  ${proBlock()}`;
+  result.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.lv;showCompare();updateLive()});
+  $('edit').onclick=()=>{state.step=flow().length-1;render();window.scrollTo({top:0,behavior:'smooth'})};
+  $('meet').onclick=()=>{state.booked=true;$('booking').innerHTML='<div class="okbox">✅ Richiesta registrata. Un referente EdilMen ti contatta per fissare il sopralluogo gratuito con l’impresa che scegli.</div>'};
+  if(state.booked)$('booking').innerHTML='<div class="okbox">✅ Richiesta registrata. Un referente EdilMen ti contatta per fissare il sopralluogo gratuito con l’impresa che scegli.</div>';
+  const gb=$('genPro');if(gb)gb.onclick=()=>{state.pro=true;showCompare();$('proTable').scrollIntoView({behavior:'smooth'})};
+  const cs=$('dlCsv');if(cs)cs.onclick=downloadCsv;const pr=$('dlPdf');if(pr)pr.onclick=()=>window.print();
+}
+
+/* ---------- computo metrico EdilMen Pro ---------- */
+function proRows(){const lv=state.finish,c=geoCoef().c;return activeKeys().map((k,i)=>{const P=workPackages[k],q=qtyOf(k),pu=included(k)?0:P.price[lv]*c;return {key:k,cod:`${P.code}.${String(i+1).padStart(2,'0')}`,P,q,pu,tot:q*pu,inc:included(k)}})}
+function proBlock(){
+  const head=`<section class="pro"><div class="kicker">Computo metrico EdilMen Pro</div><h3>📄 Vuoi un documento professionale da inviare alle imprese?</h3><p class="hint">Codice voce, descrizione, quantità, unità di misura, lavorazioni, materiali del livello scelto, prezzi unitari locali, totale, inclusioni, esclusioni, note tecniche, tempi e capitolato. Scaricabile in PDF e in Excel.</p>`;
+  if(!state.pro)return head+`<button type="button" class="btn next" id="genPro">Genera il computo metrico completo</button></section>`;
+  const rows=proRows(),tot=rows.reduce((s,r)=>s+r.tot,0);
+  return head+`<div class="protable" id="proTable"><table><thead><tr><th>Codice</th><th>Descrizione</th><th>Q.tà</th><th>UdM</th><th>Prezzo unit.</th><th>Totale</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.cod}</td><td><b>${r.P.name}</b><div class="pd">${r.P.description} ${duration(r.key)}.</div><div class="pd"><b>Lavorazioni:</b> ${r.P.operations.join(', ')}.</div>${r.P.included.length?`<div class="pd"><b>✔ Incluso:</b> ${r.P.included.join('; ')}.</div>`:''}${r.P.variable.length?`<div class="pd"><b>± A parte, solo se serve:</b> ${r.P.variable.join('; ')}.</div>`:''}${r.P.excluded.length?`<div class="pd"><b>✖ Escluso:</b> ${r.P.excluded.join('; ')}.</div>`:''}</td><td>${num(r.q)}</td><td>${r.P.unit}</td><td>${r.inc?'compreso':money(r.pu)}</td><td>${r.inc?'—':money(r.tot)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5">Totale lavori, livello ${LEVELS[state.finish]}, IVA esclusa</td><td>${money(tot)}</td></tr></tfoot></table>
+  <p class="pd">Materiali e manodopera sono compresi nel prezzo unitario posato. Prezzi base Trento con coefficiente di zona ${num(geoCoef().c)}. Le voci “± a parte” si pagano a misura solo se servono, previa variante scritta. I tempi sono indicativi e alcune fasi si svolgono in parallelo.</p>
+  <div class="actions"><button type="button" class="btn back" id="dlPdf">🖨️ Stampa o salva in PDF</button><button type="button" class="btn next" id="dlCsv">⬇️ Scarica Excel (CSV)</button></div></div></section>`}
+function downloadCsv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const lines=[['Codice','Descrizione','Quantità','UdM','Prezzo unitario €','Totale €','Lavorazioni','Incluso','A parte','Escluso','Tempi'].map(q).join(';')];
+  proRows().forEach(r=>{const key=r.key;lines.push([r.cod,r.P.name,String(r.q).replace('.',','),r.P.unit,r.inc?'compreso':r.pu.toFixed(2).replace('.',','),r.tot.toFixed(2).replace('.',','),r.P.operations.join(', '),r.P.included.join('; '),r.P.variable.join('; '),r.P.excluded.join('; '),duration(key)].map(q).join(';'))});
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='computo-metrico-edilmen.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- telefono: computo in un pannello apribile ---------- */
+$('drawerBtn').onclick=()=>{document.body.classList.add('drawer-open');$('closeDrawer').focus()};
+$('closeDrawer').onclick=()=>document.body.classList.remove('drawer-open');
+$('shade').onclick=()=>document.body.classList.remove('drawer-open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('drawer-open')});
+
+window.EM_Q={state,workPackages,total,activeKeys,showCompare};
+render();
+})();
+
+</script>
+<script>
+(()=>{const h=document.querySelector(".hero");if(!h)return;const VILLA='<svg class="fx-villa" viewBox="0 0 440 270" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="fxg" x1="0" x2="1"><stop offset="0" stop-color="#33C6F4"/><stop offset="1" stop-color="#4FD88A"/></linearGradient>' +
+    '<pattern id="fxp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(120,190,255,.10)" stroke-width="1"/></pattern></defs>' +
+    '<rect x="0" y="0" width="440" height="270" fill="url(#fxp)"/>' +
+    // terreno e quote
+    '<path class="d d1" pathLength="1" d="M10 232H430"/>' +
+    '<path class="d d1 q" pathLength="1" d="M40 250H300M40 245V255M300 245V255"/>' +
+    '<text class="t" x="150" y="264">12,40 m</text>' +
+    // fondazioni
+    '<path class="d d2" pathLength="1" d="M36 232V222H304V232"/>' +
+    // piano terra
+    '<path class="d d3" pathLength="1" d="M44 222V140H296V222"/>' +
+    // piano a sbalzo
+    '<path class="d d4" pathLength="1" d="M120 140V78H340V140H296"/>' +
+    // tetto piano con aggetto
+    '<path class="d d5" pathLength="1" d="M108 78H352M30 140H120"/>' +
+    // vetrate
+    '<rect class="w w1" x="60" y="156" width="70" height="56" rx="2"/><rect class="w w2" x="142" y="156" width="40" height="66" rx="2"/>' +
+    '<rect class="w w3" x="198" y="156" width="82" height="56" rx="2"/><rect class="w w4" x="140" y="92" width="120" height="36" rx="2"/><rect class="w w5" x="272" y="92" width="54" height="36" rx="2"/>' +
+    // rivestimento in legno
+    '<path class="d d6" pathLength="1" d="M44 150H120M44 160H120M44 170H120"/>' +
+    // alberi
+    '<path class="d d6" pathLength="1" d="M392 232V196M392 180l-14 22h28zM392 166l-11 18h22z"/>' +
+    // gru
+    '<g class="gru"><path class="d d1" pathLength="1" d="M370 232V22M362 232h16M370 30H230M370 30h44M370 22l-30 8M370 22l40 8"/>' +
+    '<rect class="cw" x="404" y="30" width="12" height="12"/>' +
+    '<g class="gancio"><path class="cavo" d="M262 30V70"/><rect class="pacco" x="250" y="70" width="24" height="14" rx="2"/></g></g>' +
+    '</svg>';h.insertAdjacentHTML("afterbegin",VILLA);h.classList.add("fx-cantiere")})();
+</script>
+</body>
+</html>
