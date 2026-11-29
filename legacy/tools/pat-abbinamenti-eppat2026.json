@@ -1,0 +1,1124 @@
+{
+ "V002": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.02.10.0090.005",
+    "f": 1,
+    "p": 22.08,
+    "u": "m²",
+    "d": "DEMOLIZIONE DI PAVIMENTI E MASSETTI DI SOTTOFONDO · pavimenti freddi"
+   }
+  ],
+  "pat": 22.08,
+  "nota": "",
+  "edm": [
+   22,
+   25,
+   28
+  ]
+ },
+ "V003": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.02.10.0065.005",
+    "f": 1,
+    "p": 6.78,
+    "u": "m²",
+    "d": "DEMOLIZIONE DI RIVESTIMENTI CERAMICI"
+   },
+   {
+    "c": "B.02.10.0070.005",
+    "f": 1,
+    "p": 14.74,
+    "u": "m²",
+    "d": "DEMOLIZIONE DI INTONACI · intonaci interni su muratura in laterizio"
+   }
+  ],
+  "pat": null,
+  "nota": "rivestimenti ceramici e intonaci sono voci PAT separate",
+  "edm": [
+   16,
+   18,
+   20
+  ]
+ },
+ "V004": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.02.10.0060.005",
+    "f": 1,
+    "p": 13.52,
+    "u": "m²",
+    "d": "DEMOLIZIONE DI TAVOLATI IN LATERIZIO"
+   }
+  ],
+  "pat": 13.52,
+  "nota": "",
+  "edm": [
+   24,
+   27,
+   30
+  ]
+ },
+ "V005": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.02.10.0115.005",
+    "f": 1,
+    "p": 36.32,
+    "u": "cad.",
+    "d": "SMONTAGGIO DI CORPI SANITARI"
+   },
+   {
+    "c": "B.02.10.0025.010",
+    "f": 1,
+    "p": 26.9,
+    "u": "cad.",
+    "d": "DEMOLIZIONE DI SERRAMENTI · serramenti interni in legno (codici CER 17.02.01, 17.02.02)"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT prezza a numero sanitari e porte",
+  "edm": [
+   6,
+   7,
+   8
+  ]
+ },
+ "V010": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.06.10.0015.005",
+    "f": 1,
+    "p": 34.21,
+    "u": "m²",
+    "d": "TAVOLATO IN LATERIZIO COMUNE DA 8 cm"
+   },
+   {
+    "c": "B.15.10.0030.005",
+    "f": 2,
+    "p": 28.21,
+    "u": "m²",
+    "d": "INTONACO CIVILE PER INTERNI"
+   }
+  ],
+  "pat": 90.63,
+  "nota": "tavolato 8 cm + intonaco civile sui due lati",
+  "edm": [
+   58,
+   65,
+   74
+  ]
+ },
+ "V011": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.15.50.0010.005",
+    "f": 1,
+    "p": 80.95,
+    "u": "m²",
+    "d": "TAVOLATO STANDARD CON DOPPIE LASTRE DI GESSO RIVESTITO"
+   }
+  ],
+  "pat": 80.95,
+  "nota": "",
+  "edm": [
+   50,
+   60,
+   78
+  ]
+ },
+ "V012": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.15.50.0045.005",
+    "f": 1,
+    "p": 43.81,
+    "u": "m²",
+    "d": "CONTROSOFFITTO CONTINUO IN GESSO RIVESTITO"
+   }
+  ],
+  "pat": 43.81,
+  "nota": "",
+  "edm": [
+   38,
+   46,
+   62
+  ]
+ },
+ "V013": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.15.10.0030.005",
+    "f": 1,
+    "p": 28.21,
+    "u": "m²",
+    "d": "INTONACO CIVILE PER INTERNI"
+   },
+   {
+    "c": "B.33.10.0015.005",
+    "f": 1,
+    "p": 9.7,
+    "u": "m²",
+    "d": "RASATURA CON STUCCO MURALE"
+   }
+  ],
+  "pat": null,
+  "nota": "ripristino localizzato: si applica a una parte della superficie",
+  "edm": [
+   18,
+   22,
+   28
+  ]
+ },
+ "V014": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.06.20.0016.010",
+    "f": 1,
+    "p": 20.13,
+    "u": "m²",
+    "d": "MASSETTO COMUNE 60 mm · UNI EN 13813 CT·C20·F5 per cantieri di superficie complessiva inferiore a 500,00 m²"
+   }
+  ],
+  "pat": 20.13,
+  "nota": "",
+  "edm": [
+   25,
+   28,
+   34
+  ]
+ },
+ "V016": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.15.10.0030.005",
+    "f": 1,
+    "p": 28.21,
+    "u": "m²",
+    "d": "INTONACO CIVILE PER INTERNI"
+   }
+  ],
+  "pat": 28.21,
+  "nota": "",
+  "edm": [
+   22,
+   25,
+   30
+  ]
+ },
+ "V020": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.18.10.0020.006",
+    "f": 1,
+    "p": 76.62,
+    "u": "m²",
+    "d": "PAVIMENTO CERAMICO PRESSATO OMOGENEO · GRES · finitura superficiale naturale · dimensioni medie 30·60x60 cm"
+   }
+  ],
+  "pat": 76.62,
+  "nota": "gres 30–60×60, finitura naturale",
+  "edm": [
+   52,
+   70,
+   108
+  ]
+ },
+ "V021": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.18.10.0040.005",
+    "f": 1,
+    "p": 18.67,
+    "u": "m",
+    "d": "BATTISCOPA CERAMICO PRESSATO OMOGENEO · GRES · finitura superficiale naturale e bordo superiore a becco di civetta"
+   }
+  ],
+  "pat": 18.67,
+  "nota": "",
+  "edm": [
+   9,
+   12,
+   18
+  ]
+ },
+ "V022": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.18.40.0020.006",
+    "f": 1,
+    "p": 83.23,
+    "u": "m²",
+    "d": "RIVESTIMENTO CERAMICO PRESSATO OMOGENEO INTERNO · GRES · finitura superficiale naturale · dimensioni medie 30·60x60 cm"
+   }
+  ],
+  "pat": 83.23,
+  "nota": "",
+  "edm": [
+   54,
+   72,
+   112
+  ]
+ },
+ "V023": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.18.20.0122.005",
+    "f": 1,
+    "p": 31.22,
+    "u": "m²",
+    "d": "PAVIMENTO LAMINATO LISTONE 8 mm, ASTATICO E GALLEGGIANTE"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT ha il laminato flottante, non LVT/SPC",
+  "edm": [
+   46,
+   60,
+   85
+  ]
+ },
+ "V030": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.33.10.0025.005",
+    "f": 1,
+    "p": 2.39,
+    "u": "m²",
+    "d": "FISSATIVO MURALE IDROSOLUBILE PER INTERNI"
+   },
+   {
+    "c": "B.33.20.0010.005",
+    "f": 1,
+    "p": 6.09,
+    "u": "m²",
+    "d": "IDROPITTURA MURALE LAVABILE · Classe 3 · applicazione a rullo e pennello"
+   }
+  ],
+  "pat": 8.48,
+  "nota": "fissativo + idropittura lavabile 2 mani",
+  "edm": [
+   7,
+   9.5,
+   14
+  ]
+ },
+ "V031": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.33.10.0015.005",
+    "f": 1,
+    "p": 9.7,
+    "u": "m²",
+    "d": "RASATURA CON STUCCO MURALE"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: rasatura completa a stucco",
+  "edm": [
+   6,
+   8,
+   11
+  ]
+ },
+ "V032": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.33.10.0026.005",
+    "f": 1,
+    "p": 2.41,
+    "u": "m²",
+    "d": "FISSATIVO MURALE IDROSOLUBILE PER ESTERNI"
+   },
+   {
+    "c": "B.33.25.0045.005",
+    "f": 1,
+    "p": 13.27,
+    "u": "m²",
+    "d": "IDROPITTURA MINERALE SILOSSANA"
+   }
+  ],
+  "pat": 15.68,
+  "nota": "fissativo + pittura silossanica",
+  "edm": [
+   16,
+   20,
+   26
+  ]
+ },
+ "V033": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.02.10.0070.015",
+    "f": 1,
+    "p": 13.22,
+    "u": "m²",
+    "d": "DEMOLIZIONE DI INTONACI · intonaci esterni su muratura in laterizio"
+   },
+   {
+    "c": "B.15.10.0005.005",
+    "f": 1,
+    "p": 23.4,
+    "u": "m²",
+    "d": "INTONACO CIVILE PER ESTERNI"
+   }
+  ],
+  "pat": 36.62,
+  "nota": "demolizione e rifacimento intonaco esterno",
+  "edm": [
+   38,
+   45,
+   58
+  ]
+ },
+ "V040": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.36.20.0014.005",
+    "f": 1,
+    "p": 348.0,
+    "u": "cad.",
+    "d": "PORTE TAMBURATE LISCE LAMINATE CON TELAIO IN LEGNO · laminato liscio o bucciato: ad un battente fino a 1.60 m²"
+   }
+  ],
+  "pat": 348.0,
+  "nota": "porta tamburata laminata fino a 1,60 m²",
+  "edm": [
+   390,
+   570,
+   960
+  ]
+ },
+ "V041": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.42.05.0030.350",
+    "f": 1,
+    "p": 180.4,
+    "u": "m²",
+    "d": "SERRAMENTI IN PVC RIVESTITO – 1.1<= Uf <=1.5 W/m²K · Finestra telaio fisso + due ante (anta + antaribalta): perimetro (minimo 5 m) – intervallo (b 1.0·2.0 m , h 0.8·1.4 m) · Unione di B.42.05.0030.020 + B.42.05.0030.050"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: serramento PVC a m² più quota fissa per pezzo e vetro a parte",
+  "edm": [
+   430,
+   570,
+   690
+  ]
+ },
+ "V043": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.36.40.0005.005",
+    "f": 1,
+    "p": 2834.48,
+    "u": "cad.",
+    "d": "PORTONCINI DI INGRESSO PER ESTERNI · Portoncino di ingresso per esterni standard 1x2,2m"
+   }
+  ],
+  "pat": 2834.48,
+  "nota": "",
+  "edm": [
+   1350,
+   1950,
+   3100
+  ]
+ },
+ "V050": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.62.75.0110.005",
+    "f": 0.3,
+    "p": 57.68,
+    "u": "cad.",
+    "d": "PUNTO LUCE · singolo"
+   },
+   {
+    "c": "B.62.75.0020.095",
+    "f": 0.35,
+    "p": 74.74,
+    "u": "cad.",
+    "d": "PUNTO COMANDO, SERIE CIVILE, DAL QUADRO · punto presa 2P+T 10 A"
+   },
+   {
+    "c": "B.62.75.0020.005",
+    "f": 0.15,
+    "p": 63.9,
+    "u": "cad.",
+    "d": "PUNTO COMANDO, SERIE CIVILE, DAL QUADRO · punto interrotto"
+   }
+  ],
+  "pat": 53.05,
+  "nota": "stima su 0,8 punti/m²: luce, prese, comandi (quadro escluso)",
+  "edm": [
+   62,
+   78,
+   105
+  ]
+ },
+ "V052": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.62.75.0020.095",
+    "f": 1,
+    "p": 74.74,
+    "u": "cad.",
+    "d": "PUNTO COMANDO, SERIE CIVILE, DAL QUADRO · punto presa 2P+T 10 A"
+   }
+  ],
+  "pat": 74.74,
+  "nota": "",
+  "edm": [
+   60,
+   65,
+   75
+  ]
+ },
+ "V054": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.62.29.0255.020",
+    "f": 1,
+    "p": 68.66,
+    "u": "cad.",
+    "d": "CENTRALINO DA INCASSO · IP40 · 1x12 moduli, porta cieca"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: solo il centralino, interruttori a parte",
+  "edm": [
+   650,
+   850,
+   1200
+  ]
+ },
+ "V055": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.62.04.0120.005",
+    "f": 1,
+    "p": 9.86,
+    "u": "cad.",
+    "d": "REVISIONE DI IMPIANTO DI TERRA · interno, per punto di connessione"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: revisione per punto di connessione",
+  "edm": [
+   450,
+   550,
+   700
+  ]
+ },
+ "V056": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.62.04.0020.020",
+    "f": 1,
+    "p": 26.37,
+    "u": "cad.",
+    "d": "RIMOZIONE E SOSTITUZIONE PUNTI UTILIZZO · frutto, supporto e scatola, placca, serie civile"
+   }
+  ],
+  "pat": 26.37,
+  "nota": "",
+  "edm": [
+   18,
+   28,
+   45
+  ]
+ },
+ "V062": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.72.54.0009.001",
+    "f": 1,
+    "p": 642.0,
+    "u": "cad.",
+    "d": "VASO WC COMPLETO DI CASSETTA · installazione a pavimento"
+   },
+   {
+    "c": "B.72.54.0017.001",
+    "f": 1,
+    "p": 354.47,
+    "u": "cad.",
+    "d": "BIDET · installazione a pavimento"
+   },
+   {
+    "c": "B.72.54.0003.001",
+    "f": 1,
+    "p": 252.96,
+    "u": "cad.",
+    "d": "LAVABO IN PORCELLANA · dimensioni 50x40 ca."
+   },
+   {
+    "c": "B.72.54.0013.003",
+    "f": 1,
+    "p": 307.41,
+    "u": "cad.",
+    "d": "PIATTO DOCCIA · dimensioni 80x80"
+   },
+   {
+    "c": "B.72.54.0055.001",
+    "f": 1,
+    "p": 596.66,
+    "u": "cad.",
+    "d": "BOX DOCCIA · Box doccia"
+   }
+  ],
+  "pat": 2153.5,
+  "nota": "WC, bidet, lavabo, piatto 80×80 e box",
+  "edm": [
+   1900,
+   3000,
+   5500
+  ]
+ },
+ "V063": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.72.52.0027.085",
+    "f": 1,
+    "p": 249.6,
+    "u": "cad.",
+    "d": "RADIATORI SCALDASALVIETTE · H=1191 , L=500, 611 W"
+   }
+  ],
+  "pat": 249.6,
+  "nota": "",
+  "edm": [
+   260,
+   390,
+   720
+  ]
+ },
+ "V064": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.72.44.0056.003",
+    "f": 1,
+    "p": 18.87,
+    "u": "m",
+    "d": "TUBAZIONE MULTISTRATO CON SALDATURA LASER · tubo multistrato 16x2.0"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: tubazione multistrato al metro",
+  "edm": [
+   22,
+   27,
+   34
+  ]
+ },
+ "V070": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.72.92.0003.001",
+    "f": 1,
+    "p": 9062.7,
+    "u": "cad.",
+    "d": "POMPA DI CALORE ACQUA·ACQUA · Potenzialita' 10450 Watt.       frig/h  8900"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT ha solo pompe acqua-acqua, non aria-acqua",
+  "edm": [
+   9800,
+   12800,
+   16800
+  ]
+ },
+ "V071": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.72.52.0021.003",
+    "f": 1,
+    "p": 50.81,
+    "u": "m²",
+    "d": "RISCALDAMENTO RADIANTE A PAVIMENTO CON PANNELLO IN EPS sp. da 27 a 30 mm COMPLETO DI COLLETTORE DI DISTRIBUZIONE · interasse tubi 15 cm"
+   }
+  ],
+  "pat": 50.81,
+  "nota": "interasse 15 cm con collettore",
+  "edm": [
+   46,
+   56,
+   72
+  ]
+ },
+ "V072": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.72.91.0001.003",
+    "f": 1,
+    "p": 3376.44,
+    "u": "cad.",
+    "d": "DEL TIPO MONOSPLIT · potenza in caldo 3,5 kW"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: monosplit a cassetta, non a parete",
+  "edm": [
+   950,
+   1350,
+   1950
+  ]
+ },
+ "V074": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.72.53.0017.001",
+    "f": 1,
+    "p": 1470.84,
+    "u": "cad.",
+    "d": "MODULO DI RINNOVO/RECUPERO DA 450 mc/h · da 450 mc/h"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: solo il modulo di recupero, a pezzo",
+  "edm": [
+   42,
+   56,
+   76
+  ]
+ },
+ "V077": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.72.08.0050.001",
+    "f": 1,
+    "p": 6271.0,
+    "u": "cad.",
+    "d": "CALDAIA A GAS PRESSURIZZATA A CONDENSAZIONE · potenza nominale 40 kW"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: caldaie da 40 kW in su",
+  "edm": [
+   2600,
+   3300,
+   4500
+  ]
+ },
+ "V080": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.33.30.0060.025",
+    "f": 1,
+    "p": 84.09,
+    "u": "m²",
+    "d": "RIVESTIMENTO CAPPOTTO IN POLISTIRENE CICLO FINITO ACRILICO · pannelli spessore 100 mm"
+   }
+  ],
+  "pat": 84.09,
+  "nota": "EPS 100 mm, ciclo finito",
+  "edm": [
+   105,
+   122,
+   145
+  ]
+ },
+ "V081": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "S.25.10.0005.030",
+    "f": 1,
+    "p": 21.06,
+    "u": "m²",
+    "d": "PONTEGGIO IN PIANO COMPLETO DI IMPALCATI · in opera per sei mesi"
+   }
+  ],
+  "pat": 21.06,
+  "nota": "in opera per sei mesi",
+  "edm": [
+   18,
+   22,
+   26
+  ]
+ },
+ "V082": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.02.10.0020.015",
+    "f": 1,
+    "p": 10.52,
+    "u": "m²",
+    "d": "DEMOLIZIONE MANTI DI COPERTURA · manto in tegole"
+   },
+   {
+    "c": "B.27.15.0005.005",
+    "f": 1,
+    "p": 13.86,
+    "u": "m²",
+    "d": "TAVOLATO IN LEGNO · Tavolato in legno"
+   },
+   {
+    "c": "B.24.50.0015.005",
+    "f": 1,
+    "p": 2.2,
+    "u": "m²",
+    "d": "SCHERMO SOTTOTEGOLA/FRENO VAPORE IN POLIPROPILENE ARMATO"
+   },
+   {
+    "c": "B.24.90.0105.025",
+    "f": 1,
+    "p": 21.59,
+    "u": "m²",
+    "d": "PANNELLI IN ISOLANTE MINERALE AD ALTA DENSITA' POSATI IN FALDA · spessore 100 mm"
+   },
+   {
+    "c": "B.24.50.0010.005",
+    "f": 1,
+    "p": 3.23,
+    "u": "m²",
+    "d": "SCHERMO SOTTOTEGOLA IN POLIPROPILENE AD ALTA TRASPIRAZIONE"
+   },
+   {
+    "c": "B.27.15.0015.010",
+    "f": 3,
+    "p": 3.25,
+    "u": "m",
+    "d": "LISTELLI IN LEGNO · sezione 5x3 cm"
+   },
+   {
+    "c": "B.27.50.0005.005",
+    "f": 1,
+    "p": 41.65,
+    "u": "m²",
+    "d": "TEGOLE MARSIGLIESI IN LATERIZIO"
+   }
+  ],
+  "pat": 102.8,
+  "nota": "rimozione manto, tavolato, freno vapore, isolante 100 mm, telo, listelli, tegole",
+  "edm": [
+   215,
+   265,
+   335
+  ]
+ },
+ "V083": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.30.30.0010.010",
+    "f": 1,
+    "p": 40.2,
+    "u": "m",
+    "d": "CANALI IN ACCIAIO ZINCATO PREVERNICIATI · sezione circolare sviluppo 33 cm"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: canale di gronda; pluviali e scossaline sono voci separate",
+  "edm": [
+   46,
+   62,
+   98
+  ]
+ },
+ "V084": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.24.90.0110.020",
+    "f": 1,
+    "p": 7.84,
+    "u": "m²",
+    "d": "MATERASSINI ARROTOLATI IN ISOLANTE MINERALE POSATI IN PIANO · spessore 100 mm"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: solo isolante minerale 100 mm, senza barriera e camminamento",
+  "edm": [
+   32,
+   45,
+   60
+  ]
+ },
+ "V086": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.04.80.0030.003",
+    "f": 1,
+    "p": 90.56,
+    "u": "m",
+    "d": "DISPOSITIVO LINEARE FISSO ANTICADUTA PER COPERTURE"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: linea vita al metro",
+  "edm": [
+   2200,
+   2800,
+   3500
+  ]
+ },
+ "V100": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.02.15.0007.005",
+    "f": 1,
+    "p": 4.51,
+    "u": "m³",
+    "d": "SCAVO COMUNE A SEZIONE APERTA"
+   },
+   {
+    "c": "B.02.15.0035.005",
+    "f": 0.3,
+    "p": 8.97,
+    "u": "m³",
+    "d": "REINTERRO COMUNE"
+   },
+   {
+    "c": "B.02.50.0060.005",
+    "f": 0.7,
+    "p": 7.42,
+    "u": "m³",
+    "d": "TRASPORTO ECCEDENZA DI SCAVO"
+   }
+  ],
+  "pat": 12.39,
+  "nota": "scavo, rinterro 30%, trasporto eccedenza 70%",
+  "edm": [
+   14,
+   16,
+   19
+  ]
+ },
+ "V101": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.04.10.0005.005",
+    "f": 0.1,
+    "p": 118.4,
+    "u": "m³",
+    "d": "MAGRONE PER FONDAZIONI"
+   },
+   {
+    "c": "B.04.45.0020.005",
+    "f": 0.3,
+    "p": 182.4,
+    "u": "m³",
+    "d": "CONGLOMERATO  CLASSE X0/XC1·XC2 PER FONDAZIONE A PLATEA CON CASSERI"
+   },
+   {
+    "c": "B.04.15.0005.005",
+    "f": 30,
+    "p": 1.72,
+    "u": "kg",
+    "d": "ARMATURA DI ACCIAIO PER CALCESTRUZZO ARMATO · fondazioni e sottomurazioni"
+   }
+  ],
+  "pat": 118.16,
+  "nota": "platea 30 cm su magrone, 30 kg/m² di armatura",
+  "edm": [
+   165,
+   190,
+   220
+  ]
+ },
+ "V102": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.06.20.0012.010",
+    "f": 1,
+    "p": 34.34,
+    "u": "m²",
+    "d": "VESPAIO AREATO IN CONGLOMERATO ARMATO CON CASSERO A PERDERE · spessore complessivo 20+5 cm"
+   },
+   {
+    "c": "B.24.90.0065.025",
+    "f": 1,
+    "p": 10.23,
+    "u": "m²",
+    "d": "POLISTIRENE XPS ESTRUSO POSATO IN PIANO · spessore 60 mm"
+   }
+  ],
+  "pat": 44.57,
+  "nota": "vespaio 20+5 cm e XPS 60 mm",
+  "edm": [
+   48,
+   58,
+   70
+  ]
+ },
+ "V103": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.04.60.0025.005",
+    "f": 1,
+    "p": 332.8,
+    "u": "m³",
+    "d": "MURATURA PORTANTE IN BLOCCHI DI LATERIZIO ALVEOLATO"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT a m³ di muratura; EdilMen a m² costruito",
+  "edm": [
+   225,
+   275,
+   345
+  ]
+ },
+ "V104": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.04.70.0015.005",
+    "f": 1,
+    "p": 116.1,
+    "u": "m²",
+    "d": "SOLAIO IN LATEROCEMENTO IN OPERA · carico g2k=3,5 kN/m², sovraccarico qk=2 kN/m² e luce calcolo fino a 4 m"
+   }
+  ],
+  "pat": 116.1,
+  "nota": "",
+  "edm": [
+   98,
+   118,
+   148
+  ]
+ },
+ "V105": {
+  "tipo": "composta",
+  "refs": [
+   {
+    "c": "B.27.10.0030.005",
+    "f": 0.07,
+    "p": 1839.17,
+    "u": "m³",
+    "d": "ORDITURA PORTANTE IN LEGNO LAMELLARE · classe di resistenza GL 24"
+   },
+   {
+    "c": "B.27.15.0005.005",
+    "f": 1,
+    "p": 13.86,
+    "u": "m²",
+    "d": "TAVOLATO IN LEGNO · Tavolato in legno"
+   },
+   {
+    "c": "B.24.50.0015.005",
+    "f": 1,
+    "p": 2.2,
+    "u": "m²",
+    "d": "SCHERMO SOTTOTEGOLA/FRENO VAPORE IN POLIPROPILENE ARMATO"
+   },
+   {
+    "c": "B.24.90.0105.025",
+    "f": 1.6,
+    "p": 21.59,
+    "u": "m²",
+    "d": "PANNELLI IN ISOLANTE MINERALE AD ALTA DENSITA' POSATI IN FALDA · spessore 100 mm"
+   },
+   {
+    "c": "B.24.50.0010.005",
+    "f": 1,
+    "p": 3.23,
+    "u": "m²",
+    "d": "SCHERMO SOTTOTEGOLA IN POLIPROPILENE AD ALTA TRASPIRAZIONE"
+   },
+   {
+    "c": "B.27.15.0015.010",
+    "f": 3,
+    "p": 3.25,
+    "u": "m",
+    "d": "LISTELLI IN LEGNO · sezione 5x3 cm"
+   },
+   {
+    "c": "B.27.50.0005.005",
+    "f": 1,
+    "p": 41.65,
+    "u": "m²",
+    "d": "TEGOLE MARSIGLIESI IN LATERIZIO"
+   }
+  ],
+  "pat": 233.98,
+  "nota": "lamellare 0,07 m³/m², tavolato, isolante 160 mm, telo, listelli, tegole",
+  "edm": [
+   235,
+   285,
+   365
+  ]
+ },
+ "V110": {
+  "tipo": "parziale",
+  "refs": [
+   {
+    "c": "B.18.10.0220.005",
+    "f": 1,
+    "p": 26.29,
+    "u": "m²",
+    "d": "PAVIMENTO IN MATTONELLE AUTOBLOCCANTI"
+   }
+  ],
+  "pat": null,
+  "nota": "PAT: solo i masselli, sottofondo e scavo a parte",
+  "edm": [
+   56,
+   72,
+   98
+  ]
+ },
+ "V115": {
+  "tipo": "diretta",
+  "refs": [
+   {
+    "c": "B.02.10.0010.007",
+    "f": 1,
+    "p": 12.0,
+    "u": "m³",
+    "d": "DEMOLIZIONE DI FABBRICATI · volumetria <= 5000 m³"
+   }
+  ],
+  "pat": 12.0,
+  "nota": "",
+  "edm": [
+   22,
+   26,
+   32
+  ]
+ }
+}
