@@ -192,14 +192,30 @@ body:not(.started):not(.is-compare) .shell,body:not(.started):not(.is-compare) #
 html,body{overflow-x:hidden}
 .hero3{margin-top:-22px}
 body:not(.started):not(.is-compare) .hero3{min-height:calc(100vh - 94px);display:flex;align-items:center}body:not(.started) .h3in{width:100%}
+/* pacchetti pronti */
+.pk{max-width:1180px;margin:0 auto;padding:46px 22px 30px}body.started .pk,body.is-compare .pk{display:none}
+.pkhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px}.pkhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);margin:6px 0 8px;letter-spacing:-.01em}.pkhead p{color:var(--muted);max-width:620px;margin:0;line-height:1.5}
+.pktabs{display:flex;background:#EDE8DD;border-radius:999px;padding:4px;flex-shrink:0}.pktabs button{border:0;background:none;padding:9px 18px;border-radius:999px;font-weight:700;cursor:pointer;color:#4A4A43}.pktabs .on{background:#fff;color:#1F7A4D;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pkc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pkph{height:180px;background-size:cover;background-position:center;background-color:#EDE8DD}.pkb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}.pkb h3{font-size:19px;margin:0 0 8px;font-weight:700}
+.pkb dl,.pksel dl{margin:0 0 12px;font-size:14px}.pkb dl div,.pksel dl div{display:flex;gap:6px}.pkb dt,.pksel dt{font-weight:700}.pkb dd,.pksel dd{margin:0;color:#4A4A43}
+.pkp{margin-top:auto;font-size:14px}.pkp b{font-size:22px;font-family:var(--serif);font-weight:600;color:#1F7A4D}.pkp small{color:var(--muted)}.pkn{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.pka{display:flex;align-items:center;gap:12px;margin-top:14px}.pka .btn{margin:0;padding:10px 22px}.pkmod{border:0;background:none;color:#1F7A4D;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;font-size:13.5px}
+.pkcomp{background:#F3F9F4;border-color:#CFE5D6}.pkcomp .pkb{justify-content:center}.pkcomp p{color:#33473B;line-height:1.5;margin:0 0 16px}.pkcomp .btn{align-self:flex-start;margin:0}
+.pksel{display:grid;grid-template-columns:200px 1fr;gap:16px;margin:14px 0}.pksel .pkph{height:130px;border-radius:12px}
+#question>.pkmod{display:block;margin:14px auto 0}
+.h3voc{margin-top:14px;background:none;border:0;color:#EDE7DB;font-size:14px;cursor:pointer;padding:0;text-align:left}.h3voc u{color:#fff}
+@media(max-width:900px){.pkgrid{grid-template-columns:1fr 1fr}.pkhead{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.pkgrid{grid-template-columns:1fr}.pksel{grid-template-columns:1fr}.pka{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="sin"><span>Non sai ancora cosa fare? <a href="/#aiuto">Ti aiutiamo a decidere</a></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2" href="/" aria-label="EdilMen"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linejoin="round"/><path d="m10.5 17.5 4 4 7-8" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EdilMen</span></a><nav class="links"><a href="/prezzi/">Lavori e prezzi</a><a href="/#come">Come funziona</a><a href="/imprese/">Imprese</a><a href="/chi-siamo/">Chi siamo</a></nav></div></header>
 <main class="wrap">
 <section class="hero3" style="background-image:linear-gradient(90deg,rgba(24,20,16,.78) 0%,rgba(24,20,16,.55) 48%,rgba(24,20,16,.15) 100%),url('https://www.edilmen.it/img/prezzi/interni-1.webp')"><div class="h3in"><div class="h3l"><div class="kick3">🇮🇹 La piattaforma italiana delle imprese edili con rating</div><h1>Il prezzo giusto per i tuoi lavori, <em>in 2 minuti</em></h1><p>Scegli il lavoro, vedi quanto costa e quanto dura, confronta imprese verificate. Gratis e senza impegno.</p>
-<div class="h3cards"><button type="button" data-start="guided"><b>Procedura guidata</b><span>Scegli i lavori, vedi prezzi e tempi</span><i>Inizia →</i></button><button type="button" data-start="voice"><b>Mandaci un vocale</b><span>Ti rispondiamo entro 60 minuti</span><i>Inizia →</i></button></div></div>
-<aside class="h3r"><div class="h3ph" style="background-image:url('https://www.edilmen.it/img/prezzi/bagno-0.webp')"></div><small>Come funziona</small><ol><li><b>Scegli i lavori</b><span>vedi subito cosa è compreso</span></li><li><b>Confronta le imprese</b><span>stesso capitolato per tutte</span></li><li><b>Sopralluogo gratuito</b><span>il prezzo può solo scendere</span></li></ol></aside></div></section>
+<div class="h3cards"><button type="button" data-start="pkg"><b>Pacchetti pronti</b><span>Lavori già composti, prezzo subito</span><i>Inizia →</i></button><button type="button" data-start="guided"><b>Componi passo passo</b><span>Scegli tu ogni lavorazione</span><i>Inizia →</i></button></div>
+<button type="button" class="h3voc" data-start="voice">🎙️ Preferisci spiegarlo a voce? <u>Mandaci un vocale</u>, ti rispondiamo entro 60 minuti</button></div>
+<aside class="h3r"><div class="h3ph" style="background-image:url('https://www.edilmen.it/img/prezzi/bagno-0.webp')"></div><small>Come funziona</small><ol><li><b>Scegli i lavori</b><span>vedi subito cosa è compreso</span></li><li><b>Confronta le imprese</b><span>stesso capitolato per tutte</span></li><li><b>Sopralluogo gratuito</b><span>il prezzo può solo scendere</span></li></ol></aside></div></section><section id="pacchetti" class="pk"></section>
 <div class="shell">
 <section class="card main"><div class="progress"><span id="progressBar"></span></div><div id="question"></div><div id="result" class="hidden"></div></section>
 <aside class="card side" id="side" aria-label="Computo in costruzione"><button type="button" id="closeDrawer">Chiudi ✕</button><div class="kicker">Computo in costruzione</div><h3 style="margin:6px 0">Il tuo progetto</h3><p style="color:var(--muted);font-size:13px;margin:0">Le lavorazioni si aggiornano in tempo reale in base alle tue scelte. Puoi eliminare ciò che non vuoi includere.</p><div style="display:flex;justify-content:space-between;margin-top:14px"><b>Voci incluse</b><span id="count" style="font-size:12px;color:var(--muted)">0 voci</span></div><div id="liveScope" class="scope-list"></div><div id="empty" class="empty">Le lavorazioni compariranno qui man mano che rispondi.</div><p id="tnoteSide">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p><div class="info">Nessun prezzo in questa fase. Tutte le imprese riceveranno lo stesso computo.</div><div id="pills" class="pills"></div></aside>
@@ -3477,11 +3493,24 @@ async function startRec(){
     rec.start();recSec=0;showVoice();recTimer=setInterval(()=>{recSec++;const t=$('recT');if(t)t.textContent=fmt(recSec)+' di 3:00';if(recSec>=180)stopRec()},1000);
   }catch(e){const er=$('vErr');if(er)er.textContent='Non riesco a usare il microfono: permettilo nelle impostazioni del browser, oppure scrivi due righe qui sopra.'}}
 function stopRec(){if(rec&&rec.state!=='inactive')rec.stop();clearInterval(recTimer)}
-function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
+function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{pkg:null,step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
 function stepKind(){
   question.innerHTML=head(pos('kind'),'Tipo di progetto','Che lavoro devi fare?','Scegli il gruppo principale.')+`<div class="grid3 big">${opt('Ristrutturazione','renovation','Più lavori nella stessa casa','🏠',state.kind==='renovation')}${opt('Singolo intervento','single','Un lavoro solo','🔧',state.kind==='single')}${opt('Nuova costruzione','new','Dalle fondazioni alle finiture','🏗️',state.kind==='new')}</div>`+nav(true,true);
   bindSingle(v=>{if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null}});wireNav(!!state.kind)}
 function stepLocation(){
+  if(state.pkg){const all=[...PACCHETTI.ristrutturazione,...PACCHETTI.costruzione],P=all.find(x=>x.id===state.pkg);if(P){
+    question.innerHTML=`<div class="kicker">Pacchetto pronto</div><div class="qtitle">${P.t}</div><div class="pksel"><div class="pkph" style="background-image:url('${IMG}${P.ph}.webp')"></div><div><dl>${P.spec.map(([x,y])=>`<div><dt>${x}:</dt><dd>${y}</dd></div>`).join('')}</dl><p class="mini">Le lavorazioni comprese sono nel computo qui accanto. Puoi correggere superficie e livello.</p></div></div>
+    <div class="grid"><div class="field"><label for="loc">📍 Comune o CAP</label><input id="loc" placeholder="Es. Trento 38122" value="${esc(state.location)}" autocomplete="address-level2"></div><div class="field"><label for="parea">📏 ${P.kind==='new'?'m² da costruire':'Superficie (m²)'}</label><input id="parea" type="number" inputmode="numeric" min="10" max="2000" value="${state.area}"></div></div>
+    <div class="quality">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" class="qtab${state.finish===k?' active':''}" data-plv="${k}">${l}</button>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn back" id="pkBack">← Altri pacchetti</button><button type="button" class="btn next" id="next" ${state.location.trim().length>1?'':'disabled'}>Vedi offerte, tempi e computo →</button></div>
+    <button type="button" class="pkmod" id="pkCustom">Preferisci modificare le lavorazioni? Componi passo passo</button>`;
+    $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();$('next').disabled=state.location.trim().length<2});
+    $('parea').addEventListener('input',e=>{state.area=Math.max(10,Math.min(2000,Number(e.target.value)||10));state.qty={};updateLive()});
+    question.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.plv;question.querySelectorAll('[data-plv]').forEach(x=>x.classList.toggle('active',x===b));updateLive()});
+    $('next').onclick=()=>{showCompare()};
+    $('pkBack').onclick=()=>{state.pkg=null;resetAll();const s=$('pacchetti');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)};
+    $('pkCustom').onclick=()=>{state.pkg=null;state.step=Math.max(1,flow().indexOf(P.kind==='new'?'level':'scope'));render()};
+    return}}
   question.innerHTML=head(pos('location'),'Zona','Dove si trova il progetto?','Serve per applicare i prezzi della tua zona alla fine.')+`<div class="field"><label for="loc">📍 Comune o CAP</label><input id="loc" placeholder="Es. Trento 38122" value="${esc(state.location)}" autocomplete="address-level2"></div>`+nav();
   $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();enableNext(state.location.trim().length>1)});wireNav(state.location.trim().length>1)}
 function stepProperty(){
@@ -3549,6 +3578,39 @@ function updateLive(){
   $('pills').innerHTML=[state.kind&&KINDS[state.kind],state.location&&'📍 '+state.location,state.property&&PROPS[state.property],state.area&&state.area+' m²',state.kind==='new'&&state.floors+' piani',state.finish&&'Finiture '+LEVELS[state.finish]].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}
 
 function render(){if(state.mode==='voice'&&state.step===0&&state.view==='voice'){showVoice();return}state.view='quiz';document.body.classList.remove('is-compare');document.body.classList.toggle('started',state.step>0);result.classList.add('hidden');question.classList.remove('hidden');const f=flow();bar.style.width=Math.round((state.step+1)/(f.length+1)*100)+'%';STEPS[f[state.step]]();updateLive()}
+
+/* ---------- pacchetti pronti (seconda modalità di quotazione) ---------- */
+const PACCHETTI={
+ ristrutturazione:[
+  {id:'bagno',t:'Bagno chiavi in mano',ph:'bagno-0',kind:'single',property:'apt',area:80,scope:['bathroom'],finish:'standard',spec:[['Bagno','fino a 5 m²'],['Comprende','impianti, piastrelle, sanitari']]},
+  {id:'cucina',t:'Cucina pronta per i mobili',ph:'cucina-0',kind:'single',property:'apt',area:80,scope:['kitchen'],finish:'standard',spec:[['Cucina','fino a 10 m²'],['Comprende','attacchi, punti elettrici, pavimento']]},
+  {id:'rinnovo',t:'Rinnovo estetico',ph:'interni-0',kind:'renovation',property:'apt',area:80,scope:['aesthetic'],finish:'standard',spec:[['Appartamento','80 m²'],['Comprende','pavimenti, porte, pitture']]},
+  {id:'completa',t:'Ristrutturazione completa',ph:'interni-1',kind:'renovation',property:'apt',area:85,scope:['renovation'],finish:'medium',spec:[['Appartamento','85 m²'],['Comprende','impianti, bagno, finiture']]},
+  {id:'energia',t:'Pompa di calore e fotovoltaico',ph:'fotovoltaico-0',kind:'renovation',property:'house',area:130,scope:['heatpump','solar'],finish:'medium',spec:[['Casa','130 m²'],['Comprende','pompa di calore, 6 kWp']]},
+  {id:'involucro',t:'Cappotto e serramenti',ph:'involucro-0',kind:'renovation',property:'house',area:150,scope:['insulation','windows'],finish:'medium',spec:[['Casa','150 m²'],['Comprende','cappotto, finestre nuove']]}],
+ costruzione:[
+  {id:'casa120',t:'Casa 120 m² chiavi in mano',ph:'nuova-1',kind:'new',property:'house',area:120,floors:2,newLevel:'turnkey',finish:'standard',spec:[['Superficie','120 m², 2 piani'],['Livello','Standard']]},
+  {id:'casa150',t:'Casa 150 m² chiavi in mano',ph:'nuova-0',kind:'new',property:'house',area:150,floors:2,newLevel:'turnkey',finish:'medium',spec:[['Superficie','150 m², 2 piani'],['Livello','Medio']]},
+  {id:'villa',t:'Villa 220 m² con interrato',ph:'involucro-2',kind:'new',property:'villa',area:220,floors:2,newLevel:'turnkey',plus:['nGarage'],finish:'premium',spec:[['Superficie','220 m² + interrato'],['Livello','Premium']]},
+  {id:'grezzo',t:'Casa 150 m² al grezzo avanzato',ph:'nuova-2',kind:'new',property:'house',area:150,floors:2,newLevel:'rough',finish:'medium',spec:[['Superficie','150 m², 2 piani'],['Comprende','struttura, tetto, cappotto, serramenti']]},
+  {id:'ampliamento',t:'Ampliamento in legno',ph:'involucro-1',kind:'new',property:'house',area:40,floors:1,newLevel:'extension',finish:'medium',spec:[['Superficie','40 m²'],['Comprende','struttura, impianti, finiture']]}]};
+let pkTab='ristrutturazione';
+function applyPkg(P,keepLoc){Object.assign(state,{kind:P.kind,property:P.property,area:P.area,floors:P.floors||2,newLevel:P.newLevel||null,
+  scope:P.newLevel?[...NEW_PRESET[P.newLevel],...(P.plus||[])]:[...P.scope],off:[],qty:{},finish:P.finish,location:state.location})}
+function pkgPrice(P){const snap=JSON.parse(JSON.stringify(state));applyPkg(P,false);const v=Math.round(total(P.finish)*COMPANIES[0].m/10)*10;Object.keys(snap).forEach(k=>state[k]=snap[k]);return v}
+function renderPacchetti(){const box=$('pacchetti');if(!box)return;const L=PACCHETTI[pkTab];
+  box.innerHTML=`<div class="pkin"><div class="pkhead"><div><div class="kicker">Due modi per avere il prezzo</div><h2>Pacchetti pronti o componi passo passo</h2><p>Scegli un pacchetto già composto e vedi subito offerte, tempi e computo. Oppure costruisci il tuo progetto lavorazione per lavorazione.</p></div>
+  <div class="pktabs" role="tablist">${[['ristrutturazione','Ristrutturare'],['costruzione','Costruire casa']].map(([k,l])=>`<button type="button" role="tab" class="${pkTab===k?'on':''}" data-pt="${k}" aria-selected="${pkTab===k}">${l}</button>`).join('')}</div></div>
+  <div class="pkgrid">${L.map(P=>`<article class="pkc"><div class="pkph" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkb"><h3>${P.t}</h3><dl>${P.spec.map(([a,b])=>`<div><dt>${a}:</dt><dd>${b}</dd></div>`).join('')}</dl>
+  <div class="pkp"><span>Prezzo da</span> <b>${money(pkgPrice(P))}</b> <small>+ IVA</small></div><small class="pkn">zona Trento, offerta migliore · si conferma al sopralluogo</small>
+  <div class="pka"><button type="button" class="btn next" data-pk="${P.id}">Scegli</button><button type="button" class="pkmod" data-pkm="${P.id}">Modifica passo passo</button></div></div></article>`).join('')}
+  <article class="pkc pkcomp"><div class="pkb"><h3>Componi il tuo progetto</h3><p>Nessun pacchetto ti somiglia? Scegli tu ogni lavorazione, le quantità e il livello. Alla fine vedi lo stesso confronto tra le imprese.</p><button type="button" class="btn next" data-start2="guided">Componi passo passo →</button></div></article></div></div>`;
+  box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pkTab=b.dataset.pt;renderPacchetti()});
+  const all=[...PACCHETTI.ristrutturazione,...PACCHETTI.costruzione],find=id=>all.find(x=>x.id===id);
+  box.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const P=find(b.dataset.pk);applyPkg(P,false);state.mode='guided';state.pkg=P.id;state.step=Math.max(1,flow().indexOf('location'));document.body.classList.add('started');render();scrollShell()});
+  box.querySelectorAll('[data-pkm]').forEach(b=>b.onclick=()=>{const P=find(b.dataset.pkm);applyPkg(P,false);state.mode='guided';state.pkg=null;const f=flow();state.step=Math.max(1,f.indexOf(P.kind==='new'?'level':'scope'));document.body.classList.add('started');render();scrollShell()});
+  box.querySelectorAll('[data-start2]').forEach(b=>b.onclick=()=>{state.mode='guided';state.pkg=null;state.step=1;document.body.classList.add('started');render();scrollShell()})}
+function scrollShell(){const s=document.querySelector('.shell');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)}
 
 /* ---------- confronto finale: l'unico punto con i prezzi ---------- */
 const COMPANIES=[{l:'A',m:.93,r:4.9},{l:'B',m:1,r:4.8},{l:'C',m:1.04,r:4.8},{l:'D',m:1.08,r:4.7}];
@@ -3665,7 +3727,8 @@ $('closeDrawer').onclick=()=>document.body.classList.remove('drawer-open');
 $('shade').onclick=()=>document.body.classList.remove('drawer-open');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('drawer-open')});
 
-document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.start==='voice'){state.mode='voice';showVoice()}else{state.mode='guided';state.step=Math.max(1,state.step);render()}document.body.classList.add('started');const s=document.querySelector('.shell');if(s)s.scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.start==='pkg'){const s=$('pacchetti');if(s)s.scrollIntoView({behavior:'smooth'});return}if(b.dataset.start==='voice'){state.mode='voice';showVoice()}else{state.mode='guided';state.pkg=null;state.step=Math.max(1,state.step);render()}document.body.classList.add('started');scrollShell()}));
+renderPacchetti();
 window.EM_Q={state,workPackages,total,activeKeys,showCompare};
 render();
 })();
