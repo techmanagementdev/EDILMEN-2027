@@ -207,15 +207,29 @@ body:not(.started):not(.is-compare) .hero3{min-height:calc(100vh - 94px);display
 .h3voc{margin-top:14px;background:none;border:0;color:#EDE7DB;font-size:14px;cursor:pointer;padding:0;text-align:left}.h3voc u{color:#fff}
 @media(max-width:900px){.pkgrid{grid-template-columns:1fr 1fr}.pkhead{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.pkgrid{grid-template-columns:1fr}.pksel{grid-template-columns:1fr}.pka{flex-wrap:wrap}}
+/* prezzo EdilMen a tre livelli + gara */
+.lvprice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}.lvp{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--navy)}
+.lvp small{font-weight:800;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.lvp strong{font-family:var(--serif);font-weight:500;font-size:26px}.lvp span{font-size:12.5px;color:var(--muted)}
+.lvp.on{border:2px solid #1F7A4D;background:#F3F9F4}.lvp.on small{color:#1F7A4D}.lvp.on strong{font-size:32px;color:#1F7A4D}
+.gara{margin-top:22px}.biggo{display:block;width:100%;border:0;border-radius:16px;padding:20px;font-size:21px;font-weight:800;cursor:pointer}
+.lancia{background:#1F7A4D;color:#fff;box-shadow:0 10px 26px rgba(31,122,77,.28);transition:transform .15s}.lancia:hover{transform:translateY(-2px);background:#18653F}
+.garasub{text-align:center;color:#33473B;margin:10px 0 16px;font-size:14.5px}
+.ingara{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff}.ingara>small{display:block;font-weight:800;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ing{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #F0EBE1}.ing:first-of-type{border-top:0}.ing .letter{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:900}.ing b{display:block;font-size:14.5px}.ing span{font-size:12.5px;color:var(--muted)}
+.garaok{background:#F3F9F4;border:1px solid #CFE5D6;border-radius:14px;padding:14px 16px}.garaok p{margin:4px 0 0;font-size:14px;color:#33473B}
+.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;min-width:62px;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:var(--navy)}.slot b{font-size:20px}.slot small{font-size:11px;color:var(--muted);text-transform:capitalize}
+.slot.on{border:2px solid #1F7A4D;background:#F3F9F4}.fasce .slot{flex:1;font-weight:700;font-size:14px}.consent{display:flex;gap:8px;font-size:12.5px;color:#4A4A43;margin:8px 0 12px;align-items:flex-start}
+.biggo.next{margin:0}#result>.pkmod{display:block;margin:14px auto 0}
+@media(max-width:640px){.lvprice{grid-template-columns:1fr}.lvp{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:10px}.lvp span{flex-basis:100%}.lvp strong,.lvp.on strong{font-size:24px;margin-left:auto}.biggo{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="sin"><span>Non sai ancora cosa fare? <a href="/#aiuto">Ti aiutiamo a decidere</a></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2" href="/" aria-label="EdilMen"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linejoin="round"/><path d="m10.5 17.5 4 4 7-8" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EdilMen</span></a><nav class="links"><a href="/prezzi/">Lavori e prezzi</a><a href="/#come">Come funziona</a><a href="/imprese/">Imprese</a><a href="/chi-siamo/">Chi siamo</a></nav></div></header>
 <main class="wrap">
-<section class="hero3" style="background-image:linear-gradient(90deg,rgba(24,20,16,.78) 0%,rgba(24,20,16,.55) 48%,rgba(24,20,16,.15) 100%),url('https://www.edilmen.it/img/prezzi/interni-1.webp')"><div class="h3in"><div class="h3l"><div class="kick3">🇮🇹 La piattaforma italiana delle imprese edili con rating</div><h1>Il prezzo giusto per i tuoi lavori, <em>in 2 minuti</em></h1><p>Scegli il lavoro, vedi quanto costa e quanto dura, confronta imprese verificate. Gratis e senza impegno.</p>
-<div class="h3cards"><button type="button" data-start="pkg"><b>Pacchetti pronti</b><span>Lavori già composti, prezzo subito</span><i>Inizia →</i></button><button type="button" data-start="guided"><b>Componi passo passo</b><span>Scegli tu ogni lavorazione</span><i>Inizia →</i></button></div>
+<section class="hero3" style="background-image:linear-gradient(90deg,rgba(24,20,16,.78) 0%,rgba(24,20,16,.55) 48%,rgba(24,20,16,.15) 100%),url('https://www.edilmen.it/img/prezzi/interni-1.webp')"><div class="h3in"><div class="h3l"><div class="kick3">🇮🇹 La piattaforma italiana delle imprese edili con rating</div><h1>Il prezzo giusto per i tuoi lavori, <em>in 2 minuti</em></h1><p>Scegli il lavoro e vedi il prezzo EdilMen, i tempi e cosa comprende. Poi metti in gara gli artigiani migliori della tua zona.</p>
+<div class="h3cards"><button type="button" data-start="pkg"><b>Pacchetti pronti</b><span>Lavori già composti, scegli e vai</span><i>Inizia →</i></button><button type="button" data-start="guided"><b>Componi passo passo</b><span>Scegli tu ogni lavorazione</span><i>Inizia →</i></button></div>
 <button type="button" class="h3voc" data-start="voice">🎙️ Preferisci spiegarlo a voce? <u>Mandaci un vocale</u>, ti rispondiamo entro 60 minuti</button></div>
-<aside class="h3r"><div class="h3ph" style="background-image:url('https://www.edilmen.it/img/prezzi/bagno-0.webp')"></div><small>Come funziona</small><ol><li><b>Scegli i lavori</b><span>vedi subito cosa è compreso</span></li><li><b>Confronta le imprese</b><span>stesso capitolato per tutte</span></li><li><b>Sopralluogo gratuito</b><span>il prezzo può solo scendere</span></li></ol></aside></div></section><section id="pacchetti" class="pk"></section>
+<aside class="h3r"><div class="h3ph" style="background-image:url('https://www.edilmen.it/img/prezzi/bagno-0.webp')"></div><small>Come funziona</small><ol><li><b>Scegli i lavori</b><span>pacchetto pronto o passo passo</span></li><li><b>Prezzo EdilMen</b><span>Base, Medio o Pro</span></li><li><b>Lancia la gara</b><span>e fissa il sopralluogo gratuito</span></li></ol></aside></div></section><section id="pacchetti" class="pk"></section>
 <div class="shell">
 <section class="card main"><div class="progress"><span id="progressBar"></span></div><div id="question"></div><div id="result" class="hidden"></div></section>
 <aside class="card side" id="side" aria-label="Computo in costruzione"><button type="button" id="closeDrawer">Chiudi ✕</button><div class="kicker">Computo in costruzione</div><h3 style="margin:6px 0">Il tuo progetto</h3><p style="color:var(--muted);font-size:13px;margin:0">Le lavorazioni si aggiornano in tempo reale in base alle tue scelte. Puoi eliminare ciò che non vuoi includere.</p><div style="display:flex;justify-content:space-between;margin-top:14px"><b>Voci incluse</b><span id="count" style="font-size:12px;color:var(--muted)">0 voci</span></div><div id="liveScope" class="scope-list"></div><div id="empty" class="empty">Le lavorazioni compariranno qui man mano che rispondi.</div><p id="tnoteSide">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p><div class="info">Nessun prezzo in questa fase. Tutte le imprese riceveranno lo stesso computo.</div><div id="pills" class="pills"></div></aside>
@@ -3381,7 +3395,7 @@ const workPackages={
 
 /* coefficienti territoriali (foglio PARAMETRI del file Excel, Trento = 1,00) */
 const geo=[[/bolzano|bozen|merano|bressanone|brunico|alto adige|sudtirol/i,1.10,'Alto Adige'],[/verona/i,.96,'Verona'],[/vicenza/i,.95,'Vicenza'],[/padova/i,.95,'Padova'],[/treviso/i,.95,'Treviso'],[/venezia|mestre/i,1.02,'Venezia'],[/belluno|cortina/i,.98,'Belluno'],[/udine|trieste|pordenone|gorizia|friuli/i,.96,'Friuli Venezia Giulia'],[/madonna di campiglio|canazei|moena|cavalese|pinzolo|andalo|folgaria/i,1.06,'Trentino turistico']];
-const LEVELS={standard:'Standard',medium:'Medio',premium:'Premium'};
+const LEVELS={standard:'Base',medium:'Medio',premium:'Pro'};
 function cosa(P){const L=state.finish,lev=L?LEVELS[L]:'';
   const inc=P.incl.map(x=>`<li>${x.t}${x.m&&L&&x.m[L]?`<em>Livello ${lev}: ${x.m[L]}</em>`:''}</li>`).join('');
   const va=P.vari.length?`<h5 class="cv">± Solo se serve</h5><p class="cn">Si pagano a parte, a misura, solo se emergono e solo dopo una variante scritta firmata da te.</p><ul>${P.vari.map(x=>`<li>${x.t}<em>Quando: ${x.w}</em></li>`).join('')}</ul>`:'';
@@ -3493,7 +3507,7 @@ async function startRec(){
     rec.start();recSec=0;showVoice();recTimer=setInterval(()=>{recSec++;const t=$('recT');if(t)t.textContent=fmt(recSec)+' di 3:00';if(recSec>=180)stopRec()},1000);
   }catch(e){const er=$('vErr');if(er)er.textContent='Non riesco a usare il microfono: permettilo nelle impostazioni del browser, oppure scrivi due righe qui sopra.'}}
 function stopRec(){if(rec&&rec.state!=='inactive')rec.stop();clearInterval(recTimer)}
-function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{pkg:null,step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
+function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{pkg:null,gara:false,sopralluogo:null,slotDay:null,slotFascia:null,step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
 function stepKind(){
   question.innerHTML=head(pos('kind'),'Tipo di progetto','Che lavoro devi fare?','Scegli il gruppo principale.')+`<div class="grid3 big">${opt('Ristrutturazione','renovation','Più lavori nella stessa casa','🏠',state.kind==='renovation')}${opt('Singolo intervento','single','Un lavoro solo','🔧',state.kind==='single')}${opt('Nuova costruzione','new','Dalle fondazioni alle finiture','🏗️',state.kind==='new')}</div>`+nav(true,true);
   bindSingle(v=>{if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null}});wireNav(!!state.kind)}
@@ -3502,7 +3516,7 @@ function stepLocation(){
     question.innerHTML=`<div class="kicker">Pacchetto pronto</div><div class="qtitle">${P.t}</div><div class="pksel"><div class="pkph" style="background-image:url('${IMG}${P.ph}.webp')"></div><div><dl>${P.spec.map(([x,y])=>`<div><dt>${x}:</dt><dd>${y}</dd></div>`).join('')}</dl><p class="mini">Le lavorazioni comprese sono nel computo qui accanto. Puoi correggere superficie e livello.</p></div></div>
     <div class="grid"><div class="field"><label for="loc">📍 Comune o CAP</label><input id="loc" placeholder="Es. Trento 38122" value="${esc(state.location)}" autocomplete="address-level2"></div><div class="field"><label for="parea">📏 ${P.kind==='new'?'m² da costruire':'Superficie (m²)'}</label><input id="parea" type="number" inputmode="numeric" min="10" max="2000" value="${state.area}"></div></div>
     <div class="quality">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" class="qtab${state.finish===k?' active':''}" data-plv="${k}">${l}</button>`).join('')}</div>
-    <div class="actions"><button type="button" class="btn back" id="pkBack">← Altri pacchetti</button><button type="button" class="btn next" id="next" ${state.location.trim().length>1?'':'disabled'}>Vedi offerte, tempi e computo →</button></div>
+    <div class="actions"><button type="button" class="btn back" id="pkBack">← Altri pacchetti</button><button type="button" class="btn next" id="next" ${state.location.trim().length>1?'':'disabled'}>Vedi il prezzo →</button></div>
     <button type="button" class="pkmod" id="pkCustom">Preferisci modificare le lavorazioni? Componi passo passo</button>`;
     $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();$('next').disabled=state.location.trim().length<2});
     $('parea').addEventListener('input',e=>{state.area=Math.max(10,Math.min(2000,Number(e.target.value)||10));state.qty={};updateLive()});
@@ -3542,7 +3556,7 @@ function stepExtras(){
   question.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{toggleScope(btn.dataset.v);btn.classList.toggle('active',state.scope.includes(btn.dataset.v));enableNext(state.scope.length>0)}));
   wireNav(state.scope.length>0)}
 function stepFinish(){const n=pos('finish');
-  question.innerHTML=head(n,'Finiture','Che livello vuoi?','Cambia i materiali, non le lavorazioni. Potrai confrontare i livelli alla fine.')+`<div class="grid3 big">${opt('Standard','standard','Funzionale','🟢',state.finish==='standard')}${opt('Medio','medium','Miglior equilibrio','🔵',state.finish==='medium')}${opt('Premium','premium','Fascia alta','💎',state.finish==='premium')}</div>`+nav();
+  question.innerHTML=head(n,'Finiture','Che livello vuoi?','Cambia i materiali, non le lavorazioni. Alla fine vedi il prezzo di tutti e tre i livelli.')+`<div class="grid3 big">${opt('Base','standard','Materiali di buona qualità','🟢',state.finish==='standard')}${opt('Medio','medium','Miglior equilibrio','🔵',state.finish==='medium')}${opt('Pro','premium','Materiali e finiture di pregio','💎',state.finish==='premium')}</div>`+nav();
   bindSingle(v=>state.finish=v);wireNav(!!state.finish)}
 function stepTiming(){const n=pos('timing');
   question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>`+nav();
@@ -3589,9 +3603,9 @@ const PACCHETTI={
   {id:'energia',t:'Pompa di calore e fotovoltaico',ph:'fotovoltaico-0',kind:'renovation',property:'house',area:130,scope:['heatpump','solar'],finish:'medium',spec:[['Casa','130 m²'],['Comprende','pompa di calore, 6 kWp']]},
   {id:'involucro',t:'Cappotto e serramenti',ph:'involucro-0',kind:'renovation',property:'house',area:150,scope:['insulation','windows'],finish:'medium',spec:[['Casa','150 m²'],['Comprende','cappotto, finestre nuove']]}],
  costruzione:[
-  {id:'casa120',t:'Casa 120 m² chiavi in mano',ph:'nuova-1',kind:'new',property:'house',area:120,floors:2,newLevel:'turnkey',finish:'standard',spec:[['Superficie','120 m², 2 piani'],['Livello','Standard']]},
+  {id:'casa120',t:'Casa 120 m² chiavi in mano',ph:'nuova-1',kind:'new',property:'house',area:120,floors:2,newLevel:'turnkey',finish:'standard',spec:[['Superficie','120 m², 2 piani'],['Livello','Base']]},
   {id:'casa150',t:'Casa 150 m² chiavi in mano',ph:'nuova-0',kind:'new',property:'house',area:150,floors:2,newLevel:'turnkey',finish:'medium',spec:[['Superficie','150 m², 2 piani'],['Livello','Medio']]},
-  {id:'villa',t:'Villa 220 m² con interrato',ph:'involucro-2',kind:'new',property:'villa',area:220,floors:2,newLevel:'turnkey',plus:['nGarage'],finish:'premium',spec:[['Superficie','220 m² + interrato'],['Livello','Premium']]},
+  {id:'villa',t:'Villa 220 m² con interrato',ph:'involucro-2',kind:'new',property:'villa',area:220,floors:2,newLevel:'turnkey',plus:['nGarage'],finish:'premium',spec:[['Superficie','220 m² + interrato'],['Livello','Pro']]},
   {id:'grezzo',t:'Casa 150 m² al grezzo avanzato',ph:'nuova-2',kind:'new',property:'house',area:150,floors:2,newLevel:'rough',finish:'medium',spec:[['Superficie','150 m², 2 piani'],['Comprende','struttura, tetto, cappotto, serramenti']]},
   {id:'ampliamento',t:'Ampliamento in legno',ph:'involucro-1',kind:'new',property:'house',area:40,floors:1,newLevel:'extension',finish:'medium',spec:[['Superficie','40 m²'],['Comprende','struttura, impianti, finiture']]}]};
 let pkTab='ristrutturazione';
@@ -3599,12 +3613,11 @@ function applyPkg(P,keepLoc){Object.assign(state,{kind:P.kind,property:P.propert
   scope:P.newLevel?[...NEW_PRESET[P.newLevel],...(P.plus||[])]:[...P.scope],off:[],qty:{},finish:P.finish,location:state.location})}
 function pkgPrice(P){const snap=JSON.parse(JSON.stringify(state));applyPkg(P,false);const v=Math.round(total(P.finish)*COMPANIES[0].m/10)*10;Object.keys(snap).forEach(k=>state[k]=snap[k]);return v}
 function renderPacchetti(){const box=$('pacchetti');if(!box)return;const L=PACCHETTI[pkTab];
-  box.innerHTML=`<div class="pkin"><div class="pkhead"><div><div class="kicker">Due modi per avere il prezzo</div><h2>Pacchetti pronti o componi passo passo</h2><p>Scegli un pacchetto già composto e vedi subito offerte, tempi e computo. Oppure costruisci il tuo progetto lavorazione per lavorazione.</p></div>
+  box.innerHTML=`<div class="pkin"><div class="pkhead"><div><div class="kicker">Due modi per avere il prezzo</div><h2>Pacchetti pronti o componi passo passo</h2><p>Scegli un pacchetto già composto: alla fine vedi prezzo, tempi e computo. Oppure costruisci il tuo progetto lavorazione per lavorazione.</p></div>
   <div class="pktabs" role="tablist">${[['ristrutturazione','Ristrutturare'],['costruzione','Costruire casa']].map(([k,l])=>`<button type="button" role="tab" class="${pkTab===k?'on':''}" data-pt="${k}" aria-selected="${pkTab===k}">${l}</button>`).join('')}</div></div>
   <div class="pkgrid">${L.map(P=>`<article class="pkc"><div class="pkph" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkb"><h3>${P.t}</h3><dl>${P.spec.map(([a,b])=>`<div><dt>${a}:</dt><dd>${b}</dd></div>`).join('')}</dl>
-  <div class="pkp"><span>Prezzo da</span> <b>${money(pkgPrice(P))}</b> <small>+ IVA</small></div><small class="pkn">zona Trento, offerta migliore · si conferma al sopralluogo</small>
   <div class="pka"><button type="button" class="btn next" data-pk="${P.id}">Scegli</button><button type="button" class="pkmod" data-pkm="${P.id}">Modifica passo passo</button></div></div></article>`).join('')}
-  <article class="pkc pkcomp"><div class="pkb"><h3>Componi il tuo progetto</h3><p>Nessun pacchetto ti somiglia? Scegli tu ogni lavorazione, le quantità e il livello. Alla fine vedi lo stesso confronto tra le imprese.</p><button type="button" class="btn next" data-start2="guided">Componi passo passo →</button></div></article></div></div>`;
+  <article class="pkc pkcomp"><div class="pkb"><h3>Componi il tuo progetto</h3><p>Nessun pacchetto ti somiglia? Scegli tu ogni lavorazione, le quantità e il livello. Alla fine vedi il prezzo EdilMen, i tempi e il computo.</p><button type="button" class="btn next" data-start2="guided">Componi passo passo →</button></div></article></div></div>`;
   box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pkTab=b.dataset.pt;renderPacchetti()});
   const all=[...PACCHETTI.ristrutturazione,...PACCHETTI.costruzione],find=id=>all.find(x=>x.id===id);
   box.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const P=find(b.dataset.pk);applyPkg(P,false);state.mode='guided';state.pkg=P.id;state.step=Math.max(1,flow().indexOf('location'));document.body.classList.add('started');render();scrollShell()});
@@ -3614,32 +3627,44 @@ function scrollShell(){const s=document.querySelector('.shell');if(s)setTimeout(
 
 /* ---------- confronto finale: l'unico punto con i prezzi ---------- */
 const COMPANIES=[{l:'A',m:.93,r:4.9},{l:'B',m:1,r:4.8},{l:'C',m:1.04,r:4.8},{l:'D',m:1.08,r:4.7}];
+/* ---------- gara tra artigiani e sopralluogo ---------- */
+const IN_GARA=[{l:'A',r:'4,9',s:'Ristrutturazioni chiavi in mano'},{l:'B',r:'4,8',s:'Impianti e finiture'},{l:'C',r:'4,8',s:'Edilizia e involucro'},{l:'D',r:'4,7',s:'Artigiano edile locale'}];
+function giorniLav(n){const out=[];const d=new Date();d.setDate(d.getDate()+2);while(out.length<n){if(d.getDay()!==0&&d.getDay()!==6)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function garaHtml(){const z=esc(geoCoef().n);
+  if(state.sopralluogo)return `<div class="okbox">✅ <b>Sopralluogo richiesto per ${esc(state.sopralluogo)}.</b> Un referente EdilMen ti chiama per confermarlo; all’incontro ci sono le imprese in gara e il prezzo si conferma sulle misure reali.</div>`;
+  if(state.gara){const gg=giorniLav(8);return `<div class="garaok"><b>✅ Gara lanciata</b><p>Abbiamo invitato le imprese verificate della zona ${z} a quotare il tuo capitolato. Ora fissa il sopralluogo gratuito.</p></div>
+    <h3 class="sec">Fissa il sopralluogo</h3><div class="slots">${gg.map((x,i)=>`<button type="button" class="slot${state.slotDay===i?' on':''}" data-day="${i}"><small>${x.toLocaleDateString('it-IT',{weekday:'short'})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString('it-IT',{month:'short'})}</small></button>`).join('')}</div>
+    <div class="slots fasce">${['Mattina (9–12)','Pomeriggio (14–18)'].map((f,i)=>`<button type="button" class="slot${state.slotFascia===i?' on':''}" data-fascia="${i}">${f}</button>`).join('')}</div>
+    <div class="grid"><div class="field"><label for="sName">Nome</label><input id="sName" autocomplete="name" value="${esc(state.sName||'')}"></div><div class="field"><label for="sPhone">Telefono</label><input id="sPhone" type="tel" autocomplete="tel" value="${esc(state.sPhone||'')}"></div></div>
+    <label class="consent"><input type="checkbox" id="sOk" ${state.sOk?'checked':''}> Ho letto l’informativa privacy e accetto di essere ricontattato per questa richiesta.</label>
+    <button type="button" class="btn next biggo" id="sGo" disabled>Fissa il sopralluogo gratuito →</button>`}
+  return `<button type="button" class="biggo lancia" id="lancia">🏁 Lancia la gara</button>
+  <p class="garasub">Mettiamo in competizione i migliori artigiani edili della zona ${z} sul tuo capitolato: stesso lavoro, stesse regole. Gratis e senza impegno.</p>
+  <div class="ingara"><small>Chi entra in gara</small>${IN_GARA.map(c=>`<div class="ing"><span class="letter">${c.l}</span><div><b>Impresa verificata ${c.l}</b><span>${c.s} · Rating ${c.r} ★ · zona ${z}</span></div></div>`).join('')}<p class="mini">I nomi delle imprese li conosci al sopralluogo. Documenti, assicurazione e lavori sono verificati da EdilMen.</p></div>`}
+function wireGara(){const g=$('gara');if(!g)return;const L=$('lancia');if(L)L.onclick=()=>{state.gara=true;g.innerHTML=garaHtml();wireGara();g.scrollIntoView({behavior:'smooth',block:'start'})};
+  const chk=()=>{const b=$('sGo');if(b)b.disabled=!(state.slotDay!=null&&state.slotFascia!=null&&(state.sName||'').trim().length>1&&(state.sPhone||'').replace(/\D/g,'').length>=8&&state.sOk)};
+  g.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{state.slotDay=+b.dataset.day;g.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('on',x===b));chk()});
+  g.querySelectorAll('[data-fascia]').forEach(b=>b.onclick=()=>{state.slotFascia=+b.dataset.fascia;g.querySelectorAll('[data-fascia]').forEach(x=>x.classList.toggle('on',x===b));chk()});
+  if($('sName')){$('sName').oninput=e=>{state.sName=e.target.value;chk()};$('sPhone').oninput=e=>{state.sPhone=e.target.value;chk()};$('sOk').onchange=e=>{state.sOk=e.target.checked;chk()};chk();
+    $('sGo').onclick=()=>{const d=giorniLav(8)[state.slotDay];state.sopralluogo=d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+', '+['mattina','pomeriggio'][state.slotFascia];g.innerHTML=garaHtml()}}}
 function showCompare(){
   state.view='compare';question.classList.add('hidden');result.classList.remove('hidden');bar.style.width='100%';
-  const base=total(state.finish),vals=COMPANIES.map(c=>Math.round(base*c.m/10)*10),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
-  const minV=Math.min(...vals),maxV=Math.max(...vals);
-  const bestI=vals.indexOf(Math.min(...vals.filter((v,i)=>COMPANIES[i].r>=4.8)));
-  const g=geoCoef();
-  const d=stima(),nv=compRows(state.finish).length;
+  const g=geoCoef(),d=stima(),nv=compRows(state.finish).length,pr=k=>Math.round(total(k)/10)*10;
+  const DESC={standard:'Materiali di buona qualità, funzionali',medium:'Il miglior rapporto qualità e prezzo',premium:'Materiali e finiture di pregio'};
   document.body.classList.add('is-compare');
-  result.innerHTML=`<div class="kicker">Il tuo preventivo</div><div class="qtitle">Ecco quanto costa, quanto dura e cosa comprende.</div>
-  <div class="glance"><div class="gl gl-p"><span>💶</span><small>Miglior offerta</small><strong id="glPrice">${money(vals[bestI])}</strong><em>da ${money(minV)} a ${money(maxV)} · media ${money(avg)}</em></div><div class="gl"><span>🗓️</span><small>Durata lavori</small><strong>${d?d.lo+'–'+d.hi+' sett.':'—'}</strong><em>dal giorno di inizio</em></div><div class="gl"><span>📋</span><small>Lavorazioni</small><strong>${nv}</strong><em>stesse per tutte le imprese</em></div></div>
-  <div class="quality" role="tablist" aria-label="Livello di finiture">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" role="tab" class="qtab${state.finish===k?' active':''}" data-lv="${k}" aria-selected="${state.finish===k}">${l}</button>`).join('')}</div>
-  <div class="chips" aria-label="Lavori scelti">${activeKeys().map(k=>`<span class="chipx">${workPackages[k].emoji} ${esc(workPackages[k].name)}<button type="button" data-rmc="${k}" aria-label="Togli ${esc(workPackages[k].name)}">×</button></span>`).join('')}</div>
-  <h3 class="sec">Le offerte delle imprese</h3>
-  <div class="company-list">${COMPANIES.map((c,i)=>{const dd=Math.round((vals[i]/avg-1)*100);return `<div class="company${i===bestI?' best':''}">${i===bestI?'<span class="besttag">⭐ Miglior scelta</span>':''}<div class="letter">${c.l}</div><div><h4>Impresa verificata ${c.l}</h4><p>✓ Verificata EdilMen · Rating ${String(c.r).replace('.',',')} ★</p></div><div class="cprice"><strong>${money(vals[i])}</strong><div class="delta ${dd<=0?'good':'bad'}">${dd===0?'nella media':(dd>0?'+':'')+dd+'% sulla media'}</div></div></div>`}).join('')}</div>
-  <p class="mini">Tutte le imprese quotano lo stesso capitolato EdilMen · IVA esclusa · listino 2026, zona ${esc(g.n)} · il prezzo si conferma al sopralluogo e può solo scendere.</p>
-  <div id="booking"></div>
-  <div class="actions"><button type="button" class="btn back" id="edit">✏️ Modifica</button><button type="button" class="btn next" id="meet">Prenota il sopralluogo gratuito →</button></div>
-  <span class="marketbox mid hidden"><strong>${money(avg)}</strong></span>
+  result.innerHTML=`<div class="kicker">Il tuo preventivo EdilMen</div><div class="qtitle">Ecco il prezzo, i tempi e cosa comprende.</div>
+  <div class="chips" aria-label="Lavori scelti">${activeKeys().map(k=>`<span class="chipx">${esc(workPackages[k].name)}<button type="button" data-rmc="${k}" aria-label="Togli ${esc(workPackages[k].name)}">×</button></span>`).join('')}</div>
+  <div class="lvprice" role="radiogroup" aria-label="Livello">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${state.finish===k}" class="lvp${state.finish===k?' on':''}" data-lv="${k}"><small>${l}</small><strong${state.finish===k?' id="glPrice"':''}>${money(pr(k))}</strong><span>${DESC[k]}</span></button>`).join('')}</div>
+  <p class="mini">Prezzo EdilMen + IVA, zona ${esc(g.n)} · ${d?`circa ${d.lo}–${d.hi} settimane di lavoro · `:''}${nv} lavorazioni comprese · si conferma al sopralluogo e può solo scendere.</p>
+  <div class="gara" id="gara">${garaHtml()}</div>
+  <button type="button" class="pkmod" id="edit">Modifica i lavori</button>
   ${cronoBlock()}${proBlock()}`;
   result.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.lv;showCompare();updateLive()});
-  $('edit').onclick=()=>{state.step=flow().length-1;render();window.scrollTo({top:0,behavior:'smooth'})};
-  $('meet').onclick=()=>{state.booked=true;$('booking').innerHTML='<div class="okbox">✅ Richiesta registrata. Un referente EdilMen ti contatta per fissare il sopralluogo gratuito con l’impresa che scegli.</div>'};
-  if(state.booked)$('booking').innerHTML='<div class="okbox">✅ Richiesta registrata. Un referente EdilMen ti contatta per fissare il sopralluogo gratuito con l’impresa che scegli.</div>';
+  $('edit').onclick=()=>{state.step=flow().length-1;state.pkg=null;render();window.scrollTo({top:0,behavior:'smooth'})};
+  wireGara();
   const ub=$('unlockBtn');if(ub)ub.onclick=unlockUi;
   result.querySelectorAll('[data-rmc]').forEach(b=>b.onclick=()=>removeScope(b.dataset.rmc));
-  const cs=$('dlCsv');if(cs)cs.onclick=downloadCsv;const pr=$('dlPdf');if(pr)pr.onclick=()=>window.print();
+  const cs=$('dlCsv');if(cs)cs.onclick=downloadCsv;const pp=$('dlPdf');if(pp)pp.onclick=()=>window.print();
 }
 
 /* ---------- computo metrico, cronoprogramma e sblocco (v6, 29/11/2026) ----------
@@ -3680,7 +3705,7 @@ function cronoBlock(){
   fasi.forEach(f=>{f.d=Math.max(.6,(.55*f.w/tw+.45/n)*(T-att));f.a=f.nome==='Impianti'?Math.max(0,t-f.d*.3):t;t=f.a+f.d;if(att&&f.nome.startsWith('Intonaci')){f.p=att;t+=att}});
   const k=T/t;fasi.forEach(f=>{f.a*=k;f.d*=k;if(f.p)f.p*=k;f.b=f.a+f.d});
   const pc=x=>(x/(col*passo)*100).toFixed(1),quando=w=>mesi?`mese ${Math.max(1,Math.ceil(w/4.33))}`:`settimana ${Math.max(1,Math.ceil(w))}`;
-  const best=Math.round(total(state.finish)*COMPANIES[0].m/10)*10;
+  const best=Math.round(total(state.finish)/10)*10;
   const sal=[['Firma del contratto','alla firma',.1],['Avvio cantiere',quando(.1),.3],['Metà opere',quando(T/2),.3],['Fine opere',quando(T),.2],['Collaudo e consegna documenti','alla consegna',.1]];
   const esterni=rows.some(r=>['Involucro e coperture','Scavi e fondazioni','Opere strutturali','Sistemazioni esterne'].includes(r.cap));
   return `<section class="crono"><h3 class="sec">Quando: circa ${d.lo===d.hi?d.lo:d.lo+'–'+d.hi} settimane${mesi?` (${Math.round(d.lo/4.33)}–${Math.round(d.hi/4.33)} mesi)`:''}</h3>
@@ -3688,7 +3713,7 @@ function cronoBlock(){
   <p class="mini">${mesi?'Mesi':'Settimane'} lavorative dall’inizio dei lavori${fasi.some(f=>f.p)?' · <i class="gleg"></i> asciugatura':''}. Le date le fissa l’impresa nel contratto.</p>
   <h3 class="sec">Come si paga: a stato di avanzamento</h3>
   <div class="salbar">${sal.map(([a,b,p])=>`<div style="flex:${p}"><b>${Math.round(p*100)}%</b><span>${money(best*p)}</span><small>${a}</small></div>`).join('')}</div>
-  <p class="mini">Sull’offerta migliore, IVA esclusa. Non paghi nulla prima del contratto.</p>
+  <p class="mini">Sul prezzo EdilMen, IVA esclusa. Non paghi nulla prima del contratto.</p>
   <details class="more"><summary>Cosa serve da te e cosa sapere</summary><ul><li>Accesso al cantiere, acqua e corrente utilizzabili</li><li>${state.kind==='new'?'Permesso di costruire prima dell’inizio':'Locali liberi, salvo accordi diversi'}</li><li>Scelta dei materiali entro le date dell’impresa</li><li>Serramenti, sanitari e porte vanno ordinati per tempo</li><li>Ogni variazione si concorda per iscritto e può spostare i tempi</li>${esterni?'<li>Getti e lavori esterni solo con meteo adatto, sopra 5 °C</li>':''}</ul></details></section>`}
 
 function proBlock(){
@@ -3706,7 +3731,7 @@ function proBlock(){
       return `<tr><td>${n}<br><small>${r.V}</small></td><td><b>${esc(r.t)}</b><div class="pd">${esc(r.d)}${r.m?` Livello ${LEVELS[state.finish]}: ${esc(r.m)}, o equivalente di pari fascia.`:''}</div>${ref}</td><td>${r.u}</td><td>${q2(r.q,r.u)}</td><td>${eu2(r.pu)}</td><td>${money(r.tot)}</td><td class="vpat">${sc==null?'—':(sc>0?'+':'')+sc+'%'}</td></tr>`}).join('')+`<tr class="csub"><td colspan="5">Totale ${esc(cap.toLowerCase())}</td><td>${money(sub)}</td><td></td></tr>`}).join('');
   return intro+`<div class="protable" id="proTable"><table class="ctab full"><thead><tr><th>#</th><th>Lavorazione e riferimento PAT</th><th>U.M.</th><th>Q.tà</th><th>Prezzo unit.</th><th>Importo</th><th>vs PAT</th></tr></thead><tbody>${body}
 </tbody>
-    <tfoot><tr><td colspan="5">Totale lavori, livello ${LEVELS[state.finish]}, IVA esclusa (prezzo di riferimento del listino, offerta B)</td><td>${money(S.tot)}</td><td></td></tr></tfoot></table>
+    <tfoot><tr><td colspan="5">Totale lavori, livello ${LEVELS[state.finish]}, IVA esclusa (prezzo EdilMen)</td><td>${money(S.tot)}</td><td></td></tr></tfoot></table>
     <div class="patbox">${S.scost!=null?`Sulle voci confrontabili il listino EdilMen è <b>${S.scost>0?'+':''}${Math.round(S.scost)}%</b> rispetto all’Elenco Prezzi PAT 2026.`:''} L’EPPAT è il prezzario della Provincia per le opere pubbliche: sui piccoli cantieri privati i prezzi di mercato sono di norma più alti, per costi fissi e quantità ridotte. Le voci “parziali” indicano solo il riferimento, senza confronto di prezzo.</div>
     <p class="pd">Quantità stimate dalle tue risposte: al sopralluogo l’impresa le misura e l’offerta si conferma sulle quantità reali. Lavori a misura. Sono comprese solo le lavorazioni elencate; ogni lavoro in più si concorda per iscritto, con il prezzo, prima di eseguirlo. Prezzi base Trento con coefficiente di zona ${num(geoCoef().c)}; ogni prezzo unitario comprende la quota di oneri e l’accantonamento prudenziale del pacchetto.</p>
     <div class="actions noprint"><button type="button" class="btn back" id="dlPdf">🖨️ Stampa o salva in PDF</button><button type="button" class="btn next" id="dlCsv">⬇️ Scarica Excel (CSV)</button></div></div></section>`}
