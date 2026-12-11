@@ -424,6 +424,94 @@ input[type=checkbox]{accent-color:#1660D8}
 input.arange{margin:22px 0 4px}
 .afine{justify-content:center;margin-top:18px}
 @media(max-width:520px){.qhead{grid-template-columns:48px minmax(0,1fr)!important}.areahs svg{width:92px;height:70px}}
+/* ===== v7.4 (11/12/2026): ogni passaggio in una schermata, tasti principali sempre visibili ===== */
+html,body{overflow-x:clip}
+body.started .strip,body.is-compare .strip{display:none}
+body.started .top .nav,body.is-compare .top .nav{height:52px}
+body.started main.wrap{padding-top:10px}
+body.started .shell{margin-top:0!important}
+body.started .main{padding:14px 18px 0}body.is-compare .main{padding-bottom:18px}
+.quest{padding:8px 12px;margin:0 0 12px}
+.qhead{grid-template-columns:46px minmax(0,1fr)!important;gap:10px!important}.qbld svg{width:46px;height:40px}
+.qsteps{margin-top:8px}.qsteps li span{width:18px;height:18px;font-size:10px}
+.qtitle{font-size:clamp(22px,2.4vw,27px)!important;line-height:1.15;margin:0 0 4px}
+.hint{font-size:13.5px!important;margin-bottom:10px!important}
+/* tasti Indietro / Continua sempre visibili */
+#question .actions{position:sticky;bottom:0;z-index:20;background:linear-gradient(to top,#fff 80%,rgba(255,255,255,0));margin:10px -18px 0;padding:12px 18px 16px;border-radius:0 0 20px 20px}
+@media(max-width:860px){
+ body.started:not(.is-compare) #question .actions{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-radius:0;box-shadow:0 -8px 22px rgba(14,42,92,.14);border-top:1px solid #DCE4F2;z-index:40}
+ body.started:not(.is-compare) #question .actions .btn{min-height:48px}
+ body.started:not(.is-compare) #question .actions .next{flex:1}
+ body.started:not(.is-compare) main.wrap{padding-bottom:84px}
+ body.started main.wrap{padding-left:10px;padding-right:10px}
+ body.started .main{padding:12px 12px 12px}
+ .quest{padding:7px 10px;margin-bottom:10px}.qbld svg{width:36px;height:30px}.qhead{grid-template-columns:36px minmax(0,1fr)!important}
+ .qtx>small{font-size:12px}.qbar{margin-top:4px}.qbar b{font-size:13.5px}
+ .qtitle{font-size:22px!important}
+ body.started:not(.is-compare) #drawerBtn{position:fixed;top:9px;right:12px;left:auto;bottom:auto;width:auto;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#EEF4FF!important;color:#0E2A5C;border:1.5px solid #C9D5EA;box-shadow:0 4px 12px -6px rgba(14,42,92,.4);z-index:45}
+}
+/* Zona: mappa e scelte affiancate sul PC */
+.zgrid{display:grid;gap:12px}
+@media(min-width:900px){.zgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}.zctl{display:flex;flex-direction:column;gap:12px}.zctl .regrow,.zctl .provrow{margin-top:0}}
+.nemap{position:relative;padding:6px;margin-top:0}
+.mtop{position:absolute;left:10px;right:10px;top:10px;z-index:2;padding:0;min-height:0;pointer-events:none}.mtop>*{pointer-events:auto}
+.mback{min-height:34px;padding:6px 12px;font-size:12.5px}.mtip{font-size:12.5px;padding:6px 11px}
+.nemap svg{max-height:clamp(200px,calc(100vh - 360px),340px)}
+@media(max-width:860px){.nemap svg{max-height:clamp(180px,calc(100vh - 430px),300px);max-height:clamp(180px,calc(100svh - 430px),300px)}}
+.zctl .regrow>span,.zctl .provrow>span{flex-basis:100%;min-width:0}
+.regrow[hidden]{display:none}.comopen{font-size:14px;align-self:flex-start;margin-top:10px}.comopen[hidden]{display:none}
+.zctl .lchip{min-height:40px;padding:7px 13px;font-size:13.5px}
+.locz{margin-top:10px}.lz1,.lz2{padding:10px 12px!important}.locz small{font-size:12.5px}.combox{margin-top:10px}
+/* Lavori: due modi compatti, pacchetti a tessere, gruppi a schede */
+.smode{margin:8px 0 10px;padding:4px}.smb{padding:9px 12px}.smb .smi{font-size:20px}.smb b{font-size:14.5px}.smb small{font-size:12px}
+@media(max-width:600px){.smode{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.sdiv{padding:0 6px!important}.sdiv:before{top:8px!important;bottom:8px!important;left:50%!important;right:auto!important;border-top:0!important;border-left:2px dashed #C3CFE3!important}.sdiv span{padding:4px 0!important;font-size:10px}.smb small{display:none}.smb{grid-template-columns:1fr;text-align:center;padding:8px 6px}.smb .smi{grid-row:auto;font-size:18px}.smb b{font-size:13px;line-height:1.2}}
+.spk{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.spc{flex-direction:row!important;align-items:center;min-height:64px;position:relative}
+.spc .ph{width:56px;min-width:56px;height:56px!important;margin:4px;border-radius:10px}
+.spt{padding:6px 8px 6px 4px!important}.spt b{font-size:13.5px;line-height:1.2}.spt small{display:none}.spt em{font-size:11.5px;margin-top:2px}.spok{display:none}
+.spc.on:after{content:"✓";position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:#F6B81A;color:#0E2A5C;font-weight:800;display:grid;place-items:center;font-size:13px}
+@media(max-width:860px){.spk{grid-template-columns:repeat(2,minmax(0,1fr))!important}.spc{min-height:54px}.spc .ph{width:44px;min-width:44px;height:44px!important}.spt b{font-size:12.5px}}
+.gtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin-bottom:2px}
+.gtab{flex:none;border:1.5px solid #C9D5EA;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;color:#0E2A5C;cursor:pointer;white-space:nowrap;min-height:38px}
+.gtab.on{background:#0E2A5C;color:#fff;border-color:#0E2A5C}.gtab i{font-style:normal;margin-left:6px;background:#F6B81A;color:#0E2A5C;border-radius:999px;padding:0 6px;font-size:11px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.copt{min-height:56px!important;padding:8px 10px!important;font-size:13.5px;gap:8px!important;font-weight:700}.copt .em{font-size:20px!important}
+@media(max-width:860px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Finiture: schede asciutte */
+.fin .ph{height:92px}.fint{padding:10px 12px 12px}.fint b{font-size:19px}.fint small{font-size:12.5px;line-height:1.35}
+@media(max-width:760px){.fin .ph{width:84px;min-width:84px}.fint{padding:8px 10px}.fint b{font-size:17px}.fin3{gap:8px}}
+details.finx{margin-top:10px;padding:8px 12px}.finx summary{font-size:14px}
+.fintab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}.fintab th,.fintab td{padding:6px 4px;border-top:1px solid #E9EEF6;text-align:left;vertical-align:top}.fintab thead th{font-size:11.5px;color:#5B6B8C;border-top:0}
+/* Immobile, Foto, Consegna, Tempi, Sistema: griglie compatte */
+.grid.big{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}
+.big .optph .ph{height:96px!important}.optph .otx{padding:8px 10px 10px!important;font-size:14px}
+.big .opt:not(.optph){min-height:64px!important;padding:10px!important}
+@media(max-width:860px){.grid.big{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.big .optph{flex-direction:column!important}.big .optph .ph{width:auto!important;min-width:0!important;height:72px!important;min-height:0!important;align-self:auto!important}.optph .otx{font-size:13.5px}}
+.grid3:not(.big){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+@media(max-width:860px){.grid3:not(.big){grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid3:not(.big) .opt{min-height:52px!important;padding:8px 10px!important}}
+.grid3.big{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.optwall .swall{height:60px!important}.optwall .otx small{font-size:11.5px}
+@media(max-width:860px){.grid3.big{grid-template-columns:repeat(2,minmax(0,1fr))!important}.big .optwall{flex-direction:column!important}.big .optwall .swall{width:auto!important;min-width:0!important;height:50px!important;min-height:0!important}.optwall .otx small{display:none}}
+/* Computo: righe asciutte */
+.computo{padding:10px}.bmain>small,.bmain .ops{display:none}.boqrow{padding:9px 10px!important}.boq{margin-top:0!important}
+details.gnote{margin-top:8px;font-size:12.5px}details.gnote summary{cursor:pointer;font-weight:700;color:#1660D8}.computo .tnote{margin:6px 0 0}
+/* Apertura su telefono: i due pulsanti nella prima schermata */
+@media(max-width:600px){.strip{display:none}.h4in{padding:22px 16px 30px}.hero4 h1{font-size:30px;margin-bottom:10px}.h4time{font-size:19px;gap:8px}.h4time .sw{width:30px;height:30px}.h4time b{font-size:26px}.h4sub{font-size:14.5px;margin:6px 0 14px}.h4cards{gap:10px}.h4c{padding:14px;gap:12px;border-radius:14px}.h4c svg{width:40px;height:40px}.h4w svg{width:50px}.h4c b{font-size:20px}.h4c small{font-size:13px}.h4note{font-size:15px;margin-top:14px}}
+/* rifiniture per stare nella schermata */
+@media(max-width:860px){body.started .top .nav,body.is-compare .top .nav{height:46px}
+ .nemap svg{max-height:clamp(160px,calc(100vh - 440px),300px);max-height:clamp(160px,calc(100svh - 440px),300px)}
+ .smode{margin:6px 0 8px}.smb .smi{display:none}.smb{padding:8px 6px}.smb b{font-size:12.5px}
+ .spk{gap:6px}.spc{min-height:50px}.spc .ph{width:40px;min-width:40px;height:40px!important;margin:5px}.spt{padding:4px 6px 4px 2px!important}.spt em{font-size:11px}
+ .spc.on:after{left:6px;top:6px;width:18px;height:18px;font-size:11px}
+ .big .optwall .swall{height:40px!important}.optwall .otx{font-size:13px!important;padding:6px 8px 8px!important}
+ .fin .ph{width:76px;min-width:76px}details.finx{padding:6px 12px;margin-top:8px}}
+@media(min-width:861px){.optwall .otx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.optwall .swall{height:56px!important}}.optwall .sstr{display:none}
+@media(max-width:860px){.big .optwall{flex-direction:row!important;align-items:stretch;min-height:52px!important}.big .optwall .swall{width:52px!important;min-width:52px!important;height:auto!important;min-height:44px!important}.optwall .otx{display:flex;align-items:center;padding:6px 8px!important;font-size:12.5px!important;line-height:1.2}}
+@media(min-width:861px){.grid3.big{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:860px) and (max-height:620px){.quest{padding:6px 10px;margin-bottom:8px}.qsteps{margin-top:6px}.qtitle{font-size:20px!important}
+ .nemap svg{max-height:150px}.spc{min-height:44px}.spc .ph{width:34px;min-width:34px;height:34px!important}.spt em{display:none}
+ .fin .ph{width:64px;min-width:64px}.fint small{display:none}}
+.comopen{text-align:left}
+@media(max-width:860px){.zgrid{gap:4px}.zctl .provrow{margin-top:6px}.msrc{margin-top:0}.locz .lz1{display:none}.comopen{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -3781,8 +3869,8 @@ function stepLocation(){
   if(!state.prov&&state.location){const ip=inferProv(state.location);if(ip)state.prov=ip}
   if(state.prov)state.reg=pOf(state.prov).r;
   const RL={TAA:[292,290,['TRENTINO-','ALTO ADIGE']],VEN:[410,612,['VENETO']],FVG:[786,368,['FRIULI','VENEZIA GIULIA']]};
-  question.innerHTML=head(pos('location'),'Zona','Dove si trova il progetto?','Tocca la regione sulla mappa, poi la provincia.')+`
-  <div class="nemap lv1" id="neMap"><div class="mtop"><button type="button" class="mback" id="mBack" hidden>← Regioni</button><span class="mtip" id="mTip" aria-live="polite"></span></div>
+  question.innerHTML=head(pos('location'),'Zona','Dove si trova il progetto?')+`
+  <div class="zgrid"><div class="nemap lv1" id="neMap"><div class="mtop"><button type="button" class="mback" id="mBack" hidden>← Regioni</button><span class="mtip" id="mTip" aria-live="polite"></span></div>
   <svg id="neSvg" viewBox="0 0 ${NEMAP.W} ${NEMAP.H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mappa di Trentino-Alto Adige, Veneto e Friuli Venezia Giulia">
   <text class="sea" x="905" y="792" text-anchor="middle">Mare</text><text class="sea" x="905" y="830" text-anchor="middle">Adriatico</text>
   ${REGIONI.map(([r,n])=>`<g class="mrg" data-reg="${r}" tabindex="0" role="button" aria-label="${n}">${PV.filter(p=>p.r===r).map(p=>`<path class="pv" data-prov="${p.s}" d="${p.d}"/>`).join('')}</g>`).join('')}
@@ -3790,18 +3878,19 @@ function stepLocation(){
   <g class="plab">${PV.map(p=>`<text data-l="${p.s}" data-r="${p.r}" x="${p.c[0]}" y="${p.c[1]}">${p.n}</text>`).join('')}</g>
   <g class="rlab">${Object.entries(RL).map(([r,[x,y,ls]])=>`<text data-r="${r}" x="${x}" y="${y}">${ls.map((l,i)=>`<tspan x="${x}" dy="${i?'1.05em':0}">${l}</tspan>`).join('')}</text>`).join('')}</g></svg>
   <small class="msrc">Confini © ISTAT · CC BY 4.0 · openpolis</small></div>
-  <div class="regrow" role="group" aria-label="Regione"><span>Regione</span>${REGIONI.map(([r,n])=>`<button type="button" class="lchip" data-reg="${r}">${n}</button>`).join('')}</div>
+  <div class="zctl"><div class="regrow" role="group" aria-label="Regione"><span>Regione</span>${REGIONI.map(([r,n])=>`<button type="button" class="lchip" data-reg="${r}">${n}</button>`).join('')}</div>
   <div class="provrow" id="provRow" role="group" aria-label="Provincia" hidden></div>
+  <button type="button" class="linkb comopen" id="comOpen" hidden>＋ Aggiungi il comune (facoltativo)</button>
   <div class="combox" id="comBox" hidden><label for="loc" class="loclab">Comune o CAP <em>facoltativo</em></label>
   <div class="locbox"><svg class="locpin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="loc" placeholder="Scrivi il comune" value="" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="locList" aria-autocomplete="list" enterkeyhint="next"><button type="button" class="locx" id="locX" aria-label="Cancella" hidden>×</button></div>
   <div class="loclist" id="locList" role="listbox" aria-label="Comuni suggeriti" hidden></div></div>
-  <div class="locz" id="locZ" aria-live="polite"></div>`+nav();
+  <div class="locz" id="locZ" aria-live="polite"></div></div></div>`+nav();
   const M=$('neMap'),S=$('neSvg'),tip=$('mTip'),back=$('mBack'),I=$('loc'),Lst=$('locList'),X=$('locX');
-  let vb=[0,0,NEMAP.W,NEMAP.H],anim=0,sel=-1,items=[];
-  if(state.prov&&norm(state.location)!==norm(provLabel(pOf(state.prov)))){I.value=state.location;X.hidden=false}
+  let vb=[0,0,NEMAP.W,NEMAP.H],anim=0,sel=-1,items=[],comOn=false;
+  if(state.prov&&norm(state.location)!==norm(provLabel(pOf(state.prov)))){I.value=state.location;X.hidden=false;comOn=true}
   const sizeLabels=()=>{const w=S.clientWidth||600,s=Math.min(w/vb[2],(S.clientHeight||w*NEMAP.H/NEMAP.W)/vb[3])||1,sm=w<480;
     S.querySelectorAll('.rlab text').forEach(t=>{t.setAttribute('font-size',((sm?15:21)/s).toFixed(2));t.setAttribute('stroke-width',(4/s).toFixed(2))});
-    S.querySelectorAll('.plab text').forEach(t=>{t.setAttribute('font-size',((sm?13:16)/s).toFixed(2));t.setAttribute('stroke-width',(3.5/s).toFixed(2))});
+    S.querySelectorAll('.plab text').forEach(t=>{t.setAttribute('font-size',((sm?11.5:16)/s).toFixed(2));t.setAttribute('stroke-width',(3.5/s).toFixed(2))});
     S.querySelectorAll('.sea').forEach(t=>t.setAttribute('font-size',((sm?11:13)/s).toFixed(2)))};
   S.__size=sizeLabels;
   const setVB=v=>{vb=v;S.setAttribute('viewBox',v.map(n=>n.toFixed(1)).join(' '));sizeLabels()};
@@ -3815,10 +3904,10 @@ function stepLocation(){
     S.querySelectorAll('.pv').forEach(p=>{const mine=p.parentNode.dataset.reg===r;p.classList.toggle('on',p.dataset.prov===state.prov);if(mine){p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label','Provincia di '+pOf(p.dataset.prov).n)}else{p.removeAttribute('tabindex');p.removeAttribute('role');p.removeAttribute('aria-label')}});
     S.querySelectorAll('.plab text').forEach(t=>{t.classList.toggle('on',t.dataset.r===r);t.classList.toggle('sel',t.dataset.l===state.prov)});
     const sp=state.prov&&pOf(state.prov);$('pvSel').setAttribute('d',sp&&sp.r===r?sp.d:'');
-    question.querySelectorAll('.regrow [data-reg]').forEach(b=>{b.classList.toggle('on',b.dataset.reg===r);b.setAttribute('aria-pressed',b.dataset.reg===r?'true':'false')});
+    question.querySelector('.regrow').hidden=!!r;question.querySelectorAll('.regrow [data-reg]').forEach(b=>{b.classList.toggle('on',b.dataset.reg===r);b.setAttribute('aria-pressed',b.dataset.reg===r?'true':'false')});
     const pr=$('provRow');pr.hidden=!r;pr.innerHTML=r?'<span>Provincia</span>'+PV.filter(p=>p.r===r).sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<button type="button" class="lchip${p.s===state.prov?' on':''}" data-pv="${p.s}" aria-pressed="${p.s===state.prov}">${p.n}</button>`).join(''):'';
     pr.querySelectorAll('[data-pv]').forEach(b=>{b.onclick=()=>pickProv(b.dataset.pv);b.onpointerenter=e=>{if(e.pointerType==='mouse')hot(b.dataset.pv,true)};b.onpointerleave=()=>hot(b.dataset.pv,false)});
-    $('comBox').hidden=!state.prov;if(sp){const L=LUOGHI.find(l=>l[1]===sp.s&&l[0]!==sp.n);I.placeholder='Es. '+(L?L[0]:sp.n)}
+    $('comBox').hidden=!state.prov||!comOn;$('comOpen').hidden=!state.prov||comOn;if(sp){const L=LUOGHI.find(l=>l[1]===sp.s&&l[0]!==sp.n);I.placeholder='Es. '+(L?L[0]:sp.n)}
     tip.textContent=tipTxt();$('locZ').innerHTML=state.prov?zoneHtml():'';enableNext(state.location.trim().length>1)};
   const pickReg=r=>{if(state.reg!==r){state.reg=r;if(state.prov&&pOf(state.prov).r!==r){state.prov=null;state.location='';I.value='';X.hidden=true}}paint();zoomTo(fit(r));updateLive()};
   const pickProv=s=>{const p=pOf(s);state.reg=p.r;state.prov=s;state.location=provLabel(p);I.value='';X.hidden=true;items=[];draw();paint();updateLive()};
@@ -3844,6 +3933,7 @@ function stepLocation(){
   I.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&items.length){e.preventDefault();sel=(sel+1)%items.length;draw()}else if(e.key==='ArrowUp'&&items.length){e.preventDefault();sel=(sel-1+items.length)%items.length;draw()}else if(e.key==='Enter'){e.preventDefault();if(sel>=0&&items[sel]){setCom(items[sel][0]);items=[];sel=-1;draw()}else if(state.location.trim().length>1)go(1)}else if(e.key==='Escape'&&items.length){items=[];sel=-1;draw()}});
   I.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==I){items=[];sel=-1;draw()}},250));
   X.onclick=()=>{setCom('');I.focus();draw()};
+  $('comOpen').onclick=()=>{comOn=true;paint();I.focus()};
   paint();setVB(state.reg?fit(state.reg):[0,0,NEMAP.W,NEMAP.H]);
   wireNav(state.location.trim().length>1)}
 function stepProperty(){
@@ -3864,35 +3954,41 @@ function stepArea(){
   question.querySelectorAll('.astep').forEach(b=>b.onclick=()=>set(state.area+(+b.dataset.d)*(state.area>=100?5:1)));
   question.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{state.floors=+b.dataset.fl;question.querySelectorAll('[data-fl]').forEach(x=>x.classList.toggle('on',x===b));updateLive()});
   paint();wireNav(true)}
-function choiceGrid(keys,multi){return `<div class="grid3">${keys.map(k=>{const P=workPackages[k];return opt(P.name,k,'',P.emoji,state.scope.includes(k))}).join('')}</div>`}
+function choiceGrid(keys){return `<div class="cgrid">${keys.map(k=>{const P=workPackages[k];return `<button type="button" class="opt copt${state.scope.includes(k)?' active':''}" data-v="${k}" aria-pressed="${state.scope.includes(k)}"><span class="em" aria-hidden="true">${P.emoji}</span><span class="otx">${esc(P.name)}</span></button>`}).join('')}</div>`}
 function stepScope(){
   if(!state.scopeMode)state.scopeMode=state.scope.length&&!SCOPE_PKG.some(samePk)?'componi':'pacchetti';
   const m=state.scopeMode,single=state.kind==='single';
   const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti chiavi in mano</b><small>Lavori già composti: scegli e vai</small></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Costruisci tu la ristrutturazione</b><small>${single?'Scegli il singolo lavoro che ti serve':'Scegli voce per voce solo quello che serve'}</small></button></div>`;
   let body;
-  if(m==='pacchetti')body=`<div class="spk">${SCOPE_PKG.filter(P=>!single||P.k.length===1).map(P=>{const on=samePk(P);return `<button type="button" class="spc${on?' on':''}" data-spk="${P.id}" aria-pressed="${on}"><span class="ph" style="background-image:url('${IMG}${P.ph}.webp')"></span><span class="spt"><b>${P.t}</b><small>${P.s}</small><em>◷ ${weeksFor(P.k)}</em></span><span class="spok">${on?'✓ Nel computo':'Scegli'}</span></button>`}).join('')}</div><p class="mini">Vuoi aggiungere altro? Scegli il pacchetto e poi passa a <button type="button" class="linkb" data-sm="componi">Costruisci tu</button>: le voci restano selezionate.</p>`;
-  else body=Object.entries(RENO_CHOICES).filter(([g])=>!single||g!=='ristrutturazione').map(([g,keys])=>`<div class="gtitle">${groups[g]}</div>`+choiceGrid(keys)).join('');
-  question.innerHTML=head(pos('scope'),single?'Intervento':'Perimetro',single?'Quale lavoro vuoi quotare?':'Cosa vuoi fare?','Due modi, un solo computo uguale per tutte le imprese. Accanto vedi le voci e il cronoprogramma che si costruiscono.')+sw+`<div class="sbody">${body}</div>`+consultMini()+nav();
+  if(m==='pacchetti')body=`<div class="spk">${SCOPE_PKG.filter(P=>!single||P.k.length===1).map(P=>{const on=samePk(P);return `<button type="button" class="spc${on?' on':''}" data-spk="${P.id}" aria-pressed="${on}"><span class="ph" style="background-image:url('${IMG}${P.ph}.webp')"></span><span class="spt"><b>${P.t}</b><em>◷ ${weeksFor(P.k)}</em></span></button>`}).join('')}</div>`;
+  else{const G=Object.entries(RENO_CHOICES).filter(([g])=>!single||g!=='ristrutturazione');
+    if(!state.scopeGroup||!G.some(([g])=>g===state.scopeGroup)){const hit=G.find(([,ks])=>ks.some(k=>state.scope.includes(k)));state.scopeGroup=(hit||G[0])[0]}
+    body=`<div class="gtabs" role="tablist" aria-label="Gruppi di lavori">${G.map(([g,ks])=>{const n=ks.filter(k=>state.scope.includes(k)).length;return `<button type="button" role="tab" aria-selected="${g===state.scopeGroup}" class="gtab${g===state.scopeGroup?' on':''}" data-g="${g}">${groups[g]}${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>`+choiceGrid(RENO_CHOICES[state.scopeGroup])}
+  question.innerHTML=head(pos('scope'),single?'Intervento':'Perimetro',single?'Quale lavoro vuoi quotare?':'Cosa vuoi fare?')+sw+`<div class="sbody">${body}</div>`+nav();
   question.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{state.scopeMode=b.dataset.sm;stepScope()});
+  question.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{state.scopeGroup=b.dataset.g;stepScope()});
   question.querySelectorAll('[data-spk]').forEach(b=>b.onclick=()=>{const P=SCOPE_PKG.find(x=>x.id===b.dataset.spk);state.scope=samePk(P)?[]:[...P.k];state.off=[];updateLive();stepScope()});
-  question.querySelectorAll('.sbody .opt').forEach(btn=>btn.addEventListener('click',()=>{if(single){state.scope=[btn.dataset.v];state.off=[];question.querySelectorAll('.sbody .opt').forEach(x=>x.classList.toggle('active',x===btn));updateLive()}else{toggleScope(btn.dataset.v);btn.classList.toggle('active',state.scope.includes(btn.dataset.v))}enableNext(state.scope.length>0)}));
-  wireBook(question);wireNav(state.scope.length>0)}
+  question.querySelectorAll('.sbody .opt').forEach(btn=>btn.addEventListener('click',()=>{if(single){state.scope=[btn.dataset.v];state.off=[]}else toggleScope(btn.dataset.v);updateLive();stepScope()}));
+  wireNav(state.scope.length>0)}
 function toggleScope(k){if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else{state.scope.push(k);state.off=state.off.filter(x=>x!==k)}updateLive()}
 function stepLevel(){
-  question.innerHTML=head(pos('level'),'Livello di consegna','A che livello vuoi la casa?','Il computo si compone delle singole fasi costruttive.')+`<div class="grid big">${opt('Chiavi in mano','turnkey','Struttura, impianti e finiture complete','🔑',state.newLevel==='turnkey')}${opt('Grezzo avanzato','rough','Struttura + involucro + serramenti','🧱',state.newLevel==='rough')}${opt('Ampliamento','extension','Nuovo volume su edificio esistente','➕',state.newLevel==='extension')}${opt('Solo alcune fasi','phases','Scegli tu le fasi','🧩',state.newLevel==='phases')}</div>`+nav();
+  question.innerHTML=head(pos('level'),'Livello di consegna','A che livello vuoi la casa?')+`<div class="grid big">${opt('Chiavi in mano','turnkey','Struttura, impianti e finiture complete','🔑',state.newLevel==='turnkey')}${opt('Grezzo avanzato','rough','Struttura + involucro + serramenti','🧱',state.newLevel==='rough')}${opt('Ampliamento','extension','Nuovo volume su edificio esistente','➕',state.newLevel==='extension')}${opt('Solo alcune fasi','phases','Scegli tu le fasi','🧩',state.newLevel==='phases')}</div>`+nav();
   bindSingle(v=>{state.newLevel=v;state.scope=[...NEW_PRESET[v]];state.off=[];});wireNav(!!state.newLevel)}
 function stepExtras(){
   const keys=state.newLevel==='phases'?NEW_PHASES:NEW_OPTIONAL;
   const t=state.newLevel==='phases'?'Quali fasi vuoi quotare?':'Vuoi aggiungere qualcosa?';
-  question.innerHTML=head(pos('extras'),state.newLevel==='phases'?'Fasi':'Opzioni',t,state.newLevel==='phases'?'Seleziona tutte le fasi che ti servono.':'Seleziona o togli le opzioni. La VMC è già prevista nella casa chiavi in mano.')+choiceGrid(keys)+nav();
+  question.innerHTML=head(pos('extras'),state.newLevel==='phases'?'Fasi':'Opzioni',t,state.newLevel==='phases'?'':'La VMC è già prevista nella casa chiavi in mano.')+choiceGrid(keys)+nav();
   question.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{toggleScope(btn.dataset.v);btn.classList.toggle('active',state.scope.includes(btn.dataset.v));enableNext(state.scope.length>0)}));
   wireNav(state.scope.length>0)}
-function stepFinish(){const n=pos('finish'),b=total('standard');
-  question.innerHTML=head(n,'Finiture','Che finiture vuoi?','Cambiano i materiali, non le lavorazioni. Alla fine vedi il prezzo dei tre livelli e puoi cambiarlo voce per voce.')+`<div class="fin3" role="radiogroup" aria-label="Livello delle finiture">${Object.entries(LEVELS).map(([L,l],i)=>{const d=b?Math.round((total(L)/b-1)*100):0,nn=finNotes(L);
-    return `<button type="button" role="radio" aria-checked="${state.finish===L}" class="fin${state.finish===L?' on':''}" data-fin="${L}"><span class="ph" style="background-image:url('${IMG}${FIN_PH[L]}.webp')"><i aria-hidden="true">${'●'.repeat(i+1)}${'○'.repeat(2-i)}</i></span><span class="fint"><b>${l}</b><small>${FIN_TAG[L]}</small>${b?`<em class="fdelta">${i===0?'Prezzo di partenza':`+${d}% rispetto a Base`}</em>`:''}${nn.length?`<ul>${nn.map(([a,c])=>`<li><span>${esc(a)}</span>${esc(c)}</li>`).join('')}</ul>`:''}</span></button>`}).join('')}</div>
-  ${activeKeys().filter(k=>!included(k)).length>1?`<details class="finx"><summary>Personalizza le finiture voce per voce</summary><div>${activeKeys().filter(k=>!included(k)).map(k=>`<div class="vrl"><span>${workPackages[k].emoji} ${esc(workPackages[k].name)}</span>${seg(k,lvOf(k,state.finish))}</div>`).join('')}</div></details>`:''}`+nav();
-  question.querySelectorAll('[data-fin]').forEach(x=>x.onclick=()=>{state.finish=x.dataset.fin;const o=question.querySelector('.finx'),op=o&&o.open;stepFinish();const o2=question.querySelector('.finx');if(o2&&op)o2.open=true;updateLive()});
-  wireSeg(question,()=>{const o=question.querySelector('.finx'),op=o&&o.open;stepFinish();const o2=question.querySelector('.finx');if(o2&&op)o2.open=true});
+function finTable(){const rows=[],seen=new Set();activeKeys().forEach(k=>{(workPackages[k].incl||[]).forEach(x=>{if(rows.length>=6||!x.m||/protezion|demoli|smalti|smontag/i.test(x.t))return;const a=x.t.split(/[,(;]/)[0].split(' ').slice(0,5).join(' ').replace(/\s+(e|di|del|della|dei|delle|con|a|in|per)$/i,'');if(seen.has(a))return;seen.add(a);rows.push([a,x.m.standard||'',x.m.medium||'',x.m.premium||''])})});return rows}
+function stepFinish(){const n=pos('finish'),b=total('standard'),T=finTable(),multi=activeKeys().filter(k=>!included(k)).length>1;
+  question.innerHTML=head(n,'Finiture','Che finiture vuoi?')+`<div class="fin3" role="radiogroup" aria-label="Livello delle finiture">${Object.entries(LEVELS).map(([L,l],i)=>{const d=b?Math.round((total(L)/b-1)*100):0;
+    return `<button type="button" role="radio" aria-checked="${state.finish===L}" class="fin${state.finish===L?' on':''}" data-fin="${L}"><span class="ph" style="background-image:url('${IMG}${FIN_PH[L]}.webp')"><i aria-hidden="true">${'●'.repeat(i+1)}${'○'.repeat(2-i)}</i></span><span class="fint"><b>${l}</b><small>${FIN_TAG[L]}</small>${b?`<em class="fdelta">${i===0?'Prezzo di partenza':`+${d}% rispetto a Base`}</em>`:''}</span></button>`}).join('')}</div>
+  ${T.length?`<details class="finx" id="finT"><summary>Cosa cambia tra Base, Medio e Pro</summary><div class="scroll"><table class="fintab"><thead><tr><th></th><th>Base</th><th>Medio</th><th>Pro</th></tr></thead><tbody>${T.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div></details>`:''}
+  ${multi?`<details class="finx" id="finP"><summary>Personalizza le finiture voce per voce</summary><div>${activeKeys().filter(k=>!included(k)).map(k=>`<div class="vrl"><span>${workPackages[k].emoji} ${esc(workPackages[k].name)}</span>${seg(k,lvOf(k,state.finish))}</div>`).join('')}</div></details>`:''}`+nav();
+  const keep=()=>{const o=['finT','finP'].filter(id=>{const e=$(id);return e&&e.open});return ()=>o.forEach(id=>{const e=$(id);if(e)e.open=true})};
+  question.querySelectorAll('[data-fin]').forEach(x=>x.onclick=()=>{state.finish=x.dataset.fin;const r=keep();stepFinish();r();updateLive()});
+  wireSeg(question,()=>{const r=keep();stepFinish();r()});
   wireNav(!!state.finish)}
 function stepTiming(){const n=pos('timing');
   question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>`+nav();
@@ -3904,7 +4000,7 @@ function stepAssets(){const n=pos('assets');
 function stepComputo(){const n=pos('computo');
   const rows=state.scope.map(k=>{const P=workPackages[k],on=!state.off.includes(k),inc=included(k);
     return `<div class="boqrow${on?'':' offrow'}"><label class="chk"><input type="checkbox" data-on="${k}" ${on?'checked':''} aria-label="Includi ${esc(P.name)}"></label><div class="bmain"><b>${P.emoji} ${P.name}</b><small>${P.description}</small>${inc?'<span class="inr01">Compreso nella ristrutturazione completa</span>':''}<div class="ops">${P.operations.slice(0,8).map(o=>`<span class="opchip">${o}</span>`).join('')}${P.operations.length>8?`<span class="opchip">+${P.operations.length-8}</span>`:''}</div><span class="timechip">◷ ${duration(k)}</span>${cosa(P)}</div><div class="qbox"><input type="number" min="0" step="1" value="${num(qtyOf(k)).replace(/\./g,'')}" data-q="${k}" aria-label="Quantità ${esc(P.name)}"><span>${P.unit}</span></div><button type="button" class="del" data-key="${k}" aria-label="Elimina ${esc(P.name)}">Elimina</button></div>`}).join('');
-  question.innerHTML=head(n,'Computo','Controlla cosa è incluso.','Questo perimetro verrà inviato identico alle imprese. Correggi le quantità, togli la spunta o elimina una voce. Nessun prezzo è ancora visibile.')+`<div class="computo"><h3 style="margin:0">📋 Computo dettagliato</h3>${rows?`<div class="boq">${rows}</div>`:'<div class="empty">Nessuna voce: torna indietro e scegli almeno una lavorazione.</div>'}<p class="tnote">${GLOBAL_NOTE}</p><p class="tnote">I tempi sono indicativi. Alcune lavorazioni possono svolgersi in parallelo e non vanno sommate automaticamente. La durata definitiva viene confermata dopo il sopralluogo.</p></div>`+nav(true,true,'Confronta le imprese →');
+  question.innerHTML=head(n,'Computo','Controlla cosa è incluso.','Lo stesso computo va a tutte le imprese. Correggi le quantità o togli una voce.')+`<div class="computo">${rows?`<div class="boq">${rows}</div>`:'<div class="empty">Nessuna voce: torna indietro e scegli almeno una lavorazione.</div>'}<details class="gnote"><summary>Cosa vale per tutte le voci</summary><p class="tnote">${GLOBAL_NOTE}</p></details></div>`+nav(true,true,'Confronta le imprese →');
   question.querySelectorAll('[data-on]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.on;state.off=c.checked?state.off.filter(x=>x!==k):[...state.off,k];stepComputo();updateLive()}));
   question.querySelectorAll('[data-q]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,Number(String(i.value).replace(',','.'))||0);state.qty[i.dataset.q]=v;stepComputo();updateLive()}));
   question.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>removeScope(b.dataset.key)));
@@ -3923,7 +4019,7 @@ function updateLive(){
   empty.style.display=keys.length?'none':'block';
   empty.textContent=state.mode==='voice'?'Con il vocale il computo lo prepariamo noi: lo ricevi insieme alla quotazione.':'Le lavorazioni compariranno qui man mano che rispondi.';
   const c=activeKeys().length;$('count').textContent=`${c} ${c===1?'voce':'voci'}`;
-  $('drawerBtn').textContent=`📋 Vedi il computo (${c} ${c===1?'voce':'voci'})`;$('drawerBtn').style.visibility=c?'visible':'hidden';
+  $('drawerBtn').textContent=`📋 Computo · ${c}`;$('drawerBtn').setAttribute('aria-label',`Vedi il computo, ${c} ${c===1?'voce':'voci'}`);$('drawerBtn').style.visibility=c?'visible':'hidden';
   $('tnoteSide').style.display=keys.length?'block':'none';
   const cr=$('crSide');if(cr)cr.innerHTML=miniCrono();
   $('pills').innerHTML=[state.kind&&KINDS[state.kind],state.location&&'📍 '+state.location,state.property&&PROPS[state.property],(past('area')||state.pkg)&&state.area+' m²',state.kind==='new'&&past('area')&&state.floors+' piani',(past('finish')||state.pkg)&&'Finiture '+LEVELS[state.finish]].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
@@ -3957,7 +4053,7 @@ const SYSK={nStructure:'s',nEnvelope:'e',nRoof:'r',nFinishes:'f'};
 function sysOf(){return SISTEMI.find(s=>s.id===state.sistema)||SISTEMI[0]}
 function sysF(key){return state.kind==='new'&&SYSK[key]?sysOf().k[SYSK[key]]:1}
 function stepSistema(){
-  question.innerHTML=head(pos('sistema'),'Sistema costruttivo','Con cosa vuoi costruire?','Ogni sistema cambia costo, tempi e prestazioni. Alla fine li confronti tutti sulla tua casa.')+`<div class="grid3 big">${SISTEMI.map(s=>`<button type="button" class="opt optph optwall${state.sistema===s.id?' active':''}" data-v="${s.id}"><span class="swall">${wallSvg(s.id)}</span><span class="otx">${s.t}<small>${s.sub}</small></span></button>`).join('')}</div>`+nav();
+  question.innerHTML=head(pos('sistema'),'Sistema costruttivo','Con cosa vuoi costruire?')+`<div class="grid3 big">${SISTEMI.map(s=>`<button type="button" class="opt optph optwall${state.sistema===s.id?' active':''}" data-v="${s.id}"><span class="swall">${wallSvg(s.id)}</span><span class="otx">${s.t}<small>${s.sub}</small></span></button>`).join('')}</div>`+nav();
   bindSingle(v=>state.sistema=v);wireNav(!!state.sistema)}
 function sistemiBlock(){
   if(state.kind!=='new')return '';const cur=state.sistema,lv=state.finish,rows=SISTEMI.map(s=>{state.sistema=s.id;const p=Math.round(total(lv)/10)*10,d=stima();return {s,p,d}});state.sistema=cur;
