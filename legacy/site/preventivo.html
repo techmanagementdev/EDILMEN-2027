@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>Preventivo lavori edili in 2 minuti · EdilMen</title>
+<title>Preventivo lavori edili in 4 minuti · EdilMen</title>
 <meta name="claude:search" content="Preventivatore EdilMen per ristrutturare o costruire casa: un percorso a tappe come un gioco, con barra della superficie, pacchetti chiavi in mano o lavori a scelta, finiture e computo con cronoprogramma. Alla fine prezzo Base, Medio e Pro, computo per voce e prenotazione del sopralluogo gratuito.">
 <style>
 :root{--navy:#102c63;--blue:#1559f6;--green:#159447;--orange:#ff672b;--bg:#f6f8fd;--line:#dfe6f2;--muted:#68799d;--red:#d73227}
@@ -518,15 +518,219 @@ details.gnote{margin-top:8px;font-size:12.5px}details.gnote summary{cursor:point
 @media(max-width:600px){.h4sub2{font-size:15px}}
 @media(min-width:601px) and (max-height:820px){.h4in{padding:22px 22px 26px}.hero4 h1{font-size:clamp(34px,4.3vw,56px);margin-bottom:10px}.h4sub{margin:6px 0 16px}.h4note{margin-top:14px}}
 @media(max-width:600px){.h4note{margin-top:10px}.h4sub{margin:4px 0 12px}}
+
+/* ===== v7.5 (11/12/2026): nuova apertura, 8 pacchetti, casa dall'alto, tempi e permessi, prezzo con la gara ===== */
+.hero4 h1.h1calc{font-size:clamp(30px,3.5vw,50px);line-height:1.1;margin:0 0 14px;max-width:760px}
+.h4t{display:inline-flex;align-items:center;gap:.14em;font-family:'Barlow Condensed',Inter,sans-serif;font-weight:700;text-transform:uppercase;color:#F6B81A;white-space:nowrap;letter-spacing:.01em;font-size:1.08em;line-height:1}
+.h4t .sw{width:.86em;height:.86em;flex:none}
+.h4u{text-decoration:underline;text-decoration-color:#F6B81A;text-decoration-thickness:.09em;text-underline-offset:.14em}
+@media(max-width:600px){.hero4 h1.h1calc{font-size:27px;margin-bottom:10px}}
+@media(max-width:380px),(max-height:640px) and (max-width:600px){.hero4 h1.h1calc{font-size:24px}}
+@media(min-width:601px) and (max-height:820px){.hero4 h1.h1calc{font-size:clamp(28px,3.1vw,44px)}}
+/* --- 8 pacchetti --- */
+.p8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.p8c{position:relative;display:flex;flex-direction:column;border:1.5px solid #DCE4F2;border-radius:14px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.p8c.on{border-color:#1660D8;box-shadow:0 0 0 2px #1660D8,0 10px 22px -14px rgba(22,96,216,.7)}
+.p8c.on:after{content:"✓";position:absolute;left:7px;top:7px;width:24px;height:24px;border-radius:50%;background:#F6B81A;color:#0E2A5C;font-weight:800;display:grid;place-items:center;font-size:13px;pointer-events:none}
+.p8s{border:0;background:none;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:#0E2A5C;display:flex;flex-direction:row;align-items:center;flex:1;min-height:62px}
+.p8ph{display:block;width:50px;min-width:50px;height:50px;margin:6px 0 6px 6px;border-radius:10px;background-size:cover;background-position:center;background-color:#E6ECF6}
+.p8t{display:flex;flex-direction:column;gap:1px;padding:4px 8px 18px 10px;min-width:0}
+.p8t b{font-size:14px;line-height:1.2}
+.p8t small{font-size:12px;color:#5B6B8C;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p8i{position:absolute;left:66px;bottom:5px;border:0;background:none;color:#1660D8;font-weight:800;font-size:12px;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-family:inherit}
+@media(hover:hover){.p8c:hover{border-color:#9DB7E6}}
+@media(max-width:860px){.p8{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.p8s{flex-direction:row;align-items:center}.p8ph{width:40px;min-width:40px;height:40px;margin:5px 0 3px 5px;border-radius:8px}.p8t{padding:4px 6px 2px 8px}.p8t b{font-size:12.5px;line-height:1.15}.p8t small{display:none}.p8s{min-height:0}.p8t small{display:none}.p8i{position:static;padding:0 8px 6px;font-size:11px}.p8c.on:after{left:3px;top:3px;width:20px;height:20px;font-size:11px}}
+/* --- schede foto delle lavorazioni (Costruisci tu e aggiunte) --- */
+.cworks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cworks.w3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cw{position:relative;border:1.5px solid #DCE4F2;border-radius:12px;background:#fff;transition:border-color .15s}
+.cw.on{border-color:#1660D8;box-shadow:0 0 0 1px #1660D8;background:#F5F9FF}
+.cw.on:after{content:"✓";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#F6B81A;color:#0E2A5C;font-weight:800;font-size:11px;display:grid;place-items:center;pointer-events:none}
+.cwb{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px;width:100%;border:0;background:none;padding:4px 6px 4px 4px;min-height:52px;text-align:left;cursor:pointer;font:inherit;color:#0E2A5C}
+.cwph{width:44px;height:44px;border-radius:8px;background-size:cover;background-position:center;background-color:#E6ECF6}
+.cwt{font-weight:800;font-size:13px;line-height:1.15}
+.cwi{position:absolute;left:31px;top:29px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#1660D8;color:#fff;font:italic 800 13px/1 Georgia,serif;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(14,42,92,.35)}
+.cwi:focus-visible{outline:3px solid #F6B81A;outline-offset:1px}
+.cleg{margin:6px 2px 0;font-size:12px;color:#5B6B8C;display:flex;align-items:center;gap:6px}
+.cleg i{width:18px;height:18px;border-radius:50%;background:#1660D8;color:#fff;font:italic 800 11px/18px Georgia,serif;text-align:center;flex:none}
+@media(hover:hover){.cw:hover{border-color:#9DB7E6}}
+@media(max-width:860px){.cworks.w3{grid-template-columns:repeat(2,minmax(0,1fr))}.cworks{gap:6px}.cwt{font-size:12.5px}}
+/* --- Costruisci tu: casa vista dall'alto --- */
+.cwrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px;align-items:start}
+.cpw{position:relative}
+.cpw .cup{position:absolute;right:3px;bottom:2px;min-height:30px;padding:4px 10px;font-size:12px;box-shadow:0 4px 10px -6px rgba(22,96,216,.6)}
+svg.cplan{width:100%;height:auto;display:block}
+svg.cplan .cwall{fill:#F4F7FC;stroke:#0E2A5C;stroke-width:5}
+svg.cplan .croom{cursor:pointer;outline:none}
+svg.cplan .croom rect{fill:#fff;stroke:#9DB7E6;stroke-width:2;transition:fill .15s,stroke .15s}
+svg.cplan .croom.out rect{fill:#F8FBFF;stroke-dasharray:6 4}
+svg.cplan .croom text{text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+svg.cplan .croom .ce{font-size:22px}
+svg.cplan .croom .cn{font-size:12.5px;font-weight:800;fill:#0E2A5C}
+svg.cplan .croom.has rect{fill:#EEF4FF;stroke:#1660D8}
+svg.cplan .croom.on rect{fill:#FFF3CC;stroke:#F6B81A;stroke-width:3.5}
+svg.cplan .croom circle{fill:#1660D8}
+svg.cplan .croom .cb{fill:#fff;font-size:11px;font-weight:800}
+svg.cplan .croom:focus-visible rect{stroke:#0E2A5C;stroke-width:3.5}
+svg.cplan .cdoor{stroke:#F6B81A;stroke-width:6;stroke-linecap:round}
+@media(hover:hover){svg.cplan .croom:hover rect{fill:#FFF8E1;stroke:#F6B81A}}
+.cplan.up{position:relative;display:block;border-radius:14px;border:1px solid #DCE4F2;background:#F4F7FC;cursor:crosshair;overflow:hidden}
+.cplan.up img{width:100%;display:block;max-height:300px;object-fit:contain}
+.cpin{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:#1660D8;color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(14,42,92,.35);padding:0}
+.cpin.on{background:#F6B81A}
+.cpin i{position:absolute;right:-7px;top:-7px;background:#0E2A5C;color:#fff;border-radius:999px;font-style:normal;font-size:10px;font-weight:800;padding:1px 5px}
+.cping{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #F6B81A;animation:cpg 1s infinite;pointer-events:none}
+@keyframes cpg{50%{transform:translate(-50%,-50%) scale(1.45);opacity:.45}}
+.cup{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #1660D8;color:#1660D8;background:#F8FBFF;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:40px}
+.cwh{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.cwh .lchip{min-height:38px;padding:6px 11px;font-size:13px}
+.cnb{font-style:normal;background:#F6B81A;color:#0E2A5C;border-radius:999px;padding:0 6px;font-size:11px;margin-left:2px}
+.cpanel{border:1px solid #DCE4F2;border-radius:16px;padding:8px;background:#fff}
+.cpanel.cempty{background:#F8FBFF;border-style:dashed}
+.cph0{color:#34466B;font-size:14px;margin:4px 2px;line-height:1.4}
+.cph{display:block;margin:2px 0 8px;color:#0E2A5C}
+.cphead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.cphead>b{flex:1;min-width:0}
+.cphead>b{font-size:16px;color:#0E2A5C}
+.cback{display:none}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:860px){.cwrap{grid-template-columns:1fr;gap:8px}.cwrap.sel .cleft{display:none}.cwrap:not(.sel) .cright{display:none}.cback{display:inline-flex;flex:none;min-height:36px;padding:5px 11px}.cphead>b{font-size:15px}}
+@media(max-width:860px) and (max-height:640px){svg.cplan{max-height:196px}}
+@media(max-width:860px){.cwrap:not(.sel) .cleft:after{content:"👆 Tocca un locale o una parte della casa";display:block;font-size:12.5px;color:#5B6B8C;margin-top:4px}}
+/* --- passaggi dei pacchetti --- */
+.stp{display:inline-flex;align-items:center;gap:3px;background:#EEF2F9;border-radius:999px;padding:3px}
+.stp button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#0E2A5C;font-weight:800;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 1px 3px rgba(14,42,92,.15);padding:0}
+.stp>b{min-width:42px;text-align:center;font-size:14px;color:#0E2A5C}
+.stp i{font-style:normal;font-weight:600;font-size:11px;color:#5B6B8C}
+.sgr{border-top:0!important;padding:5px 0!important}
+.sgr>span:first-child{font-weight:800;color:#0E2A5C}
+.mrow2{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.mrow2>span{font-weight:800;font-size:14px;color:#0E2A5C}
+.mch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mch .achip{min-height:40px;padding:7px 12px;font-size:13.5px}
+.mch .achip.on{background:#0E2A5C;border-color:#0E2A5C;color:#fff}
+.mfree{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #C9D5EA;border-radius:999px;padding:4px 12px;font-weight:700;color:#0E2A5C;min-height:40px;background:#fff}
+.mfree input{width:68px;border:0;font:inherit;font-weight:800;color:#0E2A5C;background:transparent;outline:none;text-align:right;padding:0}
+.mfree:focus-within{border-color:#1660D8;box-shadow:0 0 0 3px rgba(22,96,216,.15)}
+.scgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sct{border:1.5px solid #DCE4F2;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px 4px 6px}
+.sct.on{border-color:#1660D8;box-shadow:0 0 0 1px #1660D8;background:#F5F9FF}
+.sct.x{opacity:.55}
+.sctb{border:0;background:none;display:flex;align-items:center;gap:8px;padding:6px 6px 3px;text-align:left;font:inherit;font-weight:800;font-size:13.5px;color:#0E2A5C;cursor:pointer;min-height:44px}
+.sctb:disabled{cursor:default}
+.sctb .em{font-size:20px}
+.sctb small{display:block;font-size:11.5px;color:#5B6B8C;font-weight:600;line-height:1.25}
+.sct .stp{align-self:center}
+.sctot{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#EEF4FF;color:#0E2A5C;font-size:14px;line-height:1.35}
+.sctot small{color:#5B6B8C;font-size:12px;margin-left:4px}
+.kwpw{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kwpw small{color:#5B6B8C;font-size:13px}
+.kwpw .areav output{font-size:clamp(44px,5.5vw,60px)!important;color:#1660D8}
+.ebox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ebox>div{border-radius:14px;background:#0E2A5C;color:#fff;padding:9px 12px;display:flex;flex-direction:column;gap:1px}
+.ebox>div:first-child{background:linear-gradient(160deg,#1660D8,#0E2A5C)}
+.ebox small{font-size:11px;color:#C9DAF8;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ebox b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15}
+.ebox b i{font-style:normal;font-size:13px;font-family:Inter,sans-serif;color:#C9DAF8;margin-left:2px}
+.ebox em{font-style:normal;font-size:12px;color:#F6D57A;font-weight:700}
+.enote{margin:6px 0 0!important}
+.blist{display:grid;gap:5px;margin:8px 0 0}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border:1px solid #DCE4F2;border-radius:12px;padding:6px 12px;font-size:13.5px;color:#0E2A5C}
+.brow b{font-weight:800;white-space:nowrap}.brow em{font-style:normal;color:#1660D8;font-weight:800;font-size:13px;white-space:nowrap}
+.ewrap{margin:8px 0}
+.pkimg{height:140px;border-radius:14px;background-size:cover;background-position:center;margin:8px 0;background-color:#E6ECF6}
+.pkwhy{font-size:14px;color:#34466B;margin:6px 0}
+.pkinc{margin:4px 0 10px;padding-left:20px;font-size:14px;color:#0E2A5C;display:grid;gap:3px}
+.dur{display:inline-block;font-size:12.5px;font-weight:700;color:#1660D8;white-space:nowrap}
+.bkbox .cosa{margin:6px 0 12px}
+@media(max-width:860px){.scgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sctb{min-height:40px;padding:5px 5px 2px;font-size:13px;gap:6px}.sctb .em{font-size:18px}.sctb small{display:none}.ebox{gap:6px}.ebox>div{padding:7px 8px}.ebox b{font-size:17px}.ebox small{font-size:10px}.ebox em{font-size:10.5px}.mrow2{margin:6px 0}.kwpw .areav output{font-size:44px!important}.brow{padding:5px 10px;font-size:12.5px;gap:6px}}
+/* --- tempi: permessi e contributi nella stessa schermata --- */
+.grid3.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+.grid3.tgrid .opt{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left;gap:8px!important;min-height:48px!important;padding:6px 10px!important}
+.yns{display:grid;gap:8px;margin-top:10px}
+.ynq{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #DCE4F2;border-radius:14px;padding:8px 10px 8px 14px;background:#fff}
+.ynq>b{font-size:14.5px;color:#0E2A5C;line-height:1.3}
+.ynb{display:flex;gap:6px;flex:none}
+.ynbtn{border:1.5px solid #C9D5EA;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;color:#0E2A5C;cursor:pointer;min-height:40px;font-family:inherit;line-height:1.2}
+.ynbtn.on{background:#0E2A5C;border-color:#0E2A5C;color:#fff}
+@media(hover:hover){.ynbtn:hover{border-color:#1660D8}}
+@media(max-width:860px){.grid3.tgrid{gap:6px}.grid3.tgrid .opt{min-height:44px!important;padding:5px 7px!important;font-size:12.5px;gap:5px!important}.grid3.tgrid .opt .em{font-size:17px!important}.ynq{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}.ynq>b{font-size:14px}.ynb{display:grid;grid-template-columns:72px minmax(0,1fr)}.ynbtn{padding:6px 10px;font-size:13px;min-height:40px}}
+/* --- prezzo e gara in una schermata --- */
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.rhead .qtitle{margin:0}
+.rhead .linkb{color:#1660D8;font-size:14px;white-space:nowrap}
+.rtop{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.pcard{border:1px solid #DCE4F2;border-radius:18px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:10px}
+.lvseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#EEF2F9;border-radius:14px;padding:4px}
+.lvseg button{border:0;background:transparent;border-radius:11px;padding:6px 4px;cursor:pointer;color:#0E2A5C;font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px}
+.lvseg small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5B6B8C}
+.lvseg b{font-size:14.5px;font-weight:800;white-space:nowrap}
+.lvseg button.on{background:#fff;box-shadow:0 0 0 2px #1660D8,0 6px 14px -8px rgba(22,96,216,.6)}
+.lvseg button.on small{color:#1660D8}
+.pbig small{display:block;font-size:12.5px;font-weight:700;color:#5B6B8C}
+.pbig strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,54px);line-height:1.05;color:#1660D8;letter-spacing:-.01em;margin:1px 0 2px}
+.pbig span{display:block;font-size:12.5px;color:#5B6B8C;line-height:1.35}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px}
+.pmeta span{background:#F4F7FC;border:1px solid #E1E8F4;border-radius:999px;padding:5px 10px;font-size:13px;color:#34466B}
+.pmeta b{color:#0E2A5C}
+.pmeta .pen{background:#FFF7DF;border-color:#F6D57A}
+.gcard{border-radius:18px;padding:14px;background:linear-gradient(160deg,#0E2A5C 0%,#1660D8 100%);color:#fff;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 34px -22px rgba(14,42,92,.8)}
+.gcard .gt{font-size:21px;font-family:var(--serif);font-weight:600;line-height:1.15}
+.gsub{margin:0;font-size:14px;color:#DCE8FF;line-height:1.4}.gsub b{color:#fff}
+.gcrit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gcrit span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:10px;padding:6px 3px;font-size:12.5px;font-weight:800;text-align:center;white-space:nowrap}
+.gwin{margin:0;font-size:13px;color:#F6D57A;font-weight:800}
+.gcard .biggo{margin:2px 0 0!important;width:100%}
+.gfree{font-size:12px;color:#C9DAF8;text-align:center}
+.gok .gsteps{margin:0;padding-left:20px;font-size:13.5px;color:#DCE8FF;display:grid;gap:5px;line-height:1.35}
+.gok .gsteps b{color:#fff}
+.gok .linkb{color:#F6D57A;justify-self:start;text-align:left}
+.cstrip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:8px 8px 8px 12px;border:1.5px dashed #9DB7E6;border-radius:14px;background:#F8FBFF;font-size:13.5px;color:#0E2A5C;line-height:1.35}
+.cstrip .btn{margin:0!important;min-height:40px;padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.cstrip .cok{color:#1660D8;font-size:13px;text-align:right}
+.rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -2px 10px;padding:2px}
+.rtabs::-webkit-scrollbar{display:none}
+.rtab{flex:none;border:1.5px solid #C9D5EA;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;color:#0E2A5C;cursor:pointer;min-height:40px;font-family:inherit}
+.rtab.on{background:#0E2A5C;border-color:#0E2A5C;color:#fff}
+@media(hover:hover){.rtab:not(.on):hover{border-color:#1660D8}}
+.rpanel>section,.rpanel>.voci2{margin-top:0!important}
+.rpanel .chips{margin:0 0 8px}
+.mynotes{border:1px solid #E1E8F4;background:#F8FBFF;border-radius:14px;padding:9px 12px;margin:0 0 8px;font-size:13.5px;color:#0E2A5C}
+.mynotes ul{margin:4px 0 0;padding-left:18px;display:grid;gap:2px}
+body.is-compare .stick{display:none}
+body.is-compare .stick.show{display:flex}
+.gw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-weight:800;font-size:13.5px;color:#0E2A5C}
+.gw .arange{margin:0!important}
+.gcrit2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.gc{border:1px solid #DCE4F2;border-radius:12px;padding:7px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:6px;align-items:center;background:#fff}
+.gc .gce{font-size:17px}.gc b{font-size:14px;color:#0E2A5C}.gc em{font-style:normal;font-weight:800;color:#1660D8;font-size:15px}
+.gc small{grid-column:1/-1;font-size:12px;color:#5B6B8C;line-height:1.3;margin-top:1px}
+.gact{display:flex;gap:8px;margin-top:10px}.gact .btn{margin:0!important}.gact .biggo{flex:1}
+.cons2{background:#FFF7DF;border-radius:10px;padding:8px 10px}
+@media(max-width:860px){.rhead{margin:0 0 8px}.rhead .linkb{font-size:13px}.rtop{grid-template-columns:1fr;gap:8px}.pcard{padding:10px;gap:7px}.lvseg button{min-height:44px;padding:5px 2px}.lvseg b{font-size:13.5px}.pbig strong{font-size:38px}.pbig span{font-size:12px}.pmeta span{font-size:12px;padding:4px 8px}.gcard{padding:12px;gap:6px}.gcard .gt{font-size:18px}.gsub{font-size:13px}.gcrit{gap:4px}.gcrit span{font-size:11px;padding:5px 1px}.gwin{font-size:12px}.gfree{font-size:11px}.cstrip{flex-direction:column;align-items:stretch;gap:6px}.rtab{padding:6px 12px;font-size:13px;min-height:38px}.bkbox{padding:16px}.bkbox h3{font-size:22px}.gc small{font-size:11px}}
+@media(max-width:860px) and (max-height:700px){.pbig small{display:none}.pcard .pmeta span:nth-child(2){display:none}}
+@media print{.rtabs,.gcard .biggo,.stick{display:none!important}}
+
+.cgrid .copt{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left}
+.cgrid .copt .otx small{display:block}
+@media(max-width:860px){.cgrid .copt{min-height:48px!important;padding:6px 9px!important}.cgrid .copt .otx small{font-size:11px}}
+/* pagina larga: il computo a destra resta 360 px e la scheda principale ha più spazio */
+@media(min-width:861px){body:not(.is-compare) .shell{grid-template-columns:minmax(0,1fr) 360px}}
+@media(max-width:860px){.rhead .qtitle{font-size:20px!important}.hm{display:none}}
+@media(max-width:860px) and (max-height:640px){.qsteps{display:none!important}.smb .hs{display:none}}
+@media(min-width:861px){.cleg-m{display:none}.cwb{min-height:46px;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:3px 6px 3px 3px}.cwph{width:38px;height:38px}.cwi{left:24px;top:23px;width:22px;height:22px;font-size:12px}.cleg-d{margin-top:10px}}
+@media(max-width:860px){.cleg-d{display:none}}
+@media(max-width:860px) and (max-height:640px){.cleg-m{display:none}}
+@media(min-width:861px){.cworks.w3 .cwb{min-height:66px;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:4px 8px 4px 4px}.cworks.w3 .cwph{width:56px;height:56px;border-radius:10px}.cworks.w3 .cwi{left:41px;top:41px;width:24px;height:24px}.cworks.w3 .cwt{font-size:13.5px}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="sin"><span>Non sai ancora cosa fare? <a href="https://www.edilmen.it/#aiuto">Ti aiutiamo a decidere</a></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2" href="https://www.edilmen.it/" aria-label="EdilMen"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linejoin="round"/><path d="m10.5 17.5 4 4 7-8" fill="none" stroke="#1C9A8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EdilMen</span></a><nav class="links"><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="https://www.edilmen.it/#come">Come funziona</a><a href="https://www.edilmen.it/blog/">Prezzi e guide</a><a class="lcta" href="https://www.edilmen.it/aziende/">Lavora con noi</a></nav></div></header>
 <main class="wrap">
 <section class="hero4" id="hero4"><div class="h4sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div><div class="h4in"><div class="h4l">
-<h1>Quanto costa costruire e ristrutturare casa?</h1>
-<p class="h4time">Quotazioni precise <svg class="sw" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 23v-9M15 4h10M20 4v5M32 10l3-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg> <b>IN 2 MINUTI</b></p>
-<p class="h4sub h4sub2"><span><b>Eliminiamo gli intermediari.</b> Vi mettiamo in <b>contatto diretto</b> con le <b>aziende migliori</b>.</span><span>Grazie al nostro servizio di comparazione il prezzo dei vostri lavori può scendere <b class="hl35">fino al 35%</b>.</span></p>
+<h1 class="h1calc">Calcola con noi <span class="h4t"><svg class="sw" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M20 23v-9M15 4h10M20 4v5M32 10l3-3" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>in 4 minuti</span> il costo esatto dei tuoi lavori con le <span class="h4u">aziende locali più affidabili</span></h1>
+<p class="h4sub h4sub2"><span><b>Eliminiamo gli intermediari</b>, vi mettiamo in <b>contatto diretto</b>.</span><span>Grazie a <b>EdilMen</b> il vostro prezzo può ridursi <b class="hl35">fino al 35%</b>.</span></p>
 <div class="h4cards">
 <button type="button" class="h4c h4y" data-kind="renovation"><svg viewBox="0 0 56 56" fill="none" stroke="#0E2A5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 27 28 8l23 19"/><path d="M11 23v26h34V23"/><path d="M21 49V37h7"/><path d="M38 30a5 5 0 0 1-6 6l-5 6-3-3 6-5a5 5 0 0 1 6-6l-3 3 2 2z"/></svg><span><b>Ristrutturare casa</b><small>Bagno, cucina, tetto o casa intera</small></span><i aria-hidden="true">→</i></button>
 <button type="button" class="h4c h4w" data-kind="new"><svg viewBox="0 0 56 56" fill="none" stroke="#0E2A5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 27 28 8l23 19"/><path d="M11 23v26h34V23"/><path d="M11 31h34M11 40h34M20 23v8M36 23v8M28 31v9M19 40v9M37 40v9"/></svg><span><b>Costruire una casa nuova</b><small>Chiavi in mano, grezzo o singole fasi</small></span><i aria-hidden="true">→</i></button>
@@ -3736,7 +3940,7 @@ const NEW_OPTIONAL=['nVmc','nSolar','nGarage','outdoor'];
 const NEW_PHASES=['nExcav','nStructure','nRoof','nEnvelope','nWindows','nElectric','nPlumbing','nHeating','nVmc','nFinishes','nSolar','nGarage','outdoor','extension'];
 const RENO_CHOICES={ristrutturazione:['renovation','aesthetic','strip','layout','drywall'],'bagno-cucina':['bathroom','kitchen'],finiture:['floors','paint','windows'],impianti:['electric','plumbing','heatpump','ac','vmc','domotics'],energia:['insulation','attic','solar','battery','wallbox'],esterni:['roof','facade','terrace','waterproof','outdoor']};
 
-const state={step:0,mode:null,voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false},kind:null,location:'',property:null,area:100,floors:2,newLevel:null,sistema:'laterizio',scope:[],off:[],qty:{},finish:'medium',timing:null,assets:null,view:'quiz',pro:false,booked:false,lvk:{},scopeMode:null,openRow:null,consulenza:null,reg:null,prov:null};
+const state={step:0,mode:null,voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false},kind:null,location:'',property:null,area:100,floors:2,newLevel:null,sistema:'laterizio',scope:[],off:[],qty:{},finish:'medium',timing:null,assets:null,view:'quiz',pro:false,booked:false,lvk:{},scopeMode:null,openRow:null,consulenza:null,reg:null,prov:null,pk:null,pkd:{},notes:[],bol:null,fv:null,cmp:null,rtab:'voci',garaW:60,gara:null,permessi:null,contributi:null};
 const $=id=>document.getElementById(id);
 const question=$('question'),result=$('result'),bar=$('progressBar');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3799,7 +4003,7 @@ function total(level){return activeKeys().reduce((s,k)=>s+lineTotal(k,level),0)}
 
 /* ---------- passi del questionario ---------- */
 const FLOW={renovation:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],single:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],new:['mode','kind','location','property','area','level','sistema','extras','finish','timing','assets','computo']};
-const flow=()=>FLOW[state.kind]||FLOW.renovation;
+const flow=()=>{const f=FLOW[state.kind]||FLOW.renovation,d=typeof detailSteps==='function'?detailSteps():[],i=f.indexOf('scope');return d.length&&i>=0?[...f.slice(0,i+1),...d,...f.slice(i+1)]:f};
 const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,sistema:stepSistema,timing:stepTiming,assets:stepAssets,computo:stepComputo};
 
 const IMG=location.protocol==='file:'?'https://www.edilmen.it/img/prezzi/':'img/prezzi/';
@@ -3852,7 +4056,7 @@ async function startRec(){
     rec.start();recSec=0;showVoice();recTimer=setInterval(()=>{recSec++;const t=$('recT');if(t)t.textContent=fmt(recSec)+' di 3:00';if(recSec>=180)stopRec()},1000);
   }catch(e){const er=$('vErr');if(er)er.textContent='Non riesco a usare il microfono: permettilo nelle impostazioni del browser, oppure scrivi due righe qui sopra.'}}
 function stopRec(){if(rec&&rec.state!=='inactive')rec.stop();clearInterval(recTimer)}
-function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{lvk:{},scopeMode:null,openRow:null,reg:null,prov:null,sistema:'laterizio',pkg:null,gara:false,sopralluogo:null,slotDay:null,slotFascia:null,step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
+function resetAll(){if(state.voice.url)URL.revokeObjectURL(state.voice.url);Object.assign(state,{lvk:{},scopeMode:null,openRow:null,reg:null,prov:null,pk:null,pkd:{},notes:[],bol:null,fv:null,cmp:null,rtab:'voci',gara:null,permessi:null,contributi:null,sistema:'laterizio',pkg:null,gara:false,sopralluogo:null,slotDay:null,slotFascia:null,step:0,mode:null,kind:null,scope:[],off:[],qty:{},voice:{blob:null,url:null,text:'',name:'',phone:'',ok:false,sent:false}});render()}
 function stepKind(){
   question.innerHTML=head(pos('kind'),'Tipo di progetto','Che lavoro devi fare?','Scegli il gruppo principale.')+`<div class="grid3 big">${opt('Ristrutturazione','renovation','Più lavori nella stessa casa','🏠',state.kind==='renovation')}${opt('Singolo intervento','single','Un lavoro solo','🔧',state.kind==='single')}${opt('Nuova costruzione','new','Dalle fondazioni alle finiture','🏗️',state.kind==='new')}</div>`+nav(true,true);
   bindSingle(v=>{if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null}});wireNav(!!state.kind)}
@@ -3961,20 +4165,17 @@ function stepArea(){
   paint();wireNav(true)}
 function choiceGrid(keys){return `<div class="cgrid">${keys.map(k=>{const P=workPackages[k];return `<button type="button" class="opt copt${state.scope.includes(k)?' active':''}" data-v="${k}" aria-pressed="${state.scope.includes(k)}"><span class="em" aria-hidden="true">${P.emoji}</span><span class="otx">${esc(P.name)}</span></button>`}).join('')}</div>`}
 function stepScope(){
-  if(!state.scopeMode)state.scopeMode=state.scope.length&&!SCOPE_PKG.some(samePk)?'componi':'pacchetti';
+  if(!state.scopeMode)state.scopeMode=state.scope.length&&!state.pk?'componi':'pacchetti';
   const m=state.scopeMode,single=state.kind==='single';
-  const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti chiavi in mano</b><small>Lavori già composti: scegli e vai</small></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Costruisci tu la ristrutturazione</b><small>${single?'Scegli il singolo lavoro che ti serve':'Scegli voce per voce solo quello che serve'}</small></button></div>`;
-  let body;
-  if(m==='pacchetti')body=`<div class="spk">${SCOPE_PKG.filter(P=>!single||P.k.length===1).map(P=>{const on=samePk(P);return `<button type="button" class="spc${on?' on':''}" data-spk="${P.id}" aria-pressed="${on}"><span class="ph" style="background-image:url('${IMG}${P.ph}.webp')"></span><span class="spt"><b>${P.t}</b><em>◷ ${weeksFor(P.k)}</em></span></button>`}).join('')}</div>`;
-  else{const G=Object.entries(RENO_CHOICES).filter(([g])=>!single||g!=='ristrutturazione');
-    if(!state.scopeGroup||!G.some(([g])=>g===state.scopeGroup)){const hit=G.find(([,ks])=>ks.some(k=>state.scope.includes(k)));state.scopeGroup=(hit||G[0])[0]}
-    body=`<div class="gtabs" role="tablist" aria-label="Gruppi di lavori">${G.map(([g,ks])=>{const n=ks.filter(k=>state.scope.includes(k)).length;return `<button type="button" role="tab" aria-selected="${g===state.scopeGroup}" class="gtab${g===state.scopeGroup?' on':''}" data-g="${g}">${groups[g]}${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>`+choiceGrid(RENO_CHOICES[state.scopeGroup])}
+  const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti<span class="hs"> chiavi in mano</span></b><small>Semplici e veloci: ti diciamo noi cosa è compreso. In ordine dai più richiesti.</small></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Costruisci tu<span class="hs"> la ristrutturazione</span></b><small>Componi il progetto su misura, locale per locale.</small></button></div>`;
+  const body=m==='pacchetti'?`<div class="p8">${PKS.filter(P=>!single||!['completa','leggera'].includes(P.id)).map(P=>{const on=state.pk===P.id;return `<div class="p8c${on?' on':''}"><button type="button" class="p8s" data-pk="${P.id}" aria-pressed="${on}"><span class="p8ph" style="background-image:url('${IMG}${P.ph}.webp')"></span><span class="p8t"><b>${P.t}</b><small>${P.s}</small></span></button><button type="button" class="p8i" data-info="${P.id}">Scopri cosa è compreso</button></div>`}).join('')}</div>`:componiHtml();
   question.innerHTML=head(pos('scope'),single?'Intervento':'Perimetro',single?'Quale lavoro vuoi quotare?':'Cosa vuoi fare?')+sw+`<div class="sbody">${body}</div>`+nav();
-  question.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{state.scopeMode=b.dataset.sm;stepScope()});
-  question.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{state.scopeGroup=b.dataset.g;stepScope()});
-  question.querySelectorAll('[data-spk]').forEach(b=>b.onclick=()=>{const P=SCOPE_PKG.find(x=>x.id===b.dataset.spk);state.scope=samePk(P)?[]:[...P.k];state.off=[];updateLive();stepScope()});
-  question.querySelectorAll('.sbody .opt').forEach(btn=>btn.addEventListener('click',()=>{if(single){state.scope=[btn.dataset.v];state.off=[]}else toggleScope(btn.dataset.v);updateLive();stepScope()}));
-  wireNav(state.scope.length>0)}
+  question.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{const v=b.dataset.sm;if(v===state.scopeMode)return;state.scopeMode=v;state.scope=[];state.off=[];state.qty={};state.notes=[];
+    if(v==='componi'){state.pk=null;if(state.cmp)cmpApply();else updateLive()}else updateLive();stepScope()});
+  question.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const id=b.dataset.pk;if(state.pk===id){state.pk=null;state.scope=[];state.qty={};state.notes=[];updateLive()}else pickPk(id);stepScope()});
+  question.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>openInfo(b.dataset.info));
+  if(m==='componi')wireComponi();
+  wireNav(m==='pacchetti'?!!state.pk:state.scope.length>0)}
 function toggleScope(k){if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else{state.scope.push(k);state.off=state.off.filter(x=>x!==k)}updateLive()}
 function stepLevel(){
   question.innerHTML=head(pos('level'),'Livello di consegna','A che livello vuoi la casa?')+`<div class="grid big">${opt('Chiavi in mano','turnkey','Struttura, impianti e finiture complete','🔑',state.newLevel==='turnkey')}${opt('Grezzo avanzato','rough','Struttura + involucro + serramenti','🧱',state.newLevel==='rough')}${opt('Ampliamento','extension','Nuovo volume su edificio esistente','➕',state.newLevel==='extension')}${opt('Solo alcune fasi','phases','Scegli tu le fasi','🧩',state.newLevel==='phases')}</div>`+nav();
@@ -3995,9 +4196,13 @@ function stepFinish(){const n=pos('finish'),b=total('standard'),T=finTable(),mul
   question.querySelectorAll('[data-fin]').forEach(x=>x.onclick=()=>{state.finish=x.dataset.fin;const r=keep();stepFinish();r();updateLive()});
   wireSeg(question,()=>{const r=keep();stepFinish();r()});
   wireNav(!!state.finish)}
-function stepTiming(){const n=pos('timing');
-  question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>`+nav();
-  bindSingle(v=>state.timing=v);wireNav(!!state.timing)}
+function stepTiming(){const n=pos('timing'),ok=()=>!!state.timing&&!!state.permessi&&!!state.contributi;
+  const yn=(lab,key,opts)=>`<div class="ynq"><b>${lab}</b><div class="ynb">${opts.map(([v,l])=>`<button type="button" class="ynbtn${state[key]===v?' on':''}" aria-pressed="${state[key]===v}" data-yn="${key}|${v}">${l}</button>`).join('')}</div></div>`;
+  question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3 tgrid">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>
+  <div class="yns">${yn('Hai già i permessi per iniziare?','permessi',[['si','Sì'],['aiuto','No, mi serve un aiuto']])}${yn('Hai già calcolato tutti i contributi compatibili che puoi ottenere?','contributi',[['si','Sì'],['consulenza','No, mi interessa una consulenza gratuita']])}</div>`+nav();
+  question.querySelectorAll('.tgrid .opt').forEach(b=>b.onclick=()=>{state.timing=b.dataset.v;question.querySelectorAll('.tgrid .opt').forEach(x=>x.classList.toggle('active',x===b));updateLive();enableNext(ok())});
+  question.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.yn.split('|');state[k]=v;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});updateLive();enableNext(ok())});
+  wireNav(ok())}
 function stepAssets(){const n=pos('assets');
   question.innerHTML=head(n,'Precisione','Hai foto o planimetria?','Servono al sopralluogo: le carichi dopo, non adesso.')+`<div class="grid big">${[['photo','Ho delle foto','📷'],['plan','Ho una planimetria','🗺️'],['both','Ho entrambe','🗂️'],['none','Continua senza','➡️']].map(([v,l,e])=>opt(l,v,'',e,state.assets===v)).join('')}</div>`+nav();
   bindSingle(v=>state.assets=v);wireNav(!!state.assets)}
@@ -4106,47 +4311,80 @@ function pasqua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=
 function festivo(d){if(['1-1','1-6','4-25','5-1','6-2','8-15','11-1','12-8','12-25','12-26'].includes((d.getMonth()+1)+'-'+d.getDate()))return true;const p=pasqua(d.getFullYear());p.setDate(p.getDate()+1);return d.getMonth()===p.getMonth()&&d.getDate()===p.getDate()}
 function lavorativo(d){return d.getDay()%6!==0&&!festivo(d)}
 function giorniLav(n){const out=[];const d=new Date();d.setDate(d.getDate()+2);while(out.length<n){if(lavorativo(d))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
-function garaHtml(){const z=esc(geoCoef().n);
-  if(state.sopralluogo)return `<div class="garaok"><b>✅ Gara lanciata</b><p>Abbiamo invitato le imprese verificate della zona ${z} a quotare il tuo capitolato. Sopralluogo richiesto per ${esc(state.sopralluogo)}.</p></div>`;
-  return `<button type="button" class="biggo lancia" id="lancia">🏁 Lancia la gara e fissa il sopralluogo</button>
-  <p class="garasub">Mettiamo in competizione i migliori artigiani edili della zona ${z} sul tuo capitolato: stesso lavoro, stesse regole. Gratis e senza impegno.</p>
-  <div class="ingara"><small>Chi entra in gara</small>${IN_GARA.map(c=>`<div class="ing"><span class="letter">${c.l}</span><div><b>Impresa verificata ${c.l}</b><span>${c.s} · Rating ${c.r} ★ · zona ${z}</span></div></div>`).join('')}<p class="mini">I nomi delle imprese li conosci al sopralluogo. Documenti, assicurazione e lavori sono verificati da EdilMen.</p></div>`}
-function wireGara(){const L=$('lancia');if(L)L.onclick=()=>openBook('sopralluogo')}
+/* ---------- gara: le imprese partono dal prezzo EdilMen e possono solo migliorarlo ---------- */
+const CRIT=[['💶','Prezzo','Quanto migliora il prezzo di partenza'],['⭐','Rating','Voti di clienti veri, prezzi e tempi rispettati'],['🏦','Solidità','Anni di attività, bilanci, DURC e assicurazione'],['📁','Referenze','Lavori come il tuo, con foto e contatti']];
+const garaPesi=()=>{const A=state.garaW??60;return [100-A,A/3,A/3,A/3].map(Math.round)};
+const critGrid=w=>CRIT.map(([e,t,d],i)=>`<div class="gc"><span class="gce" aria-hidden="true">${e}</span><b>${t}</b><em>${w[i]}%</em><small>${d}</small></div>`).join('');
+const needCons=()=>state.permessi==='aiuto'||state.contributi==='consulenza';
+const consTopics=()=>[state.permessi==='aiuto'?'permessi':'',state.contributi==='consulenza'?'contributi':''].filter(Boolean).join(' e ');
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):'';
+function garaCard(cur){const z=esc(geoCoef().n);
+  if(state.gara)return `<div class="gcard gok" id="garaCard"><b class="gt">✅ La tua gara è partita</b><ol class="gsteps"><li><b>Oggi</b> mandiamo il capitolato alle imprese della zona ${z}</li><li><b>${esc(cap1(state.sopralluogo))}</b> sopralluogo con le imprese in gara</li><li><b>Dopo il sopralluogo</b> ricevi le offerte in classifica</li><li><b>Scegli tu</b>, senza obbligo</li></ol><button type="button" class="linkb" data-gara="1">I criteri della tua gara</button></div>`;
+  return `<div class="gcard" id="garaCard"><b class="gt">🏁 Crea la tua gara</b><p class="gsub">Le imprese della zona ${z} partono da <b>${money(cur)}</b> e possono solo migliorarlo.</p><div class="gcrit" aria-label="Criteri della gara">${CRIT.map(([e,t])=>`<span>${e} ${t}</span>`).join('')}</div><p class="gwin">Vince l’offerta migliore, non solo la più bassa.</p><button type="button" class="btn next biggo" data-gara="1">Crea la tua gara →</button><small class="gfree">Gratis e senza impegno · sopralluogo in settimana</small></div>`}
+function openGara(){bk={type:'gara',day:null,f:null,gs:state.gara?3:1};$('bk').hidden=false;document.body.classList.add('bk-open');drawGara();setTimeout(()=>{const x=$('bkX');if(x)x.focus()},30)}
+function drawGara(){const body=$('bkBody'),z=esc(geoCoef().n),cur=Math.round(total(state.finish)/10)*10;body.scrollTop=0;
+  if(bk.gs===3){body.innerHTML=`<div class="kicker">La tua gara</div><h3 id="bkT">✅ Gara creata</h3><p class="mini">Sopralluogo: ${esc(state.sopralluogo)}. Un referente EdilMen ti chiama al ${esc(state.sPhone||'numero indicato')} per confermarlo.</p><div class="bkl">Come scegliamo l’offerta migliore</div><div class="gcrit2">${critGrid(state.gara&&state.gara.w||garaPesi())}</div><button type="button" class="btn next" id="bkClose">Chiudi</button>`;$('bkClose').onclick=closeBook;return}
+  if(bk.gs===1){body.innerHTML=`<div class="kicker">1 di 2 · gratis e senza impegno</div><h3 id="bkT">🏁 Crea la tua gara</h3><p class="mini">Le imprese convenzionate della zona ${z} ricevono il tuo capitolato e partono da <b>${money(cur)}</b>: possono solo migliorarlo.</p>
+    <div class="bkl">Cosa conta di più per te?</div><div class="gw"><span>💶 Prezzo</span><input type="range" class="arange" id="gW" min="15" max="75" step="15" value="${state.garaW??60}" aria-label="Quanto contano rating, solidità e referenze rispetto al prezzo"><span>🛡️ Affidabilità</span></div>
+    <div class="gcrit2" id="gCrit">${critGrid(garaPesi())}</div><p class="mini">Le offerte arrivano in classifica con questi pesi, con nome, rating e referenze di ogni impresa. Scegli tu.</p>
+    <button type="button" class="btn next biggo" id="gNext">Avanti: il sopralluogo →</button>`;
+    const R=$('gW'),upd=()=>{state.garaW=+R.value;R.style.setProperty('--p',((R.value-15)/60*100)+'%');$('gCrit').innerHTML=critGrid(garaPesi())};R.addEventListener('input',upd);upd();
+    $('gNext').onclick=()=>{bk.gs=2;drawGara()};return}
+  const gg=giorniLav(8),F=['Mattina (9–12)','Pomeriggio (14–18)'],nc=needCons();
+  body.innerHTML=`<div class="kicker">2 di 2 · sopralluogo gratuito</div><h3 id="bkT">Quando vediamo la casa?</h3><p class="mini">Le imprese in gara vengono con un tecnico EdilMen: il prezzo si conferma sulle misure reali.</p>
+  <div class="slots">${gg.map((x,i)=>`<button type="button" class="slot${bk.day===i?' on':''}" data-day="${i}"><small>${x.toLocaleDateString('it-IT',{weekday:'short'})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString('it-IT',{month:'short'})}</small></button>`).join('')}</div>
+  <div class="slots fasce">${F.map((f,i)=>`<button type="button" class="slot${bk.f===i?' on':''}" data-f="${i}">${f}</button>`).join('')}</div>
+  <div class="grid"><div class="field"><label for="bName">Nome</label><input id="bName" autocomplete="name" value="${esc(state.sName||'')}"></div><div class="field"><label for="bPhone">Telefono</label><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(state.sPhone||'')}"></div></div>
+  ${nc?`<label class="consent cons2"><input type="checkbox" id="gCons" ${state.gCons===false?'':'checked'}> Aggiungi la consulenza gratuita su ${consTopics()}</label>`:''}
+  <label class="consent"><input type="checkbox" id="bOk" ${state.sOk?'checked':''}> Ho letto l’informativa privacy e accetto di essere ricontattato per questa richiesta.</label>
+  <div class="gact"><button type="button" class="btn back" id="gBack">←</button><button type="button" class="btn next biggo" id="bGo" disabled>🏁 Avvia la gara</button></div>`;
+  const chk=()=>{$('bGo').disabled=!(bk.day!=null&&bk.f!=null&&(state.sName||'').trim().length>1&&(state.sPhone||'').replace(/\D/g,'').length>=8&&state.sOk)};
+  body.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{bk.day=+b.dataset.day;body.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('on',x===b));chk()});
+  body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bk.f=+b.dataset.f;body.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));chk()});
+  $('bName').oninput=e=>{state.sName=e.target.value;chk()};$('bPhone').oninput=e=>{state.sPhone=e.target.value;chk()};$('bOk').onchange=e=>{state.sOk=e.target.checked;chk()};
+  const gc=$('gCons');if(gc)gc.onchange=()=>{state.gCons=gc.checked};$('gBack').onclick=()=>{bk.gs=1;drawGara()};chk();
+  $('bGo').onclick=()=>{const lbl=gg[bk.day].toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+', '+F[bk.f].toLowerCase();
+    state.sopralluogo=lbl;state.gara={w:garaPesi()};if(gc&&gc.checked&&!state.consulenza)state.consulenza=lbl+', con il sopralluogo';
+    bk.gs=3;drawGara();if(state.view==='compare')showCompare(true);renderQuest()}}
+function consStrip(){if(!needCons())return '';
+  return `<div class="cstrip"><span>📐 Ti aiutiamo con <b>${consTopics()}</b>: consulenza gratuita con un nostro tecnico.</span>${state.consulenza?`<b class="cok">✓ ${esc(cap1(state.consulenza))}</b>`:'<button type="button" class="btn next" data-book="consulenza">Fissa la consulenza</button>'}</div>`}
+/* ---------- risultato: il prezzo e la gara in una schermata, i dettagli in schede ---------- */
+const RTABS=()=>[['voci','Cosa comprende'],...(state.kind==='new'?[['sistema','Sistema costruttivo']]:[]),['tempi','Tempi e pagamenti'],['garanzie','Garanzie'],['permessi','Permessi e bonus'],['computo','Computo completo']];
+function rPanel(t){if(t==='sistema')return sistemiBlock();if(t==='tempi')return cronoBlock();if(t==='garanzie')return protBlock(false);if(t==='permessi')return consultBlock();if(t==='computo')return proBlock();
+  const N=typeof pkNotes==='function'?pkNotes():[];
+  return `<section class="voci2" id="voci"><div class="chips" aria-label="Lavori scelti">${activeKeys().map(k=>`<span class="chipx">${esc(workPackages[k].name)}<button type="button" data-rmc="${k}" aria-label="Togli ${esc(workPackages[k].name)}">×</button></span>`).join('')}</div>${N.length?`<div class="mynotes"><b>Le tue indicazioni</b><ul>${N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${typeof energyBox==='function'?energyBox():''}<p class="mini">Tocca una voce: vedi cosa è compreso, cambi finitura o quantità e il prezzo si aggiorna.</p>${vociList()}</section>`}
 function showCompare(keep){
   const y=window.scrollY;
   state.view='compare';question.classList.add('hidden');result.classList.remove('hidden');bar.style.width='100%';
-  const g=geoCoef(),d=stima(),pr=k=>Math.round(total(k)/10)*10,cur=pr(state.finish),S=compSummary(state.finish),n=activeKeys().length;
-  const DESC={standard:'Materiali di buona qualità, funzionali',medium:'Il miglior rapporto qualità e prezzo',premium:'Materiali e finiture di pregio'};
-  const lo=pr('standard'),hi=pr('premium'),pc=hi>lo?Math.max(0,Math.min(100,Math.round((cur-lo)/(hi-lo)*100))):50,mix=activeKeys().some(k=>state.lvk&&state.lvk[k]);
+  const g=geoCoef(),d=stima(),pr=k=>Math.round(total(k)/10)*10,cur=pr(state.finish),S=compSummary(state.finish),mix=activeKeys().some(k=>state.lvk&&state.lvk[k]),T=RTABS();
+  if(!T.some(([k])=>k===state.rtab))state.rtab='voci';
+  const en=typeof energyCalc==='function'?energyCalc():null;
   document.body.classList.add('is-compare');
-  result.innerHTML=`<div class="kicker">Il tuo preventivo EdilMen</div><div class="qtitle">Ecco il prezzo, i tempi e cosa comprende.</div>
-  <div class="rnav"><button type="button" class="rn rn1" data-book="sopralluogo">${state.sopralluogo?'✓ Sopralluogo richiesto':'📅 Fissa il sopralluogo gratuito'}</button><a class="rn" href="#crono">Quando</a><a class="rn" href="#salsec">Come si paga</a><a class="rn" href="#voci">Cosa comprende</a><a class="rn" href="#protezioni">Le tue garanzie</a></div>
-  <div class="chips" aria-label="Lavori scelti">${activeKeys().map(k=>`<span class="chipx">${esc(workPackages[k].name)}<button type="button" data-rmc="${k}" aria-label="Togli ${esc(workPackages[k].name)}">×</button></span>`).join('')}</div>
-  <div class="lvprice" role="radiogroup" aria-label="Livello delle finiture">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${state.finish===k}" class="lvp${state.finish===k?' on':''}" data-lv="${k}"><small>${l}</small><strong>${money(pr(k))}</strong><span>${DESC[k]}</span></button>`).join('')}</div>
-  <div class="pmeter" aria-hidden="true"><div class="pmt"><i style="left:${pc}%"></i></div><div class="pml"><span>${money(lo)}</span><span>${mix?'Il tuo mix di finiture':'Livello '+LEVELS[state.finish]}</span><span>${money(hi)}</span></div></div>
-  ${mix?'<p class="mini">Alcune voci hanno una finitura diversa: restano così su tutti e tre i livelli. <button type="button" class="linkb" id="mixReset">Usa la stessa finitura per tutto</button></p>':''}
-  <div class="glance"><div class="gl gl-p"><small>Il tuo prezzo${mix?', finiture su misura':''}</small><strong id="bigPrice">${money(cur)}</strong><em>IVA esclusa · zona ${esc(g.n)}</em></div><div class="gl"><small>Durata dei lavori</small><strong>${d?(d.lo===d.hi?d.lo:d.lo+'–'+d.hi)+' sett.':'—'}</strong><em>dall’inizio del cantiere</em></div><div class="gl"><small>Cosa comprende</small><strong>${n} ${n===1?'lavoro':'lavori'}</strong><em>${S.rows.length} voci di computo</em></div></div>
-  <p class="mini">Prezzo EdilMen + IVA · si conferma al sopralluogo e può solo scendere.</p>
-  <div id="bookcta">${bookCta()}</div>
-  <section class="voci2" id="voci"><h3 class="sec">Cosa comprende, voce per voce</h3><p class="mini">Tocca una voce: vedi il suo computo, cambi la finitura o la quantità e il prezzo si aggiorna.</p>${vociList()}</section>
-  ${protBlock(false)}${consultBlock()}${sistemiBlock()}
-  <div class="gara" id="gara">${garaHtml()}</div>
-  <button type="button" class="pkmod" id="edit">Modifica i lavori</button>
-  ${cronoBlock()}${proBlock()}
-  <div class="stick"><div><small>Prezzo ${mix?'su misura':LEVELS[state.finish]}</small><b>${money(cur)}</b></div><button type="button" class="btn next" data-book="sopralluogo">${state.sopralluogo?'Sopralluogo richiesto ✓':'Fissa il sopralluogo'}</button></div>`;
+  result.innerHTML=`<div class="rhead"><div class="qtitle">Il tuo preventivo è pronto</div><button type="button" class="linkb" id="edit">✎ Modifica<span class="hm"> i lavori</span></button></div>
+  <div class="rtop"><div class="pcard"><div class="lvseg" role="radiogroup" aria-label="Livello delle finiture">${Object.entries(LEVELS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${state.finish===k}" class="${state.finish===k?'on':''}" data-lv="${k}"><small>${l}</small><b>${money(pr(k))}</b></button>`).join('')}</div>
+   <div class="pbig"><small>${mix?'Il tuo prezzo, finiture su misura':'Il tuo prezzo · livello '+LEVELS[state.finish]}</small><strong id="bigPrice">${money(cur)}</strong><span>IVA esclusa · zona ${esc(g.n)} · si conferma al sopralluogo e può solo scendere</span></div>
+   <div class="pmeta"><span>◷ <b>${d?(d.lo===d.hi?d.lo:d.lo+'–'+d.hi)+' settimane':'—'}</b></span><span>📋 <b>${S.rows.length} voci</b> di computo</span>${en?`<span class="pen">💡 <b>−${money(Math.round(en.save/10)*10)}/anno</b> · rientro ${yrs(en.cost/Math.max(1,en.save))} anni</span>`:''}</div>
+   ${mix?'<p class="mini">Alcune voci hanno una finitura diversa. <button type="button" class="linkb" id="mixReset">Stessa finitura per tutto</button></p>':''}</div>
+   ${garaCard(cur)}</div>
+  ${consStrip()}
+  <div class="rtabs" role="tablist" aria-label="Dettagli del preventivo">${T.map(([k,l])=>`<button type="button" role="tab" aria-selected="${state.rtab===k}" class="rtab${state.rtab===k?' on':''}" data-rt="${k}">${l}</button>`).join('')}</div>
+  <div class="rpanel" role="tabpanel">${rPanel(state.rtab)}</div>
+  <div class="stick" id="stick"><div><small>Prezzo ${mix?'su misura':LEVELS[state.finish]}</small><b>${money(cur)}</b></div><button type="button" class="btn next" data-gara="1">${state.gara?'✓ Gara creata':'🏁 Crea la tua gara'}</button></div>`;
   result.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.lv;showCompare(true);updateLive()});
-  result.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{state.sistema=b.dataset.sys;showCompare();updateLive();const t=document.querySelector('.lvprice');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
+  result.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{state.rtab=b.dataset.rt;state.openRow=null;showCompare(true)});
+  result.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{state.sistema=b.dataset.sys;showCompare(true);updateLive()});
   result.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{state.openRow=state.openRow===b.dataset.vr?null:b.dataset.vr;showCompare(true)});
   wireSeg(result,()=>showCompare(true));
   result.querySelectorAll('[data-q2]').forEach(i=>i.onchange=()=>{state.qty[i.dataset.q2]=Math.max(0,Number(String(i.value).replace(',','.'))||0);showCompare(true);updateLive()});
-  result.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=()=>{const s=$('proSec');if(s)s.scrollIntoView({behavior:'smooth'});unlockUi()});
+  result.querySelectorAll('[data-unlock]').forEach(b=>b.onclick=()=>{state.rtab='computo';showCompare(true);unlockUi();const s=$('proSec');if(s)s.scrollIntoView({behavior:'smooth'})});
   $('edit').onclick=()=>{state.step=flow().length-1;state.pkg=null;render();window.scrollTo({top:0,behavior:'smooth'})};
   const mr=$('mixReset');if(mr)mr.onclick=()=>{state.lvk={};showCompare(true);updateLive()};
-  wireGara();wireBook(result);
+  result.querySelectorAll('[data-gara]').forEach(b=>b.onclick=openGara);wireBook(result);
   const ub=$('unlockBtn');if(ub)ub.onclick=unlockUi;
   result.querySelectorAll('[data-rmc]').forEach(b=>b.onclick=()=>removeScope(b.dataset.rmc));
   const cs=$('dlCsv');if(cs)cs.onclick=downloadCsv;const pp=$('dlPdf');if(pp)pp.onclick=()=>window.print();
   const bp=$('bigPrice');if(bp&&lastShown&&lastShown!==cur&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const a=lastShown,t0=performance.now(),tick=t=>{const p=Math.min(1,(t-t0)/450);bp.textContent=money(Math.round((a+(cur-a)*p)/10)*10);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  const st=$('stick'),gcd=$('garaCard');if(window._gio)window._gio.disconnect();if(st&&gcd&&window.IntersectionObserver){window._gio=new IntersectionObserver(([e])=>st.classList.toggle('show',!e.isIntersecting),{threshold:.15});window._gio.observe(gcd)}
   lastShown=cur;if(keep)window.scrollTo(0,y);renderQuest();
 }
 
@@ -4323,14 +4561,14 @@ function protBlock(home){return `<section class="prot" id="${home?'protezioni-ho
 
 /* ---------- professionista per permessi e fattibilità ---------- */
 const docSvg=()=>'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="12" width="70" height="92" rx="6" fill="#fff" stroke="#0E2A5C" stroke-width="3"/><path d="M34 34h46M34 46h46M34 58h30M34 70h38" stroke="#C3CFE3" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="86" r="20" fill="#1660D8"/><path d="m75 86 6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function consultBlock(){return `<section class="consult" id="consulenza"><div class="cic">${docSvg()}</div><div><div class="kicker">Ti manca un professionista?</div><h3>Permessi in Comune e fattibilità: li studiamo noi, gratis</h3><ul><li>Che pratica serve: CILA, SCIA o permesso di costruire</li><li>Vincoli, distanze e regolarità urbanistica dell’immobile</li><li>Se l’intervento si può fare, in che tempi e con quali bonus</li></ul><div class="cact"><button type="button" class="btn next" data-book="consulenza">${state.consulenza?'Richiesta inviata ✓':'Fissa la consulenza gratuita →'}</button><small>${state.consulenza?'Per '+esc(state.consulenza):'Con un nostro tecnico · in ufficio, in video o al telefono'}</small></div></div></section>`}
+function consultBlock(){return `<section class="consult" id="consulenza"><div class="cic">${docSvg()}</div><div><div class="kicker">Ti manca un professionista?</div><h3>Permessi e contributi: li studiamo noi, gratis</h3><ul><li>Che pratica serve: CILA, SCIA o permesso di costruire</li><li>Vincoli, distanze e regolarità urbanistica dell’immobile</li><li>Quali contributi e bonus puoi ottenere e se si possono sommare</li></ul><div class="cact"><button type="button" class="btn next" data-book="consulenza">${state.consulenza?'Richiesta inviata ✓':'Fissa la consulenza gratuita →'}</button><small>${state.consulenza?'Per '+esc(state.consulenza):'Con un nostro tecnico · in ufficio, in video o al telefono'}</small></div></div></section>`}
 function consultMini(){return `<div class="cmini"><span>📐 <b>Ti manca un professionista?</b> Permessi in Comune e fattibilità della ristrutturazione: consulenza gratuita.</span><button type="button" class="linkb" data-book="consulenza">${state.consulenza?'Richiesta ✓':'Fissa un appuntamento'}</button></div>`}
 
 /* ---------- prenotazione semplice: sopralluogo o consulenza ---------- */
 const BK={sopralluogo:{t:'Fissa il sopralluogo gratuito',s:'Un tecnico EdilMen viene a vedere la casa con le imprese in gara: il prezzo si conferma sulle misure reali. Gratis e senza impegno.',f:['Mattina (9–12)','Pomeriggio (14–18)'],ok:'Sopralluogo richiesto'},
- consulenza:{t:'Consulenza gratuita di fattibilità',s:'Un tecnico studia con te permessi in Comune, vincoli e fattibilità della ristrutturazione, prima di spendere un euro.',f:['In ufficio','In videochiamata','Al telefono'],ok:'Consulenza richiesta'}};
+ consulenza:{t:'Consulenza gratuita su permessi e contributi',s:'Un tecnico studia con te permessi in Comune, vincoli, fattibilità e contributi che puoi ottenere, prima di spendere un euro.',f:['In ufficio','In videochiamata','Al telefono'],ok:'Consulenza richiesta'}};
 let bk={type:null,day:null,f:null};
-function openBook(type,day=null,f=null){bk={type,day,f};const m=$('bk');m.hidden=false;document.body.classList.add('bk-open');drawBook();setTimeout(()=>{const x=$('bName')||$('bkX');if(x)x.focus()},30)}
+function openBook(type,day=null,f=null){if(type==='sopralluogo'){openGara();return}bk={type,day,f};const m=$('bk');m.hidden=false;document.body.classList.add('bk-open');drawBook();setTimeout(()=>{const x=$('bName')||$('bkX');if(x)x.focus()},30)}
 function closeBook(){$('bk').hidden=true;document.body.classList.remove('bk-open')}
 function drawBook(){const B=BK[bk.type],gg=giorniLav(8),done=bk.type==='sopralluogo'?state.sopralluogo:state.consulenza,body=$('bkBody');
   if(done){body.innerHTML=`<div class="kicker">Fatto</div><h3 id="bkT">✅ ${B.ok}</h3><p>${esc(done)}. Un referente EdilMen ti chiama al ${esc(state.sPhone||'numero indicato')} per confermare.</p><button type="button" class="btn next" id="bkClose">Chiudi</button>`;$('bkClose').onclick=closeBook;return}
@@ -4361,8 +4599,233 @@ document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',(
   state.step=flow().indexOf('location');document.body.classList.add('started');render();scrollShell()}));
 wireBook(document);
 
+/* ===== v7.5: Costruisci tu, locale per locale sulla casa vista dall'alto ===== */
+const WPH={bathroom:'bagno-1',kitchen:'cucina-1',floors:'interni-2',paint:'interni-0',drywall:'impianti-2',ac:'serramenti-2',windows:'serramenti-0',electric:'impianti-0',domotics:'impianti-2',plumbing:'bagno-0',vmc:'impianti-1',layout:'interni-1',terrace:'esterni-1',waterproof:'esterni-2',insulation:'involucro-0',facade:'involucro-1',outdoor:'esterni-0',roof:'involucro-2',attic:'nuova-0',solar:'fotovoltaico-0',battery:'fotovoltaico-1',wallbox:'fotovoltaico-2',heatpump:'impianti-1',renovation:'interni-1',aesthetic:'serramenti-1',strip:'nuova-0'};
+const WLBL={vmc:'Ventilazione (VMC)',bathroom:'Bagno nuovo chiavi in mano',kitchen:'Cucina rifatta',terrace:'Pavimento del terrazzo',insulation:'Cappotto termico'};
+const wName=k=>WLBL[k]||workPackages[k].name;
+function workTile(k,on,attr='w',label){return `<div class="cw${on?' on':''}"><button type="button" class="cwb" data-${attr}="${k}" aria-pressed="${on}"><span class="cwph" style="background-image:url('${IMG}${WPH[k]||'interni-0'}.webp')"></span><span class="cwt">${esc(label||wName(k))}</span></button><button type="button" class="cwi" data-wi="${k}" aria-label="Cosa è compreso: ${esc(label||wName(k))}" title="Cosa è compreso">i</button></div>`}
+function workInfo(k){const P=workPackages[k];$('bk').hidden=false;document.body.classList.add('bk-open');$('bkBody').scrollTop=0;
+  $('bkBody').innerHTML=`<div class="kicker">Cosa è compreso</div><h3 id="bkT">${P.emoji} ${esc(wName(k))}</h3><div class="pkimg" style="background-image:url('${IMG}${WPH[k]||'interni-0'}.webp')"></div><p class="pkwhy">${esc(P.description)} <span class="dur">◷ ${duration(k)}</span></p>${cosa(P).replace('<details class="cosa">','<details class="cosa" open>')}<button type="button" class="btn next biggo" id="pkGo">Ok</button>`;
+  $('pkGo').onclick=closeBook}
+const AREE={bagno:{e:'🛁',l:'Bagno',m2:6,w:['bathroom','floors','paint','plumbing','vmc']},
+ cucina:{e:'🍳',l:'Cucina',m2:12,w:['kitchen','floors','paint','electric','drywall']},
+ soggiorno:{e:'🛋️',l:'Soggiorno',m2:25,w:['floors','paint','drywall','ac','windows','electric','domotics']},
+ camera:{e:'🛏️',l:'Camera',m2:14,w:['floors','paint','drywall','ac','windows','electric']},
+ ingresso:{e:'🚪',l:'Ingresso',m2:8,w:['floors','paint','drywall','layout']},
+ balcone:{e:'🌿',l:'Balcone',m2:8,w:['terrace','waterproof']},
+ impianti:{e:'⚡',l:'Impianti di tutta la casa',w:['electric','plumbing','heatpump','vmc','domotics','wallbox']},
+ tetto:{e:'🏠',l:'Tetto e sottotetto',w:['roof','attic','solar','battery']},
+ esterni:{e:'🏡',l:'Facciata ed esterni',w:['insulation','facade','windows','outdoor']}};
+const ROOMQ={floors:r=>r.m2,paint:r=>r.m2,drywall:r=>r.m2,electric:r=>r.m2,domotics:r=>r.m2,terrace:r=>r.m2,waterproof:r=>r.m2,layout:()=>11,windows:r=>Math.max(2,Math.round(r.m2*.17)),bathroom:()=>1,kitchen:()=>1,ac:()=>1,vmc:()=>1};
+const PLAN=[{id:'cucina',t:'cucina',s:.14,r:[10,10,130,80]},{id:'bagno',t:'bagno',s:.07,r:[140,10,80,80]},{id:'camera',t:'camera',n:'Camera',s:.18,r:[220,10,170,100]},
+ {id:'soggiorno',t:'soggiorno',s:.30,r:[10,90,210,120]},{id:'ingresso',t:'ingresso',s:.09,r:[220,110,80,100]},{id:'camera2',t:'camera',n:'Camera 2',s:.14,r:[300,110,90,100]},{id:'balcone',t:'balcone',r:[10,218,210,34]}];
+const isApt=()=>state.property==='apt'||state.property==='commercial';
+function cmpInit(){if(state.cmp)return;state.cmp={plan:null,rooms:PLAN.map(p=>({id:p.id,t:p.t,n:p.n||AREE[p.t].l,m2:p.s?Math.max(3,Math.round((state.area||80)*p.s)):AREE[p.t].m2,w:{}})),cur:null,adding:null}}
+const cmpWholes=()=>isApt()?['impianti']:['impianti','tetto','esterni'];
+function cmpRoom(id){const c=state.cmp;let r=c.rooms.find(x=>x.id===id);if(!r&&AREE[id]){r={id,t:id,n:AREE[id].l,m2:0,w:{},whole:true};c.rooms.push(r)}return r}
+const nSel=r=>r?Object.values(r.w).filter(Boolean).length:0;
+function cmpApply(){const c=state.cmp,q={},keys=[],whole=new Set(),notes=[];
+  c.rooms.forEach(r=>{const ks=Object.keys(r.w).filter(k=>r.w[k]);if(!ks.length)return;notes.push(`${r.n}${r.whole?'':` (${r.m2} m²)`}: ${ks.map(wName).join(', ')}`);
+    ks.forEach(k=>{if(!keys.includes(k))keys.push(k);if(r.whole||!ROOMQ[k])whole.add(k);else q[k]=(q[k]||0)+ROOMQ[k](r)})});
+  state.scope=keys;state.off=[];state.qty={};Object.entries(q).forEach(([k,v])=>{if(!whole.has(k)&&v>0)state.qty[k]=Math.round(v)});state.notes=notes;updateLive()}
+function cmpPlanSvg(){const c=state.cmp;
+  if(c.plan)return `<div class="cplan up" id="cPlan" title="Tocca un punto della pianta"><img src="${c.plan}" alt="La tua planimetria">${c.rooms.filter(r=>!r.whole&&r.x!=null).map(r=>{const n=nSel(r);return `<button type="button" class="cpin${c.cur===r.id?' on':''}" style="left:${r.x}%;top:${r.y}%" data-room="${r.id}" aria-label="${esc(r.n)}">${AREE[r.t].e}${n?`<i>${n}</i>`:''}</button>`}).join('')}${c.adding?`<span class="cping" style="left:${c.adding.x}%;top:${c.adding.y}%"></span>`:''}</div>`;
+  return `<svg class="cplan" viewBox="0 0 400 256" role="group" aria-label="Casa vista dall’alto: tocca un locale"><rect x="6" y="6" width="388" height="208" rx="6" class="cwall"/>${PLAN.map(p=>{const r=c.rooms.find(x=>x.id===p.id),n=nSel(r),[x,y,w,h]=p.r,lo=h<50;
+    return `<g class="croom${c.cur===p.id?' on':''}${n?' has':''}${p.t==='balcone'?' out':''}" data-room="${p.id}" tabindex="0" role="button" aria-label="${esc(r.n)}${n?', '+n+' lavori':''}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>${lo?`<text class="cn" x="${x+w/2}" y="${y+h/2+1}">${AREE[p.t].e} ${esc(r.n)}</text>`:`<text class="ce" x="${x+w/2}" y="${y+h/2-6}">${AREE[p.t].e}</text><text class="cn" x="${x+w/2}" y="${y+h/2+16}">${esc(r.n)}</text>`}${n?`<circle cx="${x+w-13}" cy="${y+13}" r="10"/><text class="cb" x="${x+w-13}" y="${y+14}">${n}</text>`:''}</g>`}).join('')}<path d="M238 214h44" class="cdoor"/></svg>`}
+function cmpPanel(){const c=state.cmp,r=c.cur&&cmpRoom(c.cur),back='<button type="button" class="lchip cback" id="cBack" aria-label="Torna alla casa">←</button>';
+  if(c.adding)return `<div class="cpanel">${back}<b class="cph">Che locale hai indicato?</b><div class="cgrid c3">${['bagno','cucina','soggiorno','camera','ingresso','balcone'].map(t=>`<button type="button" class="opt copt" data-newroom="${t}"><span class="em" aria-hidden="true">${AREE[t].e}</span><span class="otx">${AREE[t].l}</span></button>`).join('')}</div><button type="button" class="linkb" id="cAddX">Annulla</button></div>`;
+  if(!r)return `<div class="cpanel cempty"><p class="cph0">${c.plan?'👆 Tocca un punto della tua pianta per indicare un locale, poi scegli i lavori.':'👆 Tocca un locale della casa o una parte qui sotto: ti mostriamo i lavori possibili.'}</p></div>`;
+  const A=AREE[r.t],L=A.w.filter(k=>workPackages[k]&&!(k==='insulation'&&isApt()));
+  return `<div class="cpanel"><div class="cphead">${back}<b>${A.e} ${esc(r.n)}</b>${r.whole?'':`<span class="stp"><button type="button" data-m2="-1" aria-label="Meno metri quadri">−</button><b>${r.m2} <i>m²</i></b><button type="button" data-m2="1" aria-label="Più metri quadri">+</button></span>`}${c.plan&&!r.whole?'<button type="button" class="linkb" id="cDel">Togli</button>':''}</div>
+  <div class="cworks">${L.map(k=>workTile(k,!!r.w[k])).join('')}</div><p class="cleg cleg-m"><i>i</i> Tocca la “i” per vedere cosa è compreso</p></div>`}
+function componiHtml(){cmpInit();const c=state.cmp,sel=!!(c.cur||c.adding);
+  return `<div class="cwrap${sel?' sel':''}"><div class="cleft"><div class="cpw">${cmpPlanSvg()}<label class="cup" title="Carica la planimetria catastale: poi tocchi i locali sulla tua pianta"><input type="file" accept="image/*" id="cFile" hidden>📄 ${c.plan?'Cambia pianta':'Carica il catastino'}</label></div>
+  <div class="cwh">${c.plan?'<button type="button" class="linkb" id="cNoPlan">Usa lo schema</button>':''}${cmpWholes().map(id=>{const r=state.cmp.rooms.find(x=>x.id===id),n=nSel(r);return `<button type="button" class="lchip${c.cur===id?' on':''}" data-room="${id}">${AREE[id].e} ${AREE[id].l}${n?` <i class="cnb">${n}</i>`:''}</button>`}).join('')}</div>${sel&&!c.adding?'<p class="cleg cleg-d"><i>i</i> Tocca la “i” per vedere cosa è compreso</p>':''}</div>
+  <div class="cright">${cmpPanel()}</div></div>`}
+function wireComponi(){const c=state.cmp,re=()=>{const y=scrollY;stepScope();scrollTo(0,y)};
+  question.querySelectorAll('[data-room]').forEach(b=>{b.onclick=e=>{e.stopPropagation();c.adding=null;c.cur=c.cur===b.dataset.room?null:b.dataset.room;re()};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick(e)}}});
+  question.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=cmpRoom(c.cur),k=b.dataset.w;r.w[k]=!r.w[k];cmpApply();re()});
+  question.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>workInfo(b.dataset.wi));
+  question.querySelectorAll('[data-m2]').forEach(b=>b.onclick=()=>{const r=cmpRoom(c.cur);r.m2=Math.max(2,Math.min(200,r.m2+(+b.dataset.m2)*(r.m2>=20?2:1)));cmpApply();re()});
+  const F=$('cFile');if(F)F.onchange=()=>{const f=F.files&&F.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{c.plan=rd.result;c.rooms=c.rooms.filter(r=>r.whole);c.cur=null;c.adding=null;cmpApply();re()};rd.readAsDataURL(f)};
+  const N=$('cNoPlan');if(N)N.onclick=()=>{state.cmp=null;cmpInit();cmpApply();re()};
+  const P=$('cPlan');if(P)P.onclick=e=>{if(e.target.closest('.cpin'))return;const b=P.getBoundingClientRect();c.adding={x:Math.round((e.clientX-b.left)/b.width*1000)/10,y:Math.round((e.clientY-b.top)/b.height*1000)/10};c.cur=null;re()};
+  question.querySelectorAll('[data-newroom]').forEach(b=>b.onclick=()=>{const t=b.dataset.newroom,same=c.rooms.filter(r=>r.t===t&&!r.whole).length,id='p'+Date.now().toString(36);c.rooms.push({id,t,n:AREE[t].l+(same?' '+(same+1):''),m2:AREE[t].m2,w:{},x:c.adding.x,y:c.adding.y});c.adding=null;c.cur=id;re()});
+  const X=$('cAddX');if(X)X.onclick=()=>{c.adding=null;re()};
+  const B=$('cBack');if(B)B.onclick=()=>{c.cur=null;c.adding=null;re()};
+  const D=$('cDel');if(D)D.onclick=()=>{c.rooms=c.rooms.filter(r=>r.id!==c.cur);c.cur=null;cmpApply();re()}}
+
+/* ===== v7.5 (11/12/2026): pacchetti in ordine di richiesta, ognuno con i suoi passaggi ===== */
+const PKS=[
+ {id:'completa',t:'Ristrutturazione completa',s:'Impianti elettrici e idraulici inclusi',k:['renovation'],ph:'interni-1',steps:['aggiunte']},
+ {id:'leggera',t:'Ristrutturazione leggera',s:'Pavimenti, porte e pitture',k:['aesthetic'],ph:'serramenti-1',steps:['aggiunte']},
+ {id:'bagno',t:'Rifacimento completo bagno',s:'Chiavi in mano',k:['bathroom'],ph:'bagno-1',steps:['dBagno']},
+ {id:'pavimenti',t:'Sostituzione pavimenti e piastrelle',s:'Casa intera o singoli locali',k:['floors'],ph:'interni-2',steps:['dPavimenti']},
+ {id:'pitture',t:'Pacchetto pitture',s:'Gli interventi più richiesti',k:['paint'],ph:'interni-0',steps:['dPitture']},
+ {id:'cartongesso',t:'Pacchetti cartongessi',s:'Pareti, controsoffitti, nicchie',k:['drywall'],ph:'impianti-2',steps:['dCartongesso']},
+ {id:'fotovoltaico',t:'Kit fotovoltaici',s:'Su misura dei tuoi consumi',k:['solar'],ph:'fotovoltaico-0',steps:['fvConsumi','fvKit']},
+ {id:'bolletta',t:'Kit risparmia in bolletta',s:'Gli interventi che convengono',k:[],ph:'impianti-1',steps:['bSpesa','bCasa','bObiettivo']}];
+const PK_INFO={completa:'Dopo puoi aggiungere fotovoltaico, pompa di calore, climatizzazione, domotica, serramenti e altro.',leggera:'Dopo puoi aggiungere bagno, cucina, cartongesso, climatizzazione o serramenti.',bagno:'Dopo scegli quanti bagni e cosa cambiare: doccia, sanitari sospesi, mobile, spostamenti.',pavimenti:'Dopo scegli i locali: tutta la casa, zona giorno, camere, bagno, cucina, balconi.',pitture:'Dopo scegli gli interventi più richiesti: tutta la casa, alcune stanze, soffitti, muffa, rasature.',cartongesso:'Dopo scegli dove serve: pareti divisorie, controsoffitti, contropareti, nicchie, chiusure, pareti TV.',fotovoltaico:'Dimensioniamo l’impianto sui tuoi consumi; puoi aggiungere batteria e wallbox. Ti mostriamo produzione, risparmio e anni di rientro.',bolletta:'Parti dalla tua bolletta: ti proponiamo gli interventi con il miglior rapporto tra risparmio e spesa, fino al massimo possibile per la tua casa, con investimento e anni di rientro.'};
+function detailSteps(){if(state.scopeMode!=='pacchetti'||!state.pk)return [];const P=PKS.find(x=>x.id===state.pk);return P?P.steps:[]}
+function pickPk(id){const P=PKS.find(x=>x.id===id);state.pk=id;state.scope=[...P.k];state.off=[];state.qty={};state.pkd={};state.notes=[];
+  if(id==='bolletta'&&!state.bol){const apt=state.property==='apt'||state.property==='commercial';state.bol={luce:900,risc:1500,fuel:'metano',pareti:apt?'si':'no',finestre:'doppio',tetto:apt?'si':'nonso',pv:apt?'no':'si',target:null}}
+  if(id==='fotovoltaico'&&!state.fv)state.fv={luce:900,hp:false,ev:false,kwp:null,batt:false,wb:false};
+  updateLive()}
+function pkNotes(){return (state.notes||[]).filter(Boolean)}
+function openInfo(id){const P=PKS.find(x=>x.id===id);$('bk').hidden=false;document.body.classList.add('bk-open');$('bkBody').scrollTop=0;
+  const det=id==='bolletta'?`<div class="bkl">Gli interventi che valutiamo</div><ul class="pkinc">${['insulation','windows','attic','heatpump','solar','battery'].map(k=>`<li>${workPackages[k].emoji} ${esc(workPackages[k].name)}</li>`).join('')}</ul>`:P.k.map(k=>{const W=workPackages[k];return `<p class="mini">${esc(W.description)} <span class="dur">◷ ${duration(k)}</span></p>${cosa(W).replace('<details class="cosa">','<details class="cosa" open>')}`}).join('');
+  $('bkBody').innerHTML=`<div class="kicker">Cosa è compreso</div><h3 id="bkT">${P.t}</h3><div class="pkimg" style="background-image:url('${IMG}${P.ph}.webp')"></div><p class="pkwhy">${PK_INFO[id]||''}</p>${det}<button type="button" class="btn next biggo" id="pkGo">${state.pk===id?'Ok':'Scegli questo pacchetto →'}</button>`;
+  $('pkGo').onclick=()=>{closeBook();if(state.pk!==id){pickPk(id);if(flow()[state.step]==='scope')stepScope()}}}
+const pkTile=(id,e,l,on,sub='')=>`<button type="button" class="opt copt${on?' active':''}" data-t="${id}" aria-pressed="${on}"><span class="em" aria-hidden="true">${e}</span><span class="otx">${l}${sub?`<small>${sub}</small>`:''}</span></button>`;
+const stepper=(id,n,un='')=>`<span class="stp"><button type="button" data-st="${id}|-1" aria-label="Meno">−</button><b>${n}${un?` <i>${un}</i>`:''}</b><button type="button" data-st="${id}|1" aria-label="Più">+</button></span>`;
+const segRow=(lab,key,opts,cur)=>`<div class="vrl sgr"><span>${lab}</span><span class="seg" role="radiogroup" aria-label="${lab}">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${cur===v}" class="${cur===v?'on':''}" data-sg="${key}|${v}">${l}</button>`).join('')}</span></div>`;
+const moneyRow=(lab,key,vals,cur)=>`<div class="mrow2"><span>${lab}</span><div class="mch">${vals.map(v=>`<button type="button" class="achip${cur===v?' on':''}" data-mv="${key}|${v}">${num(v)} €</button>`).join('')}<label class="mfree"><input type="number" inputmode="numeric" min="0" step="50" value="${cur}" data-mi="${key}" aria-label="${lab} in euro all’anno"> €</label></div></div>`;
+/* --- aggiunte per ristrutturazione completa e leggera --- */
+const EXTRA={completa:['solar','battery','heatpump','ac','vmc','domotics','windows','insulation','wallbox'],leggera:['bathroom','kitchen','electric','plumbing','drywall','ac','windows','heatpump','solar']};
+function stepAggiunte(){const L=(EXTRA[state.pk]||[]).filter(k=>!(k==='insulation'&&isApt()));
+  question.innerHTML=head(pos('aggiunte'),'Aggiunte','Vuoi aggiungere qualcosa?','Facoltativo: puoi anche continuare così.')+`<div class="cworks w3">${L.map(k=>workTile(k,state.scope.includes(k),'t')).join('')}</div><p class="cleg"><i>i</i> Tocca la “i” per vedere cosa è compreso</p>`+nav();
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else state.scope.push(k);updateLive();stepAggiunte()});
+  question.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>workInfo(b.dataset.wi));
+  wireNav(true)}
+/* --- bagno --- */
+const BAGNO=[['doccia','🚿','Da vasca a doccia'],['sospesi','🚽','Sanitari sospesi'],['mobile','🗄️','Mobile bagno nuovo'],['sposta','↔️','Spostare i sanitari','Oltre 1,5 m si valuta al sopralluogo'],['barriere','♿','Bagno senza barriere','Piatto a filo e maniglioni'],['cieco','💨','Bagno senza finestra','Aspiratore forzato']];
+function stepBagno(){const d=state.pkd.bagno=state.pkd.bagno||{n:1,sel:{}};
+  const apply=()=>{state.qty.bathroom=d.n;state.notes=BAGNO.filter(([k])=>d.sel[k]).map(([,,l,s])=>l+(s?': '+s.toLowerCase():''));updateLive()};
+  question.innerHTML=head(pos('dBagno'),'Bagno','Com’è il lavoro nel bagno?')+`<div class="vrl sgr"><span>Quanti bagni?</span><span class="seg">${[1,2,3].map(n=>`<button type="button" class="${d.n===n?'on':''}" data-bn="${n}" aria-pressed="${d.n===n}">${n}</button>`).join('')}</span></div>
+  <div class="cgrid">${BAGNO.map(([k,e,l,s])=>pkTile(k,e,l,!!d.sel[k],s)).join('')}</div>`+nav();
+  question.querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>{d.n=+b.dataset.bn;apply();stepBagno()});
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{d.sel[b.dataset.t]=!d.sel[b.dataset.t];apply();stepBagno()});
+  apply();wireNav(true)}
+/* --- scenari: pitture, cartongessi, pavimenti --- */
+const SCEN={
+ pitture:{step:'dPitture',key:'paint',kick:'Pitture',t:'Cosa vuoi pitturare?',u:'m² di pavimento',uh:'pareti e soffitti compresi',def:'casa',items:[
+  {id:'casa',e:'🏠',l:'Tutta la casa',d:'Pareti e soffitti',q:()=>state.area,ex:['stanze','soffitti']},
+  {id:'stanze',e:'🚪',l:'Alcune stanze',n:2,un:'stanze',q:n=>n*15},
+  {id:'soffitti',e:'⬜',l:'Solo i soffitti',q:()=>Math.round(state.area*.3),note:'Solo soffitti'},
+  {id:'muffa',e:'🦠',l:'Pareti con muffa',n:1,un:'stanze',q:n=>n*15,note:'Trattamento antimuffa in {n} stanze'},
+  {id:'rasare',e:'🧱',l:'Pareti rovinate',d:'Da rasare',n:1,un:'stanze',q:n=>n*15,note:'Rasatura delle pareti rovinate in {n} stanze'},
+  {id:'scale',e:'🪜',l:'Ingresso e scale',q:()=>20,note:'Ingresso e vano scale'}]},
+ cartongesso:{step:'dCartongesso',key:'drywall',kick:'Cartongesso',t:'Dove serve il cartongesso?',u:'m² di cartongesso',uh:'superfici stimate, misure vere al sopralluogo',def:'parete',items:[
+  {id:'parete',e:'🧱',l:'Parete divisoria',d:'Per una nuova stanza',n:1,un:'pareti',q:n=>n*11,note:'Pareti divisorie: {n}'},
+  {id:'soffitto',e:'💡',l:'Controsoffitto con faretti',n:1,un:'stanze',q:n=>n*15,note:'Controsoffitti con faretti: {n} stanze'},
+  {id:'contro',e:'❄️',l:'Controparete isolante',d:'Pareti fredde o umide',n:1,un:'pareti',q:n=>n*10,note:'Contropareti isolanti: {n}'},
+  {id:'nicchie',e:'📚',l:'Nicchie e librerie',n:1,q:n=>n*4,note:'Nicchie e librerie: {n}'},
+  {id:'vano',e:'🚪',l:'Chiudere una porta o un vano',n:1,q:n=>n*3,note:'Chiusure di porte o vani: {n}'},
+  {id:'tv',e:'📺',l:'Parete attrezzata TV',n:1,q:n=>n*8,note:'Pareti attrezzate TV: {n}'}]},
+ pavimenti:{step:'dPavimenti',key:'floors',kick:'Pavimenti',t:'Dove cambi pavimenti e piastrelle?',u:'m²',uh:'stima, misure vere al sopralluogo',def:'casa',items:[
+  {id:'casa',e:'🏠',l:'Tutta la casa',q:()=>state.area,ex:['giorno','camere']},
+  {id:'giorno',e:'🛋️',l:'Zona giorno',q:()=>Math.round(state.area*.45),note:'Zona giorno'},
+  {id:'camere',e:'🛏️',l:'Camere',n:2,un:'camere',q:n=>n*14,note:'Camere: {n}'},
+  {id:'bagno',e:'🚿',l:'Bagno',d:'Pavimento e pareti',n:1,un:'bagni',q:n=>n*25,note:'Piastrelle del bagno, pavimento e pareti: {n}'},
+  {id:'cucina',e:'🍳',l:'Cucina',d:'Pavimento e paraschizzi',q:()=>15,note:'Piastrelle della cucina'},
+  {id:'terrazzo',e:'🌿',l:'Balcone o terrazzo',n:10,step:5,min:5,max:100,un:'m²',key2:'terrace',q:n=>n,note:'Balcone o terrazzo: {n} m²'}],
+  extra:()=>segRow('Pavimento vecchio','pav_x',[['via','Si toglie'],['sopra','Posa sopra']],state.pkd.pav_x||'via')}};
+function scenM2(id){const C=SCEN[id],d=state.pkd[id]||{},exc=new Set();C.items.forEach(it=>{if(d[it.id]!=null&&it.ex)it.ex.forEach(x=>exc.add(x))});
+  let m=0,m2=0;C.items.forEach(it=>{if(d[it.id]==null||exc.has(it.id))return;if(it.key2)m2+=it.q(d[it.id]);else m+=it.q(d[it.id])});return {m:Math.round(m),m2:Math.round(m2),exc}}
+function scenApply(id){const C=SCEN[id],d=state.pkd[id]||{},{m,m2,exc}=scenM2(id);
+  if(m>0){if(!state.scope.includes(C.key))state.scope.unshift(C.key);state.qty[C.key]=m}else{state.scope=state.scope.filter(k=>k!==C.key);delete state.qty[C.key]}
+  const k2=C.items.find(it=>it.key2);if(k2){if(m2>0){if(!state.scope.includes(k2.key2))state.scope.push(k2.key2);state.qty[k2.key2]=m2}else{state.scope=state.scope.filter(k=>k!==k2.key2);delete state.qty[k2.key2]}}
+  state.notes=C.items.filter(it=>d[it.id]!=null&&!exc.has(it.id)&&it.note).map(it=>it.note.replace('{n}',d[it.id]));
+  if(id==='pavimenti'&&m>0&&state.pkd.pav_x==='sopra')state.notes.push('Posa sopra il pavimento esistente, da confermare al sopralluogo');
+  updateLive()}
+function stepScen(id){const C=SCEN[id];if(!state.pkd[id]){state.pkd[id]={};const it=C.items.find(i=>i.id===C.def);state.pkd[id][it.id]=it.n??1}
+  const d=state.pkd[id],{m,m2,exc}=scenM2(id);
+  question.innerHTML=head(pos(C.step),C.kick,C.t)+`<div class="scgrid">${C.items.map(it=>{const on=d[it.id]!=null,x=exc.has(it.id);return `<div class="sct${on?' on':''}${x?' x':''}"><button type="button" class="sctb" data-t="${it.id}" aria-pressed="${on}"${x?' disabled':''}><span class="em" aria-hidden="true">${it.e}</span><span class="otx">${it.l}${it.d?`<small>${it.d}</small>`:''}${x?'<small>Già compreso</small>':''}</span></button>${on&&it.n!=null&&!x?stepper(it.id,d[it.id],it.un||''):''}</div>`}).join('')}</div>
+  ${C.extra?C.extra():''}<div class="sctot">${m||m2?`≈ <b>${num(m)} ${C.u}</b>${m2?` + <b>${num(m2)} m²</b> di terrazzo`:''} <small>${C.uh}</small>`:'Scegli almeno una voce'}</div>`+nav();
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const it=C.items.find(i=>i.id===b.dataset.t);if(d[it.id]!=null)delete d[it.id];else d[it.id]=it.n??1;scenApply(id);stepScen(id)});
+  question.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const [k,dd]=b.dataset.st.split('|'),it=C.items.find(i=>i.id===k);d[k]=Math.max(it.min??1,Math.min(it.max??20,d[k]+(+dd)*(it.step||1)));scenApply(id);stepScen(id)});
+  question.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.sg.split('|');state.pkd[k]=v;scenApply(id);stepScen(id)});
+  scenApply(id);wireNav(m+m2>0)}
+/* --- energia: ipotesi del calcolo (ARERA, fine 2026) --- */
+const EN={pEl:.4343,pGas:1.768,pExp:.09,yield:1100,scop:3.0,sc0:.35,sc1:.65};
+const cGas=()=>EN.pGas/(10.69*.92);
+const FUEL={metano:['Metano',()=>cGas()],gpl:['GPL o gasolio',()=>cGas()*1.4],pellet:['Pellet o legna',()=>cGas()*.6],elettrico:['Elettrico',()=>EN.pEl],pdc:['Pompa di calore',()=>EN.pEl/EN.scop]};
+function unitCost(k){return workPackages[k].price[lvOf(k,state.finish)]*geoCoef().c*sysF(k)}
+const fvKwpFor=kwh=>Math.max(3,Math.min(10,Math.round(kwh/EN.yield*2)/2));
+const battFor=kwp=>Math.max(5,Math.min(15,Math.round(kwp*1.2)));
+/* autoconsumo: i consumi di casa si coprono bene, quelli della pompa di calore poco (d'inverno il sole è scarso), l'auto a metà */
+function pvSave(kwp,batt,kwh,hp=0,ev=0){const prod=kwp*EN.yield,self=Math.min(prod*(batt?EN.sc1:EN.sc0),kwh*.8+hp*.35+ev*.5),exp=prod-self;return {prod,self,save:self*EN.pEl+exp*EN.pExp,share:self/Math.max(1,prod)}}
+const yrs=x=>x>=40||!isFinite(x)?'oltre 40':x.toLocaleString('it-IT',{maximumFractionDigits:1});
+const ebox=(save,base,cost,note)=>`<div class="ebox"><div><small>Risparmio stimato</small><b>${money(Math.round(save/10)*10)}<i>/anno</i></b>${base?`<em>${Math.round(save/base*100)}% della spesa attuale</em>`:''}</div><div><small>Investimento</small><b>${money(Math.round(cost/10)*10)}</b><em>IVA esclusa</em></div><div><small>Rientro</small><b>${yrs(cost/Math.max(1,save))} anni</b><em>rende il ${(save/Math.max(1,cost)*100).toLocaleString('it-IT',{maximumFractionDigits:1})}% l’anno</em></div></div>${note?`<p class="mini enote">${note}</p>`:''}`;
+const EN_NOTE='Stima con i prezzi ARERA di fine 2026 (luce 0,43 €/kWh, gas 1,77 €/Smc), produzione 1.100 kWh per kWp, senza bonus fiscali. Non è una garanzia di risparmio.';
+/* --- kit fotovoltaici --- */
+function fvKwh(){const f=state.fv;return f.luce/EN.pEl+(f.hp?2500:0)+(f.ev?2000:0)}
+const fvPv=(kwp,batt)=>{const f=state.fv;return pvSave(kwp,batt,f.luce/EN.pEl,f.hp?2500:0,f.ev?2000:0)};
+function stepFvConsumi(){const f=state.fv;
+  question.innerHTML=head(pos('fvConsumi'),'Consumi','Quanto spendi di luce all’anno?')+moneyRow('Bolletta della luce','fv_luce',[600,900,1200,1800],f.luce)+
+  `<div class="mrow2"><span>Nei prossimi anni avrai anche…</span><div class="cgrid c2">${pkTile('hp','🌡️','Pompa di calore',f.hp)}${pkTile('ev','🚗','Auto elettrica',f.ev)}</div></div>
+  <div class="sctot">≈ <b>${num(Math.round(fvKwh()/100)*100)} kWh</b> l’anno <small>stimati dalla spesa, a 0,43 €/kWh</small></div>`+nav();
+  wireMoney(()=>stepFvConsumi());
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{f[b.dataset.t]=!f[b.dataset.t];f.kwp=null;stepFvConsumi()});
+  wireNav(f.luce>0)}
+function fvApply(){const f=state.fv;state.scope=['solar',...(f.batt?['battery']:[]),...(f.wb?['wallbox']:[])];state.qty.solar=Math.round(f.kwp/6*100)/100;if(f.batt)state.qty.battery=battFor(f.kwp);state.notes=[`Impianto da ${num(f.kwp)} kWp`,...(f.batt?[`Batteria da ${battFor(f.kwp)} kWh`]:[]),...(f.wb?['Wallbox per l’auto elettrica']:[])];updateLive()}
+function stepFvKit(){const f=state.fv,kwh=fvKwh();if(!f.kwp)f.kwp=fvKwpFor(kwh);fvApply();
+  const p=fvPv(f.kwp,f.batt),cost=unitCost('solar')*f.kwp/6+(f.batt?unitCost('battery')*battFor(f.kwp):0);
+  question.innerHTML=head(pos('fvKit'),'Kit','Il tuo kit fotovoltaico')+`<div class="kwpw"><div class="areav"><output id="kwpOut">${num(f.kwp)}</output><span>kWp</span></div><small>Consigliato per i tuoi consumi: ${num(fvKwpFor(kwh))} kWp</small></div>
+  <input type="range" class="arange" id="kwpR" min="3" max="10" step="0.5" value="${f.kwp}" aria-label="Potenza dell’impianto in kWp">
+  <div class="cgrid c2">${pkTile('batt','🔋','Batteria',f.batt,f.batt?`${battFor(f.kwp)} kWh`:'Usi di più la tua energia')}${pkTile('wb','🔌','Wallbox',f.wb,'Ricarica dell’auto')}</div>
+  <div class="sctot">Produce ≈ <b>${num(Math.round(p.prod/100)*100)} kWh</b> l’anno · ne usi ≈ <b>${Math.round(p.share*100)}%</b></div>${ebox(p.save,f.luce,cost,EN_NOTE+(f.wb?' La wallbox non è nel calcolo del rientro.':''))}`+nav();
+  const R=$('kwpR');R.style.setProperty('--p',((f.kwp-3)/7*100)+'%');R.addEventListener('change',()=>{f.kwp=+R.value;stepFvKit()});R.addEventListener('input',()=>{$('kwpOut').textContent=num(+R.value);R.style.setProperty('--p',((+R.value-3)/7*100)+'%')});
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{f[b.dataset.t]=!f[b.dataset.t];stepFvKit()});
+  wireNav(true)}
+/* --- kit risparmia in bolletta --- */
+function wireMoney(re){question.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.mv.split('|');setMoney(k,+v);re()});
+  question.querySelectorAll('[data-mi]').forEach(i=>i.onchange=()=>{setMoney(i.dataset.mi,Math.max(0,Math.round(+i.value||0)));re()})}
+function setMoney(k,v){if(k==='fv_luce'){state.fv.luce=v;state.fv.kwp=null}else{state.bol[k]=v;state.bol.target=null}}
+function stepBSpesa(){const b=state.bol;
+  question.innerHTML=head(pos('bSpesa'),'Spesa','Quanto spendi oggi?')+moneyRow('Luce, all’anno','luce',[600,900,1200,1800],b.luce)+
+  `<div class="mrow2"><span>Riscaldamento con</span><div class="mch">${Object.entries(FUEL).map(([k,[l]])=>`<button type="button" class="achip${b.fuel===k?' on':''}" data-fu="${k}">${l}</button>`).join('')}</div></div>`+
+  moneyRow('Riscaldamento, all’anno','risc',[800,1500,2500,3500],b.risc)+nav();
+  wireMoney(()=>stepBSpesa());question.querySelectorAll('[data-fu]').forEach(x=>x.onclick=()=>{b.fuel=x.dataset.fu;b.target=null;stepBSpesa()});
+  wireNav(b.luce+b.risc>0)}
+function stepBCasa(){const b=state.bol,apt=state.property==='apt'||state.property==='commercial';
+  question.innerHTML=head(pos('bCasa'),'Casa','Com’è la tua casa?')+
+  (apt?'':segRow('Pareti isolate','pareti',[['no','No'],['parte','In parte'],['si','Sì']],b.pareti))+
+  segRow('Finestre','finestre',[['vecchie','Vetro singolo'],['doppio','Doppio vetro vecchio'],['recenti','Recenti']],b.finestre)+
+  (apt?'':segRow('Tetto o sottotetto isolato','tetto',[['no','No'],['nonso','Non so'],['si','Sì']],b.tetto))+
+  segRow('Spazio per i pannelli solari','pv',[['si','Sì'],['no','No']],b.pv)+(apt?'<p class="mini">In condominio il cappotto si decide in assemblea: qui consideriamo gli interventi del tuo appartamento.</p>':'')+nav();
+  question.querySelectorAll('[data-sg]').forEach(x=>x.onclick=()=>{const [k,v]=x.dataset.sg.split('|');b[k]=v;b.target=null;stepBCasa()});
+  wireNav(true)}
+const ENV={insulation:{no:.30,parte:.12,si:0},windows:{vecchie:.15,doppio:.07,recenti:0},attic:{no:.12,nonso:.05,si:0}};
+const BNAME={insulation:['🧥','Cappotto'],windows:['🪟','Serramenti nuovi'],attic:['🏠','Isolamento sottotetto'],heatpump:['🌡️','Pompa di calore'],solar:['☀️','Fotovoltaico'],battery:['🔋','Batteria']};
+function bolBase(){const b=state.bol,cf=FUEL[b.fuel][1]();return {kwh0:b.luce/EN.pEl,cf,Q:b.risc/cf,T:b.luce+b.risc}}
+function bolFeasible(){const b=state.bol,apt=state.property==='apt'||state.property==='commercial',c=[];
+  if(!apt&&b.pareti!=='si')c.push('insulation');if(b.finestre!=='recenti')c.push('windows');if(!apt&&b.tetto!=='si')c.push('attic');
+  if(['metano','gpl','elettrico'].includes(b.fuel))c.push('heatpump');if(b.pv==='si')c.push('solar','battery');return c}
+function bolSim(S){const b=state.bol,B=bolBase();let f=1;if(S.includes('insulation'))f*=1-ENV.insulation[b.pareti];if(S.includes('windows'))f*=1-ENV.windows[b.finestre];if(S.includes('attic'))f*=1-ENV.attic[b.tetto];
+  const Qn=B.Q*f;let heat=Qn*B.cf,elHp=0;if(S.includes('heatpump')||b.fuel==='pdc'){heat=0;elHp=Qn/EN.scop}
+  const kwh=B.kwh0+elHp;let el=kwh*EN.pEl,kwp=0,bat=0;if(S.includes('solar')){kwp=fvKwpFor(kwh);bat=S.includes('battery')?battFor(kwp):0;el=Math.max(0,el-pvSave(kwp,bat>0,B.kwh0,elHp).save)}
+  const after=el+heat;return {after,save:B.T-after,kwp,bat}}
+function bolCostOf(k,r){return k==='solar'?unitCost('solar')*r.kwp/6:k==='battery'?unitCost('battery')*r.bat:unitCost(k)*autoQty(k)}
+function bolCost(S){const r=bolSim(S);return S.reduce((s,k)=>s+bolCostOf(k,r),0)}
+/* la combinazione più economica che raggiunge il risparmio chiesto; se non basta nulla, quella che risparmia di più */
+function bolRec(tp){const C=bolFeasible(),T=bolBase().T,need=tp*T-1;let best=null,top=null;
+  for(let m=1;m<(1<<C.length);m++){const S=C.filter((_,i)=>m>>i&1);if(S.includes('battery')&&!S.includes('solar'))continue;
+    const sv=bolSim(S).save,co=bolCost(S);if(sv>=need&&(!best||co<best.co))best={S,sv,co};if(!top||sv>top.sv+1||(Math.abs(sv-top.sv)<=1&&co<top.co))top={S,sv,co}}
+  const R=best||top||{S:[],sv:0};return {S:R.S,save:R.sv}}
+function stepBObiettivo(){const b=state.bol,B=bolBase(),mx=Math.floor(bolSim(bolFeasible()).save/B.T*100/5)*5;
+  if(mx<5){question.innerHTML=head(pos('bObiettivo'),'Risparmio','Quanto vuoi risparmiare?')+`<div class="sctot">Con i dati inseriti il margine di risparmio è minimo: ti conviene parlarne con un nostro tecnico al sopralluogo.</div>`+nav();state.scope=[];updateLive();wireNav(false);return}
+  if(b.target==null)b.target=Math.min(30,mx);b.target=Math.min(b.target,mx);
+  const R=bolRec(b.target/100),r=bolSim(R.S),cost=bolCost(R.S),O=['insulation','attic','windows','heatpump','solar','battery'].filter(x=>R.S.includes(x)),G={};O.forEach((x,i)=>{G[x]=bolSim(O.slice(0,i+1)).save-(i?bolSim(O.slice(0,i)).save:0)});b.res={S:R.S,kwp:r.kwp,bat:r.bat};
+  state.scope=[...R.S];state.qty={};if(r.kwp)state.qty.solar=Math.round(r.kwp/6*100)/100;if(r.bat)state.qty.battery=r.bat;
+  state.notes=[`Spesa attuale: luce ${money(b.luce)}, riscaldamento ${money(b.risc)} (${FUEL[b.fuel][0].toLowerCase()})`,`Obiettivo: risparmiare il ${b.target}%`];updateLive();
+  question.innerHTML=head(pos('bObiettivo'),'Risparmio','Quanto vuoi risparmiare?')+`<div class="kwpw"><div class="areav"><output id="tgOut">${b.target}</output><span>%</span></div><small>Il massimo possibile per la tua casa è il ${mx}%</small></div>
+  <input type="range" class="arange" id="tgR" min="5" max="${mx}" step="5" value="${b.target}" aria-label="Risparmio desiderato in percentuale">
+  <div class="blist">${O.map(k=>`<div class="brow"><span>${BNAME[k][0]} ${BNAME[k][1]}${k==='solar'?` ${num(r.kwp)} kWp`:k==='battery'?` ${r.bat} kWh`:''}</span><b>${money(Math.round(bolCostOf(k,r)/10)*10)}</b><em>−${money(Math.max(0,Math.round(G[k]/10)*10))}/anno</em></div>`).join('')}</div>
+  ${ebox(R.save,B.T,cost,EN_NOTE)}`+nav();
+  const T=$('tgR');T.style.setProperty('--p',(mx>5?(b.target-5)/(mx-5)*100:100)+'%');T.addEventListener('input',()=>{$('tgOut').textContent=T.value;T.style.setProperty('--p',(mx>5?(T.value-5)/(mx-5)*100:100)+'%')});T.addEventListener('change',()=>{b.target=+T.value;stepBObiettivo()});
+  wireNav(R.S.length>0)}
+/* --- risparmio nel risultato --- */
+function energyCalc(){if(state.scopeMode!=='pacchetti')return null;
+  if(state.pk==='bolletta'&&state.bol&&state.bol.res){const S=activeKeys().filter(k=>bolFeasible().includes(k));if(!S.length)return null;return {save:bolSim(S).save,base:bolBase().T,cost:S.reduce((s,k)=>s+lineTotal(k,state.finish),0),t:'Il tuo risparmio in bolletta'}}
+  if(state.pk==='fotovoltaico'&&state.fv&&state.fv.kwp&&activeKeys().includes('solar')){const f=state.fv,p=fvPv(f.kwp,f.batt&&activeKeys().includes('battery'));return {save:p.save,base:f.luce,cost:lineTotal('solar',state.finish)+(f.batt&&activeKeys().includes('battery')?lineTotal('battery',state.finish):0),t:'Il tuo risparmio con il fotovoltaico'}}
+  return null}
+function energyBox(){const e=energyCalc();return e?`<div class="ewrap"><h3 class="sec">${e.t}</h3>${ebox(e.save,e.base,e.cost,EN_NOTE)}</div>`:''}
+Object.assign(STEPS,{aggiunte:stepAggiunte,dBagno:stepBagno,dPavimenti:()=>stepScen('pavimenti'),dPitture:()=>stepScen('pitture'),dCartongesso:()=>stepScen('cartongesso'),fvConsumi:stepFvConsumi,fvKit:stepFvKit,bSpesa:stepBSpesa,bCasa:stepBCasa,bObiettivo:stepBObiettivo});
+Object.assign(QUEST_LBL,{aggiunte:'Aggiunte',dBagno:'Bagno',dPavimenti:'Locali',dPitture:'Pitture',dCartongesso:'Cartongesso',fvConsumi:'Consumi',fvKit:'Kit',bSpesa:'Spesa',bCasa:'Casa',bObiettivo:'Risparmio'});
+
 renderPacchetti();
-window.EM_Q={state,workPackages,total,activeKeys,showCompare,openBook,dayPlan,geoCoef};
+window.EM_Q={state,workPackages,total,activeKeys,showCompare,openBook,dayPlan,geoCoef,flow,bolSim,bolRec,bolFeasible,energyCalc,openGara};
 render();
 })();
 
