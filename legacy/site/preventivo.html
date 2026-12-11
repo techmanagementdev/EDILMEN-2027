@@ -413,6 +413,17 @@ input[type=checkbox]{accent-color:#1660D8}
 .side .scope-item b{display:block;font-size:13.5px;line-height:1.3}.sdur{display:block;font-size:12px;color:#1660D8;font-weight:700;margin-top:2px}
 .side .scope-item.offrow .sdur{color:var(--muted)}
 .att{margin-top:12px}.atth b{font-size:13px}
+/* ===== v7.3 (11/12/2026): barra in alto e titoli dei passaggi essenziali, misure senza parole inutili ===== */
+.qhead{grid-template-columns:64px minmax(0,1fr)!important}.qtx>small{font-size:13.5px;font-weight:700;color:#fff}
+.qbar{display:flex;align-items:center;gap:10px;margin-top:7px}.qbar .qmeter{flex:1;grid-column:auto!important}.qbar b{color:var(--sun);font-size:15px;min-width:42px;text-align:right}
+.qn{font-family:Inter,system-ui,sans-serif;font-size:.55em;font-weight:800;color:#1660D8;vertical-align:.25em;margin-right:4px;letter-spacing:.02em}
+.qsub{font-family:Inter,system-ui,sans-serif;font-size:.55em;font-weight:700;color:#5B6B8C;white-space:nowrap;vertical-align:.2em}
+.qtitle{margin-bottom:6px}
+.areatop{justify-content:flex-start!important;align-items:center!important;gap:clamp(24px,8vw,80px)!important;margin-top:10px}
+.areav output{font-size:clamp(64px,10vw,96px)!important}.areahs svg{width:118px;height:88px}
+input.arange{margin:22px 0 4px}
+.afine{justify-content:center;margin-top:18px}
+@media(max-width:520px){.qhead{grid-template-columns:48px minmax(0,1fr)!important}.areahs svg{width:92px;height:70px}}
 </style>
 </head>
 <body>
@@ -3707,7 +3718,7 @@ const PHOTO={apt:'interni-1',house:'involucro-0',villa:'involucro-2',semi:'invol
 function opt(label,val,small='',emoji='',active=false){const ph=PHOTO[val];return `<button type="button" class="opt${ph?' optph':''}${active?' active':''}" data-v="${val}">${ph?`<span class="ph" style="background-image:url('${IMG}${ph}.webp')" aria-hidden="true"></span>`:emoji?`<span class="em" aria-hidden="true">${emoji}</span>`:''}<span class="otx">${label}${small?`<small>${small}</small>`:''}</span></button>`}
 const pos=k=>flow().indexOf(k);
 function nav(back=true,next=true,label='Continua →'){return `<div class="actions">${back?'<button type="button" class="btn back" id="back">← Indietro</button>':''}${next?`<button type="button" class="btn next" id="next">${label}</button>`:''}</div>`}
-function head(n,kicker,title,hint=''){return `<div class="kicker">${n} · ${kicker}</div><div class="qtitle">${title}</div>${hint?`<div class="hint">${hint}</div>`:''}`}
+function head(n,kicker,title,hint=''){return `<div class="qtitle"><span class="qn">${n} ·</span> ${title}</div>${hint?`<div class="hint">${hint}</div>`:''}`}
 function go(d){const f=flow();state.step=Math.max(0,Math.min(f.length-1,state.step+d));render();if(d>0)celebrate();window.scrollTo({top:0,behavior:'smooth'})}
 function wireNav(ok=true){const b=$('back'),n=$('next');if(b)b.onclick=()=>go(-1);if(n){n.disabled=!ok;n.onclick=()=>go(1)}}
 function enableNext(ok){const n=$('next');if(n)n.disabled=!ok}
@@ -3840,19 +3851,16 @@ function stepProperty(){
   question.innerHTML=head(pos('property'),'Immobile',state.kind==='new'?'Che cosa vuoi costruire?':'Che immobile è?')+`<div class="grid big">${o.map(([v,l,e])=>opt(l,v,'',e,state.property===v)).join('')}</div>`+nav();
   bindSingle(v=>state.property=v);wireNav(!!state.property)}
 function stepArea(){
-  const isNew=state.kind==='new',mx=isNew?600:400,pres=isNew?[80,120,150,200,250,300]:[40,60,80,100,120,150,200];
-  question.innerHTML=head(pos('area'),'Dimensioni',isNew?'Quanti m² vuoi costruire?':'Quanto è grande l’immobile?','Trascina la barra o tocca una misura. Le quantità le correggi poi nel computo.')+`<div class="areaw">
-  <div class="areatop"><div class="areav"><output id="areaOut" for="areaR">${state.area}</output><span>m²</span><small id="areaHint">${areaHint(state.area)}</small></div><div class="areahs" aria-hidden="true"><svg viewBox="0 0 120 90"><g id="areaG">${houseIco()}</g></svg></div></div>
+  const isNew=state.kind==='new',mx=isNew?600:400;
+  question.innerHTML=`<div class="qtitle"><span class="qn">${pos('area')} ·</span> ${isNew?'Quanto vuoi costruire?':'Quanto è grande?'} <span class="qsub">(${isNew?'m² della casa':'metri calpestabili'})</span></div>
+  <div class="areaw"><div class="areatop"><div class="areav"><output id="areaOut" for="areaR">${state.area}</output><span>m²</span></div><div class="areahs" aria-hidden="true"><svg viewBox="0 0 120 90"><g id="areaG">${houseIco()}</g></svg></div></div>
   <input type="range" id="areaR" class="arange" min="20" max="${mx}" step="5" value="${Math.min(mx,state.area)}" aria-label="Superficie in metri quadrati">
-  <div class="aticks"><span>20 m²</span><span>${mx/2} m²</span><span>${mx}+ m²</span></div>
-  <div class="achips">${pres.map(v=>`<button type="button" class="achip${state.area===v?' on':''}" data-a="${v}">${v} m²</button>`).join('')}</div>
   <div class="afine"><span>Misura esatta</span><button type="button" class="astep" data-d="-1" aria-label="Diminuisci">−</button><input id="area" type="number" inputmode="numeric" min="10" max="2000" value="${state.area}" aria-label="Superficie esatta in m²"><button type="button" class="astep" data-d="1" aria-label="Aumenta">+</button></div>
   ${isNew?`<div class="afloors"><span>Piani</span>${[1,2,3,4].map(n=>`<button type="button" class="achip${state.floors===n?' on':''}" data-fl="${n}">${n}</button>`).join('')}</div>`:''}</div>`+nav();
   const R=$('areaR'),I=$('area');
   const paint=()=>{const p=(R.value-R.min)/(R.max-R.min)*100;R.style.setProperty('--p',p+'%');const g=$('areaG');if(g)g.setAttribute('transform',`translate(60 86) scale(${(.55+p/100*.6).toFixed(3)}) translate(-60 -86)`)};
-  const set=(v,src)=>{state.area=Math.max(10,Math.min(2000,Math.round(v)||10));if(src!=='r')R.value=Math.min(mx,state.area);if(src!=='i')I.value=state.area;$('areaOut').textContent=state.area;$('areaHint').textContent=areaHint(state.area);paint();question.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',+b.dataset.a===state.area));updateLive()};
+  const set=(v,src)=>{state.area=Math.max(10,Math.min(2000,Math.round(v)||10));if(src!=='r')R.value=Math.min(mx,state.area);if(src!=='i')I.value=state.area;$('areaOut').textContent=state.area;paint();updateLive()};
   R.addEventListener('input',()=>set(+R.value,'r'));I.addEventListener('input',()=>set(+I.value,'i'));
-  question.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>set(+b.dataset.a));
   question.querySelectorAll('.astep').forEach(b=>b.onclick=()=>set(state.area+(+b.dataset.d)*(state.area>=100?5:1)));
   question.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{state.floors=+b.dataset.fl;question.querySelectorAll('[data-fl]').forEach(x=>x.classList.toggle('on',x===b));updateLive()});
   paint();wireNav(true)}
@@ -4138,10 +4146,10 @@ function precision(){if(state.sopralluogo)return 100;let p=30;if(state.kind)p+=5
 function buildSvg(fr){const L=[[.01,'<rect x="6" y="46" width="52" height="5" rx="1" fill="#8A8173"/>'],[.2,'<rect x="10" y="38" width="44" height="8" fill="#C8664A"/>'],[.4,'<rect x="10" y="30" width="44" height="8" fill="#D4775A"/>'],[.6,'<rect x="10" y="22" width="44" height="8" fill="#C8664A"/><rect x="17" y="25" width="9" height="7" fill="#BFE0F2"/><rect x="38" y="25" width="9" height="7" fill="#BFE0F2"/>'],[.8,'<path d="M5 23 32 6l27 17z" fill="#7BE3A0"/>'],[.99,'<rect x="28" y="36" width="8" height="10" fill="#F6B81A"/><path d="M32 6V0l8 2-8 2" stroke="#F6B81A" fill="#F6B81A"/>']];
   return `<svg viewBox="0 0 64 54"><path d="M2 51h60" stroke="#8FA6D0" stroke-width="2"/>${L.filter(([t])=>fr>=t).map(([,s])=>s).join('')}${fr<.8?'<path d="M57 51V5M57 7H28M57 7h5" stroke="#F6B81A" stroke-width="2" fill="none"/><path d="M38 7v10" stroke="#DCE8FF"/>':''}</svg>`}
 function renderQuest(){const q=$('quest');if(!q)return;const f=flow().filter(s=>s!=='mode'),cmp=state.view==='compare';
-  const done=cmp?f.length:Math.max(0,f.indexOf(flow()[state.step])),tot=f.length+1,fr=cmp?1:done/tot,lv=Math.min(RANKS.length-1,Math.floor(fr*(RANKS.length-1)+1e-6)),pr=precision();
-  q.innerHTML=`<div class="qhead"><div class="qbld" aria-hidden="true">${buildSvg(fr)}</div><div class="qtx"><small>Il tuo cantiere</small><b>Livello ${lv+1} · ${RANKS[lv]}</b><span>Precisione della stima <b>${pr}%</b>${pr<100?' · col sopralluogo arriva al 100%':' · confermata'}</span></div><div class="qmeter" role="meter" aria-label="Precisione della stima" aria-valuenow="${pr}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pr}%"></i></div></div>
+  const done=cmp?f.length:Math.max(0,f.indexOf(flow()[state.step])),tot=f.length+1,fr=cmp?1:done/tot,pr=precision();
+  q.innerHTML=`<div class="qhead"><div class="qbld" aria-hidden="true">${buildSvg(fr)}</div><div class="qtx"><small>Precisione della stima</small><div class="qbar"><div class="qmeter" role="meter" aria-label="Precisione della stima" aria-valuenow="${pr}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pr}%"></i></div><b>${pr}%</b></div></div></div>
   <ol class="qsteps">${[...f.map(s=>QUEST_LBL[s]||s),'Prezzo'].map((l,i)=>`<li class="${i<done||(cmp&&i===f.length)?'ok':i===done?'now':''}"><span>${i<done||(cmp&&i===f.length)?'✓':i+1}</span><em>${l}</em></li>`).join('')}</ol>`}
-function celebrate(){const q=$('quest');if(!q)return;const t=document.createElement('div');t.className='qtoast';t.textContent=`+1 tappa · precisione ${precision()}%`;q.appendChild(t);setTimeout(()=>t.remove(),1700)}
+function celebrate(){const q=$('quest');if(!q)return;const t=document.createElement('div');t.className='qtoast';t.textContent=`+1 tappa`;q.appendChild(t);setTimeout(()=>t.remove(),1700)}
 
 /* ---------- superficie con barra scorrevole ---------- */
 function areaHint(a){const p=state.property;if(state.kind==='new')return a<90?'casa compatta':a<160?'casa unifamiliare':a<260?'casa grande o bifamiliare':'villa o più unità';
