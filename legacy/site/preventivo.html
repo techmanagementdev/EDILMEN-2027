@@ -930,6 +930,8 @@ body.started,body.is-compare{background:#F5F7FA}
 }
 @media(prefers-reduced-motion:reduce){.prot2 *,.prot2 *:before,.prot2 *:after{transition:none!important}}
 body.started #protHome,body.is-compare #protHome{display:none}
+@media(max-width:860px){.p8c:first-child .p8t small{display:block;font-size:10.5px;line-height:1.15;white-space:normal}}
+@media(max-width:860px) and (max-height:640px){.p8c:first-child .p8t small{display:none}}
 </style>
 </head>
 <body>
@@ -4212,7 +4214,7 @@ function total(level){return activeKeys().reduce((s,k)=>s+lineTotal(k,level),0)}
 
 /* ---------- passi del questionario ---------- */
 const FLOW={renovation:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],single:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],new:['mode','kind','location','property','area','level','sistema','extras','finish','timing','assets','computo']};
-const flow=()=>{const f=FLOW[state.kind]||FLOW.renovation,d=typeof detailSteps==='function'?detailSteps():[],i=f.indexOf('scope');return d.length&&i>=0?[...f.slice(0,i+1),...d,...f.slice(i+1)]:f};
+const flow=()=>{const f=FLOW[state.kind]||FLOW.renovation;if(!f.includes('scope')||typeof detailSteps!=='function')return f;const out=[];for(const k of f){if(k==='area'||(k==='finish'&&noFinish()))continue;out.push(k);if(k==='scope'){if(needArea())out.push('area');out.push(...detailSteps())}}return out};
 const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,sistema:stepSistema,timing:stepTiming,assets:stepAssets,computo:stepComputo};
 
 const IMG=location.protocol==='file:'?'https://www.edilmen.it/img/prezzi/':'img/prezzi/';
@@ -4406,10 +4408,11 @@ function stepFinish(){const n=pos('finish'),b=total('standard'),T=finTable(),mul
   question.querySelectorAll('[data-fin]').forEach(x=>x.onclick=()=>{state.finish=x.dataset.fin;const r=keep();stepFinish();r();updateLive()});
   wireSeg(question,()=>{const r=keep();stepFinish();r()});
   wireNav(!!state.finish)}
-function stepTiming(){const n=pos('timing'),ok=()=>!!state.timing&&!!state.permessi&&!!state.contributi;
+function stepTiming(){const n=pos('timing'),P=needPermessi(),C=needContributi();if(!P)state.permessi=null;if(!C)state.contributi=null;
+  const ok=()=>!!state.timing&&(!P||!!state.permessi)&&(!C||!!state.contributi);
   const yn=(lab,key,opts)=>`<div class="ynq"><b>${lab}</b><div class="ynb">${opts.map(([v,l])=>`<button type="button" class="ynbtn${state[key]===v?' on':''}" aria-pressed="${state[key]===v}" data-yn="${key}|${v}">${l}</button>`).join('')}</div></div>`;
   question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3 tgrid">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>
-  <div class="yns">${yn('Hai già i permessi per iniziare?','permessi',[['si','Sì'],['aiuto','No, mi serve un aiuto']])}${yn('Hai già calcolato tutti i contributi compatibili che puoi ottenere?','contributi',[['si','Sì'],['consulenza','No, mi interessa una consulenza gratuita']])}</div>`+nav();
+  ${P||C?`<div class="yns">${P?yn('Hai già i permessi per iniziare?','permessi',[['si','Sì'],['aiuto','No, mi serve un aiuto']]):''}${C?yn('Hai già calcolato tutti i contributi compatibili che puoi ottenere?','contributi',[['si','Sì'],['consulenza','No, mi interessa una consulenza gratuita']]):''}</div>`:''}`+nav();
   question.querySelectorAll('.tgrid .opt').forEach(b=>b.onclick=()=>{state.timing=b.dataset.v;question.querySelectorAll('.tgrid .opt').forEach(x=>x.classList.toggle('active',x===b));updateLive();enableNext(ok())});
   question.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.yn.split('|');state[k]=v;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});updateLive();enableNext(ok())});
   wireNav(ok())}
@@ -4442,7 +4445,7 @@ function updateLive(){
   $('drawerBtn').textContent=`📋 Computo · ${c}`;$('drawerBtn').setAttribute('aria-label',`Vedi il computo, ${c} ${c===1?'voce':'voci'}`);$('drawerBtn').style.visibility=c?'visible':'hidden';
   $('tnoteSide').style.display=keys.length?'block':'none';
   const cr=$('crSide');if(cr)cr.innerHTML=miniCrono();
-  $('pills').innerHTML=[state.kind&&KINDS[state.kind],state.location&&'📍 '+state.location,state.property&&PROPS[state.property],(past('area')||state.pkg)&&state.area+' m²',state.kind==='new'&&past('area')&&state.floors+' piani',(past('finish')||state.pkg)&&'Finiture '+LEVELS[state.finish]].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
+  $('pills').innerHTML=[state.kind&&(state.scopeMode==='pacchetti'&&state.pk&&past('scope')?PKS.find(x=>x.id===state.pk).t:KINDS[state.kind]),state.location&&'📍 '+state.location,state.property&&PROPS[state.property],((past('area')&&(state.kind==='new'||flow().includes('area')))||state.pkg)&&state.area+' m²',state.kind==='new'&&past('area')&&state.floors+' piani',(past('finish')||state.pkg)&&'Finiture '+LEVELS[state.finish]].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('');
   renderQuest()}
 
 function render(){if(state.mode==='voice'&&state.step===0&&state.view==='voice'){showVoice();return}state.view='quiz';document.body.classList.remove('is-compare');document.body.classList.toggle('started',state.step>0);result.classList.add('hidden');question.classList.remove('hidden');const f=flow();bar.style.width=Math.round((state.step+1)/(f.length+1)*100)+'%';STEPS[f[state.step]]();updateLive()}
@@ -4692,7 +4695,7 @@ function lvOf(k,level){return (state.lvk&&state.lvk[k])||level}
 const QUEST_LBL={kind:'Progetto',location:'Zona',property:'Immobile',area:'Misure',scope:'Lavori',level:'Consegna',sistema:'Sistema',extras:'Opzioni',finish:'Finiture',timing:'Tempi',assets:'Foto',computo:'Computo'};
 const RANKS=['Progetto','Fondamenta','Muri','Tetto','Finiture','Chiavi in mano'];
 function past(k){const i=pos(k);return state.view==='compare'||(i>=0&&state.step>i)}
-function precision(){if(state.sopralluogo)return 100;let p=30;if(state.kind)p+=5;if(state.location.trim().length>1)p+=10;if(state.property)p+=5;if(past('area'))p+=10;if(activeKeys().length)p+=15;if(past('finish'))p+=5;if(state.timing)p+=5;if(state.assets)p+=({photo:10,plan:12,both:15,none:3})[state.assets]||0;return Math.min(99,p)}
+function precision(){if(state.sopralluogo)return 100;let p=30;if(state.kind)p+=5;if(state.location.trim().length>1)p+=10;if(state.property)p+=5;if(past('area')||(!flow().includes('area')&&past('scope')))p+=10;if(activeKeys().length)p+=15;if(past('finish'))p+=5;if(state.timing)p+=5;if(state.assets)p+=({photo:10,plan:12,both:15,none:3})[state.assets]||0;return Math.min(99,p)}
 function buildSvg(fr){const L=[[.01,'<rect x="6" y="46" width="52" height="5" rx="1" fill="#8A8173"/>'],[.2,'<rect x="10" y="38" width="44" height="8" fill="#C8664A"/>'],[.4,'<rect x="10" y="30" width="44" height="8" fill="#D4775A"/>'],[.6,'<rect x="10" y="22" width="44" height="8" fill="#C8664A"/><rect x="17" y="25" width="9" height="7" fill="#BFE0F2"/><rect x="38" y="25" width="9" height="7" fill="#BFE0F2"/>'],[.8,'<path d="M5 23 32 6l27 17z" fill="#7BE3A0"/>'],[.99,'<rect x="28" y="36" width="8" height="10" fill="#FFC21A"/><path d="M32 6V0l8 2-8 2" stroke="#FFC21A" fill="#FFC21A"/>']];
   return `<svg viewBox="0 0 64 54"><path d="M2 51h60" stroke="#8FA6D0" stroke-width="2"/>${L.filter(([t])=>fr>=t).map(([,s])=>s).join('')}${fr<.8?'<path d="M57 51V5M57 7H28M57 7h5" stroke="#FFC21A" stroke-width="2" fill="none"/><path d="M38 7v10" stroke="#DCE8FF"/>':''}</svg>`}
 function renderQuest(){const q=$('quest');if(!q)return;const f=flow().filter(s=>s!=='mode'),cmp=state.view==='compare';
@@ -4846,6 +4849,7 @@ const nSel=r=>r?Object.values(r.w).filter(Boolean).length:0;
 function cmpApply(){const c=state.cmp,q={},keys=[],whole=new Set(),notes=[];
   c.rooms.forEach(r=>{const ks=Object.keys(r.w).filter(k=>r.w[k]);if(!ks.length)return;notes.push(`${r.n}${r.whole?'':` (${r.m2} m²)`}: ${ks.map(wName).join(', ')}`);
     ks.forEach(k=>{if(!keys.includes(k))keys.push(k);if(r.whole||!ROOMQ[k])whole.add(k);else q[k]=(q[k]||0)+ROOMQ[k](r)})});
+  {const tot=c.rooms.filter(r=>!r.whole&&r.t!=='balcone').reduce((s,r)=>s+(r.m2||0),0);if(tot>0&&!c.plan)state.area=tot}
   state.scope=keys;state.off=[];state.qty={};Object.entries(q).forEach(([k,v])=>{if(!whole.has(k)&&v>0)state.qty[k]=Math.round(v)});state.notes=notes;updateLive()}
 function cmpPlanSvg(){const c=state.cmp;
   if(c.plan)return `<div class="cplan up" id="cPlan" title="Tocca un punto della pianta"><img src="${c.plan}" alt="La tua planimetria">${c.rooms.filter(r=>!r.whole&&r.x!=null).map(r=>{const n=nSel(r);return `<button type="button" class="cpin${c.cur===r.id?' on':''}" style="left:${r.x}%;top:${r.y}%" data-room="${r.id}" aria-label="${esc(r.n)}">${AREE[r.t].e}${n?`<i>${n}</i>`:''}</button>`}).join('')}${c.adding?`<span class="cping" style="left:${c.adding.x}%;top:${c.adding.y}%"></span>`:''}</div>`;
@@ -4863,7 +4867,7 @@ function componiHtml(){cmpInit();const c=state.cmp,sel=!!(c.cur||c.adding);
   <div class="cright">${cmpPanel()}</div></div>`}
 function wireComponi(){const c=state.cmp,re=()=>{const y=scrollY;stepScope();scrollTo(0,y)};
   question.querySelectorAll('[data-room]').forEach(b=>{b.onclick=e=>{e.stopPropagation();c.adding=null;c.cur=c.cur===b.dataset.room?null:b.dataset.room;re()};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick(e)}}});
-  question.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=cmpRoom(c.cur),k=b.dataset.w;r.w[k]=!r.w[k];cmpApply();re()});
+  question.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const r=cmpRoom(c.cur),k=b.dataset.w;r.w[k]=!r.w[k];if(k==='battery'&&r.w.battery)r.w.solar=true;if(k==='solar'&&!r.w.solar)r.w.battery=false;cmpApply();re()});
   question.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>workInfo(b.dataset.wi));
   question.querySelectorAll('[data-m2]').forEach(b=>b.onclick=()=>{const r=cmpRoom(c.cur);r.m2=Math.max(2,Math.min(200,r.m2+(+b.dataset.m2)*(r.m2>=20?2:1)));cmpApply();re()});
   const F=$('cFile');if(F)F.onchange=()=>{const f=F.files&&F.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{c.plan=rd.result;c.rooms=c.rooms.filter(r=>r.whole);c.cur=null;c.adding=null;cmpApply();re()};rd.readAsDataURL(f)};
@@ -4885,6 +4889,12 @@ const PKS=[
  {id:'fotovoltaico',t:'Kit fotovoltaici',s:'Su misura dei tuoi consumi',k:['solar'],ph:'fotovoltaico-0',steps:['fvConsumi','fvKit']},
  {id:'bolletta',t:'Kit risparmia in bolletta',s:'Gli interventi che convengono',k:[],ph:'impianti-1',steps:['bSpesa','bCasa','bObiettivo']}];
 const PK_INFO={completa:'Dopo puoi aggiungere fotovoltaico, pompa di calore, climatizzazione, domotica, serramenti e altro.',leggera:'Dopo puoi aggiungere bagno, cucina, cartongesso, climatizzazione o serramenti.',bagno:'Dopo scegli quanti bagni e cosa cambiare: doccia, sanitari sospesi, mobile, spostamenti.',pavimenti:'Dopo scegli i locali: tutta la casa, zona giorno, camere, bagno, cucina, balconi.',pitture:'Dopo scegli gli interventi più richiesti: tutta la casa, alcune stanze, soffitti, muffa, rasature.',cartongesso:'Dopo scegli dove serve: pareti divisorie, controsoffitti, contropareti, nicchie, chiusure, pareti TV.',fotovoltaico:'Dimensioniamo l’impianto sui tuoi consumi; puoi aggiungere batteria e wallbox. Ti mostriamo produzione, risparmio e anni di rientro.',bolletta:'Parti dalla tua bolletta: ti proponiamo gli interventi con il miglior rapporto tra risparmio e spesa, fino al massimo possibile per la tua casa, con investimento e anni di rientro.'};
+/* v7.10: ogni domanda solo se serve a quello che è stato scelto */
+function needArea(){if(state.scopeMode==='componi')return false;return !['bagno','cartongesso','fotovoltaico'].includes(state.pk)}
+function noFinish(){return state.scopeMode==='pacchetti'&&['fotovoltaico','bolletta'].includes(state.pk)}
+function needPermessi(){if(state.kind==='new')return true;if(activeKeys().some(x=>['renovation','layout','insulation','facade','roof','outdoor'].includes(x)))return true;
+  const d=state.pk==='cartongesso'&&state.pkd&&state.pkd.cartongesso;return !!(d&&(d.parete!=null||d.vano!=null))}
+function needContributi(){if(state.kind==='new')return true;return activeKeys().some(x=>['renovation','bathroom','kitchen','electric','plumbing','heatpump','ac','vmc','windows','insulation','attic','roof','solar','battery','wallbox','domotics','facade','layout'].includes(x))}
 function detailSteps(){if(state.scopeMode!=='pacchetti'||!state.pk)return [];const P=PKS.find(x=>x.id===state.pk);return P?P.steps:[]}
 function pickPk(id){const P=PKS.find(x=>x.id===id);state.pk=id;state.scope=[...P.k];state.off=[];state.qty={};state.pkd={};state.notes=[];
   if(id==='bolletta'&&!state.bol){const apt=state.property==='apt'||state.property==='commercial';state.bol={luce:900,risc:1500,fuel:'metano',pareti:apt?'si':'no',finestre:'doppio',tetto:apt?'si':'nonso',pv:apt?'no':'si',target:null}}
@@ -4903,7 +4913,7 @@ const moneyRow=(lab,key,vals,cur)=>`<div class="mrow2"><span>${lab}</span><div c
 const EXTRA={completa:['solar','battery','heatpump','ac','vmc','domotics','windows','insulation','wallbox'],leggera:['bathroom','kitchen','electric','plumbing','drywall','ac','windows','heatpump','solar']};
 function stepAggiunte(){const L=(EXTRA[state.pk]||[]).filter(k=>!(k==='insulation'&&isApt()));
   question.innerHTML=head(pos('aggiunte'),'Aggiunte','Vuoi aggiungere qualcosa?','Facoltativo: puoi anche continuare così.')+`<div class="cworks w3">${L.map(k=>workTile(k,state.scope.includes(k),'t')).join('')}</div><p class="cleg"><i>i</i> Tocca la “i” per vedere cosa è compreso</p>`+nav();
-  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else state.scope.push(k);updateLive();stepAggiunte()});
+  question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k&&!(k==='solar'&&x==='battery'));else{state.scope.push(k);if(k==='battery'&&!state.scope.includes('solar'))state.scope.push('solar')}updateLive();stepAggiunte()});
   question.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>workInfo(b.dataset.wi));
   wireNav(true)}
 /* --- bagno --- */
@@ -4977,7 +4987,7 @@ function stepFvConsumi(){const f=state.fv;
   wireMoney(()=>stepFvConsumi());
   question.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{f[b.dataset.t]=!f[b.dataset.t];f.kwp=null;stepFvConsumi()});
   wireNav(f.luce>0)}
-function fvApply(){const f=state.fv;state.scope=['solar',...(f.batt?['battery']:[]),...(f.wb?['wallbox']:[])];state.qty.solar=Math.round(f.kwp/6*100)/100;if(f.batt)state.qty.battery=battFor(f.kwp);state.notes=[`Impianto da ${num(f.kwp)} kWp`,...(f.batt?[`Batteria da ${battFor(f.kwp)} kWh`]:[]),...(f.wb?['Wallbox per l’auto elettrica']:[])];updateLive()}
+function fvApply(){const f=state.fv;state.scope=['solar',...(f.batt?['battery']:[]),...(f.wb?['wallbox']:[])];state.qty.solar=Math.round(f.kwp/6*100)/100;if(f.batt)state.qty.battery=battFor(f.kwp);state.notes=[`Impianto da ${num(f.kwp)} kWp`,...(f.batt?[`Batteria da ${battFor(f.kwp)} kWh`]:[]),...(f.wb?['Wallbox per l’auto elettrica']:[]),...(isApt()?['In condominio il tetto è comune: prima va sentito l’amministratore']:[])];updateLive()}
 function stepFvKit(){const f=state.fv,kwh=fvKwh();if(!f.kwp)f.kwp=fvKwpFor(kwh);fvApply();
   const p=fvPv(f.kwp,f.batt),cost=unitCost('solar')*f.kwp/6+(f.batt?unitCost('battery')*battFor(f.kwp):0);
   question.innerHTML=head(pos('fvKit'),'Kit','Il tuo kit fotovoltaico')+`<div class="kwpw"><div class="areav"><output id="kwpOut">${num(f.kwp)}</output><span>kWp</span></div><small>Consigliato per i tuoi consumi: ${num(fvKwpFor(kwh))} kWp</small></div>
@@ -5044,7 +5054,7 @@ Object.assign(STEPS,{aggiunte:stepAggiunte,dBagno:stepBagno,dPavimenti:()=>stepS
 Object.assign(QUEST_LBL,{aggiunte:'Aggiunte',dBagno:'Bagno',dPavimenti:'Locali',dPitture:'Pitture',dCartongesso:'Cartongesso',fvConsumi:'Consumi',fvKit:'Kit',bSpesa:'Spesa',bCasa:'Casa',bObiettivo:'Risparmio'});
 
 /* v7.7: barra di ricerca in apertura e lavori più richiesti */
-{const POP=[['completa','Casa intera'],['bagno','Bagno'],['pavimenti','Pavimenti'],['pitture','Pitture'],['cartongesso','Cartongesso'],['fotovoltaico','Fotovoltaico'],['bolletta','Risparmio in bolletta'],['leggera','Rinnovo leggero']];
+{const POP=PKS.map(P=>[P.id,P.t]);
  $('popHome').innerHTML=`<div class="popin"><h2>I lavori più richiesti</h2><p>Scegli da dove partire: il prezzo arriva in pochi minuti.</p><div class="popg">${POP.map(([id,l])=>{const P=PKS.find(x=>x.id===id);return `<button type="button" class="popc" data-kind="renovation" data-ppk="${id}"><span class="popph" style="background-image:url('${IMG}${P.ph}.webp')"></span><b>${l}</b><small>${P.s}</small></button>`}).join('')}</div></div>`;
  document.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-hk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('hsGo').dataset.kind=b.dataset.hk});
  document.querySelectorAll('[data-ppk]').forEach(b=>b.addEventListener('click',()=>{window._prePk=b.dataset.ppk;startKind('renovation')}));
