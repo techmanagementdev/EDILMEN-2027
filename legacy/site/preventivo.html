@@ -763,20 +763,67 @@ body.is-compare .stick.show{display:flex}
 @media(max-width:860px){.rhead .msc{width:34px;height:34px;border-radius:9px}}
 .gcrit span{font-size:12px;letter-spacing:-.01em;overflow:hidden;text-overflow:clip}
 @media(min-width:861px){.gcrit{gap:5px}}
+
+/* ===== v7.7 (12/12/2026): apertura in stile piattaforma, logo completo animato ===== */
+.logo2.lg{gap:0}
+.lgfull{height:40px;width:auto;display:block;mix-blend-mode:multiply}
+body:not(.started):not(.is-compare) .top .nav{height:86px}
+body:not(.started):not(.is-compare) .lgfull{height:66px}
+.top .links a{font-weight:600}
+.top .links .lcta{background:#0066E6;color:#fff!important;border-color:#0066E6!important;border-radius:999px}
+@media(max-width:860px){.lgfull{height:34px}body:not(.started):not(.is-compare) .top .nav{height:62px}body:not(.started):not(.is-compare) .lgfull{height:48px}}
+/* apertura: blu pieno, titolo grande, barra di ricerca */
+.hero4{background:linear-gradient(180deg,#001E6C 0%,#00308F 62%,#0046B8 100%)!important;min-height:0!important;align-items:flex-start}
+.h4sky{display:none}
+.h4in{padding:44px 22px 56px;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}
+.hero4 h1.h1calc{font-size:clamp(30px,3.6vw,52px);line-height:1.08;max-width:820px;margin-bottom:14px}
+.h4sub.h4sub2{font-size:clamp(15px,1.35vw,18.5px);margin-bottom:22px}
+.hsr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;background:#FFC21A;padding:4px;border-radius:14px;max-width:860px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.hsf{background:#fff;border-radius:10px;min-height:58px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#001E6C}
+.hsk{padding:5px;gap:4px}
+.hsb{border:0;background:none;font:inherit;font-weight:800;font-size:15.5px;color:#001E6C;border-radius:8px;padding:0 14px;height:48px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.hsb.on{background:#D2E9FE;box-shadow:inset 0 0 0 2px #0066E6}
+.hsw select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;font-size:15.5px;color:#001E6C;height:48px;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23001E6C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;background-size:12px;padding-right:22px}
+.hsw:focus-within,.hsb:focus-visible{box-shadow:inset 0 0 0 2px #0066E6}
+.hsgo{border:0;border-radius:10px;background:#0066E6;color:#fff;font:inherit;font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:18px;padding:0 30px;min-height:58px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .12s}
+.hsgo:hover{background:#0052C2}.hsgo:active{transform:scale(.98)}
+.hsgo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.h4trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;font-size:15px;font-weight:600;color:#DCE8FF}
+.h4trust li:before{content:"✓";color:#FFC21A;font-weight:800;margin-right:7px}
+.h4trust b{color:#FFC21A}
+.h4r{min-height:0!important}.crane{top:-44px!important;height:calc(100% + 100px)!important;opacity:.95}
+@media(max-width:900px){.h4r{display:none}.h4in{padding:22px 16px 26px;grid-template-columns:minmax(0,1fr)}.hsr{grid-template-columns:1fr}.hsf,.hsgo{min-height:52px}.hsk{display:grid;grid-template-columns:1fr 1fr}.hsb{justify-content:center;height:42px;font-size:15px;padding:0 6px}.h4trust{gap:5px 16px;font-size:13.5px;margin-top:14px}.h4sub.h4sub2{margin-bottom:14px}}
+@media(max-width:600px){.hero4 h1.h1calc{font-size:26px;margin-bottom:10px}}
+@media(max-width:380px),(max-height:640px) and (max-width:600px){.hero4 h1.h1calc{font-size:23.5px}.hsf,.hsgo{min-height:48px}.hsb{height:38px}}
+@media(min-width:901px) and (max-height:820px){.h4in{padding:30px 22px 40px}.hero4 h1.h1calc{font-size:clamp(28px,3.1vw,42px)}}
+/* i lavori più richiesti */
+.pop{width:100vw;margin:0 calc(50% - 50vw);background:#fff;border-bottom:1px solid #E1E8F4}
+.popin{max-width:1240px;margin:auto;padding:34px 22px 40px}
+.pop h2{font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;color:#001E6C;margin:0 0 4px}
+.pop p{margin:0 0 18px;color:#5B6B8C;font-size:15px}
+.popg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.popc{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:#001E6C;display:flex;flex-direction:column;gap:2px}
+.popph{display:block;aspect-ratio:4/3;border-radius:14px;background-size:cover;background-position:center;background-color:#E6ECF6;margin-bottom:8px;transition:transform .2s,box-shadow .2s}
+.popc b{font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.popc small{color:#5B6B8C;font-size:13.5px}
+@media(hover:hover){.popc:hover .popph{transform:translateY(-3px);box-shadow:0 16px 28px -16px rgba(0,30,108,.55)}.popc:hover b{color:#0066E6}}
+.popc:focus-visible{outline:3px solid #0066E6;outline-offset:4px;border-radius:14px}
+@media(max-width:860px){.popin{padding:22px 0 26px}.pop h2,.pop p{padding:0 16px}.popg{display:flex;overflow-x:auto;gap:10px;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}.popg::-webkit-scrollbar{display:none}.popc{flex:0 0 42%;scroll-snap-align:start}.popc b{font-size:15px}.popc small{font-size:12.5px}}
+body.started .pop,body.is-compare .pop{display:none}
 </style>
 </head>
 <body>
-<div class="strip"><div class="sin"><span>Non sai ancora cosa fare? <a href="https://www.edilmen.it/#aiuto">Ti aiutiamo a decidere</a></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><span class="lgm"><video id="lgv" muted playsinline preload="auto" poster="img/brand/mascot-poster.webp" src="img/brand/mascot.mp4" width="42" height="42" aria-hidden="true"></video></span><img class="lgw" src="img/brand/wordmark.webp" alt="EdilMen.it" width="146" height="26"></a><nav class="links"><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="https://www.edilmen.it/#come">Come funziona</a><a href="https://www.edilmen.it/blog/">Prezzi e guide</a><a class="lcta" href="https://www.edilmen.it/aziende/">Lavora con noi</a></nav></div></header>
+<div class="strip"><div class="sin"><span>Non sai ancora cosa fare? <a href="https://www.edilmen.it/#aiuto">Ti aiutiamo a decidere</a></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="https://www.edilmen.it/#come">Come funziona</a><a href="https://www.edilmen.it/blog/">Prezzi e guide</a><a class="lcta" href="https://www.edilmen.it/aziende/">Lavora con noi</a></nav></div></header>
 <main class="wrap">
 <section class="hero4" id="hero4"><div class="h4sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div><div class="h4in"><div class="h4l">
-<span class="payoff">Ristruttura e costruisci facile</span>
 <h1 class="h1calc">Calcola con noi <span class="h4t"><svg class="sw" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M20 23v-9M15 4h10M20 4v5M32 10l3-3" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>in 4 minuti</span> il costo esatto dei tuoi lavori con le <span class="h4u">aziende locali più affidabili</span></h1>
 <p class="h4sub h4sub2"><span><b>Eliminiamo gli intermediari</b>, vi mettiamo in <b>contatto diretto</b>.</span><span>Grazie a <b>EdilMen</b> il vostro prezzo può ridursi <b class="hl35">fino al 35%</b>.</span></p>
-<div class="h4cards">
-<button type="button" class="h4c h4y" data-kind="renovation"><svg viewBox="0 0 56 56" fill="none" stroke="#001E6C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 27 28 8l23 19"/><path d="M11 23v26h34V23"/><path d="M21 49V37h7"/><path d="M38 30a5 5 0 0 1-6 6l-5 6-3-3 6-5a5 5 0 0 1 6-6l-3 3 2 2z"/></svg><span><b>Ristrutturare casa</b><small>Bagno, cucina, tetto o casa intera</small></span><i aria-hidden="true">→</i></button>
-<button type="button" class="h4c h4w" data-kind="new"><svg viewBox="0 0 56 56" fill="none" stroke="#001E6C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 27 28 8l23 19"/><path d="M11 23v26h34V23"/><path d="M11 31h34M11 40h34M20 23v8M36 23v8M28 31v9M19 40v9M37 40v9"/></svg><span><b>Costruire una casa nuova</b><small>Chiavi in mano, grezzo o singole fasi</small></span><i aria-hidden="true">→</i></button>
+<div class="hsr" id="hsr">
+<div class="hsf hsk" role="radiogroup" aria-label="Che lavoro devi fare?"><button type="button" class="hsb on" role="radio" aria-checked="true" data-hk="renovation"><span aria-hidden="true">🔨</span> Ristrutturare</button><button type="button" class="hsb" role="radio" aria-checked="false" data-hk="new"><span aria-hidden="true">🏗️</span> Costruire</button></div>
+<label class="hsf hsw"><span aria-hidden="true">📍</span><select id="hsProv" aria-label="Dove si trova l’immobile?"><option value="">Dove si trova l’immobile?</option><optgroup label="Trentino-Alto Adige"><option value="BZ">Bolzano</option><option value="TN">Trento</option></optgroup><optgroup label="Veneto"><option value="VR">Verona</option><option value="VI">Vicenza</option><option value="BL">Belluno</option><option value="TV">Treviso</option><option value="VE">Venezia</option><option value="PD">Padova</option><option value="RO">Rovigo</option></optgroup><optgroup label="Friuli Venezia Giulia"><option value="UD">Udine</option><option value="GO">Gorizia</option><option value="TS">Trieste</option><option value="PN">Pordenone</option></optgroup></select></label>
+<button type="button" class="hsgo" id="hsGo" data-kind="renovation">Calcola il prezzo</button>
 </div>
-<p class="h4note">Se il prezzo ti va bene, organizziamo un sopralluogo gratuito <b>IN SETTIMANA</b></p>
+<ul class="h4trust"><li>Gratis e senza impegno</li><li>Sopralluogo gratuito <b>in settimana</b></li><li>Paghi a stato di avanzamento</li></ul>
 
 </div>
 <div class="h4r" aria-hidden="true"><svg class="crane" viewBox="0 0 520 600" role="presentation">
@@ -798,6 +845,7 @@ body.is-compare .stick.show{display:flex}
 <rect x="372" y="306" width="126" height="9" fill="#F5C518"/><rect x="376" y="313" width="118" height="162" fill="#C8945A" stroke="#8E6234" stroke-width="3"/>
 <rect x="384" y="320" width="102" height="148" fill="#EDE6DA"/><image id="craneImg" x="384" y="320" width="102" height="148" preserveAspectRatio="xMidYMid slice" clip-path="url(#phc)"/></g>
 </svg></div></div></section>
+<section class="pop" id="popHome"></section>
 <div id="protHome"></div>
 <section id="pacchetti" class="pk"></section>
 <div class="shell">
@@ -4206,6 +4254,7 @@ function stepArea(){
   paint();wireNav(true)}
 function choiceGrid(keys){return `<div class="cgrid">${keys.map(k=>{const P=workPackages[k];return `<button type="button" class="opt copt${state.scope.includes(k)?' active':''}" data-v="${k}" aria-pressed="${state.scope.includes(k)}"><span class="em" aria-hidden="true">${P.emoji}</span><span class="otx">${esc(P.name)}</span></button>`}).join('')}</div>`}
 function stepScope(){
+  if(window._prePk){if(!state.pk&&!state.scope.length&&state.kind!=='single'){state.scopeMode='pacchetti';pickPk(window._prePk)}window._prePk=null}
   if(!state.scopeMode)state.scopeMode=state.scope.length&&!state.pk?'componi':'pacchetti';
   const m=state.scopeMode,single=state.kind==='single';
   const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti<span class="hs"> chiavi in mano</span></b><small>Semplici e veloci: ti diciamo noi cosa è compreso. In ordine dai più richiesti.</small></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Costruisci tu<span class="hs"> la ristrutturazione</span></b><small>Componi il progetto su misura, locale per locale.</small></button></div>`;
@@ -4268,7 +4317,7 @@ function updateLive(){
   box.innerHTML=keys.map(k=>{const P=workPackages[k],on=!state.off.includes(k);return `<div class="scope-item${on?'':' offrow'}"><div class="ico" aria-hidden="true">${P.emoji}</div><div><b>${P.name}</b><small class="sdur">${included(k)?'Compreso':'◷ '+durShort(k)}${state.lvk&&state.lvk[k]?' · '+LEVELS[state.lvk[k]]:''}</small></div><button type="button" class="remove" data-rm="${k}" aria-label="Elimina ${esc(P.name)}">×</button></div>`}).join('');
   box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeScope(b.dataset.rm));
   empty.style.display=keys.length?'none':'flex';
-  empty.textContent=state.mode==='voice'?'Con il vocale il computo lo prepariamo noi: lo ricevi insieme alla quotazione.':'Le lavorazioni compariranno qui man mano che rispondi.';
+  if(state.mode==='voice')empty.textContent='Con il vocale il computo lo prepariamo noi: lo ricevi insieme alla quotazione.';
   const c=activeKeys().length;$('count').textContent=`${c} ${c===1?'voce':'voci'}`;
   $('drawerBtn').textContent=`📋 Computo · ${c}`;$('drawerBtn').setAttribute('aria-label',`Vedi il computo, ${c} ${c===1?'voce':'voci'}`);$('drawerBtn').style.visibility=c?'visible':'hidden';
   $('tnoteSide').style.display=keys.length?'block':'none';
@@ -4636,9 +4685,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden)clo
 /* ---------- avvio dall'apertura ---------- */
 $('protHome').innerHTML=protBlock(true);
 {const ci=document.getElementById('craneImg');if(ci)ci.setAttribute('href',IMG+'interni-2.webp')}
-document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.kind;state.mode='guided';state.pkg=null;
+function startKind(v){state.mode='guided';state.pkg=null;
   if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null;state.scopeMode=null}
-  state.step=flow().indexOf('location');document.body.classList.add('started');render();scrollShell()}));
+  state.step=flow().indexOf('location')+(window._skipLoc?1:0);window._skipLoc=false;document.body.classList.add('started');render();scrollShell()}
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>startKind(b.dataset.kind)));
 wireBook(document);
 
 /* v7.6: logo animato (senza audio): parte una volta all'apertura, si rivede passando sopra col mouse */
@@ -4869,6 +4919,13 @@ function energyCalc(){if(state.scopeMode!=='pacchetti')return null;
 function energyBox(){const e=energyCalc();return e?`<div class="ewrap"><h3 class="sec">${e.t}</h3>${ebox(e.save,e.base,e.cost,EN_NOTE)}</div>`:''}
 Object.assign(STEPS,{aggiunte:stepAggiunte,dBagno:stepBagno,dPavimenti:()=>stepScen('pavimenti'),dPitture:()=>stepScen('pitture'),dCartongesso:()=>stepScen('cartongesso'),fvConsumi:stepFvConsumi,fvKit:stepFvKit,bSpesa:stepBSpesa,bCasa:stepBCasa,bObiettivo:stepBObiettivo});
 Object.assign(QUEST_LBL,{aggiunte:'Aggiunte',dBagno:'Bagno',dPavimenti:'Locali',dPitture:'Pitture',dCartongesso:'Cartongesso',fvConsumi:'Consumi',fvKit:'Kit',bSpesa:'Spesa',bCasa:'Casa',bObiettivo:'Risparmio'});
+
+/* v7.7: barra di ricerca in apertura e lavori più richiesti */
+{const POP=[['completa','Casa intera'],['bagno','Bagno'],['pavimenti','Pavimenti'],['pitture','Pitture'],['cartongesso','Cartongesso'],['fotovoltaico','Fotovoltaico'],['bolletta','Risparmio in bolletta'],['leggera','Rinnovo leggero']];
+ $('popHome').innerHTML=`<div class="popin"><h2>I lavori più richiesti</h2><p>Scegli da dove partire: il prezzo arriva in pochi minuti.</p><div class="popg">${POP.map(([id,l])=>{const P=PKS.find(x=>x.id===id);return `<button type="button" class="popc" data-kind="renovation" data-ppk="${id}"><span class="popph" style="background-image:url('${IMG}${P.ph}.webp')"></span><b>${l}</b><small>${P.s}</small></button>`}).join('')}</div></div>`;
+ document.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-hk]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});$('hsGo').dataset.kind=b.dataset.hk});
+ document.querySelectorAll('[data-ppk]').forEach(b=>b.addEventListener('click',()=>{window._prePk=b.dataset.ppk;startKind('renovation')}));
+ $('hsGo').addEventListener('click',()=>{const s=$('hsProv').value;window._prePk=null;if(s){const p=NEMAP.prov.find(x=>x.s===s);state.reg=p.r;state.prov=s;state.location=`${p.n} (${p.s})`;window._skipLoc=true}},true)}
 
 renderPacchetti();
 window.EM_Q={state,workPackages,total,activeKeys,showCompare,openBook,dayPlan,geoCoef,flow,bolSim,bolRec,bolFeasible,energyCalc,openGara};
