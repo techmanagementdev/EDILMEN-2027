@@ -813,6 +813,61 @@ body.started .pop,body.is-compare .pop{display:none}
 .hsr+.h4sub.h4sub2{margin:18px 0 0}
 .hero4 h1.h1calc{margin-bottom:20px}
 @media(max-width:900px){.hsr+.h4sub.h4sub2{margin-top:14px}.hero4 h1.h1calc{margin-bottom:14px}}
+
+/* ===== v7.8 (12/12/2026): tutti i passaggi nello stesso stile dell'apertura. Solo grafica: nessun testo, misura o passaggio cambia ===== */
+body.started,body.is-compare{background:#F5F7FA}
+/* la scheda del preventivo ha la cornice gialla della barra di ricerca */
+.card.main{border:4px solid #FFC21A!important;border-radius:14px!important;box-shadow:0 18px 40px -26px rgba(0,30,108,.55)!important}
+.card.side{border:1px solid #E0E6EF!important;border-radius:12px!important;box-shadow:none!important}
+/* avanzamento: fascia blu piena, barra gialla */
+.quest{background:#001E6C!important;border-radius:10px!important}
+.qmeter{background:rgba(255,255,255,.2)!important}
+.qmeter i{background:#FFC21A!important}
+.qsteps li.ok span{background:#fff!important;color:#0066E6!important}
+.qsteps li.now span{background:#FFC21A!important;color:#001E6C!important;box-shadow:0 0 0 3px rgba(255,194,26,.3)!important}
+.qbld svg{border-radius:8px!important}
+/* scelte: bordo sottile, angoli piccoli, selezione azzurra */
+.opt,.p8c,.cw,.sct,.ynq,.fin,.pcard,.cpanel,.brow,.gc,.vr,.scope-item,.mynotes,.cstrip,.sctot,.smode,.lvseg,.hsf,.pc2,.sist,.pkc{border-radius:10px!important}
+.opt,.p8c,.cw,.sct,.ynq,.fin,.pcard,.cpanel,.brow,.gc{border-color:#D5DCE8!important}
+.opt.active,.p8c.on,.cw.on,.sct.on,.fin.on{border:2px solid #0066E6!important;background:#F0F7FF!important;box-shadow:none!important}
+.p8c.on:after,.cw.on:after{background:#0066E6!important;color:#fff!important}
+@media(hover:hover){.opt:hover,.p8c:hover,.cw:hover,.sct:hover,.fin:hover{border-color:#0066E6!important}}
+.p8ph,.cwph,.popph,.pkimg{border-radius:8px!important}
+.smb{border-radius:8px!important}
+.smb.on{background:#fff!important;box-shadow:inset 0 0 0 2px #0066E6!important}
+.lvseg button{border-radius:8px!important}
+.lvseg button.on{box-shadow:0 0 0 2px #0066E6!important}
+/* tasti come la barra: azzurro pieno, angoli 10 */
+.btn,.hsgo,.ynbtn,.rtab,.achip,.lchip,.gtab,.cup,.stp,.mfree{border-radius:10px!important}
+.stp button{border-radius:8px!important}
+.btn.next,.next{box-shadow:none!important;font-family:'Manrope',Inter,sans-serif}
+.btn.next:hover:not(:disabled),.next:hover:not(:disabled){transform:none!important;box-shadow:none!important}
+.btn.back,.back{border:1.5px solid #0066E6!important;color:#0066E6!important}
+.ynbtn.on,.rtab.on,.achip.on,.mch .achip.on,.lchip.on,.gtab.on{background:#0066E6!important;border-color:#0066E6!important;color:#fff!important}
+.seg{border-radius:10px!important}.seg button{border-radius:8px!important}
+.seg button.on{background:#0066E6!important;color:#fff!important}
+.pill,.chipx,.pmeta span{border-radius:8px!important}
+/* cursori */
+.arange{height:10px!important}
+.arange::-webkit-slider-thumb{width:30px!important;height:30px!important;border:3px solid #0066E6!important;box-shadow:0 2px 8px rgba(0,30,108,.25)!important}
+/* mappa */
+.nemap{border-radius:10px!important}
+/* prezzo e gara */
+.gcard{background:#001E6C!important;border-radius:14px!important;border:4px solid #FFC21A;box-shadow:none!important}
+.gcrit span{border-radius:8px!important}
+.ebox>div{border-radius:10px!important;background:#001E6C!important}
+.ebox>div:first-child{background:#0066E6!important}
+.prot,.consult,.bk1{border-radius:12px!important}
+.stick{border-top:4px solid #FFC21A}
+/* finestre */
+.bkbox{border-radius:14px!important;border-top:6px solid #FFC21A}
+.slot{border-radius:10px!important}
+.slot.on{background:#0066E6!important;border-color:#0066E6!important;color:#fff!important}
+.field input,.field select,.field textarea{border-radius:10px!important}
+/* computo a destra */
+.empty{border-radius:10px!important}
+#crSide>*{border-radius:10px!important}
+@media(max-width:860px){.card.main{border-width:3px!important;border-radius:12px!important}.gcard{border-width:3px}}
 </style>
 </head>
 <body>
