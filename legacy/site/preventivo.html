@@ -868,6 +868,68 @@ body.started,body.is-compare{background:#F5F7FA}
 .empty{border-radius:10px!important}
 #crSide>*{border-radius:10px!important}
 @media(max-width:860px){.card.main{border-width:3px!important;border-radius:12px!important}.gcard{border-width:3px}}
+
+/* ===== v7.9 (12/12/2026): «Il sistema EdilMen» ridisegnato: problema → regola, con animazione allo scorrere ===== */
+#protHome{padding:0!important;width:100vw;margin:0 calc(50% - 50vw);background:#F5F7FA}
+.prot2{--eo:cubic-bezier(0.23,1,0.32,1);color:#001E6C}
+.prot2.home .p2in{max-width:1240px;margin:auto;padding:56px 22px 64px}
+.p2in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px;align-items:start}
+.p2h{position:sticky;top:84px}
+.p2m{width:64px!important;height:64px!important;border-radius:16px!important;margin-bottom:14px}
+.prot2 .kicker{color:#0066E6!important;letter-spacing:.12em}
+.prot2 h3{font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.1;letter-spacing:-.03em;margin:6px 0 14px;color:#001E6C;text-wrap:balance}
+.p2h>p{color:#4A5A78;font-size:16.5px;line-height:1.55;margin:0 0 22px;max-width:44ch}
+.pgo2{font-size:17px!important;padding:14px 24px!important}
+.p2l{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.p2c{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.p2n{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #D5DCE8;color:#8C99B3;font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:17px;display:grid;place-items:center;transition:background-color .25s var(--eo),border-color .25s var(--eo),color .25s var(--eo);transition-delay:calc(var(--i)*70ms + .2s)}
+.p2c.in .p2n{background:#FFC21A;border-color:#FFC21A;color:#001E6C}
+/* la linea che unisce le regole si riempie di giallo man mano che compaiono */
+.p2c:not(:last-child):before,.p2c:not(:last-child):after{content:"";position:absolute;left:21px;top:44px;bottom:-12px;width:2px;background:#D5DCE8}
+.p2c:not(:last-child):after{background:#FFC21A;transform:scaleY(0);transform-origin:top;transition:transform .45s var(--eo);transition-delay:calc(var(--i)*70ms + .35s)}
+.p2c.in:not(:last-child):after{transform:scaleY(1)}
+.p2b{background:#fff;border:1px solid #D5DCE8;border-radius:12px;opacity:0;transform:translateY(14px);transition:opacity .3s var(--eo),transform .3s var(--eo),border-color .2s,box-shadow .2s;transition-delay:calc(var(--i)*70ms)}
+.p2c.in .p2b{opacity:1;transform:none}
+.p2t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;border:0;background:none;padding:14px 16px 4px;text-align:left;font:inherit;color:inherit;cursor:default}
+.p2p{grid-column:1/-1;font-size:13px;font-weight:700;color:#B42318}
+.p2p s{position:relative;text-decoration:none}
+.p2p s:after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:2px;border-radius:2px;background:#B42318;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--eo);transition-delay:calc(var(--i)*70ms + .3s)}
+.p2c.in .p2p s:after{transform:scaleX(1)}
+.p2t b{display:flex;align-items:center;gap:9px;font-family:'Manrope',Inter,sans-serif;font-weight:800;font-size:18.5px;letter-spacing:-.015em;line-height:1.25}
+.p2k{flex:none;width:24px;height:24px;border-radius:50%;background:#0066E6;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center;opacity:0;transform:scale(.9);transition:opacity .2s var(--eo),transform .2s var(--eo);transition-delay:calc(var(--i)*70ms + .6s)}
+.p2c.in .p2k{opacity:1;transform:none}
+.p2x{display:none}
+.p2d{display:grid;grid-template-rows:1fr}
+.p2d p{margin:0;padding:2px 16px 15px 49px;color:#4A5A78;font-size:15px;line-height:1.5;overflow:hidden;min-height:0}
+@media(hover:hover){.prot2.home .p2b:hover{border-color:#0066E6;box-shadow:0 14px 28px -20px rgba(0,30,108,.45)}}
+/* dentro la pagina del prezzo: stessa grafica, una colonna, già visibile */
+.prot2:not(.home) .p2in{grid-template-columns:1fr;gap:16px}
+.prot2:not(.home) .p2h{position:static}.prot2:not(.home) .p2m{display:none}
+.prot2:not(.home) h3{font-size:clamp(20px,2.2vw,26px)}
+@media(max-width:860px){
+ .prot2.home .p2in{padding:30px 16px 36px}
+ .p2in{grid-template-columns:1fr;gap:20px}
+ .p2h{position:static}.p2h>p{font-size:15px;margin-bottom:16px}
+ .p2m{width:52px!important;height:52px!important;margin-bottom:10px}
+ .pgo2{width:100%}
+ .p2l{gap:8px}
+ .p2c{grid-template-columns:34px minmax(0,1fr);gap:10px}
+ .p2n{width:34px;height:34px;font-size:14px}
+ .p2c:not(:last-child):before,.p2c:not(:last-child):after{left:16px;top:34px;bottom:-8px}
+ .p2t{cursor:pointer;padding:11px 12px 9px;min-height:48px}
+ .p2t b{font-size:16px;gap:8px}.p2k{width:22px;height:22px;font-size:12px}
+ .p2x{display:block;grid-row:1/3;grid-column:2;align-self:center;width:10px;height:10px;border-right:2px solid #0066E6;border-bottom:2px solid #0066E6;transform:rotate(45deg);transition:transform .2s var(--eo);margin:0 6px 4px 0}
+ .p2p{grid-column:1}
+ .p2c.open .p2x{transform:rotate(225deg)}
+ .p2d{grid-template-rows:0fr;transition:grid-template-rows .25s var(--eo)}
+ .p2c.open .p2d{grid-template-rows:1fr}
+ .p2d p{padding:0 12px 0 42px;font-size:14px}
+ .p2c.open .p2d p{padding-bottom:12px}
+ .p2c.open .p2b{border-color:#0066E6}
+ .p2t:focus-visible{outline:3px solid #0066E6;outline-offset:2px;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){.prot2 *,.prot2 *:before,.prot2 *:after{transition:none!important}}
+body.started #protHome,body.is-compare #protHome{display:none}
 </style>
 </head>
 <body>
@@ -4705,8 +4767,11 @@ const PROT=[
  ['Ditte inaffidabili','Imprese verificate, rating dai fatti','Documenti e assicurazione verificati da EdilMen. Il rating nasce da recensioni di clienti veri e da come l’impresa ha rispettato prezzi e tempi.'],
  ['Imprese che spariscono','Paghi solo il lavoro fatto','Si paga a stato di avanzamento: ogni rata dopo che hai approvato la fase finita, con le foto del cantiere. Niente grossi anticipi. Se vuoi, i pagamenti possono passare da un conto vincolato.'],
  ['Ritardi senza fine','Tempi scritti nel contratto','Il cronoprogramma entra nel contratto e lo segui fase per fase. Le rate sono legate alle fasi: se il cantiere si ferma, si fermano anche i pagamenti.']];
-function protBlock(home){return `<section class="prot" id="${home?'protezioni-home':'protezioni'}"><div class="kicker">Il sistema EdilMen</div><h3>Niente sorprese: prezzi chiari, tempi scritti, paghi solo il lavoro fatto</h3><p>Prezzi gonfiati, preventivi che cambiano a metà lavori, ditte che spariscono e cantieri infiniti: ognuno di questi problemi ha una regola che lo blocca.</p>
-  <div class="pgrid">${PROT.map(([p,s,t])=>`<div class="pc2"><span class="pbad">${p}</span><b>✓ ${s}</b><p>${t}</p></div>`).join('')}</div>${home?'<button type="button" class="pgo" data-kind="renovation">Calcola il tuo preventivo →</button>':''}</section>`}
+function protBlock(home){return `<section class="prot2${home?' home':''}" id="${home?'protezioni-home':'protezioni'}"><div class="p2in"><div class="p2h"><img class="msc p2m" src="img/brand/mascot-ok.webp" alt="" width="64" height="64"><div class="kicker">Il sistema EdilMen</div><h3>Niente sorprese: prezzi chiari, tempi scritti, paghi solo il lavoro fatto</h3><p>Prezzi gonfiati, preventivi che cambiano a metà lavori, ditte che spariscono e cantieri infiniti: ognuno di questi problemi ha una regola che lo blocca.</p>${home?'<button type="button" class="btn next pgo2" data-kind="renovation">Calcola il tuo preventivo →</button>':''}</div>
+  <ol class="p2l">${PROT.map(([p,s,t],i)=>`<li class="p2c${home?'':' in'}${i===0?' open':''}" style="--i:${i}"><span class="p2n" aria-hidden="true">${i+1}</span><div class="p2b"><button type="button" class="p2t" aria-expanded="${i===0}"><span class="p2p"><s>${p}</s></span><b><i class="p2k" aria-hidden="true">✓</i>${s}</b><span class="p2x" aria-hidden="true"></span></button><div class="p2d"><p>${t}</p></div></div></li>`).join('')}</ol></div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.p2t');if(!b)return;const li=b.closest('.p2c'),on=!li.classList.contains('open');li.parentNode.querySelectorAll('.p2c').forEach(x=>{x.classList.remove('open');x.querySelector('.p2t').setAttribute('aria-expanded','false')});if(on){li.classList.add('open');b.setAttribute('aria-expanded','true')}});
+function protReveal(){const L=document.querySelectorAll('.prot2.home .p2c');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){L.forEach(x=>x.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35,rootMargin:'0px 0px -8% 0px'});L.forEach(x=>io.observe(x))}
 
 /* ---------- professionista per permessi e fattibilità ---------- */
 const docSvg=()=>'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="12" width="70" height="92" rx="6" fill="#fff" stroke="#001E6C" stroke-width="3"/><path d="M34 34h46M34 46h46M34 58h30M34 70h38" stroke="#C3CFE3" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="86" r="20" fill="#0066E6"/><path d="m75 86 6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4741,7 +4806,7 @@ $('bkX').onclick=closeBook;$('bk').addEventListener('click',e=>{if(e.target===$(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bk').hidden)closeBook()});
 
 /* ---------- avvio dall'apertura ---------- */
-$('protHome').innerHTML=protBlock(true);
+$('protHome').innerHTML=protBlock(true);protReveal();
 {const ci=document.getElementById('craneImg');if(ci)ci.setAttribute('href',IMG+'interni-2.webp')}
 function startKind(v){state.mode='guided';state.pkg=null;
   if(state.kind!==v){state.kind=v;state.scope=[];state.off=[];state.qty={};state.newLevel=null;state.property=null;state.scopeMode=null}
