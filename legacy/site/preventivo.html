@@ -1375,21 +1375,39 @@ body.is-page .ftin,body.is-page .ftl,.pghin{max-width:1180px}
 @media(max-width:560px){.flyby .flyer img{width:62px;height:62px;border-radius:16px}.flf{font-size:12px}}
 @media print{.ft,.flyby,.cta2,.faq,.pk{display:none!important}}
 
-/* v7.16 · titolo nuovo in apertura, con la riga sotto */
-.hero4 .h4in h1.h1calc{margin-bottom:10px}
-.h4lead{margin:0 0 24px;font:700 clamp(19px,2.2vw,30px)/1.25 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;max-width:900px}
-.h4lead b{font-weight:800;color:#FFC21A}
-@media(min-width:901px) and (max-height:820px){.h4lead{margin-bottom:20px;font-size:clamp(18px,2vw,26px)}}
-@media(max-width:600px){.hero4 .h4in h1.h1calc{margin-bottom:8px}.h4lead{font-size:18px;margin-bottom:14px}}
-@media(max-width:380px),(max-height:640px) and (max-width:600px){.hero4 .h4in h1.h1calc{margin-bottom:6px}.h4lead{font-size:16.5px;margin-bottom:12px}}
+/* v7.18 · titolo più grande: le due frasi hanno la stessa dimensione */
+.hero4 .h4in h1.h1calc{font-size:clamp(36px,4.7vw,66px);line-height:1.08;max-width:none;margin-bottom:26px}
+.h1l{display:block}
+.h1l2{margin-top:.16em;text-wrap:balance}
+.h1l2 b{color:#FFC21A;font-weight:inherit}
+@media(min-width:901px) and (max-height:820px){.hero4 .h4in h1.h1calc{font-size:clamp(34px,4.4vw,60px);margin-bottom:22px}}
+@media(max-width:600px){.hero4 .h4in h1.h1calc{font-size:31px;margin-bottom:16px}}
+@media(max-width:380px),(max-height:640px) and (max-width:600px){.hero4 .h4in h1.h1calc{font-size:27px;margin-bottom:12px}}
+
+/* v7.19 · riquadro giallo che spiega le due modalità: pacchetti chiavi in mano oppure ristrutturazione personalizzata */
+.mhint{margin:0 0 8px;padding:7px 12px;border-radius:10px;background:#FFF3C4;border:1.5px solid #FFC21A;color:#001E6C;font-size:13px;line-height:1.4}
+.mhint b{font-weight:800}
+.mhint .mo{display:none}
+.smode{margin-bottom:8px!important}
+.smb{align-items:center}
+@media(max-width:860px){.mhint{font-size:12px;line-height:1.3;padding:5px 9px;margin-bottom:6px}.smode{margin-bottom:6px!important}}
+@media(max-width:560px){.mhint .mo{display:inline}.mhint .dk{display:none}}
+@media(max-width:480px){.smb .hs{display:none}}
+/* spazio per il riquadro: ogni passaggio resta in una schermata */
+@media(max-width:560px){.actions .btn{white-space:nowrap}}
+@media(max-width:860px){.p8{gap:5px!important}.p8ph{margin:4px 0 2px 5px!important}.p8t{padding:3px 6px 1px 8px!important}.p8i{padding:0 8px 4px!important}}
+@media(max-width:860px) and (max-height:700px){svg.cplan{max-height:120px!important}.gch{min-height:32px!important}}
+@media(max-width:860px) and (max-height:620px){.mhint .h2{display:none}svg.cplan{max-height:116px!important}.gch{min-height:30px!important}}
+@media(min-width:861px) and (max-height:700px){.p8{gap:5px!important}.p8s{min-height:56px!important}.p8ph{width:44px!important;min-width:44px!important;height:44px!important;margin:5px 0 5px 6px!important}.p8t{padding-bottom:16px!important}.p8i{left:60px!important;bottom:4px!important}}
+@media(min-width:861px) and (max-height:640px){.mhint .h2{display:none}.p8t small{display:none}.p8s{min-height:46px!important}.p8ph{width:36px!important;min-width:36px!important;height:36px!important}.p8i{left:52px!important}}
+@media(min-width:861px) and (max-height:640px){.qsteps{display:none!important}}
 </style>
 </head>
 <body>
 <div class="strip"><div class="sin"><span></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="https://www.edilmen.it/blog/">Prezzi e guide</a><a class="lcta" href="#aziende">Lavora con noi</a></nav></div></header>
 <main class="wrap">
 <section class="hero4" id="hero4"><div class="h4sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div><div class="h4in"><div class="h4l">
-<h1 class="h1calc">Quanto costa <span class="h4u">costruire o ristrutturare</span>?</h1>
-<p class="h4lead">Confronta <b>gratis</b> i prezzi delle migliori imprese locali.</p>
+<h1 class="h1calc"><span class="h1l">Quanto costa <span class="h4u">costruire o ristrutturare</span>?</span> <span class="h1l h1l2">Confronta <b>gratis</b> i&nbsp;prezzi delle migliori imprese&nbsp;locali.</span></h1>
 
 <div class="hsr two" id="hsr">
 <div class="hsf hsk" role="radiogroup" aria-label="Che lavoro devi fare?"><button type="button" class="hsb on" role="radio" aria-checked="true" data-hk="renovation"><span aria-hidden="true">🔨</span> Ristrutturare</button><button type="button" class="hsb" role="radio" aria-checked="false" data-hk="new"><span aria-hidden="true">🏗️</span> Costruire</button></div>
@@ -4892,9 +4910,11 @@ function stepScope(){
   if(window._prePk){if(!state.pk&&!state.scope.length&&state.kind!=='single'){state.scopeMode='pacchetti';pickPk(window._prePk)}window._prePk=null}
   if(!state.scopeMode)state.scopeMode=state.scope.length&&!state.pk?'componi':'pacchetti';
   const m=state.scopeMode,single=state.kind==='single';
-  const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti<span class="hs"> chiavi in mano</span></b><small>Semplici e veloci: ti diciamo noi cosa è compreso. In ordine dai più richiesti.</small></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Costruisci tu<span class="hs"> la ristrutturazione</span></b><small>Componi il progetto su misura, locale per locale.</small></button></div>`;
+  const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti<span class="hs"> chiavi in mano</span></b></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Personalizza<span class="hs"> la tua ristrutturazione</span></b></button></div>`;
   const body=m==='pacchetti'?`<div class="p8">${PKS.filter(P=>!single||!['completa','leggera'].includes(P.id)).map(P=>{const on=state.pk===P.id;return `<div class="p8c${on?' on':''}"><button type="button" class="p8s" data-pk="${P.id}" aria-pressed="${on}"><span class="p8ph" style="background-image:url('${IMG}${P.ph}.webp')"></span><span class="p8t"><b>${P.t}</b><small>${P.s}</small></span></button><button type="button" class="p8i" data-info="${P.id}">Scopri cosa è compreso</button></div>`}).join('')}</div>`:componiHtml();
-  question.innerHTML=head(pos('scope'),single?'Intervento':'Perimetro',single?'Quale lavoro vuoi quotare?':'Cosa vuoi fare?')+sw+`<div class="sbody">${body}</div>`+nav();
+  const hint=m==='pacchetti'?`<p class="mhint"><b><span class="dk">Un pacchetto è un lavoro completo</span><span class="mo">Pacchetto: voci</span><span class="dk">, con voci</span> e prezzo già definiti.</b><span class="h2"> Sai <span class="dk">prima </span>cosa è compreso e confronti le imprese alla pari<span class="dk">: così eviti le incomprensioni tipiche dei cantieri</span>.</span></p>`
+    :state.cmp&&state.cmp.cur?'':`<p class="mhint"><b><span class="dk">Componi tu il progetto: tocca</span><span class="mo">Tocca</span> una stanza e scegli le lavorazioni.</b><span class="h2"> <span class="dk">Paghi solo quello che ti serve; al</span><span class="mo">Al</span> sopralluogo si possono valutare altri scenari.</span></p>`;
+  question.innerHTML=head(pos('scope'),single?'Intervento':'Perimetro',single?'Quale lavoro vuoi quotare?':'Cosa vuoi fare?')+sw+hint+`<div class="sbody">${body}</div>`+nav();
   question.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{const v=b.dataset.sm;if(v===state.scopeMode)return;state.scopeMode=v;state.scope=[];state.off=[];state.qty={};state.notes=[];
     if(v==='componi'){state.pk=null;if(state.cmp)cmpApply();else updateLive()}else updateLive();stepScope()});
   question.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const id=b.dataset.pk;if(state.pk===id){state.pk=null;state.scope=[];state.qty={};state.notes=[];updateLive()}else pickPk(id);stepScope()});
@@ -5033,6 +5053,9 @@ const SYSX={laterizio:['Casa tradizionale in laterizio','Muratura in laterizio c
  icf:['Casa in casseri isolanti ICF','Calcestruzzo armato gettato in casseri a perdere di polistirene'],
  perlite:['Casa in blocchi di perlite','Blocchi autoisolanti posati a secco, senza cappotto'],
  canapa:['Casa in legno e canapa','Telaio in legno riempito di calce e canapa']};
+/* una foto diversa per ogni sistema (prima X-LAM e SIP avevano la stessa) */
+const SYSPH={laterizio:'nuova-0',xlam:'nuova-1',telaio:'involucro-1',sip:'involucro-0',icf:'nuova-2',perlite:'esterni-1',canapa:'involucro-2'};
+SISTEMI.forEach(s=>{if(SYSPH[s.id])s.ph=SYSPH[s.id]});
 const EXK=['kind','property','area','floors','newLevel','scope','off','qty','lvk','finish','sistema','location','scopeMode','pk'];
 function exPrice(P){const snap={};EXK.forEach(k=>snap[k]=state[k]);let v=0,d=null;
   try{Object.assign(state,{kind:P.kind,property:P.property,area:P.area,floors:P.floors||2,newLevel:P.newLevel||null,scope:P.newLevel?[...NEW_PRESET[P.newLevel]]:[...P.scope],off:[],qty:{...(P.qty||{})},lvk:{},finish:'standard',sistema:P.sistema||'laterizio',location:'',scopeMode:null,pk:null});
@@ -5049,7 +5072,7 @@ function renderPacchetti(){const box=$('pacchetti');if(!box)return;const D=pkxDa
   const cards=casa?D.casa.map(({s,p})=>{const dd=Math.round((p.v/base-1)*100),[t,sub]=SYSX[s.id]||[s.t,s.sub];
       return `<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${s.ph}.webp')"><i class="pkxk">Classe A</i><span class="pkxw" title="Sezione della parete: ${esc(strati(s.id))}">${wallSvg(s.id)}</span></div><div class="pkxb"><h3>${t}</h3><p>${sub}</p><div class="pkxt"><span>Cantiere ${p.d?p.d.lo+'–'+p.d.hi:'—'} settimane</span><span>Parete U ≈ ${s.U}</span>${dd?`<span class="pkxd">${dd>0?'+':'−'}${Math.abs(dd)}% sul laterizio</span>`:'<span class="pkxd">riferimento</span>'}</div>${price(p.v,`<em>${money(Math.round(p.v/150/10)*10)} al m²</em>`)}</div></article>`}).join('')
     :D.reno.map(P=>`<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkxb"><h3>${P.t}</h3><p><b>${P.ex}</b></p><p>${P.inc}</p>${price(P.p.v)}</div></article>`).join('')
-     +`<article class="pkxc pkxm"><div class="pkxb"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="44" height="44"><h3>Costruisci tu</h3><p>Scegli le lavorazioni stanza per stanza, anche partendo dal catastino.</p><div class="pkxpr"><small>prezzo</small><b>su misura</b></div></div></article>`;
+     +`<article class="pkxc pkxm"><div class="pkxb"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="44" height="44"><h3>Personalizza la tua ristrutturazione</h3><p>Scegli le lavorazioni stanza per stanza, anche partendo dal catastino.</p><div class="pkxpr"><small>prezzo</small><b>su misura</b></div></div></article>`;
   box.innerHTML=`<div class="pkx"><div class="pkxh"><div><div class="kicker">Esempi di prezzo</div><h2>Pacchetti pronti o componi passo passo</h2></div>
   <div class="pktabs" role="tablist">${[['ristrutturazione','Ristrutturare'],['costruzione','Costruire casa']].map(([k,l])=>`<button type="button" role="tab" class="${pkTab===k?'on':''}" data-pt="${k}" aria-selected="${pkTab===k}">${l}</button>`).join('')}</div></div>
   ${casa?'<p class="pkxi"><b>Stessa casa, sistemi diversi:</b> 150 m² su 2 piani, chiavi in mano, in classe A.</p>':''}
