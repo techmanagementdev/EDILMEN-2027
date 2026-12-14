@@ -5460,7 +5460,7 @@ wireBook(document);
  if(!rm){setTimeout(go,500);v.closest('a').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&(v.paused||v.ended))go()})}})();
 
 /* ===== v7.5: Costruisci tu, locale per locale sulla casa vista dall'alto ===== */
-const WPH={kitchenfurn:'cucina-2',bathroom:'bagno-1',kitchen:'cucina-1',floors:'interni-2',paint:'interni-0',drywall:'impianti-2',ac:'serramenti-2',windows:'serramenti-0',electric:'impianti-0',domotics:'impianti-2',plumbing:'bagno-0',vmc:'impianti-1',layout:'interni-1',terrace:'esterni-1',waterproof:'esterni-2',insulation:'involucro-0',facade:'involucro-1',outdoor:'esterni-0',roof:'involucro-2',attic:'nuova-0',solar:'fotovoltaico-0',battery:'fotovoltaico-1',wallbox:'fotovoltaico-2',heatpump:'impianti-1',renovation:'interni-1',aesthetic:'serramenti-1',strip:'nuova-0'};
+const WPH={kitchenfurn:'cucina-2',bathroom:'bagno-1',kitchen:'cucina-1',floors:'pavimenti-0',paint:'interni-0',drywall:'impianti-2',ac:'serramenti-2',windows:'serramenti-0',electric:'impianti-0',domotics:'impianti-2',plumbing:'bagno-0',vmc:'impianti-1',layout:'interni-1',terrace:'esterni-1',waterproof:'esterni-2',insulation:'involucro-0',facade:'involucro-1',outdoor:'esterni-0',roof:'involucro-2',attic:'nuova-0',solar:'fotovoltaico-2',battery:'fotovoltaico-1',wallbox:'fotovoltaico-2',heatpump:'impianti-1',renovation:'interni-1',aesthetic:'serramenti-1',strip:'nuova-0'};
 const WLBL={kitchenfurn:'Arredo cucina chiavi in mano',vmc:'Ventilazione (VMC)',bathroom:'Bagno nuovo chiavi in mano',kitchen:'Cucina rifatta',terrace:'Pavimento del terrazzo',insulation:'Cappotto termico'};
 const wName=k=>WLBL[k]||workPackages[k].name;
 function workTile(k,on,attr='w',label){return `<div class="cw${on?' on':''}"><button type="button" class="cwb" data-${attr}="${k}" aria-pressed="${on}"><span class="cwph" style="background-image:url('${IMG}${WPH[k]||'interni-0'}.webp')"></span><span class="cwt">${esc(label||wName(k))}</span></button><button type="button" class="cwi" data-wi="${k}" aria-label="Cosa è compreso: ${esc(label||wName(k))}" title="Cosa è compreso">i</button></div>`}
@@ -5592,14 +5592,14 @@ function stepCheck(){const c=state.cmp;if(!c.chkL)c.chkL=chkList();const L=c.chk
 
 /* ===== v7.5 (11/12/2026): pacchetti in ordine di richiesta, ognuno con i suoi passaggi ===== */
 const PKS=[
- {id:'completa',t:'Ristrutturazione completa',s:'Impianti elettrici e idraulici inclusi',k:['renovation'],ph:'interni-1',steps:['aggiunte']},
+ {id:'completa',t:'Ristrutturazione completa',s:'Impianti elettrici e idraulici inclusi',k:['renovation'],ph:'serramenti-2',steps:['aggiunte']},
  {id:'leggera',t:'Ristrutturazione leggera',s:'Pavimenti, porte e pitture',k:['aesthetic'],ph:'serramenti-1',steps:['aggiunte']},
  {id:'bagno',t:'Rifacimento completo bagno',s:'Chiavi in mano',k:['bathroom'],ph:'bagno-1',steps:['dBagno']},
- {id:'pavimenti',t:'Sostituzione pavimenti e piastrelle',s:'Casa intera o singoli locali',k:['floors'],ph:'interni-2',steps:['dPavimenti']},
+ {id:'pavimenti',t:'Sostituzione pavimenti e piastrelle',s:'Parquet, gres e piastrelle',k:['floors'],ph:'pavimenti-0',steps:['dPavimenti']},
  {id:'pitture',t:'Pacchetto pitture',s:'Gli interventi più richiesti',k:['paint'],ph:'interni-0',steps:['dPitture']},
  {id:'cartongesso',t:'Pacchetti cartongessi',s:'Pareti, controsoffitti, nicchie',k:['drywall'],ph:'impianti-2',steps:['dCartongesso']},
- {id:'fotovoltaico',t:'Kit fotovoltaici',s:'Su misura dei tuoi consumi',k:['solar'],ph:'fotovoltaico-0',steps:['fvConsumi','fvKit']},
- {id:'bolletta',t:'Kit risparmia in bolletta',s:'Gli interventi che convengono',k:[],ph:'impianti-1',steps:['bSpesa','bCasa','bObiettivo']}];
+ {id:'fotovoltaico',t:'Kit fotovoltaici',s:'Su misura dei tuoi consumi',k:['solar'],ph:'fotovoltaico-2',steps:['fvConsumi','fvKit']},
+ {id:'bolletta',t:'Kit risparmia in bolletta',s:'Pompa di calore e fotovoltaico',k:[],ph:'impianti-1',steps:['bSpesa','bCasa','bObiettivo']}];
 const PK_INFO={completa:'Dopo puoi aggiungere fotovoltaico, pompa di calore, climatizzazione, domotica, serramenti e altro.',leggera:'Dopo puoi aggiungere bagno, cucina, cartongesso, climatizzazione o serramenti.',bagno:'Dopo scegli quanti bagni e cosa cambiare: doccia, sanitari sospesi, mobile, spostamenti.',pavimenti:'Dopo scegli i locali: tutta la casa, zona giorno, camere, bagno, cucina, balconi.',pitture:'Dopo scegli gli interventi più richiesti: tutta la casa, alcune stanze, soffitti, muffa, rasature.',cartongesso:'Dopo scegli dove serve: pareti divisorie, controsoffitti, contropareti, nicchie, chiusure, pareti TV.',fotovoltaico:'Dimensioniamo l’impianto sui tuoi consumi; puoi aggiungere batteria e wallbox. Ti mostriamo produzione, risparmio e anni di rientro.',bolletta:'Parti dalla tua bolletta: ti proponiamo gli interventi con il miglior rapporto tra risparmio e spesa, fino al massimo possibile per la tua casa, con investimento e anni di rientro.'};
 /* v7.10: ogni domanda solo se serve a quello che è stato scelto */
 function needArea(){if(state.scopeMode==='componi')return false;return !['bagno','cartongesso','fotovoltaico'].includes(state.pk)}
