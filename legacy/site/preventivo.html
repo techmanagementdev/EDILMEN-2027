@@ -1600,6 +1600,35 @@ body.started .top .links .lcta{display:none}
 /* v7.25 · resta una sola mascotte animata, accanto a «Perché EdilMen»: niente più volo nelle testate né passaggio sulla pagina */
 @media(max-width:900px){.pgh .sky{display:none!important}}
 @media(max-width:560px){.pghin{padding-bottom:30px}}
+/* v7.26 · pagina imprese: risposta al passaggio del mouse su piani, vantaggi, passaggi e tasti */
+.pgp article{position:relative;display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.23,1,.32,1),border-color .18s,box-shadow .22s}
+.pgp article b{display:inline-block;transform-origin:left center;transition:transform .22s cubic-bezier(.34,1.56,.64,1),color .18s}
+.pgp ul{flex:1}
+.pgpgo{margin-top:12px;align-self:flex-start;border:0;background:none;padding:6px 0 0;font:800 14px Inter,system-ui,sans-serif;color:#0066E6;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pgpgo span{display:inline-block;transition:transform .22s cubic-bezier(.23,1,.32,1)}
+.pgpgo:after{content:"";position:absolute;inset:0;border-radius:10px}
+.pgpgo:focus-visible{outline:none}.pgpgo:focus-visible:after{outline:3px solid rgba(0,102,230,.45);outline-offset:2px}
+.pgb li,.pgw4 li{transition:transform .2s cubic-bezier(.23,1,.32,1),border-color .18s,box-shadow .2s}
+.pgend{transition:box-shadow .25s,transform .25s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.pgend:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 85% 50%,rgba(255,194,26,.22),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pgend>*{position:relative}
+.cta2go[data-lead]:after{content:"→";display:inline-block;transition:transform .22s cubic-bezier(.23,1,.32,1)}
+.lplan{display:inline-block;background:#FFF4D1;color:#6B4E00;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:4px}
+@media(hover:hover){
+ .pgp article:hover{transform:translateY(-5px);border-color:#0066E6;box-shadow:0 22px 38px -24px rgba(0,30,108,.55)}
+ .pgp article:hover b{transform:scale(1.07);color:#0066E6}
+ .pgp article:hover .pgpgo span{transform:translateX(6px)}
+ .pgp article:hover li:before{transform:scale(1.25)}
+ .pgb li:hover{transform:translateY(-3px);border-color:#FFC21A;box-shadow:0 16px 30px -22px rgba(0,30,108,.5)}
+ .pgw4 li:hover{transform:translateY(-3px);border-color:#0066E6;box-shadow:0 16px 30px -22px rgba(0,30,108,.5)}
+ .pgw4 li:hover:before{transform:scale(1.18) rotate(-6deg)}
+ .pgend:hover{box-shadow:0 24px 44px -26px rgba(0,30,108,.75);transform:translateY(-2px)}.pgend:hover:before{opacity:1}
+ .cta2go:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,0,0,.7)}
+ .cta2go[data-lead]:hover:after{transform:translateX(6px)}
+}
+.pgp li:before,.pgw4 li:before{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.pgp article:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){.pgp article,.pgp article b,.pgpgo span,.pgb li,.pgw4 li,.pgend,.cta2go[data-lead]:after,.pgp li:before,.pgw4 li:before{transition:none}}
 </style>
 </head>
 <body>
@@ -1685,9 +1714,9 @@ body.started .top .links .lcta{display:none}
 <h2>Come funziona</h2>
 <ol class="pgw pgw4"><li><b>Ti iscrivi</b><span>Profilo aziendale e pacchetti standard. Verifichiamo visura, DURC e polizza.</span></li><li><b>Ricevi la richiesta</b><span>Notifica su EdilManager e messaggio diretto: lavoro, prezzo, luogo e data del sopralluogo.</span></li><li><b>Confermi e vai al sopralluogo</b><span>Da solo o, nei progetti più complessi, con un referente EdilMen. Con il cliente non si parla di prezzi.</span></li><li><b>Mandi l’offerta definitiva</b><span>Tramite EdilMen, con le eventuali novità emerse nel sopralluogo.</span></li></ol>
 <h2>Piani di adesione</h2>
-<div class="pgp"><article><small>Start</small><b>0 €<i>/mese</i></b><ul><li>Profilo aziendale</li><li>Fino a 5 richieste al mese</li><li>Caricamento pacchetti</li><li>Accesso al rating base</li></ul></article>
-<article class="top"><small>Pro</small><b>240 €<i>/mese</i></b><ul><li>Tutto di Start</li><li>Richieste illimitate</li><li>Statistiche avanzate</li><li>Monitoraggio gare compatibili</li></ul></article>
-<article><small>Premium</small><b>400 €<i>/mese</i></b><ul><li>Tutto di Pro</li><li>EdilManager: CRM, scadenze e controllo di gestione</li><li>Ingresso in ATI con aziende strutturate</li><li>Report personalizzati e supporto prioritario</li></ul></article></div>
+<div class="pgp"><article><small>Start</small><b>0 €<i>/mese</i></b><ul><li>Profilo aziendale</li><li>Fino a 5 richieste al mese</li><li>Caricamento pacchetti</li><li>Accesso al rating base</li></ul><button type="button" class="pgpgo" data-lead="impresa" data-plan="Start">Richiedi Start <span aria-hidden="true">→</span></button></article>
+<article class="top"><small>Pro</small><b>240 €<i>/mese</i></b><ul><li>Tutto di Start</li><li>Richieste illimitate</li><li>Statistiche avanzate</li><li>Monitoraggio gare compatibili</li></ul><button type="button" class="pgpgo" data-lead="impresa" data-plan="Pro">Richiedi Pro <span aria-hidden="true">→</span></button></article>
+<article><small>Premium</small><b>400 €<i>/mese</i></b><ul><li>Tutto di Pro</li><li>EdilManager: CRM, scadenze e controllo di gestione</li><li>Ingresso in ATI con aziende strutturate</li><li>Report personalizzati e supporto prioritario</li></ul><button type="button" class="pgpgo" data-lead="impresa" data-plan="Premium">Richiedi Premium <span aria-hidden="true">→</span></button></article></div>
 <p class="pgl">Si parte gratis con il piano Start. Fee commerciale tra il 4% e il 6% sui lavori aggiudicati.</p>
 <div class="pgend"><div><h2>Entra nella rete EdilMen</h2><p>Lasci nome e WhatsApp: un referente ti scrive, verifica visura, DURC e polizza e attiva il profilo.</p></div><button type="button" class="cta2go" data-lead="impresa">Richiedi l’associazione</button></div>
 </div></section>
@@ -5307,11 +5336,11 @@ async function sendLead(kind,data){const payload={tipo:kind,quando:new Date().to
 const leadMail=(subj,rows)=>`mailto:${LEADS.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(rows.filter(Boolean).join('\n'))}`;
 const leadNote=(res,href)=>res&&res.ok?'':`<p class="lprev"><b>${res&&res.why!=='off'?'Invio non riuscito':'Anteprima del sito'}</b>: ${res&&res.why!=='off'?'la richiesta non è arrivata a EdilMen.':'l’invio automatico a EdilMen non è ancora attivo.'} <a href="${href}" target="_blank" rel="noopener">Inviala per email</a></p>`;
 const PRIV='https://www.edilmen.it/privacy';
-function openLead(k){bk={type:'lead',az:k==='impresa'};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
+function openLead(k,plan){bk={type:'lead',az:k==='impresa',plan:plan||''};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
 function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.leadAz||{name:'',wa:'',ok:false}):(state.lead=state.lead||{name:state.sName||'',wa:state.sPhone||'',ok:false});body.scrollTop=0;
   if(L.res){body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot-ok.webp" alt="" width="56" height="56"><div><div class="kicker">Fatto</div><h3 id="bkT">Grazie, ${esc(L.name.trim().split(/\s+/)[0])}</h3></div></div><p class="gsum">Ti scriviamo su WhatsApp al <b>${esc(L.wa)}</b>.</p>${leadNote(L.res,L.mail)}<button type="button" class="btn next biggo" id="bkClose">Chiudi</button>`;$('bkClose').onclick=closeBook;return}
   body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="56" height="56"><div><div class="kicker">${AZ?'Per imprese e artigiani':'Per saperne di più'}</div><h3 id="bkT">${AZ?'Entra nella rete EdilMen':'Ti scriviamo noi'}</h3></div></div>
-  <p class="gsum">${AZ?'Lascia nome e WhatsApp: un referente EdilMen ti scrive per l’associazione.':'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
+  <p class="gsum">${AZ?(bk.plan?'<b class="lplan">Piano '+esc(bk.plan)+'</b> ':'')+'Lascia nome e WhatsApp: un referente EdilMen ti scrive per l’associazione.':'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
   <div class="gf"><input id="lName" autocomplete="given-name" enterkeyhint="next" placeholder="${AZ?'Nome e impresa':'Nome'}" aria-label="${AZ?'Nome e impresa':'Nome'}" value="${esc(L.name)}"><input id="lWa" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" placeholder="Numero WhatsApp" aria-label="Numero WhatsApp" value="${esc(L.wa)}"></div>
   <label class="consent"><input type="checkbox" id="lOk" ${L.ok?'checked':''}><span>Ho letto l’<a href="${PRIV}" target="_blank" rel="noopener">informativa privacy</a> e acconsento a essere contattato su WhatsApp per questa richiesta.</span></label>
   <button type="button" class="btn next biggo" id="lGo" disabled>Invia</button>`;
@@ -5319,8 +5348,8 @@ function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.l
   $('lName').oninput=e=>{L.name=e.target.value;chk()};$('lWa').oninput=e=>{L.wa=e.target.value;chk()};$('lOk').onchange=e=>{L.ok=e.target.checked;chk()};chk();
   $('lWa').onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};
   go.onclick=async()=>{go.disabled=true;go.classList.add('busy');go.textContent='Invio…';
-    const [res]=await Promise.all([sendLead(AZ?'associazione':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':'Pacchetti'}),new Promise(r=>setTimeout(r,600))]);
-    L.res=res;L.mail=leadMail(AZ?'Richiesta di associazione dal sito EdilMen':'Richiesta di informazioni dal sito EdilMen',['Nome: '+L.name.trim(),'WhatsApp: '+L.wa.trim(),AZ?'Richiesta: associazione alla rete EdilMen (impresa o artigiano)':'Richiesta: informazioni su pacchetti e prezzi','Consenso al contatto su WhatsApp: sì']);
+    const [res]=await Promise.all([sendLead(AZ?'associazione':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':'Pacchetti',...(AZ&&bk.plan?{piano:bk.plan}:{})}),new Promise(r=>setTimeout(r,600))]);
+    L.res=res;L.mail=leadMail(AZ?'Richiesta di associazione dal sito EdilMen':'Richiesta di informazioni dal sito EdilMen',['Nome: '+L.name.trim(),'WhatsApp: '+L.wa.trim(),AZ?'Richiesta: associazione alla rete EdilMen (impresa o artigiano)'+(bk.plan?' · piano '+bk.plan:''):'Richiesta: informazioni su pacchetti e prezzi','Consenso al contatto su WhatsApp: sì']);
     if(!AZ){if(!state.sName)state.sName=L.name.trim();if(!state.sPhone)state.sPhone=L.wa.trim()}
     if(!$('bk').hidden&&bk.type==='lead')drawLead()}}
 
@@ -5348,7 +5377,7 @@ function toQuote(){goHome();const soft=!matchMedia('(prefers-reduced-motion: red
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-top],[data-lead],[data-how],[data-nav]');if(!t)return;
   if(t.hasAttribute('data-top')){e.preventDefault();toQuote()}
-  else if(t.hasAttribute('data-lead')){e.preventDefault();openLead(t.dataset.lead)}
+  else if(t.hasAttribute('data-lead')){e.preventDefault();openLead(t.dataset.lead,t.dataset.plan)}
   else if(t.hasAttribute('data-how')){e.preventDefault();openHow()}
   else if(t.dataset.nav==='sistema'){e.preventDefault();goHome();const p=$('protHome');if(p&&!document.body.classList.contains('started'))setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),30);else window.scrollTo({top:0,behavior:'smooth'})}});
 function scrollShell(){const s=document.querySelector('.shell');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)}
