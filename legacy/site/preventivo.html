@@ -5473,18 +5473,22 @@ function wallSvg(id){const L=STRATI[id]||[];const tot=L.reduce((s,x)=>s+x[1],0);
 function strati(id){return (STRATI[id]||[]).map(x=>x[2]).join(' · ')}
 const SYSK={nStructure:'s',nEnvelope:'e',nRoof:'r',nFinishes:'f'};
 function sysOf(){return SISTEMI.find(s=>s.id===state.sistema)||SISTEMI[0]}
-function sysF(key){return state.kind==='new'&&SYSK[key]?sysOf().k[SYSK[key]]:1}
+/* quota di struttura, involucro, copertura e finiture sul chiavi in mano: pesa il sistema nei lavori che le contengono tutte (ampliamento, che nel listino nasce a telaio in legno) */
+function sysW(){const c=k=>workPackages[k].price.standard*(workPackages[k].refQty||1),tot=NEW_PRESET.turnkey.reduce((s,k)=>s+c(k),0),W={};Object.keys(SYSK).forEach(k=>W[k]=c(k)/tot);return W}
+function sysB(S){const W=sysW();return 1+Object.keys(SYSK).reduce((s,k)=>s+W[k]*(S.k[SYSK[k]]-1),0)}
+const sysDep=k=>!!SYSK[k]||k==='extension';
+function sysF(key){if(state.kind!=='new')return 1;if(SYSK[key])return sysOf().k[SYSK[key]];if(key==='extension'&&state.sistema)return sysB(sysOf())/sysB(SISTEMI.find(x=>x.id==='telaio'));return 1}
 function stepSistema(){
   question.innerHTML=head(pos('sistema'),'Sistema costruttivo','Con cosa vuoi costruire?')+`<div class="grid3 big">${SISTEMI.map(s=>`<button type="button" class="opt optph optwall${state.sistema===s.id?' active':''}" data-v="${s.id}"><span class="swall">${wallSvg(s.id)}</span><span class="otx">${s.t}<small>${s.sub}</small></span></button>`).join('')}</div>`+nav();
   bindSingle(v=>state.sistema=v);wireNav(!!state.sistema)}
 function sistemiBlock(){
   if(state.kind!=='new')return '';const cur=state.sistema,lv=state.finish,rows=SISTEMI.map(s=>{state.sistema=s.id;const p=Math.round(total(lv)/10)*10,d=stima();return {s,p,d}});state.sistema=cur;
-  const base=rows.find(r=>r.s.id===cur)||rows[0];
-  return `<section class="sist"><h3 class="sec">Confronta i sistemi costruttivi</h3><p class="mini">Stessa casa, stesso livello ${LEVELS[lv]}: cambia solo il modo di costruire. Tocca un sistema per vedere prezzo, tempi e computo.</p>
-  <div class="sgrid">${rows.map(r=>{const dd=Math.round((r.p/base.p-1)*100);return `<button type="button" class="sc${r.s.id===cur?' on':''}" data-sys="${r.s.id}"><span class="swall">${wallSvg(r.s.id)}</span><small class="sstr">${strati(r.s.id)}</small><b>${r.s.t}</b><strong>${money(r.p)}</strong><em>${r.s.id===cur?'scelto':(dd>0?'+':'')+dd+'%'}</em>
+  const base=rows.find(r=>r.s.id===cur)||rows[0],dep=activeKeys().some(sysDep);
+  return `<section class="sist"><h3 class="sec">Confronta i sistemi costruttivi</h3><p class="mini">${dep?`Stessi lavori, stesso livello ${LEVELS[lv]}: cambia solo il modo di costruire. Tocca un sistema per vedere prezzo e tempi.`:'Con i lavori che hai scelto il prezzo non cambia da un sistema all’altro: cambia per struttura, involucro, copertura, finiture e ampliamenti.'}</p>
+  <div class="sgrid">${rows.map(r=>{const dd=Math.round((r.p/base.p-1)*100);return `<button type="button" class="sc${r.s.id===cur?' on':''}" data-sys="${r.s.id}"><span class="swall">${wallSvg(r.s.id)}</span><small class="sstr">${strati(r.s.id)}</small><b>${r.s.t}</b>${dep?`<strong>${money(r.p)}</strong><em>${r.s.id===cur?'scelto':(dd>0?'+':'')+dd+'%'}</em>`:(r.s.id===cur?'<em>scelto</em>':'')}
    <dl><div><dt>Cantiere</dt><dd>${r.d?r.d.lo+'–'+r.d.hi+' sett.':'—'}</dd></div><div><dt>Isolamento parete</dt><dd>U ≈ ${r.s.U}</dd></div><div><dt>Antisismica</dt><dd>${r.s.sis}</dd></div><div><dt>CO₂ dei materiali</dt><dd>${r.s.co2}</dd></div></dl>
    <p class="pc">＋ ${r.s.pro}</p><p class="pc neg">－ ${r.s.contro}</p></button>`}).join('')}</div>
-  <p class="mini">Stime indicative EdilMen sui pacchetti del listino 2026: i coefficienti dei sistemi si confermano con le imprese specializzate in gara. Valori di isolamento e prestazioni dipendono dal progetto.</p></section>`}
+  <p class="mini">Stime indicative EdilMen sui pacchetti del listino 2026: il sistema base (laterizio e cappotto) segue il listino; lo scostamento degli altri sistemi è una stima che si conferma con le imprese specializzate al sopralluogo. Valori di isolamento e prestazioni dipendono dal progetto.</p></section>`}
 
 /* ---------- pacchetti pronti (seconda modalità di quotazione) ---------- */
 const PACCHETTI={
