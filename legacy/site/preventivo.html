@@ -1308,8 +1308,28 @@ body[data-page=ac] #accedi{display:block}
  .top.mopen .links{position:fixed!important;left:0;right:0;top:62px;background:#fff;flex-direction:column!important;align-items:stretch!important;gap:0;padding:6px 16px 16px;margin:0!important;border-bottom:1px solid #DCE3EE;box-shadow:0 22px 34px -20px rgba(0,30,108,.5);z-index:70}
  .top.mopen .links a:not(.lcta){display:block!important;padding:13px 2px;font-size:16px;font-weight:700;border:0;border-bottom:1px solid #EDF1F6;border-radius:0;color:#001E6C;text-decoration:none}
  .top.mopen .links .lcta{margin-top:12px;text-align:center;padding:12px!important;font-size:15px!important}}
-@media(max-width:380px){.top:not(.mopen) .links .lcta{padding:7px 9px!important;font-size:12px!important}.lmn{width:36px;height:36px;margin-left:5px;font-size:18px}}
+@media(max-width:380px){.top:not(.mopen) .links .lcta{padding:7px 7px!important;font-size:11.5px!important}.lmn{width:36px;height:36px;margin-left:5px;font-size:18px}}
 @media(max-width:345px){.top:not(.mopen) .links .lcta{display:none!important}}
+/* v7.34 · allineamenti e spaziature
+   Un solo contenitore: 1240 px (contenuto 1196) per testata, pagine interne, risultato e piè di pagina, come la pagina iniziale.
+   Un solo margine laterale su telefono e tablet: 22 px (prima apertura, prezzi e «Perché EdilMen» erano a 16). */
+.wrap.wrap,.nav.nav,.sin.sin,.pgh .pghin.pghin,body.is-page .ftin.ftin,body.is-page .ftl.ftl{max-width:1240px}
+body.is-compare .wrap .shell{max-width:1196px}
+@media(max-width:900px){.hero4 .h4in.h4in{padding-left:22px;padding-right:22px}}
+@media(max-width:860px){.prot2.home .p2in.p2in{padding-left:22px;padding-right:22px}}
+@media(max-width:760px){.pzx .pzhd.pzhd{padding-left:22px;padding-right:22px}.pzx .pzrow.pzrow{padding-left:22px;padding-right:22px;scroll-padding-left:22px}}
+#popHome .pzhd>div{padding-left:0!important;padding-right:0!important}
+/* titoli di sezione della pagina iniziale: stessa scala (30 px al computer, 22 sul telefono) e stesso sottotitolo */
+#popHome .pzhd h2{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em}
+#popHome .pzhd p{font-size:15px;line-height:1.45;margin-top:6px;max-width:820px}
+.pkxs{max-width:820px}
+@media(max-width:640px){#popHome .pzhd p{font-size:13.5px}#popHome .pzhd h2{font-size:clamp(18.5px,5.6vw,22px);white-space:nowrap}}
+.pkxm2{display:inline-block;margin-top:6px;padding:4px 0;color:#0066E6;font-weight:800;font-size:14.5px;text-decoration:none}
+@media(hover:hover){.pkxm2:hover{text-decoration:underline}}
+/* schede in fila: il titolo occupa sempre due righe, così sottotitoli e prezzi restano alla stessa altezza */
+@media(min-width:761px){.pzrow .pzt{min-height:2.6em}.pkxc:not(.pkxm) .pkxb h3{min-height:2.4em}}
+/* sul telefono i collegamenti piccoli hanno un'area di tocco comoda */
+@media(max-width:900px){.gdall,.pzall,.faqh,.pkxm2{display:inline-block;padding-top:11px;padding-bottom:11px}.pgpgo{min-height:40px;display:inline-flex;align-items:center}}
 .pgl{margin:16px 0 0;font-size:13.5px;line-height:1.45;color:#5B6B8A}
 .pgc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .pgp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -2022,10 +2042,30 @@ body.pz-open{overflow:hidden}
 .lkl li.more{font-size:13px;color:#5B6B8C;border-bottom:0}
 .lkmsg{margin:10px 0 0;font-size:13.5px;color:#5B6B8C}
 .paydemo a.btn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* v7.35 · casa, documenti, campi obbligatori */
+.cswrap{display:grid;gap:10px;margin:6px 0 4px}
+.csr{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;background:#fff;border:1px solid #DCE3EE;border-radius:12px;padding:10px 12px}
+.csr>span{font-weight:700;color:#001E6C;font-size:15px}.csr>div{display:flex;gap:6px;flex-wrap:wrap}
+.csr .achip{min-width:46px;min-height:40px;padding:8px 14px;border:1.5px solid #C9D3E3;border-radius:999px;background:#fff;font:700 14.5px Inter,system-ui,sans-serif;color:#001E6C;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.csr .achip.on{background:#0066E6;border-color:#0066E6;color:#fff}
+.dcz{margin-top:10px;display:grid;gap:8px}
+.dcu{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:2px dashed #9FB6DA;border-radius:12px;padding:14px;background:#F5F9FF;cursor:pointer;color:#001E6C;transition:border-color .15s,background .15s}
+.dcu b{font:800 15px Manrope,Inter,sans-serif}.dcu small{color:#5B6B8A;font-size:12.5px}
+@media(hover:hover){.dcu:hover{border-color:#0066E6;background:#EEF4FF}}
+.dcl{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:96px;overflow:auto}
+.dcl li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #DCE3EE;border-radius:9px;padding:5px 6px 5px 10px;font-size:13.5px;color:#001E6C}
+.dcl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dcl li button{border:0;background:#EEF2F8;border-radius:50%;width:26px;height:26px;font-size:16px;line-height:1;color:#44557A;cursor:pointer;flex:none}
+@media(max-width:600px){.dcc .opt small,.dcc .opt .em{display:none}.dcc .opt{min-height:0;padding-top:10px;padding-bottom:10px}}
+.dca{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.dca .btn{min-height:44px;margin:0}
+@media(max-width:600px) and (max-height:660px){.dca.dca{grid-template-columns:1.35fr 1fr}.dca .btn{font-size:13px;line-height:1.2;padding:6px 8px}.dcu{padding:9px}.dcz{gap:6px}}
+@media(max-width:600px){.dca{grid-template-columns:1fr}.csr{padding:8px 10px}.csr>span{font-size:14px}}
+.greq{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#8A4B00;text-align:center}.greq b{color:#6B3A00}
+.gf input.miss{border-color:#E8A33D}
 </style>
 </head>
 <body>
-<div class="strip"><div class="sin"><span></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="#lavori" data-nav="lavori">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#guide">Come non farti fregare</a><a class="lacc" href="#accedi">Accedi</a><a class="lcta" href="#aziende">Per le imprese</a></nav><button type="button" class="lmn" id="lmn" aria-label="Apri il menu" aria-expanded="false">☰</button></div></header>
+<div class="strip"><div class="sin"><span></span><span class="sr">🇮🇹 La piattaforma italiana delle quotazioni edili</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="#lavori" data-nav="lavori">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#guide">Come non farti fregare</a><a class="lacc" href="#accedi">Accedi</a><a class="lcta" href="#aziende">Per le imprese</a></nav><button type="button" class="lmn" id="lmn" aria-label="Apri il menu" aria-expanded="false">☰</button></div></header>
 <main class="wrap">
 <section class="hero4" id="hero4"><div class="h4sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div><div class="h4in"><div class="h4l">
 <h1 class="h1calc"><span class="h1l">Quanto costa <br class="hb"><span class="h4u">costruire o <br class="hb">ristrutturare</span>?</span> <span class="h1l h1l2">Confronta <b>gratis</b> <br class="hb">i&nbsp;prezzi delle <br class="hb">migliori <br class="hb">imprese&nbsp;locali.</span></h1>
@@ -2086,7 +2126,7 @@ body.pz-open{overflow:hidden}
 <div class="pg2"><div><h2>Perché esiste EdilMen</h2><p>Chi deve fare dei lavori chiede tre preventivi, aspetta settimane e alla fine li confronta senza sapere se sono davvero comparabili.</p><p>Abbiamo trasformato le lavorazioni più richieste in pacchetti con capitolato, con prezzi già concordati con le imprese della zona. Rispondi a qualche domanda e vedi subito il prezzo: al sopralluogo può solo scendere.</p><p>Per chi fa i lavori il servizio è gratuito: l’impresa paga EdilMen solo quando il lavoro viene confermato, a stato avanzamento lavori.</p></div>
 <div><h2>Come lavoriamo</h2><ol class="pgw"><li><b>Prezzo subito</b><span>Pacchetti con capitolato e prezzi già concordati: vedi la cifra prima di chiamare chiunque.</span></li><li><b>Imprese con il rating</b><span>Controlliamo documenti e solidità, e aggiorniamo il punteggio a ogni cantiere concluso.</span></li><li><b>Sopralluogo gratuito</b><span>Prima di firmare si va a vedere: per gli stessi lavori il prezzo può solo scendere.</span></li><li><b>Pagamento a avanzamento</b><span>Paghi a stato avanzamento lavori, e un solo referente EdilMen coordina l’impresa.</span></li></ol></div></div>
 <h2>Le persone dietro EdilMen</h2><p class="pgsub">Una squadra piccola che unisce consulenza strategica, mercato immobiliare, vendita e tecnologia.</p>
-<ul class="pgt"><li><img src="img/team/luca.webp" alt="" width="96" height="96" loading="lazy"><small>Socio di maggioranza</small><b>Luca Bazzanella</b><span>Guida strategica.</span></li>
+<ul class="pgt"><li><img src="img/team/luca.webp" alt="" width="96" height="96" loading="lazy"><small>Co-founder</small><b>Luca Bazzanella</b><span>Economista, esperto di gestione aziendale e public affairs.</span></li>
 <li><img src="img/team/vittorio.webp" alt="" width="96" height="96" loading="lazy"><small>Co-founder</small><b>Vittorio Mecenero</b><span>Porta l’esperienza del mercato immobiliare e il rapporto con chi compra, vende e investe.</span></li>
 <li><img src="img/team/raffaele.webp" alt="" width="96" height="96" loading="lazy"><small>Digitale e IA</small><b>Raffaele Bellini</b><span>Esperto di digitale, specializzato in intelligenza artificiale per la lead generation.</span></li>
 <li><img src="img/team/zak.webp" alt="" width="96" height="96" loading="lazy"><small>Sales Manager</small><b>Zak Edbali</b><span>Segue le imprese della rete e le convenzioni, dal primo contatto alla firma.</span></li>
@@ -2121,25 +2161,22 @@ body.pz-open{overflow:hidden}
 <section class="pg" id="guide" aria-labelledby="gdT">
 <div class="pgh"><div class="pghin"><div class="pght"><div class="kicker">Guide e prezzi</div><h1 id="gdT">Come non farti fregare <span class="h4u nb">in edilizia</span></h1>
 <p class="gdlead">Più certezze, meno imprevisti.</p>
-<button type="button" class="cta2go" data-top>Calcola il prezzo</button></div>
-<div class="gdbar" aria-hidden="true"><small>Esempio</small><div class="gdb1"><span>Preventivo firmato</span><b>60.000 €</b></div><div class="gdb2"><span>Conto finale</span><b>80.000 €</b><i>+20.000 € di varianti</i></div></div></div></div>
+<button type="button" class="cta2go" data-top>Calcola il prezzo</button></div></div></div>
 <div class="pgin">
-<div id="pzTop"></div>
-<h2 id="gdNews">Guide</h2><p class="pgsub">Consigli pratici per affrontare i lavori, permessi e bonus aggiornati.</p>
-<div class="gdl" id="gdList"></div>
-<h2 class="pzmet">Il metodo EdilMen in breve</h2>
-
 <h2>Perché una ristrutturazione da 60.000 € può arrivare a costarne 80.000 €?</h2><p class="pgsub">Oggi chi ristruttura casa si trova spesso davanti a due alternative:</p>
 <ul class="pgb gd2"><li><b>Preventivi tecnici e complessi</b><span>Decine di voci, quantità e costi che possono variare durante i lavori.</span></li><li><b>Preventivi generici e poco dettagliati</b><span>Lasciano spazio a incomprensioni, costi aggiuntivi e contestazioni.</span></li></ul>
-<div class="gdk"><b>C’è sempre un imprevisto a cui appigliarsi</b><p>Molte imprese sono abituate a lavorare a computo: partono con un prezzo basso e, a cantiere aperto, ogni imprevisto diventa una variante. In una casa da ristrutturare un imprevisto si trova sempre, e sul contratto l’impresa ha spesso ragione. A te resta un prezzo gonfiato: e una famiglia non è una pubblica amministrazione che può permetterselo.</p></div>
+<div class="gdk"><b>C’è sempre un imprevisto a cui appigliarsi</b><p>Chi lavora a computo spesso parte con un prezzo basso: a cantiere aperto, ogni imprevisto diventa una variante. In una casa da ristrutturare un imprevisto si trova sempre, e sul contratto l’impresa ha spesso ragione. A te resta un conto più alto, e una famiglia non è una pubblica amministrazione che può permetterselo.</p></div>
 <h2>Il metodo EdilMen</h2>
-<ul class="pgf"><li><i aria-hidden="true">📦</i><b>Pacchetti chiavi in mano</b><span>Concordiamo con imprese affidabili e convenzionate pacchetti di lavori chiavi in mano, definendo in anticipo lavorazioni, materiali, standard di qualità e criteri di contabilizzazione.</span></li><li><i aria-hidden="true">⚖️</i><b>Offerte realmente confrontabili</b><span>Ogni impresa propone il proprio prezzo per lo stesso pacchetto, rendendo le offerte realmente confrontabili.</span></li><li><i aria-hidden="true">⚡</i><b>Semplicità, velocità, trasparenza</b><span>Più semplicità, velocità e trasparenza. Meno discussioni e maggiore certezza sui costi.</span></li></ul>
+<ul class="pgf"><li><i aria-hidden="true">📦</i><b>Pacchetti chiavi in mano</b><span>Concordiamo con imprese affidabili e convenzionate pacchetti di lavori chiavi in mano, definendo in anticipo lavorazioni, materiali, standard di qualità e criteri di contabilizzazione.</span></li><li><i aria-hidden="true">⚖️</i><b>Offerte realmente confrontabili</b><span>Ogni impresa propone il proprio prezzo per lo stesso pacchetto, rendendo le offerte realmente confrontabili.</span></li><li><i aria-hidden="true">⚡</i><b>Meno discussioni</b><span>Più semplicità, velocità e trasparenza. Meno discussioni e maggiore certezza sui costi.</span></li></ul>
 <h2>Al sopralluogo si decide, prima di iniziare</h2>
 <ol class="pgw pgw4 gd3"><li><b>Scegli il pacchetto</b><span>Vedi subito il prezzo e che cosa comprende.</span></li><li><b>Sopralluogo</b><span>Con la prima impresa convenzionata disponibile verifichiamo se il pacchetto è applicabile o se servono modifiche.</span></li><li><b>Modifiche concordate</b><span>Se serve cambiare qualcosa, lo si concorda per iscritto prima di partire. Poi si inizia.</span></li></ol>
 <h2>Un riferimento di fiducia tra te e l’impresa</h2><p class="pgsub">Le imprese sono selezionate: conosciamo il loro storico e i loro bilanci. Nel gestionale EdilManager teniamo visibile che siano in regola.</p>
 <ul class="pgf pgf4"><li><i aria-hidden="true">📈</i><b>Storico e bilanci</b><span>Sappiamo come hanno lavorato e quanto sono solide.</span></li><li><i aria-hidden="true">🦺</i><b>Sicurezza sul lavoro</b><span>In regola con il D.Lgs. 81/2008.</span></li><li><i aria-hidden="true">🛡️</i><b>Assicurazione</b><span>Polizza attiva e verificata.</span></li><li><i aria-hidden="true">📄</i><b>Documenti aggiornati</b><span>Visura, regolarità contributiva e scadenze sotto controllo.</span></li></ul>
 <h2>È adatto a tutti?</h2>
 <p class="gdp">Il metodo EdilMen privilegia la semplicità rispetto alla massima personalizzazione. Per chi desidera scegliere personalmente ogni materiale, componente e dettaglio esecutivo, è consigliabile affidarsi a un architetto per un progetto su misura, con tempi e costi che possono aumentare sensibilmente.</p>
+<h2 id="gdNews">Guide</h2><p class="pgsub">Consigli pratici per affrontare i lavori, permessi e bonus aggiornati.</p>
+<div class="gdl" id="gdList"></div>
+<div id="pzTop"></div>
 <div class="pgend"><div><h2>Vuoi sapere quanto costano i tuoi lavori?</h2><p>Scegli i lavori, vedi il prezzo e che cosa comprende. Il sopralluogo è gratuito.</p></div><button type="button" class="cta2go" data-top>Calcola il prezzo</button></div>
 </div></section>
 <section class="pg" id="guidaArt" aria-live="polite"><div id="gaBody"></div></section>
@@ -5417,9 +5454,9 @@ function lineTotal(key,level){return included(key)?0:qtyOf(key)*workPackages[key
 function total(level){return activeKeys().reduce((s,k)=>s+lineTotal(k,level),0)}
 
 /* ---------- passi del questionario ---------- */
-const FLOW={renovation:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],single:['mode','kind','location','property','area','scope','finish','timing','assets','computo'],new:['mode','kind','location','property','area','level','sistema','extras','finish','timing','assets','computo']};
+const FLOW={renovation:['mode','kind','location','property','docs','area','scope','finish','timing','assets','computo'],single:['mode','kind','location','property','docs','area','scope','finish','timing','assets','computo'],new:['mode','kind','location','property','area','casa','docs','level','sistema','extras','finish','timing','assets','computo']};
 const flow=()=>{const f=FLOW[state.kind]||FLOW.renovation;if(!f.includes('scope')||typeof detailSteps!=='function')return f;const out=[];for(const k of f){if(k==='area'||(k==='finish'&&noFinish()))continue;out.push(k);if(k==='scope'){if(needArea())out.push('area');out.push(...detailSteps())}}return out};
-const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,sistema:stepSistema,timing:stepTiming,assets:stepAssets,computo:stepComputo};
+const STEPS={mode:stepMode,kind:stepKind,location:stepLocation,property:stepProperty,area:stepArea,scope:stepScope,level:stepLevel,extras:stepExtras,finish:stepFinish,sistema:stepSistema,timing:stepTiming,assets:stepAssets,computo:stepComputo,casa:stepCasa,docs:stepDocs};
 
 const IMG=location.protocol==='file:'?'https://www.edilmen.it/img/prezzi/':'img/prezzi/';
 const PHOTO={apt:'interni-1',house:'involucro-0',villa:'involucro-2',semi:'involucro-1',commercial:'interni-0',prefab:'nuova-1',renovation:'interni-1',single:'bagno-1',new:'nuova-1',standard:'interni-0',medium:'interni-1',premium:'interni-2',
@@ -5574,7 +5611,7 @@ function stepArea(){
   <div class="areaw"><div class="areatop"><div class="areav"><output id="areaOut" for="areaR">${state.area}</output><span>m²</span></div><div class="areahs" aria-hidden="true"><svg viewBox="0 0 120 90"><g id="areaG">${houseIco()}</g></svg></div></div>
   <input type="range" id="areaR" class="arange" min="20" max="${mx}" step="5" value="${Math.min(mx,state.area)}" aria-label="Superficie in metri quadrati">
   <div class="afine"><span>Misura esatta</span><button type="button" class="astep" data-d="-1" aria-label="Diminuisci">−</button><input id="area" type="number" inputmode="numeric" min="10" max="2000" value="${state.area}" aria-label="Superficie esatta in m²"><button type="button" class="astep" data-d="1" aria-label="Aumenta">+</button></div>
-  ${isNew?`<div class="afloors"><span>Piani</span>${[1,2,3,4].map(n=>`<button type="button" class="achip${state.floors===n?' on':''}" data-fl="${n}">${n}</button>`).join('')}</div>`:''}</div>`+nav();
+  </div>`+nav();
   const R=$('areaR'),I=$('area');
   const paint=()=>{const p=(R.value-R.min)/(R.max-R.min)*100;R.style.setProperty('--p',p+'%');const g=$('areaG');if(g)g.setAttribute('transform',`translate(60 86) scale(${(.55+p/100*.6).toFixed(3)}) translate(-60 -86)`)};
   const set=(v,src)=>{state.area=Math.max(10,Math.min(2000,Math.round(v)||10));if(src!=='r')R.value=Math.min(mx,state.area);if(src!=='i')I.value=state.area;$('areaOut').textContent=state.area;paint();updateLive()};
@@ -5599,6 +5636,21 @@ function stepScope(){
   if(m==='componi'){state.cmp.chkL=null;wireComponi()}
   wireNav(m==='pacchetti'?!!state.pk:state.scope.length>0)}
 function toggleScope(k){if(state.scope.includes(k))state.scope=state.scope.filter(x=>x!==k);else{state.scope.push(k);state.off=state.off.filter(x=>x!==k)}updateLive()}
+function stepCasa(){const C=state.casa=state.casa||{terr:'piano',dem:'no'};
+  const row=(lab,key,cur,opts)=>`<div class="csr"><span>${lab}</span><div>${opts.map(([v,l])=>`<button type="button" class="achip${String(cur)===String(v)?' on':''}" data-cs="${key}" data-v="${v}">${l}</button>`).join('')}</div></div>`;
+  question.innerHTML=head(pos('casa'),'Casa','Com’è fatta la casa?','I piani cambiano scavi, fondazioni e tetto. Pendenza e demolizioni si verificano al sopralluogo.')+`<div class="cswrap">${row('Piani fuori terra','floors',state.floors,[[1,'1'],[2,'2'],[3,'3']])}${row('Terreno','terr',C.terr,[['piano','In piano'],['pendenza','In pendenza']])}${row('C’è un edificio da demolire?','dem',C.dem,[['no','No'],['si','Sì']])}</div>`+nav();
+  question.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>{const k=b.dataset.cs,v=b.dataset.v;if(k==='floors')state.floors=+v;else C[k]=v;state.qty={};updateLive();stepCasa()});wireNav(true)}
+function stepDocs(){const D=state.docs=state.docs||{has:null,files:[]},si=D.has==='si',nf=D.files.length;
+  question.innerHTML=head(pos('docs'),'Documenti','Hai già un computo o un progetto?')+`<div class="grid big dcg${si&&nf?' dcc':''}">${opt('No, calcolo qui il prezzo','no','Poche domande e vedi la stima','🧮',D.has==='no')}${opt('Sì, li carico qui','si','Computo, progetto, disegni, planimetrie','📎',si)}</div>
+  ${si?`<div class="dcz"><label class="dcu"><input type="file" id="dcF" multiple hidden accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.dwg,.dxf,image/*"><b>＋ Scegli i file</b><small>PDF, Excel, immagini, DWG</small></label>${nf?`<ul class="dcl">${D.files.map((f,i)=>`<li><span>📄 ${esc(f.n)}</span><button type="button" data-dx="${i}" aria-label="Togli ${esc(f.n)}">×</button></li>`).join('')}</ul>
+   <div class="dca"><button type="button" class="btn next" data-lead="documenti">Computo con i prezzi EdilMen · ${SBLOCCO.prezzo} €</button><button type="button" class="btn back" id="dcS">Prenota il sopralluogo</button></div>
+   <p class="mini">Quotiamo il tuo computo con i prezzi delle imprese convenzionate: i file ce li mandi su WhatsApp quando ti scriviamo. Oppure continua e calcola qui la stima.</p>`:''}</div>`:''}`+nav(true,true,si&&nf?'Fai la stima →':'Continua →');
+  bindSingle(v=>{D.has=v;if(v==='no')D.files=[];setTimeout(stepDocs,0)});
+  const F=$('dcF');if(F)F.onchange=()=>{[...F.files].slice(0,12).forEach(f=>{if(!D.files.some(x=>x.n===f.name))D.files.push({n:f.name.slice(0,120),k:Math.round(f.size/1024)})});stepDocs()};
+  question.querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>{D.files.splice(+b.dataset.dx,1);stepDocs()});
+  const s=$('dcS');if(s)s.onclick=()=>openGara();wireNav(!!D.has)}
+function casaNotes(){const N=[],C=state.casa,D=state.docs;if(state.kind==='new'&&C){if(C.terr==='pendenza')N.push('Terreno in pendenza: scavi e fondazioni da verificare al sopralluogo');if(C.dem==='si')N.push('C’è un edificio da demolire: la demolizione si quota al sopralluogo')}
+  if(D&&D.has==='si')N.push('Ha già computo o progetto'+(D.files.length?': '+D.files.map(f=>f.n).join(', '):''));return N}
 function stepLevel(){
   question.innerHTML=head(pos('level'),'Livello di consegna','A che livello vuoi la casa?')+`<div class="grid big">${opt('Chiavi in mano','turnkey','Struttura, impianti e finiture complete','🔑',state.newLevel==='turnkey')}${opt('Grezzo avanzato','rough','Struttura + involucro + serramenti','🧱',state.newLevel==='rough')}${opt('Ampliamento','extension','Nuovo volume su edificio esistente','➕',state.newLevel==='extension')}${opt('Solo alcune fasi','phases','Scegli tu le fasi','🧩',state.newLevel==='phases')}</div>`+nav();
   bindSingle(v=>{state.newLevel=v;state.scope=[...NEW_PRESET[v]];state.off=[];});wireNav(!!state.newLevel)}
@@ -5622,7 +5674,7 @@ function stepTiming(){const n=pos('timing'),P=needPermessi(),C=needContributi();
   const ok=()=>!!state.timing&&(!P||!!state.permessi)&&(!C||!!state.contributi);
   const yn=(lab,key,opts)=>`<div class="ynq"><b>${lab}</b><div class="ynb">${opts.map(([v,l])=>`<button type="button" class="ynbtn${state[key]===v?' on':''}" aria-pressed="${state[key]===v}" data-yn="${key}|${v}">${l}</button>`).join('')}</div></div>`;
   question.innerHTML=head(n,'Tempistica','Quando vuoi iniziare?')+`<div class="grid3 tgrid">${[['now','Subito','⚡'],['1-3','1–3 mesi','📅'],['3-6','3–6 mesi','🗓️'],['6-12','6–12 mesi','⏳'],['explore','Sto valutando','🤔'],['unknown','Non lo so','❔']].map(([v,l,e])=>opt(l,v,'',e,state.timing===v)).join('')}</div>
-  ${P||C?`<div class="yns">${P?yn('Hai già i permessi per iniziare?','permessi',[['si','Sì'],['aiuto','No, mi serve un aiuto']]):''}${C?yn('Hai già calcolato tutti i contributi compatibili che puoi ottenere?','contributi',[['si','Sì'],['consulenza','No, mi interessa una consulenza gratuita']]):''}</div>`:''}`+nav();
+  ${P||C?`<div class="yns">${P?yn('Hai già i permessi per iniziare?','permessi',[['si','Sì'],['aiuto','No, mi serve un aiuto']]):''}${C?yn('Hai già calcolato tutti i contributi compatibili che puoi ottenere?','contributi',[['si','Sì'],['consulenza','No, mi interessa una consulenza']]):''}</div>`:''}`+nav();
   question.querySelectorAll('.tgrid .opt').forEach(b=>b.onclick=()=>{state.timing=b.dataset.v;question.querySelectorAll('.tgrid .opt').forEach(x=>x.classList.toggle('active',x===b));updateLive();enableNext(ok())});
   question.querySelectorAll('[data-yn]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.yn.split('|');state[k]=v;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});updateLive();enableNext(ok())});
   wireNav(ok())}
@@ -5754,7 +5806,7 @@ function renderPacchetti(){const box=$('pacchetti');if(!box)return;const D=pkxDa
       return `<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${s.ph}.webp')"><i class="pkxk">Classe A</i><span class="pkxw" title="Sezione della parete: ${esc(strati(s.id))}">${wallSvg(s.id)}</span></div><div class="pkxb"><h3>${t}</h3><p>${sub}</p><div class="pkxt"><span>Cantiere ${p.d?p.d.lo+'–'+p.d.hi:'—'} settimane</span><span>Parete U ≈ ${s.U}</span>${dd?`<span class="pkxd">${dd>0?'+':'−'}${Math.abs(dd)}% sul laterizio</span>`:'<span class="pkxd">riferimento</span>'}</div>${price(p.v,`<em>${money(Math.round(p.v/150/10)*10)} al m²</em>`)}</div></article>`}).join('')
     :D.reno.map(P=>`<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkxb"><h3>${P.t}</h3><p><b>${P.ex}</b></p><p>${P.inc}</p>${price(P.p.v)}</div></article>`).join('')
      ,perso=casa?'':`<article class="pkxc pkxm"><div class="pkxb"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="44" height="44"><h3>Personalizza la tua ristrutturazione</h3><p>Scegli le lavorazioni stanza per stanza, anche partendo dal catastino.</p><div class="pkxpr"><small>prezzo</small><b>su misura</b></div></div></article>`;
-  box.innerHTML=`<div class="pkx"><div class="pkxh"><div><div class="kicker">Esempi di prezzo</div><h2>Pacchetti pronti o componi passo passo</h2><p class="pkxs">Costano meno di un lavoro su misura perché non c’è niente da reinventare: <b>materiali, lavorazioni e tempi sono già definiti</b> e nessuno deve studiare soluzioni complesse.</p></div>
+  box.innerHTML=`<div class="pkx"><div class="pkxh"><div><div class="kicker">Esempi di prezzo</div><h2>Cosa si intende per pacchetti edili?</h2><p class="pkxs">Lavori chiavi in mano con <b>materiali, lavorazioni e tempi già definiti</b>: costano meno perché non c’è niente da reinventare.</p><a class="pkxm2" href="#guide">Scopri il metodo EdilMen →</a></div>
   <div class="pktabs" role="tablist">${[['ristrutturazione','Ristrutturare'],['costruzione','Costruire casa']].map(([k,l])=>`<button type="button" role="tab" class="${pkTab===k?'on':''}" data-pt="${k}" aria-selected="${pkTab===k}">${l}</button>`).join('')}</div></div>
   ${casa?'<p class="pkxi"><b>Stessa casa, sistemi diversi:</b> 150 m² su 2 piani, chiavi in mano, in classe A.</p>':''}
   <div class="pkxrow"><button type="button" class="pkxar" data-ar="-1" aria-label="Pacchetti precedenti" disabled>‹</button><div class="pkxg${casa?' casa':''}" id="pkxG" tabindex="0" aria-label="${casa?'Sistemi costruttivi':'Pacchetti'}: scorri per vederli tutti">${cards}</div><button type="button" class="pkxar" data-ar="1" aria-label="Altri pacchetti">›</button></div>${perso}
@@ -5772,7 +5824,7 @@ const LEADS=Object.assign({endpoint:'',email:'edilmen.info@gmail.com'},window.EM
 const SITO=/(^|\.)edilmen\.it$|^edilmen-identico[\w-]*\.up\.railway\.app$/.test(location.hostname);   // sito vero (non l'anteprima)
 function legacyLead(kind,d){const nm=String(d.nome||'').trim().split(/\s+/),ct=String(d.contatto||d.whatsapp||'').trim(),em=/@/.test(ct),can=String(d.canale||'WhatsApp').toLowerCase(),pz=+d.prezzo||+d.prezzo_lavori||0;
   return {tipo:'procedura',nome:nm[0]||'',cognome:nm.slice(1).join(' '),telefono:em?'':ct,email:em?ct:'',canale_contatto:em?'email':/whats/.test(can)?'whatsapp':'telefono',comune:d.comune||'',regione:d.zona||'',
-   lavoro:{origine:'sito-2027',richiesta:kind,descrizione:d.lavoro||'',lavori:d.lavori||[],livello:d.livello||'',indirizzo:d.indirizzo||'',note:d.note||'',sopralluogo_richiesto:d.sopralluogo||'',preferenze_impresa:d.preferenze||[],consulenza:d.consulenza||'',piano:d.piano||'',pagina:d.pagina||'',importo:d.importo||null,pagamento:d.pagamento||'',non_sa_cosa_fare:false},
+   lavoro:{origine:'sito-2027',richiesta:kind,descrizione:d.lavoro||'',lavori:d.lavori||[],livello:d.livello||'',indirizzo:d.indirizzo||'',note:d.note||'',sopralluogo_richiesto:d.sopralluogo||'',preferenze_impresa:d.preferenze||[],consulenza:d.consulenza||'',piano:d.piano||'',pagina:d.pagina||'',documenti:d.documenti||[],importo:d.importo||null,pagamento:d.pagamento||'',non_sa_cosa_fare:false},
    quotazione:pz?{tipo:'reale',min:pz,media:pz,max:pz,offerta:pz}:null,impresa_scelta:null,appuntamento:d.sopralluogo?{modalita:'sopralluogo',giorno:null,ora:null,da_fissare:true}:null,
    utm:{},referrer:document.referrer||'',pagina_ingresso:location.pathname,consensi:{privacy:true,condivisione_imprese:kind!=='convenzione'&&kind!=='accesso',marketing:false},sito_web:'',meta_ads:null}}
 async function sendLead(kind,data){const payload={tipo:kind,quando:new Date().toISOString(),...data},ep=LEADS.endpoint||(SITO?'/api/lead':'');
@@ -5781,11 +5833,11 @@ async function sendLead(kind,data){const payload={tipo:kind,quando:new Date().to
 const leadMail=(subj,rows)=>`mailto:${LEADS.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(rows.filter(Boolean).join('\n'))}`;
 const leadNote=(res,href)=>res&&res.ok?'':`<p class="lprev"><b>${res&&res.why!=='off'?'Invio non riuscito':'Anteprima del sito'}</b>: ${res&&res.why!=='off'?'la richiesta non è arrivata a EdilMen.':'l’invio automatico a EdilMen non è ancora attivo.'} <a href="${href}" target="_blank" rel="noopener">Inviala per email</a></p>`;
 const PRIV='https://www.edilmen.it/#privacy';
-function openLead(k,plan){bk={type:'lead',az:k==='impresa',ac:k==='accesso',plan:plan||''};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
+function openLead(k,plan){bk={type:'lead',az:k==='impresa',ac:k==='accesso',doc:k==='documenti',plan:plan||''};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
 function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.leadAz||{name:'',wa:'',ok:false}):(state.lead=state.lead||{name:state.sName||'',wa:state.sPhone||'',ok:false});body.scrollTop=0;
   if(L.res){body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot-ok.webp" alt="" width="56" height="56"><div><div class="kicker">Fatto</div><h3 id="bkT">Grazie, ${esc(L.name.trim().split(/\s+/)[0])}</h3></div></div><p class="gsum">Ti scriviamo su WhatsApp al <b>${esc(L.wa)}</b>.</p>${leadNote(L.res,L.mail)}<button type="button" class="btn next biggo" id="bkClose">Chiudi</button>`;$('bkClose').onclick=closeBook;return}
-  body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="56" height="56"><div><div class="kicker">${AZ?'Per imprese e artigiani':bk.ac?'Area clienti':'Per saperne di più'}</div><h3 id="bkT">${AZ?'Richiesta di convenzione':bk.ac?'Richiedi l’accesso':'Ti scriviamo noi'}</h3></div></div>
-  <p class="gsum">${AZ?(bk.plan?'<span class="lpl">Piano scelto: <b class="lplan">'+esc(bk.plan)+'</b></span>Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta per attivarlo, senza impegno.':'Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta, senza impegno.'):bk.ac?'Lascia nome e WhatsApp: ti attiviamo l’area clienti e ti mandiamo le credenziali.':'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
+  body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="56" height="56"><div><div class="kicker">${AZ?'Per imprese e artigiani':bk.ac?'Area clienti':bk.doc?'Hai già computo o progetto':'Per saperne di più'}</div><h3 id="bkT">${AZ?'Richiesta di convenzione':bk.ac?'Richiedi l’accesso':bk.doc?'Computo con i prezzi EdilMen · '+SBLOCCO.prezzo+' €':'Ti scriviamo noi'}</h3></div></div>
+  <p class="gsum">${AZ?(bk.plan?'<span class="lpl">Piano scelto: <b class="lplan">'+esc(bk.plan)+'</b></span>Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta per attivarlo, senza impegno.':'Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta, senza impegno.'):bk.ac?'Lascia nome e WhatsApp: ti attiviamo l’area clienti e ti mandiamo le credenziali.':bk.doc?'Lascia nome e WhatsApp: ti scriviamo per ricevere i file e per il pagamento con Satispay. Il computo quotato ti arriva su WhatsApp, IVA inclusa.':'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
   <div class="gf"><input id="lName" autocomplete="given-name" enterkeyhint="next" placeholder="${AZ?'Nome e impresa':'Nome'}" aria-label="${AZ?'Nome e impresa':'Nome'}" value="${esc(L.name)}"><input id="lWa" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" placeholder="Numero WhatsApp" aria-label="Numero WhatsApp" value="${esc(L.wa)}"></div>
   <label class="consent"><input type="checkbox" id="lOk" ${L.ok?'checked':''}><span>Ho letto l’<a href="${PRIV}" target="_blank" rel="noopener">informativa privacy</a> e acconsento a essere contattato su WhatsApp per questa richiesta.</span></label>
   <button type="button" class="btn next biggo" id="lGo" disabled>Invia</button>`;
@@ -5793,7 +5845,7 @@ function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.l
   $('lName').oninput=e=>{L.name=e.target.value;chk()};$('lWa').oninput=e=>{L.wa=e.target.value;chk()};$('lOk').onchange=e=>{L.ok=e.target.checked;chk()};chk();
   $('lWa').onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};
   go.onclick=async()=>{go.disabled=true;go.classList.add('busy');go.textContent='Invio…';
-    const [res]=await Promise.all([sendLead(AZ?'convenzione':bk.ac?'accesso':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':bk.ac?'Area clienti':'Pacchetti',...(AZ&&bk.plan?{piano:bk.plan}:{})}),new Promise(r=>setTimeout(r,600))]);
+    const [res]=await Promise.all([sendLead(AZ?'convenzione':bk.ac?'accesso':bk.doc?'computo_documenti':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':bk.ac?'Area clienti':bk.doc?'Documenti':'Pacchetti',...(bk.doc?{documenti:((state.docs||{}).files||[]).map(f=>f.n),importo:SBLOCCO.prezzo,pagamento:'Satispay',comune:state.location||''}:{}),...(AZ&&bk.plan?{piano:bk.plan}:{})}),new Promise(r=>setTimeout(r,600))]);
     L.res=res;L.mail=leadMail(AZ?'Richiesta di convenzione dal sito EdilMen':'Richiesta di informazioni dal sito EdilMen',['Nome: '+L.name.trim(),'WhatsApp: '+L.wa.trim(),AZ?'Richiesta: convenzione con EdilMen (impresa o artigiano)'+(bk.plan?' · piano '+bk.plan:''):'Richiesta: informazioni su pacchetti e prezzi','Consenso al contatto su WhatsApp: sì']);
     if(!AZ){if(!state.sName)state.sName=L.name.trim();if(!state.sPhone)state.sPhone=L.wa.trim()}
     if(!$('bk').hidden&&bk.type==='lead')drawLead()}}
@@ -5862,16 +5914,16 @@ function drawGara(){const body=$('bkBody'),cur=Math.round(total(state.finish)/10
   const gg=giorniLav(5),F=['Mattina','Pomeriggio'],nc=needCons(),mail=state.sCh==='mail';
   body.innerHTML=`<h3 id="bkT">Come vuoi essere contattato?</h3>
   <div class="chs" role="group" aria-label="Come vuoi essere contattato">${CH.map(([k,e,t,d])=>`<button type="button" class="ch${state.sCh===k?' on':''}" data-ch="${k}" aria-pressed="${state.sCh===k}"><span aria-hidden="true">${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
-  <div class="gf"><input id="gName" autocomplete="name" enterkeyhint="next" placeholder="Nome" aria-label="Nome" value="${esc(state.sName||'')}">${mail?`<input id="gCt" type="email" inputmode="email" autocomplete="email" placeholder="La tua email" aria-label="La tua email" value="${esc(state.sMail||'')}">`:`<input id="gCt" type="tel" inputmode="tel" autocomplete="tel" placeholder="${state.sCh==='wa'?'Numero WhatsApp':'Numero di telefono'}" aria-label="${state.sCh==='wa'?'Il tuo numero WhatsApp':'Il tuo numero di telefono'}" value="${esc(state.sPhone||'')}">`}
+  <div class="gf"><input id="gName" autocomplete="name" enterkeyhint="next" placeholder="Nome *" aria-label="Nome, obbligatorio" required value="${esc(state.sName||'')}">${mail?`<input id="gCt" type="email" inputmode="email" autocomplete="email" placeholder="La tua email *" aria-label="La tua email, obbligatoria" required value="${esc(state.sMail||'')}">`:`<input id="gCt" type="tel" inputmode="tel" autocomplete="tel" placeholder="${state.sCh==='wa'?'Numero WhatsApp *':'Numero di telefono *'}" required aria-label="${state.sCh==='wa'?'Il tuo numero WhatsApp':'Il tuo numero di telefono'}" value="${esc(state.sPhone||'')}">`}
   <input id="gAddr" class="gfw" autocomplete="street-address" placeholder="Indirizzo dell’immobile (facoltativo)" aria-label="Indirizzo dell’immobile, facoltativo" value="${esc(state.addr||'')}"></div>
   <div class="bkl">Sopralluogo gratuito: quando?</div>
   <div class="slots gd">${gg.map((x,i)=>`<button type="button" class="slot${bk.day===i?' on':''}" data-day="${i}"><small>${x.toLocaleDateString('it-IT',{weekday:'short'})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString('it-IT',{month:'short'})}</small></button>`).join('')}</div>
   <div class="slots fasce">${F.map((f,i)=>`<button type="button" class="slot${bk.f===i?' on':''}" data-f="${i}">${f}</button>`).join('')}</div>
-  ${nc?`<label class="consent cons2"><input type="checkbox" id="gCons" ${state.gCons===false?'':'checked'}><span>Aggiungi la consulenza gratuita su ${consTopics()}</span></label>`:''}
+  ${nc?`<label class="consent cons2"><input type="checkbox" id="gCons" ${state.gCons===false?'':'checked'}><span>Aggiungi la consulenza su ${consTopics()}</span></label>`:''}
   <label class="consent"><input type="checkbox" id="bOk" ${state.sOk?'checked':''}><span>Ho letto l’<a href="${PRIV}" target="_blank" rel="noopener">informativa privacy</a> e acconsento a essere contattato per questa richiesta.</span></label>
   <div class="gact gst"><button type="button" class="btn next biggo" id="bGo" disabled>Prenota il sopralluogo gratuito</button></div>
-  <p class="mini gprv">Fino al sopralluogo l’impresa vede solo lavori, comune e foto: non il tuo nome né i tuoi contatti. <button type="button" class="linkb" data-how>Come funziona</button></p>`;
-  const go=$('bGo'),chk=()=>{go.disabled=!(bk.day!=null&&bk.f!=null&&(state.sName||'').trim().length>1&&contactOk()&&state.sOk)};
+  <p class="greq" id="gReq" role="status" hidden></p><p class="mini gprv" id="gPrv">Fino al sopralluogo l’impresa vede solo lavori, comune e foto: non il tuo nome né i tuoi contatti. <button type="button" class="linkb" data-how>Come funziona</button></p>`;
+  const go=$('bGo'),chk=()=>{const nm=(state.sName||'').trim().length>1,ct=contactOk(),M=[];if(!nm)M.push('nome');if(!ct)M.push(mail?'email':state.sCh==='wa'?'numero WhatsApp':'numero di telefono');if(bk.day==null)M.push('giorno');if(bk.f==null)M.push('mattina o pomeriggio');if(!state.sOk)M.push('consenso privacy');go.disabled=M.length>0;const h=$('gReq'),pv=$('gPrv');if(h){h.hidden=!M.length;h.innerHTML=M.length?'<b>Per prenotare manca:</b> '+M.join(', '):''}if(pv)pv.hidden=M.length>0;$('gName').classList.toggle('miss',!nm);$('gCt').classList.toggle('miss',!ct)};
   body.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{if(state.sCh!==b.dataset.ch){state.sCh=b.dataset.ch;drawGara();const c=$('gCt');if(c&&matchMedia('(min-width:861px)').matches)c.focus()}});
   body.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{bk.day=+b.dataset.day;body.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('on',x===b));chk()});
   body.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bk.f=+b.dataset.f;body.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));chk()});
@@ -5883,12 +5935,12 @@ function drawGara(){const body=$('bkBody'),cur=Math.round(total(state.finish)/10
     const dati={nome:state.sName.trim(),canale,contatto:ct,indirizzo:(state.addr||'').trim(),comune:state.location,zona:geoCoef().n,sopralluogo:lbl,lavoro:jobLabel(),lavori,livello:LEVELS[state.finish],prezzo:cur,preferenze:req,note,consulenza:cons?consTopics():'',consenso:true};
     const [res]=await Promise.all([sendLead('sopralluogo',dati),new Promise(r=>setTimeout(r,700))]);
     state.sopralluogo=lbl;if(cons&&!state.consulenza)state.consulenza=lbl+', con il sopralluogo';
-    state.gara={res,mail:leadMail('Sopralluogo EdilMen: '+jobLabel(),['Nome: '+dati.nome,canale+': '+ct,dati.indirizzo&&'Indirizzo: '+dati.indirizzo,'Zona: '+(state.location||dati.zona),'Sopralluogo richiesto: '+lbl,'','Lavoro: '+dati.lavoro+' · livello '+dati.livello,'Prezzo indicato: '+money(cur)+' IVA esclusa','Voci: '+lavori.join(', '),note.length&&'Indicazioni: '+note.join('; '),req.length&&'Preferenze sull’impresa: '+req.join(', '),cons&&'Consulenza gratuita su '+consTopics(),'','Consenso al contatto per questa richiesta: sì'])};
+    state.gara={res,mail:leadMail('Sopralluogo EdilMen: '+jobLabel(),['Nome: '+dati.nome,canale+': '+ct,dati.indirizzo&&'Indirizzo: '+dati.indirizzo,'Zona: '+(state.location||dati.zona),'Sopralluogo richiesto: '+lbl,'','Lavoro: '+dati.lavoro+' · livello '+dati.livello,'Prezzo indicato: '+money(cur)+' IVA esclusa','Voci: '+lavori.join(', '),note.length&&'Indicazioni: '+note.join('; '),req.length&&'Preferenze sull’impresa: '+req.join(', '),cons&&'Consulenza su '+consTopics(),'','Consenso al contatto per questa richiesta: sì'])};
     if(!$('bk').hidden&&bk.type==='gara'){bk.gs=3;drawGara()}if(state.view==='compare')showCompare(true);renderQuest()}}
 function consStrip(){if(!needCons())return '';
-  return `<div class="cstrip"><span>📐 Ti aiutiamo con <b>${consTopics()}</b>: consulenza gratuita con un nostro tecnico.</span>${state.consulenza?`<b class="cok">✓ ${esc(cap1(state.consulenza))}</b>`:'<button type="button" class="btn next" data-book="consulenza">Fissa la consulenza</button>'}</div>`}
+  return `<div class="cstrip"><span>📐 Ti aiutiamo con <b>${consTopics()}</b>: consulenza con un nostro tecnico.</span>${state.consulenza?`<b class="cok">✓ ${esc(cap1(state.consulenza))}</b>`:'<button type="button" class="btn next" data-book="consulenza">Fissa la consulenza</button>'}</div>`}
 /* ---------- risultato: le tre soluzioni e il sopralluogo in una schermata, i dettagli in schede ---------- */
-const RTABS=()=>[['voci','Cosa comprende'],...(state.kind==='new'?[['sistema','Sistema costruttivo']]:[]),['tempi','Tempi e pagamenti'],['garanzie','Garanzie'],['permessi','Permessi e bonus'],['computo','Computo completo']];
+const RTABS=()=>[['voci','Cosa comprende'],...(state.kind==='new'?[['sistema','Sistema costruttivo']]:[]),['tempi','Stima cronoprogramma'],['permessi','Permessi e bonus'],...(state.unlocked?[['computo','Computo completo']]:[])];
 function rPanel(t){if(t==='sistema')return sistemiBlock();if(t==='tempi')return cronoBlock();if(t==='garanzie')return protBlock(false);if(t==='permessi')return consultBlock();if(t==='computo')return proBlock();
   const N=typeof pkNotes==='function'?pkNotes():[];
   return `<section class="voci2" id="voci"><div class="chips" aria-label="Lavori scelti">${activeKeys().map(k=>`<span class="chipx">${esc(workPackages[k].name)}<button type="button" data-rmc="${k}" aria-label="Togli ${esc(workPackages[k].name)}">×</button></span>`).join('')}</div>${N.length?`<div class="mynotes"><b>Le tue indicazioni</b><ul>${N.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${typeof energyBox==='function'?energyBox():''}<p class="mini">Tocca una voce: vedi cosa è compreso, cambi finitura o quantità e il totale si aggiorna.</p>${vociList()}</section>`}
@@ -5979,11 +6031,7 @@ function cronoBlock(){
   const esterni=rows.some(r=>['Involucro e coperture','Scavi e fondazioni','Opere strutturali','Sistemazioni esterne'].includes(r.cap));
   return `<section class="crono" id="crono"><h3 class="sec">Quando: circa ${d.lo===d.hi?d.lo:d.lo+'–'+d.hi} settimane${mesi?` (${Math.round(d.lo/4.33)}–${Math.round(d.hi/4.33)} mesi)`:''}</h3>
   <div class="gwrap"><table class="gantt"><thead><tr><th></th>${Array.from({length:col},(_,i)=>`<th>${i+1}</th>`).join('')}<th></th></tr></thead><tbody>${fasi.map((f,i)=>`<tr><th><span>${i+1}</span>${esc(f.nome)}</th><td colspan="${col}" class="gbar"><i style="left:${pc(f.a)}%;width:${pc(f.d)}%"></i>${f.p?`<i class="gp" style="left:${pc(f.b)}%;width:${pc(f.p)}%"></i>`:''}</td><td class="gend">${mesi?'M':'S'}${Math.max(1,Math.ceil(f.b/passo))}</td></tr>`).join('')}</tbody></table></div>
-  <p class="mini">${mesi?'Mesi':'Settimane'} lavorative dall’inizio dei lavori${fasi.some(f=>f.p)?' · <i class="gleg"></i> asciugatura':''}. Le date le fissa l’impresa nel contratto.</p>
-  <h3 class="sec" id="salsec">Come si paga: a stato di avanzamento</h3>
-  <div class="salbar">${sal.map(([a,b,p])=>`<div style="flex:${p}"><b>${Math.round(p*100)}%</b><span>${money(best*p)}</span><small>${a}</small></div>`).join('')}</div>
-  <p class="mini">Sul prezzo EdilMen, IVA esclusa. Non paghi nulla prima del contratto.</p>
-  <details class="more"><summary>Cosa serve da te e cosa sapere</summary><ul><li>Accesso al cantiere, acqua e corrente utilizzabili</li><li>${state.kind==='new'?'Permesso di costruire prima dell’inizio':'Locali liberi, salvo accordi diversi'}</li><li>Scelta dei materiali entro le date dell’impresa</li><li>Serramenti, sanitari e porte vanno ordinati per tempo</li><li>Ogni variazione si concorda per iscritto e può spostare i tempi</li>${esterni?'<li>Getti e lavori esterni solo con meteo adatto, sopra 5 °C</li>':''}</ul></details></section>`}
+  <p class="mini">${mesi?'Mesi':'Settimane'} lavorative dall’inizio dei lavori${fasi.some(f=>f.p)?' · <i class="gleg"></i> asciugatura':''}. Le date le fissa l’impresa nel contratto.</p></section>`}
 
 function proBlock(){
   const S=compSummary(state.finish);if(!S.rows.length)return '';
@@ -6041,7 +6089,7 @@ let emN=0;const emU=s=>s.replace(/§/g,''+(++emN)),fly=()=>emU(FLY),tuck=()=>emU
 /* ===== v7 preventivo (10/12/2026) ===== */
 function lvOf(k,level){return (state.lvk&&state.lvk[k])||level}
 /* ---------- gioco del cantiere: tappe, livello, precisione ---------- */
-const QUEST_LBL={kind:'Progetto',location:'Zona',property:'Immobile',area:'Misure',scope:'Lavori',level:'Consegna',sistema:'Sistema',extras:'Opzioni',finish:'Finiture',timing:'Tempi',assets:'Foto',computo:'Computo'};
+const QUEST_LBL={kind:'Progetto',location:'Zona',property:'Immobile',area:'Misure',scope:'Lavori',level:'Consegna',sistema:'Sistema',extras:'Opzioni',finish:'Finiture',timing:'Tempi',assets:'Foto',computo:'Computo',casa:'Casa',docs:'Documenti'};
 const RANKS=['Progetto','Fondamenta','Muri','Tetto','Finiture','Chiavi in mano'];
 function past(k){const i=pos(k);return state.view==='compare'||(i>=0&&state.step>i)}
 function precision(){if(state.sopralluogo)return 100;let p=30;if(state.kind)p+=5;if(state.location.trim().length>1)p+=10;if(state.property)p+=5;if(past('area')||(!flow().includes('area')&&past('scope')))p+=10;if(activeKeys().length)p+=15;if(past('finish'))p+=5;if(state.timing)p+=5;if(state.assets)p+=({photo:10,plan:12,both:15,none:3})[state.assets]||0;return Math.min(99,p)}
@@ -6130,12 +6178,12 @@ function protReveal(){const L=document.querySelectorAll('.prot2.home .p2c'),M=do
 
 /* ---------- professionista per permessi e fattibilità ---------- */
 const docSvg=()=>'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="12" width="70" height="92" rx="6" fill="#fff" stroke="#001E6C" stroke-width="3"/><path d="M34 34h46M34 46h46M34 58h30M34 70h38" stroke="#C3CFE3" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="86" r="20" fill="#0066E6"/><path d="m75 86 6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function consultBlock(){return `<section class="consult" id="consulenza"><div class="cic">${docSvg()}</div><div><div class="kicker">Consulenza gratuita su permessi e bonus</div><h3>Capiamo insieme cosa serve e cosa manca</h3><ul><li><b>Cosa serve:</b> la pratica giusta, CILA, SCIA o permesso di costruire</li><li><b>Cosa manca:</b> documenti, vincoli e regolarità urbanistica dell’immobile</li><li><b>Cosa puoi ottenere:</b> contributi e bonus, e se si possono sommare</li></ul><div class="cact"><button type="button" class="btn next" data-book="consulenza">${state.consulenza?'Richiesta inviata ✓':'Fissa la consulenza gratuita →'}</button><small>${state.consulenza?'Per '+esc(state.consulenza):'Con un nostro tecnico · in ufficio, in video o al telefono'}</small></div></div></section>`}
-function consultMini(){return `<div class="cmini"><span>📐 <b>Ti manca un professionista?</b> Permessi in Comune e fattibilità della ristrutturazione: consulenza gratuita.</span><button type="button" class="linkb" data-book="consulenza">${state.consulenza?'Richiesta ✓':'Fissa un appuntamento'}</button></div>`}
+function consultBlock(){return `<section class="consult" id="consulenza"><div class="cic">${docSvg()}</div><div><div class="kicker">Consulenza su permessi e bonus</div><h3>Capiamo insieme cosa serve e cosa manca</h3><ul><li><b>Cosa serve:</b> la pratica giusta, CILA, SCIA o permesso di costruire</li><li><b>Cosa manca:</b> documenti, vincoli e regolarità urbanistica dell’immobile</li><li><b>Cosa puoi ottenere:</b> contributi e bonus, e se si possono sommare</li></ul><div class="cact"><button type="button" class="btn next" data-book="consulenza">${state.consulenza?'Richiesta inviata ✓':'Fissa la consulenza →'}</button><small>${state.consulenza?'Per '+esc(state.consulenza):'Con un nostro tecnico · in ufficio, in video o al telefono'}</small></div></div></section>`}
+function consultMini(){return `<div class="cmini"><span>📐 <b>Ti manca un professionista?</b> Permessi in Comune e fattibilità della ristrutturazione: consulenza con un nostro tecnico.</span><button type="button" class="linkb" data-book="consulenza">${state.consulenza?'Richiesta ✓':'Fissa un appuntamento'}</button></div>`}
 
 /* ---------- prenotazione semplice: sopralluogo o consulenza ---------- */
 const BK={sopralluogo:{t:'Fissa il sopralluogo gratuito',s:'L’impresa viene a vedere la casa, con un referente EdilMen nei progetti più complessi: il prezzo si conferma sulle misure reali. Gratis e senza impegno.',f:['Mattina (9–12)','Pomeriggio (14–18)'],ok:'Sopralluogo richiesto'},
- consulenza:{t:'Consulenza gratuita su permessi e contributi',s:'Un tecnico studia con te permessi in Comune, vincoli, fattibilità e contributi che puoi ottenere, prima di spendere un euro.',f:['In ufficio','In videochiamata','Al telefono'],ok:'Consulenza richiesta'}};
+ consulenza:{t:'Consulenza su permessi e contributi',s:'Un tecnico studia con te permessi in Comune, vincoli, fattibilità e contributi che puoi ottenere, prima di spendere un euro.',f:['In ufficio','In videochiamata','Al telefono'],ok:'Consulenza richiesta'}};
 let bk={type:null,day:null,f:null};
 function openBook(type,day=null,f=null){if(type==='sopralluogo'){openGara();return}bk={type,day,f};const m=$('bk');m.hidden=false;document.body.classList.add('bk-open');drawBook();setTimeout(()=>{const x=$('bName')||$('bkX');if(x)x.focus()},30)}
 function closeBook(){if(bk&&bk.tm){bk.tm.forEach(clearTimeout);bk.tm=null}if(bk&&bk.off){bk.off();bk.off=null}document.querySelector('.bkbox').classList.remove('wide');$('bk').hidden=true;document.body.classList.remove('bk-open')}
@@ -6617,7 +6665,7 @@ const GUIDE=[
 <li><b>Non è uno sconto.</b> Sconto in fattura e cessione del credito non ci sono più: la detrazione si recupera nella dichiarazione dei redditi, in dieci rate annuali, e solo se hai abbastanza imposte da pagare.</li>
 <li><b>Redditi alti.</b> Sopra i 75.000 euro di reddito ci sono limiti ulteriori alle detrazioni.</li></ul>
 <p>Superbonus e bonus barriere architettoniche al 75% sono terminati.</p>
-<p>Per questo i prezzi EdilMen sono sempre al lordo dei bonus. Se vuoi sapere a quali agevolazioni puoi accedere, chiedi la consulenza gratuita insieme al preventivo, e per la tua situazione fiscale senti il commercialista.</p>
+<p>Per questo i prezzi EdilMen sono sempre al lordo dei bonus. Se vuoi sapere a quali agevolazioni puoi accedere, chiedi la consulenza insieme al preventivo, e per la tua situazione fiscale senti il commercialista.</p>
 <p class="gaf">Fonti: Agenzia delle Entrate, guida «Ristrutturazioni edilizie: le agevolazioni fiscali» (edizione 2026); disegno di legge di Bilancio 2027.</p>`},
 {id:'cila-scia-permesso-di-costruire',cat:'Permessi',min:3,img:'esterni-0',t:'CILA, SCIA o permesso di costruire: quale pratica serve',
  x:'Molti lavori in casa non richiedono pratiche. Altri sì, e iniziare senza costa caro.',
@@ -6828,6 +6876,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-scroll]');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg.emf,svg.emt,svg.eml,svg.emh').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 
 
+/* v7.35 · indicazioni di casa e documenti tra le note; logo = pagina iniziale */
+if(typeof pkNotes==='function'){const _pkN=pkNotes;pkNotes=function(){return _pkN().concat(casaNotes())}}
+{const lg=document.querySelector('.top .logo2');if(lg)lg.addEventListener('click',e=>{e.preventDefault();if(!$('bk').hidden&&typeof closeBook==='function')closeBook();state.docs=null;state.casa=null;resetAll();goHome();window.scrollTo({top:0,behavior:'auto'})})}
 /* v7.33 · menu sul telefono */
 {const mb=document.getElementById('lmn'),tp=document.querySelector('.top');if(mb&&tp){const set=o=>{tp.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')};
   mb.addEventListener('click',()=>set(!tp.classList.contains('mopen')));tp.addEventListener('click',e=>{if(e.target.closest('.links a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}
