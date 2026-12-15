@@ -1369,7 +1369,7 @@ body.is-compare .wrap .shell{max-width:1196px}
 .ftc a:hover{color:#fff;text-decoration:underline}
 .ftc a:focus-visible,.ftb a:focus-visible{outline:2px solid #FFC21A;outline-offset:2px;border-radius:4px}
 .ftc a[data-how]{color:#93A7D6;font-size:13px}
-.ftl{max-width:1240px;margin:0 auto;padding:14px 22px 26px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;line-height:1.55;color:#93A7D6}
+.ftl{max-width:1240px;margin:0 auto;padding:12px 22px 24px;border-top:1px solid rgba(255,255,255,.14);font-size:10.5px;line-height:1.5;color:#93A7D6}
 body.started:not(.is-compare):not(.is-page) .ft{display:none}
 body.is-compare:not(.is-page) .ft{padding-bottom:84px}
 @media(max-width:760px){.ftin{grid-template-columns:1fr 1fr;gap:18px 16px;padding:26px 22px 16px}.ftb{grid-column:1/-1}}
@@ -2094,6 +2094,36 @@ body[data-page=cd] #condizioni{display:block}
 .gdmx .on{background:#EEF4FF;border-color:#9FC0F5}.gdmx .res{background:#FFC21A;border-color:#E0A800}.gdmx .res small{color:#5A3B00}
 @media(max-width:600px){.gdmx b{font-size:15px;white-space:normal;line-height:1.15;display:block}.gdmx span{padding:8px}.gdm{padding:13px}}
 .gdca{background:#EAF1FB}.gdca svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* v7.40 · sistemi costruttivi in ordine di costo, con scheda apribile; tre tipi di casa; foto nei livelli di consegna */
+.syl{display:grid;gap:6px;margin-top:8px}
+.sy{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid #DCE3EE;border-radius:12px;background:#fff;overflow:hidden}
+.sy.on{border-color:#0066E6;box-shadow:inset 0 0 0 1px #0066E6;background:#EEF4FF}
+.sym{display:grid;grid-template-columns:22px 46px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 6px 6px 8px;min-height:50px;background:none;border:0;text-align:left;font:inherit;color:#001E6C;cursor:pointer;min-width:0}
+.syn{width:22px;height:22px;border-radius:50%;background:#E4EEFD;color:#0B3E91;font:800 12px Manrope,Inter,sans-serif;display:grid;place-items:center}
+.sy.on .syn{background:#0066E6;color:#fff}
+.sy .sym .swall{width:46px;height:36px;border-radius:6px;overflow:hidden;background:#F4F7FC}
+.syt{min-width:0}.syt b{display:block;font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.syt small{display:block;font-size:11.5px;line-height:1.25;color:#5B6B8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.syp{display:grid;justify-items:end;gap:1px;text-align:right}.syp strong{font:800 15px Manrope,Inter,sans-serif;white-space:nowrap}
+.syp em{font-style:normal;font-size:11.5px;font-weight:700;color:#5B6B8A;white-space:nowrap}.syp em.lo{color:#00703A}
+.syp i{font-style:normal;font-size:10.5px;font-weight:800;background:#0066E6;color:#fff;border-radius:99px;padding:1px 7px}
+.syd{border:0;border-left:1px solid #DCE3EE;background:none;color:#0066E6;font:700 11.5px/1.15 Inter,system-ui,sans-serif;padding:0 9px;min-width:62px;cursor:pointer}
+.syd::after{content:' ▾'}.sy.open .syd::after{content:' ▴'}.syd:hover{background:#F2F6FD}
+.syx{display:none;grid-column:1/-1;border-top:1px solid #DCE3EE;padding:10px 12px 12px;background:#fff}.sy.open .syx{display:block}
+.syx .swall{display:block;width:100%;height:60px;border-radius:8px;overflow:hidden}
+.sys1{font-size:11.5px;color:#5B6B8A;margin:6px 0 9px;line-height:1.35}
+.syx dl{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:0 0 9px}.syx dl div{min-width:0}
+.syx dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#5B6B8A;font-weight:700}.syx dd{margin:1px 0 0;font-size:13px;font-weight:600;color:#001E6C;line-height:1.3}
+.syx .pc{margin:3px 0;font-size:12.5px}.syk{font-size:12.5px;line-height:1.4;margin:6px 0 0;color:#1B2740}.syk b{color:#001E6C}
+@media(min-width:761px){.syl{max-width:760px}.syx dl{grid-template-columns:repeat(3,1fr)}.syt b{font-size:15px}.syd{min-width:96px;font-size:12.5px}}
+@media(min-width:761px) and (max-height:720px){.syl:not(.res){gap:5px}.syl:not(.res) .sym{min-height:42px;padding-top:3px;padding-bottom:3px}.syl:not(.res) .sym .swall{height:32px}}
+@media(max-width:760px){.sym{grid-template-columns:22px 40px minmax(0,1fr);column-gap:8px;row-gap:1px;min-height:44px;padding:5px 6px 5px 8px}.sym .syn,.sym .swall{grid-row:1/span 2}.sy .sym .swall{width:40px;height:32px}
+ .syt{grid-column:3;align-self:end}.syt small{display:none}.syp{grid-column:3;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 7px;justify-items:start;text-align:left;align-self:start}.syp strong{font-size:14px}.syd{min-width:58px;padding:0 7px}}
+@media(max-width:760px) and (max-height:640px){.syl:not(.res){gap:4px}.syl:not(.res) .sym{min-height:40px;padding-top:3px;padding-bottom:3px}.syl:not(.res) .sym .swall{height:30px}
+ .cgrid{gap:6px!important}.cgrid .copt{min-height:44px!important;padding-top:6px!important;padding-bottom:6px!important}}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:760px){.grid.g3{grid-template-columns:1fr!important;gap:8px!important}.grid.g3 .optph{flex-direction:row!important;align-items:center!important}.grid.g3 .optph .ph{width:46%!important;height:98px!important;flex:none}.grid.g3 .optph .otx{font-size:16px;padding:10px 12px!important}}
+@media(max-width:760px) and (max-height:640px){.grid.g3 .optph .ph{height:84px!important}}
 </style>
 </head>
 <body>
@@ -2177,7 +2207,7 @@ body[data-page=cd] #condizioni{display:block}
 <p class="azm2"><b>EdilManager incluso nella convenzione.</b> Il software gestionale (CRM) che organizza le commesse, ricorda le scadenze e tiene sotto controllo documenti e stati di avanzamento.</p></div>
 <div class="pghph" aria-hidden="true"><img src="img/operaio.webp" alt="" width="1100" height="821" decoding="async"></div></div></div>
 <div class="pgin">
-<ul class="pgb"><li><b>Richieste qualificate</b><span>Solo clienti veri e in target, con lavori, prezzo e luogo già definiti.</span></li><li><b>Rating che ti distingue</b><span>Certifica la tua affidabilità e cresce a ogni cantiere fatto bene.</span></li><li><b>Libertà di accettare</b><span>Nessuna esclusiva e nessun obbligo: scegli tu quali lavori prendere.</span></li><li><b>Pagamenti più sicuri</b><span>Cliente verificato prima dei lavori e pagamenti legati agli stati di avanzamento.</span></li></ul>
+<ul class="pgb"><li><b>Richieste qualificate</b><span>Solo clienti veri e in target, con lavori, prezzo e luogo già definiti.</span></li><li><b>Rating che ti distingue</b><span>Mostra la tua affidabilità e cresce a ogni cantiere fatto bene.</span></li><li><b>Libertà di accettare</b><span>Nessuna esclusiva e nessun obbligo: scegli tu quali lavori prendere.</span></li><li><b>Pagamenti più sicuri</b><span>Cliente verificato prima dei lavori e pagamenti legati agli stati di avanzamento.</span></li></ul>
 <h2>Dimentica la burocrazia: c’è EdilManager</h2><p class="pgsub">Il gestionale delle imprese della rete: lavori, documenti e scadenze in un posto solo.</p>
 <ul class="pgf"><li><i aria-hidden="true">📅</i><b>Scadenziario automatico</b><span>Documenti, corsi e pagamenti: un avviso prima di ogni scadenza. Dormi tranquillo.</span></li><li><i aria-hidden="true">📸</i><b>Stati di avanzamento tracciati</b><span>Ogni fase con foto e data, approvata dal cliente: niente contestazioni a fine lavori.</span></li><li><i aria-hidden="true">🔎</i><b>Cliente solvibile, prima di iniziare</b><span>Analizziamo la solidità del cliente prima che tu apra il cantiere.</span></li><li><i aria-hidden="true">📥</i><b>Lavori, non contatti</b><span>Richieste con lavoro, prezzo, luogo e data del sopralluogo: accetti solo quelle che vuoi.</span></li><li><i aria-hidden="true">📊</i><b>Controllo di gestione</b><span>Margini di commessa, incassi previsti e pianificazione finanziaria sotto controllo.</span></li><li><i aria-hidden="true">🗂️</i><b>Documenti e fatture in ordine</b><span>Contratti, stati di avanzamento e fatture di ogni cantiere, sempre ritrovabili.</span></li></ul>
 <h2>Servizi in convenzione</h2><p class="pgsub">Professionisti selezionati, a condizioni riservate alle imprese della rete.</p>
@@ -2266,7 +2296,7 @@ body[data-page=cd] #condizioni{display:block}
 <nav class="ftc" aria-label="Servizio"><b>Servizio</b><a href="#top" data-top>Stima i tuoi lavori</a><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#accedi">Accedi</a></nav>
 <nav class="ftc" aria-label="Informazioni"><b>Informazioni</b><a href="https://www.edilmen.it/prezzi/">Listino e prezzi</a><a href="#guide">Come non farti fregare</a><a href="#condizioni">Come valutiamo le imprese</a><a href="#aziende">Per le imprese</a></nav>
 <nav class="ftc" aria-label="Note legali"><b>Note legali</b><a href="#privacy">Privacy</a><a href="https://www.edilmen.it/cookie">Cookie</a><a href="#condizioni">Condizioni del servizio</a><a href="#gara" data-how>Come funziona il sopralluogo</a></nav>
-</div><p class="ftl">European Management Institute S.r.l. (business unit EdilMen), Via dei Solteri 74, 38121 Trento (TN). C.F. e P.IVA 02604960225. PEC emi@pec.decaminada.it. I prezzi derivano dai listini delle imprese convenzionate, che EdilMen costruisce sullo storico dei loro lavori (solo commesse eseguite e confermate): base Trento, IVA esclusa, da confermare al sopralluogo. Le imprese sono verificate all’ingresso e, sui documenti chiave, ogni anno: la verifica non è continua. Il rating nasce solo da lavori conclusi e verificati. L’impresa scelta esegue i lavori. Immagini illustrative. © 2026 EdilMen.</p></footer>
+</div><p class="ftl">European Management Institute S.r.l. - business unit EdilMen, Via dei Solteri 74, 38121 Trento (TN). C.F. e P.IVA 02604960225. I prezzi derivano dai listini delle imprese convenzionate, che EdilMen costruisce sullo storico dei loro lavori (solo commesse eseguite e confermate): base Trento, IVA esclusa, da confermare al sopralluogo. Le imprese sono verificate all’ingresso e, sui documenti chiave, ogni anno: la verifica non è continua. Il rating nasce solo da lavori conclusi e verificati. L’impresa scelta esegue i lavori. Immagini illustrative. © 2026 EdilMen.</p></footer>
 
 <div id="bk" class="bk" hidden><div class="bkbox" role="dialog" aria-modal="true" aria-labelledby="bkT"><button type="button" id="bkX" aria-label="Chiudi">✕</button><div id="bkBody"></div></div></div>
 <button type="button" id="drawerBtn">📋 Vedi il computo (0 voci)</button><div id="shade"></div>
@@ -5517,7 +5547,7 @@ const PHOTO={apt:'interni-1',house:'involucro-0',villa:'involucro-2',semi:'invol
   aesthetic:'interni-0',strip:'interni-0',layout:'interni-2',drywall:'interni-1',bathroom:'bagno-0',kitchen:'cucina-0',floors:'interni-2',paint:'interni-0',windows:'serramenti-0',
   electric:'impianti-0',plumbing:'impianti-1',heatpump:'impianti-1',ac:'impianti-2',vmc:'impianti-0',domotics:'impianti-2',insulation:'involucro-0',attic:'involucro-1',
   solar:'fotovoltaico-0',battery:'fotovoltaico-2',wallbox:'fotovoltaico-1',roof:'involucro-2',facade:'involucro-1',terrace:'esterni-1',waterproof:'esterni-0',outdoor:'esterni-2',
-  nExcav:'nuova-0',nStructure:'nuova-0',nRoof:'nuova-1',nEnvelope:'involucro-1',nWindows:'serramenti-2',nElectric:'impianti-0',nPlumbing:'bagno-1',nHeating:'impianti-1',nVmc:'impianti-2',nFinishes:'interni-2',nSolar:'fotovoltaico-1',nGarage:'nuova-2',extension:'nuova-2'};
+  nExcav:'nuova-0',nStructure:'nuova-0',nRoof:'nuova-1',nEnvelope:'involucro-1',nWindows:'serramenti-2',nElectric:'impianti-0',nPlumbing:'bagno-1',nHeating:'impianti-1',nVmc:'impianti-2',nFinishes:'interni-2',nSolar:'fotovoltaico-1',nGarage:'nuova-2',extension:'nuova-2',turnkey:'nuova-1',rough:'nuova-0',phases:'impianti-1'};
 function opt(label,val,small='',emoji='',active=false){const ph=PHOTO[val];return `<button type="button" class="opt${ph?' optph':''}${active?' active':''}" data-v="${val}">${ph?`<span class="ph" style="background-image:url('${IMG}${ph}.webp')" aria-hidden="true"></span>`:emoji?`<span class="em" aria-hidden="true">${emoji}</span>`:''}<span class="otx">${label}${small?`<small>${small}</small>`:''}</span></button>`}
 const pos=k=>flow().indexOf(k);
 function nav(back=true,next=true,label='Continua →'){return `<div class="actions">${back?'<button type="button" class="btn back" id="back">← Indietro</button>':''}${next?`<button type="button" class="btn next" id="next">${label}</button>`:''}</div>`}
@@ -5656,8 +5686,9 @@ function stepLocation(){
   paint();setVB(state.reg?fit(state.reg):[0,0,NEMAP.W,NEMAP.H]);
   wireNav(state.location.trim().length>1)}
 function stepProperty(){
-  const o=state.kind==='new'?[['house','Casa unifamiliare','🏡'],['villa','Villa','🏰'],['semi','Bifamiliare','🏘️'],['prefab','Prefabbricata / legno','🌲']]:[['apt','Appartamento','🏢'],['house','Casa indipendente','🏡'],['villa','Villa','🏰'],['commercial','Locale / ufficio','🏬']];
-  question.innerHTML=head(pos('property'),'Immobile',state.kind==='new'?'Che cosa vuoi costruire?':'Che immobile è?')+`<div class="grid big">${o.map(([v,l,e])=>opt(l,v,'',e,state.property===v)).join('')}</div>`+nav();
+  const o=state.kind==='new'?[['house','Casa unifamiliare','🏡'],['semi','Bifamiliare','🏘️'],['villa','Villa','🏰']]:[['apt','Appartamento','🏢'],['house','Casa indipendente','🏡'],['villa','Villa','🏰'],['commercial','Locale / ufficio','🏬']];
+  question.innerHTML=head(pos('property'),'Immobile',state.kind==='new'?'Che cosa vuoi costruire?':'Che immobile è?')+`<div class="grid big${o.length===3?' g3':''}">${o.map(([v,l,e])=>opt(l,v,'',e,state.property===v)).join('')}</div>`+nav();
+  if(state.kind==='new'&&state.property==='prefab')state.property=null;
   bindSingle(v=>state.property=v);wireNav(!!state.property)}
 function stepArea(){
   const isNew=state.kind==='new',mx=isNew?600:400;
@@ -5795,10 +5826,43 @@ function sysW(){const c=k=>workPackages[k].price.standard*(workPackages[k].refQt
 function sysB(S){const W=sysW();return 1+Object.keys(SYSK).reduce((s,k)=>s+W[k]*(S.k[SYSK[k]]-1),0)}
 const sysDep=k=>!!SYSK[k]||k==='extension';
 function sysF(key){if(state.kind!=='new')return 1;if(SYSK[key])return sysOf().k[SYSK[key]];if(key==='extension'&&state.sistema)return sysB(sysOf())/sysB(SISTEMI.find(x=>x.id==='telaio'));return 1}
+/* v7.40 · sistemi costruttivi: si scelgono una volta sola, in un elenco dal più economico al più costoso; «Vedi di più» apre la scheda di ogni sistema.
+   Valori tipici, da confermare sul progetto. Norme richiamate: NTC 2018; DM 28 ottobre 2025 (requisiti minimi, in vigore dal 3 giugno 2026); direttiva (UE) 2024/1275. */
+const SISD={
+ laterizio:{n:'Laterizio e cappotto',sp:'45–50 cm',est:'Ottimo: la massa del muro smorza il caldo',chi:'Quasi tutte le imprese edili',ok:'vuoi la soluzione più diffusa, facile da modificare negli anni.',sap:'Cantiere a umido: vanno rispettati i tempi di asciugatura di getti, intonaci e massetti.'},
+ xlam:{n:'Legno X-LAM',sp:'32–38 cm',est:'Buono con isolante in fibra di legno',chi:'Aziende del legno specializzate, molte in Trentino-Alto Adige',ok:'vuoi una struttura in legno massiccio, montata in pochi giorni.',sap:'Pannelli con marcatura CE. Il legno va protetto dall’acqua in cantiere e nell’attacco a terra.'},
+ telaio:{n:'Legno a telaio',sp:'30–36 cm',est:'Buono con fibra di legno, più debole con isolanti leggeri',chi:'Aziende del legno specializzate, molte in Trentino-Alto Adige',ok:'vuoi pareti sottili e molto isolate a un prezzo contenuto.',sap:'La tenuta all’aria si controlla a fine lavori con la prova di tenuta (blower door).'},
+ sip:{n:'Pannelli SIP',sp:'22–30 cm',est:'Da curare: pareti leggere, servono schermature e ventilazione',chi:'Pochi produttori e montatori: va verificata la disponibilità in zona',ok:'vuoi un cantiere molto breve e una casa dalle forme semplici.',sap:'Chiedi al produttore la Valutazione tecnica europea (ETA) dei pannelli per l’uso strutturale.'},
+ icf:{n:'Casseri isolanti ICF',sp:'35–40 cm',est:'Buono: massa del calcestruzzo, isolata su entrambi i lati',chi:'Imprese edili formate dal produttore dei casseri',ok:'vuoi una struttura in cemento armato, robusta e già isolata.',sap:'Pareti in cemento armato secondo le norme tecniche (NTC 2018). Casa molto a tenuta: la ventilazione meccanica è consigliata.'},
+ perlite:{n:'Blocchi in perlite',sp:'Secondo il blocco scelto',est:'Medio-buono: parete massiccia in un solo strato',chi:'Sistema recente: poche imprese lo hanno già posato in zona',ok:'vuoi una parete unica, senza cappotto, posata a secco.',sap:'Chiedi al produttore la Valutazione tecnica europea (ETA) e il calcolo strutturale per la tua zona sismica.'},
+ canapa:{n:'Legno e canapa',sp:'35–45 cm',est:'Ottimo: materiale massivo e traspirante',chi:'Pochi applicatori specializzati',ok:'vuoi materiali naturali e pareti traspiranti.',sap:'La canapa isola e riempie, non porta: la struttura è il telaio in legno. Prima degli intonaci va rispettata l’asciugatura.'}};
+function sysRows(){const cur=state.sistema,lv=state.finish||'medium',dep=activeKeys().some(sysDep);
+  const rows=SISTEMI.map(s=>{state.sistema=s.id;let p=0,d=null;try{p=Math.round(total(lv)/10)*10}catch(e){}try{d=stima()}catch(e){}return {s,p,d,o:dep&&p?p:sysB(s)}});state.sistema=cur;
+  rows.sort((a,b)=>a.o-b.o);rows.forEach(r=>r.dd=Math.round((r.o/rows[0].o-1)*100));return {rows,dep}}
+function sysList(ctx){const {rows,dep}=sysRows(),cur=state.sistema,res=ctx==='res';
+  return `<div class="syl${res?' res':''}">${rows.map((r,i)=>{const s=r.s,D=SISD[s.id]||{},on=s.id===cur,op=state.sysOpen===s.id;
+   return `<div class="sy${on?' on':''}${op?' open':''}" data-syr="${s.id}"><button type="button" class="sym" data-sys="${s.id}" aria-pressed="${on}"><span class="syn">${i+1}</span><span class="swall">${wallSvg(s.id)}</span><span class="syt"><b>${D.n||s.t}</b><small>${s.sub}</small></span><span class="syp">${res&&dep?`<strong>${money(r.p)}</strong>`:''}<em class="${i?'':'lo'}">${i===0?'il più economico':r.dd<=0?'stesso prezzo':'+'+r.dd+'%'}</em>${on&&res?'<i>scelto</i>':''}</span></button>
+   <button type="button" class="syd" data-sysd="${s.id}" aria-expanded="${op}" aria-label="Vedi di più: ${D.n||s.t}">${op?'Chiudi':'Vedi di più'}</button>
+   <div class="syx"><span class="swall">${wallSvg(s.id)}</span><p class="sys1">Dall’interno all’esterno: ${strati(s.id)}</p>
+    <dl><div><dt>Spessore parete</dt><dd>${D.sp||'—'}</dd></div><div><dt>Isolamento</dt><dd>U ≈ ${s.U} W/m²K</dd></div><div><dt>Cantiere</dt><dd>${r.d?r.d.lo+'–'+r.d.hi+' settimane':'—'}</dd></div><div><dt>Sisma</dt><dd>${s.sis}</dd></div><div><dt>Caldo estivo</dt><dd>${D.est||'—'}</dd></div><div><dt>CO₂ dei materiali</dt><dd>${s.co2}</dd></div></dl>
+    <p class="pc">＋ ${s.pro}</p><p class="pc neg">－ ${s.contro}</p>
+    <p class="syk"><b>Adatta se</b> ${D.ok||''}</p><p class="syk"><b>Chi la costruisce</b> ${D.chi||''}</p><p class="syk"><b>Da sapere</b> ${D.sap||''}</p></div></div>`}).join('')}</div>`}
+const SYS_NOTE='Valori tipici, da confermare sul progetto. Ogni casa nuova rispetta le norme antisismiche (NTC 2018), con qualsiasi sistema. Dal 3 giugno 2026 il progetto energetico segue il nuovo decreto sui requisiti minimi (DM 28 ottobre 2025); dal 2030 le case nuove dovranno essere a emissioni zero (direttiva UE 2024/1275).';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sysd]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.sysd,L=b.closest('.syl');state.sysOpen=state.sysOpen===id?null:id;
+  L.querySelectorAll('.sy').forEach(x=>{const op=x.dataset.syr===state.sysOpen,d=x.querySelector('.syd');x.classList.toggle('open',op);d.setAttribute('aria-expanded',op);d.textContent=op?'Chiudi':'Vedi di più'});
+  const r=L.querySelector('.sy.open');if(r)setTimeout(()=>r.scrollIntoView({block:'nearest',behavior:'smooth'}),60)});
 function stepSistema(){
+  question.innerHTML=head(pos('sistema'),'Sistema costruttivo','Con cosa vuoi costruire?','Dal più economico al più costoso.')+sysList('step')+nav();
+  question.querySelectorAll('.sym').forEach(b=>b.addEventListener('click',()=>{state.sistema=b.dataset.sys;question.querySelectorAll('.sy').forEach(x=>{const on=x.dataset.syr===state.sistema;x.classList.toggle('on',on);x.querySelector('.sym').setAttribute('aria-pressed',on)});updateLive();enableNext(true)}));
+  wireNav(!!state.sistema)}
+function sistemiBlock(){
+  if(state.kind!=='new')return '';const dep=activeKeys().some(sysDep);
+  return `<section class="sist"><h3 class="sec">Confronto dei sistemi costruttivi</h3><p class="mini">${dep?`Stessa casa, stesso livello ${LEVELS[state.finish]}: cambia solo il modo di costruire. Dal più economico al più costoso: tocca un sistema per vedere il prezzo con quello.`:'Con i lavori che hai scelto il prezzo non cambia da un sistema all’altro: l’ordine è quello della casa chiavi in mano.'}</p>${sysList('res')}
+  <p class="mini">Stime indicative EdilMen sui pacchetti del listino 2026: il sistema base (laterizio e cappotto) segue il listino; lo scostamento degli altri sistemi è una stima che si conferma con le imprese specializzate al sopralluogo.</p><p class="mini">${SYS_NOTE}</p></section>`}
+function stepSistemaOld(){
   question.innerHTML=head(pos('sistema'),'Sistema costruttivo','Con cosa vuoi costruire?')+`<div class="grid3 big">${SISTEMI.map(s=>`<button type="button" class="opt optph optwall${state.sistema===s.id?' active':''}" data-v="${s.id}"><span class="swall">${wallSvg(s.id)}</span><span class="otx">${s.t}<small>${s.sub}</small></span></button>`).join('')}</div>`+nav();
   bindSingle(v=>state.sistema=v);wireNav(!!state.sistema)}
-function sistemiBlock(){
+function sistemiBlockOld(){
   if(state.kind!=='new')return '';const cur=state.sistema,lv=state.finish,rows=SISTEMI.map(s=>{state.sistema=s.id;const p=Math.round(total(lv)/10)*10,d=stima();return {s,p,d}});state.sistema=cur;
   const base=rows.find(r=>r.s.id===cur)||rows[0],dep=activeKeys().some(sysDep);
   return `<section class="sist"><h3 class="sec">Confronta i sistemi costruttivi</h3><p class="mini">${dep?`Stessi lavori, stesso livello ${LEVELS[lv]}: cambia solo il modo di costruire. Tocca un sistema per vedere prezzo e tempi.`:'Con i lavori che hai scelto il prezzo non cambia da un sistema all’altro: cambia per struttura, involucro, copertura, finiture e ampliamenti.'}</p>
