@@ -1288,6 +1288,28 @@ body.is-page .hero4,body.is-page .pop,body.is-page #protHome,body.is-page .pk,bo
 .pgt small{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0066E6}
 .pgt b{font:800 17px/1.2 Manrope,Inter,sans-serif;color:#001E6C}
 @media(min-width:1100px){.pgt{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* v7.33 · menu: Accedi, menu sul telefono, pagina delle aree riservate */
+.top .links a.lacc{border:1.5px solid #C9D3E3;border-radius:999px;padding:7px 14px;font-weight:700;color:#001E6C}
+@media(hover:hover){.top .links a.lacc:hover{border-color:#0066E6;color:#0066E6}}
+.lmn{display:none}
+body[data-page=ac] #accedi{display:block}
+.acg{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.acc{background:#fff;border:1px solid #E1E7F0;border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.acc h2{margin:2px 0 10px!important;font-size:24px!important}
+.acc ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;flex:1;align-content:start}
+.acc li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.45;color:#34466B}
+.acc li:before{content:"✓";position:absolute;left:0;color:#0066E6;font-weight:800}
+.acc li b{color:#001E6C}
+.aca{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.aca .cta2go{text-decoration:none}
+.aca small{font-size:12.5px;color:#5B6B8A}.aca small a{color:#0066E6;font-weight:700}
+@media(max-width:900px){.acg{grid-template-columns:1fr}.acc{padding:16px}
+ .lmn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1.5px solid #C9D3E3;border-radius:10px;background:#fff;color:#001E6C;font-size:20px;line-height:1;margin-left:8px;flex:none;cursor:pointer}
+ body.started .lmn,body.is-compare .lmn{display:none}
+ .top.mopen .links{position:fixed!important;left:0;right:0;top:62px;background:#fff;flex-direction:column!important;align-items:stretch!important;gap:0;padding:6px 16px 16px;margin:0!important;border-bottom:1px solid #DCE3EE;box-shadow:0 22px 34px -20px rgba(0,30,108,.5);z-index:70}
+ .top.mopen .links a:not(.lcta){display:block!important;padding:13px 2px;font-size:16px;font-weight:700;border:0;border-bottom:1px solid #EDF1F6;border-radius:0;color:#001E6C;text-decoration:none}
+ .top.mopen .links .lcta{margin-top:12px;text-align:center;padding:12px!important;font-size:15px!important}}
+@media(max-width:380px){.top:not(.mopen) .links .lcta{padding:7px 9px!important;font-size:12px!important}.lmn{width:36px;height:36px;margin-left:5px;font-size:18px}}
+@media(max-width:345px){.top:not(.mopen) .links .lcta{display:none!important}}
 .pgl{margin:16px 0 0;font-size:13.5px;line-height:1.45;color:#5B6B8A}
 .pgc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .pgp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -2003,7 +2025,7 @@ body.pz-open{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="strip"><div class="sin"><span></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#guide">Come non farti fregare</a><a class="lcta" href="#aziende">Per le imprese</a></nav></div></header>
+<div class="strip"><div class="sin"><span></span><span class="sr">🇮🇹 Piattaforma italiana · Imprese verificate · Gratis per te</span></div></div><header class="top"><div class="nav"><a class="logo2 lg" href="https://www.edilmen.it/" aria-label="EdilMen.it, ristruttura e costruisci facile"><video id="lgv" class="lgfull" muted playsinline preload="auto" poster="img/brand/logo-poster.webp" src="img/brand/logo.mp4" width="560" height="152" aria-hidden="true"></video></a><nav class="links"><a href="#lavori" data-nav="lavori">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#guide">Come non farti fregare</a><a class="lacc" href="#accedi">Accedi</a><a class="lcta" href="#aziende">Per le imprese</a></nav><button type="button" class="lmn" id="lmn" aria-label="Apri il menu" aria-expanded="false">☰</button></div></header>
 <main class="wrap">
 <section class="hero4" id="hero4"><div class="h4sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div><div class="h4in"><div class="h4l">
 <h1 class="h1calc"><span class="h1l">Quanto costa <br class="hb"><span class="h4u">costruire o <br class="hb">ristrutturare</span>?</span> <span class="h1l h1l2">Confronta <b>gratis</b> <br class="hb">i&nbsp;prezzi delle <br class="hb">migliori <br class="hb">imprese&nbsp;locali.</span></h1>
@@ -2067,7 +2089,7 @@ body.pz-open{overflow:hidden}
 <ul class="pgt"><li><img src="img/team/luca.webp" alt="" width="96" height="96" loading="lazy"><small>Socio di maggioranza</small><b>Luca Bazzanella</b><span>Guida strategica.</span></li>
 <li><img src="img/team/vittorio.webp" alt="" width="96" height="96" loading="lazy"><small>Co-founder</small><b>Vittorio Mecenero</b><span>Porta l’esperienza del mercato immobiliare e il rapporto con chi compra, vende e investe.</span></li>
 <li><img src="img/team/raffaele.webp" alt="" width="96" height="96" loading="lazy"><small>Digitale e IA</small><b>Raffaele Bellini</b><span>Esperto di digitale, specializzato in intelligenza artificiale per la lead generation.</span></li>
-<li><i class="pgi" aria-hidden="true">ZE</i><small>Sales Manager</small><b>Zak Edbali</b><span>Segue le imprese della rete e le convenzioni, dal primo contatto alla firma.</span></li>
+<li><img src="img/team/zak.webp" alt="" width="96" height="96" loading="lazy"><small>Sales Manager</small><b>Zak Edbali</b><span>Segue le imprese della rete e le convenzioni, dal primo contatto alla firma.</span></li>
 <li><i class="pgi" aria-hidden="true">AD</i><small>Head of IT</small><b>Alessandro Dell’Anna</b><span>Guida la piattaforma e l’esperienza di chi la usa, dal quotatore al gestionale delle imprese.</span></li></ul>
 <p class="pgl">EdilMen è una business unit di European Management Institute S.r.l., con sede a Trento.</p>
 <div class="pgc"><button type="button" class="btn next" data-top>Calcola il prezzo</button><a class="btn pkxmore" href="#aziende">Sei un’impresa? Entra nella rete</a></div>
@@ -2121,6 +2143,17 @@ body.pz-open{overflow:hidden}
 <div class="pgend"><div><h2>Vuoi sapere quanto costano i tuoi lavori?</h2><p>Scegli i lavori, vedi il prezzo e che cosa comprende. Il sopralluogo è gratuito.</p></div><button type="button" class="cta2go" data-top>Calcola il prezzo</button></div>
 </div></section>
 <section class="pg" id="guidaArt" aria-live="polite"><div id="gaBody"></div></section>
+
+<section class="pg" id="accedi" aria-labelledby="acT">
+<div class="pgh"><div class="pghin"><div class="pght"><div class="kicker">Area riservata</div><h1 id="acT">Accedi a <span class="h4u nb">EdilMen</span></h1><p>Un’area per chi fa lavori spesso, una per le imprese convenzionate.</p></div></div></div>
+<div class="pgin"><div class="acg">
+<article class="acc"><div class="kicker">Agenzie, operatori immobiliari, privati</div><h2>Area clienti</h2>
+<ul><li><b>Storico</b> di quotazioni, ricerche e computi acquistati</li><li><b>Studio di fattibilità</b> di un’operazione immobiliare: basta il link di Google Maps · 29 € IVA inclusa</li><li><b>Stima del costo di costruzione</b> · 29 € IVA inclusa</li><li><b>Sopralluogo</b> per un nuovo lavoro: proponi tu data e luogo</li><li><b>Documenti</b>: carichi piante, foto e preventivi</li></ul>
+<div class="aca"><button type="button" class="cta2go" data-lead="accesso">Richiedi l’accesso</button><small>Bastano nome e numero WhatsApp.</small></div></article>
+<article class="acc"><div class="kicker">Imprese convenzionate</div><h2>Area imprese</h2>
+<ul><li><b>Nuovi lavori</b> nella tua zona, da confermare</li><li><b>Il tuo piano</b>: Start, Pro o Premium</li><li><b>EdilManager</b>: commesse, scadenze, documenti e stati di avanzamento</li></ul>
+<div class="aca"><a class="cta2go" href="https://edilmanager-crm-web-production.up.railway.app/it" target="_blank" rel="noopener">Entra in EdilManager</a><small>Non sei ancora convenzionata? <a href="#aziende">Richiedi la convenzione</a></small></div></article>
+</div></div></section>
 <section class="pg" id="privacy" aria-labelledby="pvT">
 <div class="pgh"><div class="pghin"><div class="pght"><div class="kicker">Note legali</div><h1 id="pvT">Informativa privacy</h1><p>Ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679. Aggiornata al 14 dicembre 2026.</p></div></div></div>
 <div class="pgin pgl"><h2>1. Titolare del trattamento</h2><p><b>European Management Institute S.r.l.</b>, Via dei Solteri 74, 38121 Trento, partita IVA 02604960225 (di seguito «EdilMen»). Per ogni richiesta sui dati personali: <a href="mailto:edilmen.info@gmail.com">edilmen.info@gmail.com</a>.</p><h2>2. Dati trattati</h2><ul><li><b>Chi chiede un prezzo, un sopralluogo o informazioni:</b> nome, telefono, email se indicata, comune o indirizzo dell’immobile, descrizione dei lavori, eventuali foto, planimetrie e messaggi inviati.</li><li><b>Imprese:</b> dati aziendali e del referente, documenti di verifica, prezzi e valutazioni dei lavori. Una parte dei dati aziendali proviene da fonti pubbliche (Registro delle imprese, sito dell’impresa).</li><li><b>Chi visita il sito:</b> dati tecnici di navigazione e, solo con il consenso, statistiche di utilizzo. Si veda la <a href="https://www.edilmen.it/cookie" target="_blank" rel="noopener">cookie policy</a>.</li></ul><h2>3. Finalità e basi giuridiche</h2><dl class="pvd"><dt>Calcolare il prezzo, ricontattare, organizzare il sopralluogo e seguire il lavoro</dt><dd>Misure precontrattuali e contratto (art. 6.1.b)</dd><dt>Trasmettere la richiesta alle imprese convenzionate per ottenere le offerte</dt><dd>Consenso (art. 6.1.a)</dd><dt>Inviare comunicazioni promozionali</dt><dd>Consenso facoltativo (art. 6.1.a)</dd><dt>Gestire l’elenco, il rating e i rapporti con le imprese</dt><dd>Contratto (art. 6.1.b) e legittimo interesse a informare il pubblico (art. 6.1.f)</dd><dt>Proteggere il sito da abusi e tutelare i propri diritti</dt><dd>Legittimo interesse (art. 6.1.f)</dd><dt>Adempiere agli obblighi fiscali e di legge</dt><dd>Obbligo legale (art. 6.1.c)</dd><dt>Statistiche di utilizzo del sito</dt><dd>Consenso (art. 6.1.a)</dd></dl><h2>4. Destinatari</h2><p>I dati sono trattati da personale autorizzato e da fornitori di servizi tecnici (hosting, archiviazione, invio di email e messaggi, pagamenti, statistiche), nominati responsabili del trattamento. Alle imprese convenzionate sono trasmessi la descrizione dei lavori, il comune e le eventuali foto; nome e indirizzo sono comunicati solo all’impresa incaricata del sopralluogo. Telefono ed email del cliente non sono comunicati alle imprese. I dati non sono venduti né diffusi.</p><p>Se un fornitore opera fuori dallo Spazio economico europeo, il trasferimento avviene con le garanzie previste dal Regolamento: decisione di adeguatezza o clausole contrattuali standard.</p><h2>5. Conservazione</h2><ul><li>richieste che non diventano un lavoro: 24 mesi dall’ultimo contatto;</li><li>foto, planimetrie e messaggi vocali: 90 giorni dalla chiusura della richiesta;</li><li>contratti e documenti contabili: 10 anni;</li><li>comunicazioni promozionali: fino alla revoca del consenso;</li><li>dati tecnici di sicurezza: 2 giorni.</li></ul><h2>6. Diritti dell’interessato</h2><p>Lei può chiedere in ogni momento l’accesso ai Suoi dati, la rettifica, la cancellazione, la limitazione e la portabilità, e può opporsi ai trattamenti fondati sul legittimo interesse (articoli 15–22 del Regolamento). Può revocare il consenso in qualsiasi momento, senza effetti sui trattamenti già eseguiti. Per esercitare i diritti scriva a <a href="mailto:edilmen.info@gmail.com">edilmen.info@gmail.com</a>: riceverà risposta entro un mese. Può inoltre proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).</p><h2>7. Altre informazioni</h2><p>Il conferimento dei dati è facoltativo, ma senza i dati di contatto non è possibile ricevere l’offerta né organizzare il sopralluogo. Non sono adottate decisioni basate unicamente su trattamenti automatizzati: il prezzo calcolato online è indicativo e viene confermato dopo il sopralluogo. Il servizio è riservato ai maggiorenni. Le modifiche a questa informativa sono pubblicate in questa pagina, con la nuova data.</p></div></section>
@@ -2139,7 +2172,7 @@ body.pz-open{overflow:hidden}
 </g><text x="159" y="296" text-anchor="middle">12,40 m</text></svg></div></div></section>
 <footer class="ft" id="ft"><div class="ftin">
 <div class="ftb"><img class="ftlogo" src="img/brand/logo-edilmen.webp" alt="EdilMen.it" width="162" height="45"><p>Un capitolato comune per confrontare le offerte.</p><p>Scrivici a <a href="mailto:edilmen.info@gmail.com">edilmen.info@gmail.com</a></p></div>
-<nav class="ftc" aria-label="Servizio"><b>Servizio</b><a href="#top" data-top>Stima i tuoi lavori</a><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a></nav>
+<nav class="ftc" aria-label="Servizio"><b>Servizio</b><a href="#top" data-top>Stima i tuoi lavori</a><a href="https://www.edilmen.it/prezzi/">Lavori</a><a href="#sistema" data-nav="sistema">Come funziona</a><a href="#chi-siamo">Chi siamo</a><a href="#accedi">Accedi</a></nav>
 <nav class="ftc" aria-label="Informazioni"><b>Informazioni</b><a href="https://www.edilmen.it/prezzi/">Listino e prezzi</a><a href="#guide">Come non farti fregare</a><a href="https://www.edilmen.it/rating">Come valutiamo le imprese</a><a href="#aziende">Per le imprese</a></nav>
 <nav class="ftc" aria-label="Note legali"><b>Note legali</b><a href="#privacy">Privacy</a><a href="https://www.edilmen.it/cookie">Cookie</a><a href="https://www.edilmen.it/termini">Termini e condizioni</a><a href="#gara" data-how>Come funziona il sopralluogo</a></nav>
 </div><p class="ftl">European Management Institute S.r.l. (business unit EdilMen), Via dei Solteri 74, 38121 Trento (TN). C.F. e P.IVA 02604960225. PEC emi@pec.decaminada.it. EdilMen stima i costi sul proprio listino 2026, base Trento, IVA esclusa. L’impresa scelta esegue i lavori. Immagini illustrative. © 2026 EdilMen.</p></footer>
@@ -5736,17 +5769,23 @@ function renderPacchetti(){const box=$('pacchetti');if(!box)return;const D=pkxDa
 
 /* ---------- contatti: un solo punto di invio. Per attivarlo: window.EM_LEADS={endpoint:'https://…'} (POST JSON) prima di questo script ---------- */
 const LEADS=Object.assign({endpoint:'',email:'edilmen.info@gmail.com'},window.EM_LEADS||{});
-async function sendLead(kind,data){const payload={tipo:kind,quando:new Date().toISOString(),...data};
-  if(!LEADS.endpoint)return {ok:false,why:'off'};
-  try{const r=await fetch(LEADS.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});return {ok:r.ok,why:r.ok?'':'http'}}catch(e){return {ok:false,why:'net'}}}
+const SITO=/(^|\.)edilmen\.it$|^edilmen-identico[\w-]*\.up\.railway\.app$/.test(location.hostname);   // sito vero (non l'anteprima)
+function legacyLead(kind,d){const nm=String(d.nome||'').trim().split(/\s+/),ct=String(d.contatto||d.whatsapp||'').trim(),em=/@/.test(ct),can=String(d.canale||'WhatsApp').toLowerCase(),pz=+d.prezzo||+d.prezzo_lavori||0;
+  return {tipo:'procedura',nome:nm[0]||'',cognome:nm.slice(1).join(' '),telefono:em?'':ct,email:em?ct:'',canale_contatto:em?'email':/whats/.test(can)?'whatsapp':'telefono',comune:d.comune||'',regione:d.zona||'',
+   lavoro:{origine:'sito-2027',richiesta:kind,descrizione:d.lavoro||'',lavori:d.lavori||[],livello:d.livello||'',indirizzo:d.indirizzo||'',note:d.note||'',sopralluogo_richiesto:d.sopralluogo||'',preferenze_impresa:d.preferenze||[],consulenza:d.consulenza||'',piano:d.piano||'',pagina:d.pagina||'',importo:d.importo||null,pagamento:d.pagamento||'',non_sa_cosa_fare:false},
+   quotazione:pz?{tipo:'reale',min:pz,media:pz,max:pz,offerta:pz}:null,impresa_scelta:null,appuntamento:d.sopralluogo?{modalita:'sopralluogo',giorno:null,ora:null,da_fissare:true}:null,
+   utm:{},referrer:document.referrer||'',pagina_ingresso:location.pathname,consensi:{privacy:true,condivisione_imprese:kind!=='convenzione'&&kind!=='accesso',marketing:false},sito_web:'',meta_ads:null}}
+async function sendLead(kind,data){const payload={tipo:kind,quando:new Date().toISOString(),...data},ep=LEADS.endpoint||(SITO?'/api/lead':'');
+  if(!ep)return {ok:false,why:'off'};
+  try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(LEADS.endpoint?payload:legacyLead(kind,data))});let j={};try{j=await r.json()}catch(e){}const ok=r.ok&&j.ok!==false;return {ok,why:ok?'':'http'}}catch(e){return {ok:false,why:'net'}}}
 const leadMail=(subj,rows)=>`mailto:${LEADS.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(rows.filter(Boolean).join('\n'))}`;
 const leadNote=(res,href)=>res&&res.ok?'':`<p class="lprev"><b>${res&&res.why!=='off'?'Invio non riuscito':'Anteprima del sito'}</b>: ${res&&res.why!=='off'?'la richiesta non è arrivata a EdilMen.':'l’invio automatico a EdilMen non è ancora attivo.'} <a href="${href}" target="_blank" rel="noopener">Inviala per email</a></p>`;
-const PRIV='https://www.edilmen.it/privacy';
-function openLead(k,plan){bk={type:'lead',az:k==='impresa',plan:plan||''};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
+const PRIV='https://www.edilmen.it/#privacy';
+function openLead(k,plan){bk={type:'lead',az:k==='impresa',ac:k==='accesso',plan:plan||''};$('bk').hidden=false;document.body.classList.add('bk-open');drawLead();setTimeout(()=>{const x=$('lName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
 function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.leadAz||{name:'',wa:'',ok:false}):(state.lead=state.lead||{name:state.sName||'',wa:state.sPhone||'',ok:false});body.scrollTop=0;
   if(L.res){body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot-ok.webp" alt="" width="56" height="56"><div><div class="kicker">Fatto</div><h3 id="bkT">Grazie, ${esc(L.name.trim().split(/\s+/)[0])}</h3></div></div><p class="gsum">Ti scriviamo su WhatsApp al <b>${esc(L.wa)}</b>.</p>${leadNote(L.res,L.mail)}<button type="button" class="btn next biggo" id="bkClose">Chiudi</button>`;$('bkClose').onclick=closeBook;return}
-  body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="56" height="56"><div><div class="kicker">${AZ?'Per imprese e artigiani':'Per saperne di più'}</div><h3 id="bkT">${AZ?'Richiesta di convenzione':'Ti scriviamo noi'}</h3></div></div>
-  <p class="gsum">${AZ?(bk.plan?'<span class="lpl">Piano scelto: <b class="lplan">'+esc(bk.plan)+'</b></span>Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta per attivarlo, senza impegno.':'Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta, senza impegno.'):'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
+  body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="56" height="56"><div><div class="kicker">${AZ?'Per imprese e artigiani':bk.ac?'Area clienti':'Per saperne di più'}</div><h3 id="bkT">${AZ?'Richiesta di convenzione':bk.ac?'Richiedi l’accesso':'Ti scriviamo noi'}</h3></div></div>
+  <p class="gsum">${AZ?(bk.plan?'<span class="lpl">Piano scelto: <b class="lplan">'+esc(bk.plan)+'</b></span>Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta per attivarlo, senza impegno.':'Scrivi nome e numero WhatsApp: un referente EdilMen ti ricontatta, senza impegno.'):bk.ac?'Lascia nome e WhatsApp: ti attiviamo l’area clienti e ti mandiamo le credenziali.':'Lascia nome e WhatsApp: ti risponde un referente EdilMen.'}</p>
   <div class="gf"><input id="lName" autocomplete="given-name" enterkeyhint="next" placeholder="${AZ?'Nome e impresa':'Nome'}" aria-label="${AZ?'Nome e impresa':'Nome'}" value="${esc(L.name)}"><input id="lWa" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" placeholder="Numero WhatsApp" aria-label="Numero WhatsApp" value="${esc(L.wa)}"></div>
   <label class="consent"><input type="checkbox" id="lOk" ${L.ok?'checked':''}><span>Ho letto l’<a href="${PRIV}" target="_blank" rel="noopener">informativa privacy</a> e acconsento a essere contattato su WhatsApp per questa richiesta.</span></label>
   <button type="button" class="btn next biggo" id="lGo" disabled>Invia</button>`;
@@ -5754,7 +5793,7 @@ function drawLead(){const body=$('bkBody'),AZ=!!bk.az,L=AZ?(state.leadAz=state.l
   $('lName').oninput=e=>{L.name=e.target.value;chk()};$('lWa').oninput=e=>{L.wa=e.target.value;chk()};$('lOk').onchange=e=>{L.ok=e.target.checked;chk()};chk();
   $('lWa').onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};
   go.onclick=async()=>{go.disabled=true;go.classList.add('busy');go.textContent='Invio…';
-    const [res]=await Promise.all([sendLead(AZ?'convenzione':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':'Pacchetti',...(AZ&&bk.plan?{piano:bk.plan}:{})}),new Promise(r=>setTimeout(r,600))]);
+    const [res]=await Promise.all([sendLead(AZ?'convenzione':bk.ac?'accesso':'informazioni',{nome:L.name.trim(),whatsapp:L.wa.trim(),consenso:true,pagina:AZ?'Imprese':bk.ac?'Area clienti':'Pacchetti',...(AZ&&bk.plan?{piano:bk.plan}:{})}),new Promise(r=>setTimeout(r,600))]);
     L.res=res;L.mail=leadMail(AZ?'Richiesta di convenzione dal sito EdilMen':'Richiesta di informazioni dal sito EdilMen',['Nome: '+L.name.trim(),'WhatsApp: '+L.wa.trim(),AZ?'Richiesta: convenzione con EdilMen (impresa o artigiano)'+(bk.plan?' · piano '+bk.plan:''):'Richiesta: informazioni su pacchetti e prezzi','Consenso al contatto su WhatsApp: sì']);
     if(!AZ){if(!state.sName)state.sName=L.name.trim();if(!state.sPhone)state.sPhone=L.wa.trim()}
     if(!$('bk').hidden&&bk.type==='lead')drawLead()}}
@@ -5774,7 +5813,7 @@ function openHow(){const prev=!$('bk').hidden&&bk&&bk.type==='gara'?bk:null;
   $('howX').onclick=()=>{if(prev){bk=prev;if(bk.gs==='load')bk.gs='form';drawGara()}else closeBook()}}
 
 /* ---------- pagine interne e ritorno all'unico punto dove si calcola il prezzo: la barra in cima ---------- */
-const PAGES={'#chi-siamo':'chi','#aziende':'az','#privacy':'pv','#guide':'gd'};
+const PAGES={'#chi-siamo':'chi','#aziende':'az','#privacy':'pv','#guide':'gd','#accedi':'ac'};
 function route(){const hs=location.hash,art=/^#guida-/.test(hs)?hs.slice(7):'',p=art?(renderGuide(art)?'ga':'gd'):(PAGES[hs]||''),B=document.body;if((B.dataset.page||'')===p&&!art)return;B.dataset.page=p;B.classList.toggle('is-page',!!p);window.scrollTo(0,0)}
 function goHome(){if(PAGES[location.hash]){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}route()}
 function toQuote(){goHome();const soft=!matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:soft?'smooth':'auto'});
@@ -5785,6 +5824,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-top],[data
   if(t.hasAttribute('data-top')){e.preventDefault();toQuote()}
   else if(t.hasAttribute('data-lead')){e.preventDefault();openLead(t.dataset.lead,t.dataset.plan)}
   else if(t.hasAttribute('data-how')){e.preventDefault();openHow()}
+  else if(t.dataset.nav==='lavori'){e.preventDefault();goHome();const p=$('popHome');if(p&&!document.body.classList.contains('started'))setTimeout(()=>window.scrollTo({top:p.getBoundingClientRect().top+scrollY-70,behavior:'smooth'}),30);else window.scrollTo({top:0,behavior:'smooth'})}
   else if(t.dataset.nav==='sistema'){e.preventDefault();goHome();const p=$('protHome');if(p&&!document.body.classList.contains('started'))setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),30);else window.scrollTo({top:0,behavior:'smooth'})}});
 function scrollShell(){const s=document.querySelector('.shell');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)}
 
@@ -6727,9 +6767,10 @@ function buyTick(){const B=state.buy;if(!B||B.done){clearInterval(buyTm);buyTm=n
   if(open){bk.bs=state.unlocked?'ready':'wait';drawBuy()}}
 function openBuy(){bk={type:'buy',bs:state.unlocked?'ready':state.buy?(state.buy.done?'wait':'prep'):'form'};$('bk').hidden=false;document.body.classList.add('bk-open');drawBuy();setTimeout(()=>{const x=$('byName');if(x&&!x.value&&matchMedia('(min-width:861px)').matches)x.focus()},30)}
 function buyGoto(){closeBook();state.rtab='computo';showCompare(true);setTimeout(()=>{const t=$('proTable')||$('proSec');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},60)}
+const buyFail=()=>{const B=state.buy;return B&&B.res&&!B.res.ok&&B.res.why!=='off'?`<p class="lprev"><b>Invio non riuscito</b>: l’ordine non è arrivato a EdilMen. <a href="${B.mail}" target="_blank" rel="noopener">Invialo per email</a></p>`:''};
 function drawBuy(){const body=$('bkBody'),p=SBLOCCO.prezzo;body.scrollTop=0;
   if(bk.bs==='wait'){body.innerHTML=`<div class="bkok"><img class="msc" src="${IMG_B}mascot-ok.webp" alt="" width="56" height="56"><div><div class="kicker">Computo completo</div><h3 id="bkT">Ordine ricevuto</h3></div></div>
-    <p>Il tuo computo è pronto. Appena verifichiamo il pagamento te lo mandiamo su WhatsApp, in due versioni: con i prezzi e in bianco, in PDF ed Excel.</p>
+    <p>Il tuo computo è pronto. Appena verifichiamo il pagamento te lo mandiamo su WhatsApp, in due versioni: con i prezzi e in bianco, in PDF ed Excel.</p>${buyFail()}
     <p class="mini">Per proteggere i prezzi delle imprese convenzionate il computo non si apre su questa pagina prima della verifica.</p>
     <div class="actions"><button type="button" class="btn next" id="bkClose">Ho capito</button>${staffOk?'<button type="button" class="btn back" id="byStaff">Sblocco interno (staff)</button>':''}</div>`;
     $('bkClose').onclick=closeBook;const st=$('byStaff');if(st)st.onclick=()=>{state.unlocked=true;bk.bs='ready';drawBuy();if(state.view==='compare')showCompare(true)};return}
@@ -6745,7 +6786,7 @@ function drawBuy(){const body=$('bkBody'),p=SBLOCCO.prezzo;body.scrollTop=0;
     <div class="byc" role="timer" aria-live="off"><b data-buyleft>${mmss(buyLeft())}</b><span>circa ${minTxt()}</span></div>
     <div class="glbar bybar"><i id="byBar"></i></div>
     <ul class="gls byl" id="byList">${B.ph.map(([t])=>`<li><i aria-hidden="true"></i><span>${esc(t)}<small></small></span></li>`).join('')}</ul></div>
-    ${PAY.satispay?'<p class="lprev">Completa il pagamento nella pagina Satispay che si è aperta.</p>':`<p class="lprev"><b>Anteprima del sito</b>: ${LEADS.endpoint?'il pagamento con Satispay non è ancora collegato':'il pagamento con Satispay e la notifica a EdilMen non sono ancora collegati'}. Non ti viene addebitato nulla.</p>`}
+    ${PAY.satispay?'<p class="lprev">Completa il pagamento nella pagina Satispay che si è aperta.</p>':(SITO?(buyFail()||`<p class="lprev">Ti mandiamo su WhatsApp la richiesta di pagamento Satispay da ${p} €. Adesso non ti viene addebitato nulla.</p>`):`<p class="lprev"><b>Anteprima del sito</b>: ${LEADS.endpoint?'il pagamento con Satispay non è ancora collegato':'il pagamento con Satispay e la notifica a EdilMen non sono ancora collegati'}. Non ti viene addebitato nulla.</p>`)}
     <p class="mini byn">Puoi chiudere questa finestra: il conto alla rovescia continua. <button type="button" class="linkb" id="bkClose">Chiudi</button></p>`;
     $('bkClose').onclick=closeBook;buyPaint();return}
   const F=state.by=state.by||{name:state.sName||'',wa:state.sPhone||'',ok:false};
@@ -6762,7 +6803,7 @@ function drawBuy(){const body=$('bkBody'),p=SBLOCCO.prezzo;body.scrollTop=0;
     const dati={nome:F.name.trim(),canale:'WhatsApp',contatto:F.wa.trim(),comune:state.location,zona:geoCoef().n,lavoro:jobLabel(),lavori,livello:LEVELS[state.finish],prezzo_lavori:cur,importo:p,pagamento:'Satispay',consenso:true};
     const res=await sendLead('computo',dati);
     if(PAY.satispay)window.open(PAY.satispay,'_blank','noopener');
-    state.buy={t0:Date.now(),res,ph:buyPhases(),done:false};
+    state.buy={mail:leadMail('Ordine computo EdilMen: '+jobLabel(),['Nome: '+dati.nome,'WhatsApp: '+dati.contatto,'Zona: '+(state.location||dati.zona),'Lavoro: '+dati.lavoro+' · livello '+dati.livello,'Voci: '+lavori.join(', '),'Ordine: computo completo, '+p+' € IVA inclusa, pagamento Satispay','','Consenso al contatto per questo acquisto: sì']),t0:Date.now(),res,ph:buyPhases(),done:false};
     if(buyTm)clearInterval(buyTm);buyTm=setInterval(buyTick,1000);
     if(state.view==='compare')showCompare(true);
     bk={type:'buy',bs:'prep'};drawBuy()}}
@@ -6786,6 +6827,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-scroll]');
 /* con i movimenti ridotti il mantello della mascotte resta fermo */
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg.emf,svg.emt,svg.eml,svg.emh').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 
+
+/* v7.33 · menu sul telefono */
+{const mb=document.getElementById('lmn'),tp=document.querySelector('.top');if(mb&&tp){const set=o=>{tp.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';mb.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')};
+  mb.addEventListener('click',()=>set(!tp.classList.contains('mopen')));tp.addEventListener('click',e=>{if(e.target.closest('.links a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}
 
 renderPacchetti();route();
 window.EM_Q={state,workPackages,total,activeKeys,showCompare,openBook,dayPlan,geoCoef,flow,bolSim,bolRec,bolFeasible,energyCalc,openGara};
