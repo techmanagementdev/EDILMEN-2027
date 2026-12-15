@@ -37,7 +37,7 @@ app.use('/api', express.raw({ type: '*/*', limit: '25mb' }), async (req, res) =>
 
 // Sito nuovo (15/12/2026): la pagina iniziale contiene quotatore, Chi siamo, Per le imprese e informativa privacy.
 // Le vecchie pagine con lo stesso contenuto portano lì (302: si toglie questa mappa e tornano com'erano).
-const NUOVO = new Map([['/quotatore', '/'], ['/chi-siamo', '/#chi-siamo'], ['/aziende', '/#aziende'], ['/privacy', '/#privacy']]);
+const NUOVO = new Map([['/quotatore', '/'], ['/chi-siamo', '/#chi-siamo'], ['/aziende', '/#aziende'], ['/privacy', '/#privacy'], ['/termini', '/#condizioni'], ['/rating', '/#condizioni']]);
 app.use((req, res, next) => {
   const to = NUOVO.get(req.path.replace(/(\/|\/index\.html|\.html)$/, '') || '/');
   if (to && (req.method === 'GET' || req.method === 'HEAD')) return res.redirect(302, to);
