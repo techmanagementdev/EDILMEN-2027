@@ -2067,6 +2067,24 @@ body.pz-open{overflow:hidden}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
 body[data-page=cd] #condizioni{display:block}
+.clc{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:22px;background:radial-gradient(120% 90% at 50% 0%,#0B3FA8 0%,#001E6C 58%,#00144A 100%);animation:clcIn .22s ease-out}
+.clc.out{opacity:0;transition:opacity .26s ease-in;pointer-events:none}
+.clcb{width:min(430px,100%);text-align:center;color:#fff}
+.clcm{position:relative;width:136px;height:136px;margin:0 auto 20px;display:grid;place-items:center}
+.clcm img{width:96px;height:96px;border-radius:24px;box-shadow:0 16px 30px -12px rgba(0,0,0,.65);animation:clcSpin 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.clcr{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(255,194,26,.9);animation:clcRing 7s linear infinite}
+.clct{display:block;font:800 clamp(22px,5.8vw,28px)/1.15 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:18px}
+.clcw{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;padding:9px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
+.clcw i{grid-column:span 2;height:17px;border-radius:4px;background:rgba(255,255,255,.13);transition:background .2s}
+.clcw i.r1{grid-row:1}.clcw i.r2{grid-row:2}.clcw i.hf{grid-column:span 1}
+.clcw i.on{background:linear-gradient(180deg,#FFD65A,#FFB800);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);animation:clcPop .3s ease-out}
+.clcs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:13px;font-size:14.5px;color:#D6E4FF;text-align:left}
+.clcs em{font:800 17px Manrope,Inter,sans-serif;color:#FFC21A;font-style:normal;font-variant-numeric:tabular-nums}
+@keyframes clcIn{from{opacity:0}to{opacity:1}}
+@keyframes clcSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes clcRing{to{transform:rotate(-360deg)}}
+@keyframes clcPop{from{transform:scale(.55)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.clcm img,.clcr,.clcw i.on{animation:none}}
 .cdx{max-width:820px}.cdx h2{margin:22px 0 6px!important;font-size:20px!important}.cdx h2:first-child{margin-top:0!important}.cdx p{margin:0 0 10px;font-size:15px;line-height:1.6;color:#34466B}.cdx a{color:#0066E6;font-weight:700}
 .h4more{color:inherit;font-weight:800;font-size:.86em;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .gdm{background:#fff;border:1px solid #E1E7F0;border-radius:12px;padding:16px 18px;margin:0 0 12px}.gdm>b{display:block;font:800 16px Manrope,Inter,sans-serif;color:#001E6C;margin-bottom:6px}
@@ -5558,7 +5576,7 @@ function stepLocation(){
     $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();$('next').disabled=state.location.trim().length<2});
     $('parea').addEventListener('input',e=>{state.area=Math.max(10,Math.min(2000,Number(e.target.value)||10));state.qty={};updateLive()});
     question.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.plv;question.querySelectorAll('[data-plv]').forEach(x=>x.classList.toggle('active',x===b));updateLive()});
-    $('next').onclick=()=>{showCompare()};
+    $('next').onclick=()=>{calcShow()};
     $('pkBack').onclick=()=>{state.pkg=null;resetAll();const s=$('pacchetti');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)};
     $('pkCustom').onclick=()=>{state.pkg=null;state.step=Math.max(1,flow().indexOf(P.kind==='new'?'level':'scope'));render()};
     return}}
@@ -5725,7 +5743,7 @@ function stepComputo(){const n=pos('computo');
   question.querySelectorAll('[data-on]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.on;state.off=c.checked?state.off.filter(x=>x!==k):[...state.off,k];stepComputo();updateLive()}));
   question.querySelectorAll('[data-q]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,Number(String(i.value).replace(',','.'))||0);state.qty[i.dataset.q]=v;stepComputo();updateLive()}));
   question.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>removeScope(b.dataset.key)));
-  $('back').onclick=()=>go(-1);const nx=$('next');nx.disabled=activeKeys().length===0;nx.onclick=showCompare}
+  $('back').onclick=()=>go(-1);const nx=$('next');nx.disabled=activeKeys().length===0;nx.onclick=()=>calcShow()}
 
 /* ---------- rimozione da qualsiasi punto: aggiorna laterale, computo e confronto ---------- */
 function removeScope(k){state.scope=state.scope.filter(x=>x!==k);state.off=state.off.filter(x=>x!==k);delete state.qty[k];
@@ -6950,6 +6968,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-scroll]');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg.emf,svg.emt,svg.eml,svg.emh').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
 
 
+/* v7.39 · calcolo del prezzo: qualche secondo di attesa, con la mascotte che gira e un muro di mattoni che si riempie.
+   Durata in window.EM_CALC.ms (0 = nessuna attesa); con «riduci animazioni» attivo dura poco e non gira nulla. */
+function calcShow(){const C=window.EM_CALC||{},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,ms=C.ms!=null?C.ms:(rm?1200:3800);if(!(ms>0)){showCompare();return}
+  const T=['Sommo le voci dei tuoi lavori','Applico i prezzi della tua zona','Preparo le tre soluzioni'],o=document.createElement('div');o.className='clc';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
+  o.innerHTML=`<div class="clcb"><div class="clcm"><span class="clcr" aria-hidden="true"></span><img src="img/brand/mascot.webp" alt="" width="96" height="96"></div><b class="clct">Calcolo il tuo prezzo</b><div class="clcw" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="${i<8?'r2':'r1'}${i===0||i===7?' hf':''}"></i>`).join('')}</div><div class="clcs"><span id="clcTx">${T[0]}</span><em id="clcPc">0%</em></div></div>`;
+  document.body.appendChild(o);const br=[...o.querySelectorAll('.clcw i')],tx=o.querySelector('#clcTx'),pc=o.querySelector('#clcPc'),t0=performance.now();let fin=false;
+  const end=()=>{if(fin)return;fin=true;showCompare();window.scrollTo({top:0});o.classList.add('out');setTimeout(()=>o.remove(),280)};
+  const tick=()=>{if(fin)return;const p=Math.min(1,(performance.now()-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,k=Math.round(e*br.length);br.forEach((b,i)=>b.classList.toggle('on',i<k));pc.textContent=Math.round(e*100)+'%';const l=T[Math.min(T.length-1,Math.floor(p*T.length))];if(tx.textContent!==l)tx.textContent=l;if(p<1)requestAnimationFrame(tick);else end()};
+  requestAnimationFrame(tick);setTimeout(end,ms+900)}
 /* v7.37 · rimando al metodo EdilMen */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-metodo]');if(!a)return;e.preventDefault();if(location.hash!=='#guide')location.hash='#guide';setTimeout(()=>{const m=document.getElementById('gdMetodo');if(m)window.scrollTo({top:m.getBoundingClientRect().top+scrollY-84,behavior:'smooth'})},160)});
 /* v7.35 · indicazioni di casa e documenti tra le note; logo = pagina iniziale */
