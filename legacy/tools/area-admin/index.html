@@ -71,6 +71,13 @@ tr.clk{cursor:pointer}@media(hover:hover){tr.clk:hover td{background:#F6FAFF}}
 .steps{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .steps button{border:1px solid #C9D3E3;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;color:#44557A;transition:background .15s,border-color .15s,color .15s}
 .steps button.on{background:var(--navy);border-color:var(--navy);color:#fff}.steps button.no.on{background:var(--bad);border-color:var(--bad)}
+.dtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EEF2F8;border-radius:11px;padding:4px;margin:4px 0 12px}
+.dtabs button{border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:13.5px;font-weight:700;color:#44557A;transition:background .15s,color .15s}
+.dtabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,30,108,.16)}
+.pform{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#FAFBFD}
+.lst td,.lst th{padding:8px 6px}.lst td:first-child{min-width:0}.cv{width:92px;border:1px solid #C9D3E3;border-radius:8px;padding:7px 8px;text-align:right;font:inherit;outline:0}
+.cv:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,230,.18)}.f.f3{grid-template-columns:1.6fr .7fr .9fr}.f input,.f select,.f textarea{min-width:0;width:100%}
+@media(max-width:600px){.f.f3{grid-template-columns:1fr 1fr}.f.f3 label:first-child{grid-column:1/-1}}
 .sec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .sec>b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f .w{grid-column:1/-1}.f label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mut)}
@@ -121,8 +128,8 @@ const https=u=>/^https:\/\//i.test(u||'')?u:'';
 const RAW=JSON.parse($('#D').textContent),ALL=RAW.map(r=>({s:r[0],n:r[1],p:r[2],c:r[3],v:r[4],m:r[5]})),BY={};ALL.forEach(a=>BY[a.s]=a);
 const lavOf=a=>LAV.filter((_,i)=>a.m>>i&1);
 /* stato */
-const S={imp:{},lav:{},tab:'home',f:{q:'',reg:'',prov:'',st:'',lav:''},lim:60,col:'contattata',open:null,note:[],ready:{imp:false,lav:false},mem:false,demo:false};
-let db=null,assets=null,unNote=null;
+const S={imp:{},lav:{},tab:'home',f:{q:'',reg:'',prov:'',st:'',lav:''},lim:60,col:'contattata',open:null,note:[],prev:[],ready:{imp:false,lav:false},mem:false,demo:false};
+let db=null,assets=null,unNote=null,unPrev=null;
 const stOf=s=>(S.imp[s]&&S.imp[s].stato)||'nuova',canWrite=()=>S.mem||(S.ready.imp&&S.ready.lav);
 const rowOf=s=>BY[s]||(S.imp[s]&&S.imp[s].extra)||{s,n:(S.imp[s]&&S.imp[s].nome)||s,p:'',c:'',v:'',m:0};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
@@ -169,7 +176,7 @@ function vHome(){const x=stats(),c=x.c;
 function listAll(){const extra=Object.keys(S.imp).filter(s=>!BY[s]).map(rowOf);return extra.concat(ALL)}
 function filt(){const f=S.f,q=f.q.trim().toLowerCase();return listAll().filter(a=>(!f.prov||a.v===f.prov)&&(!f.reg||(PROV[a.v]&&PROV[a.v][1]===f.reg))&&(!f.st||stOf(a.s)===f.st)&&(!f.lav||(a.m>>+f.lav&1))&&(!q||a.n.toLowerCase().includes(q)||a.c.toLowerCase().includes(q)||a.p.includes(q)))}
 function vImprese(){const f=S.f,L=filt(),o=(v,t,c)=>`<option value="${v}"${c===v?' selected':''}>${t}</option>`;
-  return ban()+`<div class="h"><div><h1>Imprese</h1><p id="cnt">${num(L.length)} imprese · dati pubblici</p></div></div>
+  return ban()+`<div class="h"><div><h1>Imprese</h1><p id="cnt">${num(L.length)} imprese · dati pubblici</p></div><button type="button" class="btn g" id="newimp">＋ Aggiungi impresa</button></div>
   <div class="flt"><input id="fq" type="search" placeholder="Cerca per nome, comune o partita IVA" value="${esc(f.q)}" aria-label="Cerca">
    <select id="freg" aria-label="Regione">${o('','Tutte le regioni',f.reg)}${REG.map(r=>o(r,r,f.reg)).join('')}</select>
    <select id="fprov" aria-label="Provincia">${o('','Tutte le province',f.prov)}${Object.keys(PROV).filter(p=>!f.reg||PROV[p][1]===f.reg).map(p=>o(p,PROV[p][0],f.prov)).join('')}</select>
@@ -203,18 +210,21 @@ function vLavori(){const L=Object.values(S.lav).sort((a,b)=>(b.data||'').localeC
   <p class="sub" style="margin-top:8px">Fee a scaglioni sull’importo: 8% fino a 20.000 €, 6% fino a 300.000 €, 4% oltre. Si può cambiare su ogni lavoro.</p>`}
 function draw(){nav();const V={home:vHome,imprese:vImprese,tratt:vTratt,conv:vConv,lavori:vLavori}[S.tab];
   const a=document.activeElement;if(S.tab==='imprese'&&a&&a.id==='fq'&&drawList())return;
-  $('#main').innerHTML=V();if(S.open&&!$('#dr').hidden&&!$('#drb').contains(document.activeElement))scheda()}
+  $('#main').innerHTML=V();setTimeout(()=>{if(S.open&&!$('#dr').hidden&&!$('#drb').contains(document.activeElement))scheda()},0)}
 /* ---------- scheda impresa (mini CRM) ---------- */
-function openImp(slug){S.open={k:'imp',slug};S.note=[];if(unNote){try{unNote()}catch(e){}unNote=null}
+function openImp(slug,tab){S.open={k:'imp',slug,tab:tab||'crm',pf:null,cf:{n:'',u:'',p:''}};S.note=[];S.prev=[];if(unNote){try{unNote()}catch(e){}unNote=null}if(unPrev){try{unPrev()}catch(e){}unPrev=null}
   const I=S.imp[slug];if(db&&!S.mem&&!(I&&I.demo)){try{unNote=db.collection('imprese/'+slug+'/note').onSnapshot(s=>{S.note=s.docs.map(d=>d.data()).sort((a,b)=>(b.ts||0)-(a.ts||0));if(S.open&&S.open.slug===slug)noteList()},()=>{})}catch(e){}}
   else if(I&&I.demoNote)S.note=I.demoNote.slice();
+  if(db&&!S.mem&&!(I&&I.demo)){try{unPrev=db.collection('imprese/'+slug+'/preventivi').onSnapshot(s=>{S.prev=s.docs.map(d=>d.data()).sort(byData);if(S.open&&S.open.slug===slug&&!$('#drb').contains(document.activeElement))scheda()},()=>{})}catch(e){}}
+  else if(I&&I.demoPrev)S.prev=I.demoPrev.slice().sort(byData);
   $('#dr').hidden=false;scheda()}
 function noteList(){const e=$('#log');if(!e)return;e.innerHTML=S.note.length?S.note.map(n=>`<li><small><span>${esc(TIPI[n.tipo]||TIPI.nota)}</span><span>${esc(n.data?n.data.split('-').reverse().join('/'):day(n.ts))}</span></small>${esc(n.t)}${https(n.link)?`<br><a href="${esc(https(n.link))}" target="_blank" rel="noopener noreferrer">Apri il link</a>`:''}</li>`).join(''):'<li class="empty" style="border:0">Ancora nessuna nota.</li>'}
-function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();
+function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();if(O.k==='new')return schedaNew();
   const keepN=$('#ntxt')?$('#ntxt').value:'';const s=O.slug,a=rowOf(s),I=S.imp[s]||{},st=stOf(s),conv=['attiva','sospesa'].includes(st),c=I.contratto,k=I.contatti||{},crm=I.crm||{},ft=ftOf(I),lav=Object.values(S.lav).filter(l=>l.impresa===s);
-  $('#drb').innerHTML=`<div class="drh"><h2>${esc(a.n)}${exTag(I)}</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
-  <p class="meta">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · P.IVA '+esc(a.p):''}${lavOf(a).length?' · '+lavOf(a).join(', '):''}${BY[s]?` · <a href="https://www.edilmen.it/imprese/${esc(s)}" target="_blank" rel="noopener noreferrer">Scheda pubblica</a>`:''}</p>
-  <div class="steps">${FLOW.map(x=>`<button type="button" class="${st===x||(x==='attiva'&&st==='sospesa')?'on':''}" data-st="${x}">${ST[x][0]}</button>`).join('')}<button type="button" class="no ${st==='no'?'on':''}" data-st="no">Non interessata</button></div>
+  const head=`<div class="drh"><h2>${esc(a.n)}${exTag(I)}</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
+  <p class="meta">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · P.IVA '+esc(a.p):''}${lavOf(a).length?' · '+lavOf(a).join(', '):''}${BY[s]?` · <a href="https://www.edilmen.it/imprese/${esc(s)}" target="_blank" rel="noopener noreferrer">Scheda pubblica</a>`:''}</p>${dtabs()}`;
+  if(O.tab==='list'){const sc=$('#drb').scrollTop;$('#drb').innerHTML=head+prevHtml(s);$('#drb').scrollTop=sc;return}
+  $('#drb').innerHTML=head+`  <div class="steps">${FLOW.map(x=>`<button type="button" class="${st===x||(x==='attiva'&&st==='sospesa')?'on':''}" data-st="${x}">${ST[x][0]}</button>`).join('')}<button type="button" class="no ${st==='no'?'on':''}" data-st="no">Non interessata</button></div>
   <div class="sec"><b>Contatti</b><div class="f"><label>Referente<input data-k="ref" value="${esc(k.ref)}" autocomplete="off"></label><label>Telefono<input data-k="tel" type="tel" value="${esc(k.tel)}" autocomplete="off"></label><label class="w">Email<input data-k="email" type="email" value="${esc(k.email)}" autocomplete="off"></label></div></div>
   ${conv||st==='firmato'||st==='inviato'?`<div class="sec"><b>Contratto</b><div class="row">${c?`<a class="btn g sm" href="${esc(c.id?'/_blob/'+encodeURIComponent(c.id):https(c.url))}" target="_blank" rel="noopener noreferrer">📎 ${esc(c.nome||'Contratto firmato')}</a><span class="sub">${day(c.ts)}</span><button type="button" class="btn g sm" data-delc="1">Togli</button>`:'<span class="sub">Nessun contratto allegato.</span>'}
    <label class="btn sm" id="upl"${assets?'':' hidden'}>Allega il contratto firmato<input type="file" id="cfile" accept="application/pdf,image/*" hidden></label></div>
@@ -228,6 +238,59 @@ function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();
    <p style="margin:8px 0 0"><button type="button" class="btn" id="nadd">Aggiungi allo storico</button></p><ul class="log" id="log"></ul></div>
   <div class="sec"><b>Lavori inviati a questa impresa</b>${lav.length?`<ul class="log">${lav.map(l=>`<li><small><span>${esc(LS[lsOf(l)][0])}</span><span>${eur(+l.importo||0)} · fee ${eur(feeOf(l))}</span></small>${esc(l.titolo||'')}</li>`).join('')}</ul>`:'<p class="sub">Nessun lavoro inviato.</p>'}<p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav="${esc(s)}">＋ Invia un lavoro</button></p></div>`;
   if(keepN&&$('#ntxt'))$('#ntxt').value=keepN;noteList()}
+/* ---------- storico preventivi e listino dell'impresa ----------
+   imprese/{slug}/preventivi/{id}: un preventivo già fatto dall'impresa, con le sue voci (lavorazione, unità, quantità, prezzo unitario) e le condizioni del lavoro.
+   Listino standard = per ogni lavorazione il prezzo mediano dei preventivi, riportato a condizioni normali (prezzo ÷ coefficiente del lavoro): si calcola qui, non si salva.
+   Listino convenzionato = prezzi concordati con l'impresa, salvati in imprese/{slug}.listino; dove c'è, per le stime vale quello. */
+const COND={norm:['Condizioni normali',1],diff:['Cantiere difficile',1.1],picc:['Lavoro piccolo',1.15],gran:['Lavoro grande',.95]};
+const byData=(a,b)=>String(b.data||'').localeCompare(String(a.data||''))||(b.ts||0)-(a.ts||0),dmy=d=>d?String(d).split('-').reverse().join('/'):'';
+const nk=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const dec=x=>{const n=parseFloat(String(x==null?'':x).replace(/[€\s]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:0};
+const eur2=n=>{const v=Math.round((+n||0)*100)/100,i=Math.floor(v),d=Math.round((v-i)*100);return num(i)+(d?','+String(d).padStart(2,'0'):'')+' €'};
+function parseVoci(txt){return String(txt||'').split(/\n+/).map(r=>r.split(/\t|;|\|/).map(c=>c.trim())).filter(c=>c.length>=3&&c[0]).map(c=>({n:c[0].slice(0,140),u:String(c[1]||'').slice(0,12),q:c.length>=4?dec(c[2]):0,pu:dec(c[c.length-1])})).filter(v=>v.pu>0).slice(0,400)}
+function listinoOf(s){const M={},C=(S.imp[s]||{}).listino||{};
+  S.prev.forEach(p=>{const k=+p.coef>0?+p.coef:1,seen={};(p.voci||[]).forEach(v=>{const key=nk(v.n)+'|'+nk(v.u);if(!nk(v.n)||!(v.pu>0))return;const r=M[key]=M[key]||{key,n:v.n,u:v.u,px:[],np:0};r.px.push(v.pu/k);if(!seen[key]){seen[key]=1;r.np++}})});
+  Object.keys(C).forEach(key=>{if(!M[key]&&C[key])M[key]={key,n:C[key].n,u:C[key].u,px:[],np:0}});
+  return Object.values(M).map(r=>{const a=r.px.slice().sort((x,y)=>x-y),h=a.length>>1;return Object.assign(r,{std:a.length?(a.length%2?a[h]:(a[h-1]+a[h])/2):null,min:a[0],max:a[a.length-1],conv:C[r.key]&&+C[r.key].pu>0?+C[r.key].pu:null})}).sort((x,y)=>x.n.localeCompare(y.n,'it'))}
+const solid=n=>n>=6?['Solido','s4']:n>=3?['In consolidamento','s2']:n>=1?['Indicativo','s1']:['Servono preventivi','s6'];
+const dtabs=()=>{const l=S.open.tab==='list';return `<div class="dtabs"><button type="button" data-dtab="crm" class="${l?'':'on'}">Scheda</button><button type="button" data-dtab="list" class="${l?'on':''}">Preventivi e listino${S.prev.length?' · '+S.prev.length:''}</button></div>`};
+const fileA=f=>f&&(f.id||https(f.url))?`<a href="${esc(f.id?'/_blob/'+encodeURIComponent(f.id):https(f.url))}" target="_blank" rel="noopener noreferrer">📎 ${esc(f.nome||'Apri il file')}</a>`:'';
+function prevHtml(s){const L=listinoOf(s),F=S.open.pf,sd=solid(S.prev.length),nv=F?parseVoci(F.voci).length:0;
+  return `<div class="sec"><b>Storico preventivi</b><p class="sub" style="margin:0 0 8px">I preventivi già fatti dall’impresa: più ne carichi, più il suo listino diventa preciso.</p>
+  ${S.prev.length?`<ul class="log">${S.prev.map(p=>{const c=COND[p.cond]||COND.norm;return `<li><small><span>${esc(dmy(p.data)||day(p.ts))}${p.comune?' · '+esc(p.comune):''}</span><span>${p.importo?eur(p.importo):''}</span></small><span class="nm">${esc(p.titolo)}</span><span class="sub">${(p.voci||[]).length} voci · ${esc(c[0])}${+p.coef&&+p.coef!==1?' (×'+String(p.coef).replace('.',',')+')':''}${p.contesto?' · '+esc(p.contesto):''}</span><span class="row" style="margin-top:6px">${fileA(p.file)}<button type="button" class="btn g sm" data-delp="${esc(p.id)}">Elimina</button></span></li>`}).join('')}</ul>`:'<p class="sub">Ancora nessun preventivo caricato.</p>'}
+  ${F?`<div class="pform"><div class="f"><label class="w">Lavoro<input id="pt" data-pf="titolo" value="${esc(F.titolo)}" placeholder="Es. Ristrutturazione appartamento 85 m²" autocomplete="off"></label>
+    <label>Data del preventivo<input id="pd" data-pf="data" type="date" value="${esc(F.data)}"></label><label>Comune<input data-pf="comune" value="${esc(F.comune)}" autocomplete="off"></label>
+    <label>Importo totale (€)<input data-pf="importo" type="number" min="0" step="100" value="${esc(F.importo)}"></label>
+    <label>Condizioni del lavoro<select id="pcond" data-pf="cond">${Object.keys(COND).map(k=>`<option value="${k}"${F.cond===k?' selected':''}>${COND[k][0]}</option>`).join('')}</select></label>
+    <label>Coefficiente<input id="pcoef" data-pf="coef" type="number" min="0.5" max="2" step="0.01" value="${esc(F.coef)}"></label><label>Contesto, in due parole<input data-pf="contesto" value="${esc(F.contesto)}" placeholder="Es. centro storico, 3° piano senza ascensore" autocomplete="off"></label>
+    <label class="w">Voci del preventivo, una per riga: lavorazione; unità; quantità; prezzo unitario<textarea id="pv" data-pf="voci" style="min-height:120px" placeholder="Demolizione pavimento; m²; 85; 18&#10;Posa gres porcellanato; m²; 85; 42&#10;Punto luce; cad; 34; 65">${esc(F.voci)}</textarea></label></div>
+    <p class="sub" id="pvn" style="margin:6px 0 0">${nv?nv+' voci riconosciute':'Puoi incollarle da Excel: le colonne si riconoscono da sole.'}</p>
+    <div class="row" style="margin-top:8px">${assets?'<label class="btn g sm">📎 Allega il file<input type="file" id="pfile" accept="application/pdf,image/*,.xlsx,.xls,.csv,.doc,.docx" hidden></label><span class="sub" id="pfn"></span>':'<label class="sub" style="flex:1">Link al file (https)<input id="plink" data-pf="link" value="'+esc(F.link||'')+'" placeholder="https://…" style="width:100%;border:1px solid #C9D3E3;border-radius:9px;padding:8px 10px"></label>'}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn" id="psave">Salva il preventivo</button><button type="button" class="btn g" id="pcanc">Annulla</button></div></div>`
+   :'<p style="margin:10px 0 0"><button type="button" class="btn" id="padd">＋ Aggiungi un preventivo</button></p>'}</div>
+  <div class="sec"><b>Listino dell’impresa</b><div class="row" style="margin-bottom:8px"><span class="pill ${sd[1]}">${sd[0]}</span><span class="sub">${S.prev.length} preventivi · ${L.length} lavorazioni</span></div>
+  ${L.length?`<div class="tw"><table class="lst"><thead><tr><th>Lavorazione</th><th class="n">Standard</th><th class="n">Convenzionato</th></tr></thead><tbody>${L.map(r=>`<tr><td><span class="nm">${esc(r.n)}</span><span class="sub">${r.u?'al '+esc(r.u)+' · ':''}${r.np?r.np+(r.np===1?' preventivo':' preventivi')+(r.px.length>1&&Math.round(r.max*100)>Math.round(r.min*100)?' · da '+eur2(r.min)+' a '+eur2(r.max):''):'solo convenzionato'}</span></td><td class="n">${r.std!=null?eur2(r.std):'·'}</td><td class="n"><input class="cv" type="text" inputmode="decimal" autocomplete="off" placeholder="·" data-conv="${esc(r.key)}" value="${r.conv!=null?String(r.conv).replace('.',','):''}" aria-label="Prezzo convenzionato per ${esc(r.n)}"></td></tr>`).join('')}</tbody></table></div>
+   <p class="sub" style="margin:8px 0 0">Standard: prezzo mediano dei preventivi, riportato a condizioni normali. Se scrivi un prezzo convenzionato, per le stime vale quello.</p>`:'<p class="sub">Il listino si compone da solo con le voci dei preventivi. Puoi anche scrivere qui sotto i prezzi concordati.</p>'}
+  <div class="f f3" style="margin-top:10px"><label>Lavorazione<input id="cn" data-cf="n" value="${esc(S.open.cf.n)}" placeholder="Es. Tinteggiatura" autocomplete="off"></label><label>Unità<input id="cu" data-cf="u" value="${esc(S.open.cf.u)}" placeholder="m²" autocomplete="off"></label><label>Prezzo (€)<input id="cp" data-cf="p" value="${esc(S.open.cf.p)}" type="text" inputmode="decimal" autocomplete="off"></label></div>
+  <p style="margin:8px 0 0"><button type="button" class="btn g sm" id="cadd">＋ Aggiungi al listino convenzionato</button></p></div>`}
+const pfNew=()=>({titolo:'',data:today(),comune:'',importo:'',cond:'norm',coef:'1',contesto:'',voci:'',link:''});
+async function savePrev(s){const F=S.open.pf,voci=parseVoci(F.voci);if(!String(F.titolo).trim()){$('#pt').focus();return}
+  if(!canWrite()){toast('Attendi il collegamento ai dati');return}
+  const I=S.imp[s]||{},fi=$('#pfile'),f=fi&&fi.files[0];let file=null;
+  if(f&&assets){toast('Carico il file…');try{const r=await assets.upload(f);file={id:r.id,nome:f.name.slice(0,120)}}catch(x){toast(x&&x.message?x.message:'File non caricato');return}}
+  else if(https(F.link))file={url:https(F.link),nome:'File del preventivo'};
+  const p={id:uid('p'),ts:Date.now(),titolo:String(F.titolo).trim().slice(0,160),data:F.data||today(),comune:String(F.comune).trim().slice(0,80),importo:Math.max(0,+F.importo||0),cond:COND[F.cond]?F.cond:'norm',coef:Math.min(2,Math.max(.5,dec(F.coef)||1)),contesto:String(F.contesto).trim().slice(0,200),voci,file};
+  if(S.mem||I.demo){S.prev=[p].concat(S.prev).sort(byData)}else{try{await db.doc('imprese/'+s+'/preventivi/'+p.id).set(p)}catch(e){toast('Preventivo non salvato: '+(e&&e.message||'errore'));return}}
+  S.open.pf=null;await saveImp(s,{nprev:(S.mem||I.demo?S.prev.length:S.prev.length+1)});toast(voci.length?'Salvato: '+voci.length+' voci nel listino':'Salvato senza voci: il listino non cambia');scheda()}
+async function delPrev(s,id){const I=S.imp[s]||{};if(S.mem||I.demo){S.prev=S.prev.filter(p=>p.id!==id)}else{try{await db.doc('imprese/'+s+'/preventivi/'+id).delete()}catch(e){toast('Non eliminato');return}}
+  await saveImp(s,{nprev:Math.max(0,(S.mem||I.demo?S.prev.length:S.prev.length-1))});scheda()}
+async function saveConv(s,key,n,u,pu){const I=S.imp[s]||{},C=Object.assign({},I.listino);if(pu>0)C[key]={n:String(n).slice(0,140),u:String(u||'').slice(0,12),pu:Math.round(pu*100)/100};else delete C[key];return saveImp(s,{listino:C})}
+/* ---------- nuova impresa (non presente nei dati pubblici) ---------- */
+function schedaNew(){const D=S.open.d;$('#drb').innerHTML=`<div class="drh"><h2>Nuova impresa</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
+  <p class="meta">Per le imprese che non sono nell’elenco dei dati pubblici.</p>
+  <div class="f"><label class="w">Nome o ragione sociale<input id="nin" value="${esc(D.n)}" autocomplete="off"></label><label>Comune<input id="nic" value="${esc(D.c)}" autocomplete="off"></label>
+   <label>Provincia<select id="niv"><option value="">Scegli</option>${Object.keys(PROV).map(p=>`<option value="${p}"${D.v===p?' selected':''}>${PROV[p][0]}</option>`).join('')}</select></label><label class="w">Partita IVA<input id="nip" value="${esc(D.p)}" inputmode="numeric" autocomplete="off"></label></div>
+  <p style="margin:12px 0 0"><button type="button" class="btn" id="nisave">Aggiungi l’impresa</button></p>`}
 /* ---------- scheda lavoro ---------- */
 function schedaLav(){const id=S.open.id,l=S.lav[id]||S.open.draft,conv=Object.keys(S.imp).filter(s=>['attiva','firmato','sospesa'].includes(stOf(s)));
   const opts=conv.concat(l.impresa&&!conv.includes(l.impresa)?[l.impresa]:[]);
@@ -242,7 +305,7 @@ function schedaLav(){const id=S.open.id,l=S.lav[id]||S.open.draft,conv=Object.ke
 /* ---------- esempi: solo in memoria, mai salvati ---------- */
 function demo(on){S.demo=on;Object.keys(S.imp).forEach(s=>{if(S.imp[s].demo)delete S.imp[s]});Object.keys(S.lav).forEach(s=>{if(S.lav[s].demo)delete S.lav[s]});
   if(on){const t=Date.now(),D=864e5,mk=(i,n,c,v,o)=>{S.imp['esempio-'+i]=Object.assign({slug:'esempio-'+i,nome:n,demo:true,extra:{s:'esempio-'+i,n,p:'',c,v,m:3},agg:t-i*D},o)};
-    mk(1,'Impresa Esempio Uno S.r.l.','Trento','TN',{stato:'attiva',piano:'pro',contratto:{url:'',nome:'Contratto firmato.pdf',ts:t-40*D},crm:{attivo:true,ultimo:today()},fatt:{[MESE]:'pagata'},ultima:{t:'Rinnovo confermato, usano il CRM ogni giorno.',ts:t-3*D,tipo:'meet'},demoNote:[{tipo:'meet',data:today(),t:'Rinnovo confermato, usano il CRM ogni giorno.',link:''},{tipo:'chiamata',t:'Primo contatto: interessati ai lavori in zona.',ts:t-60*D}]});
+    mk(1,'Impresa Esempio Uno S.r.l.','Trento','TN',{stato:'attiva',piano:'pro',contratto:{url:'',nome:'Contratto firmato.pdf',ts:t-40*D},crm:{attivo:true,ultimo:today()},fatt:{[MESE]:'pagata'},ultima:{t:'Rinnovo confermato, usano il CRM ogni giorno.',ts:t-3*D,tipo:'meet'},demoNote:[{tipo:'meet',data:today(),t:'Rinnovo confermato, usano il CRM ogni giorno.',link:''},{tipo:'chiamata',t:'Primo contatto: interessati ai lavori in zona.',ts:t-60*D}],nprev:3,listino:{'tinteggiatura pareti|m2':{n:'Tinteggiatura pareti',u:'m²',pu:9.5}},demoPrev:[[30,'Ristrutturazione appartamento 85 m²','Trento',46500,'norm',1,'',[['Demolizione pavimento','m²',85,18],['Posa gres porcellanato','m²',85,42],['Punto luce','cad',34,65],['Tinteggiatura pareti','m²',240,10]]],[95,'Bagno completo','Trento',11800,'diff',1.1,'centro storico, 3° piano senza ascensore',[['Demolizione pavimento','m²',6,24],['Posa gres porcellanato','m²',28,50],['Punto luce','cad',6,72]]],[160,'Ristrutturazione villetta 140 m²','Pergine',92000,'gran',.95,'',[['Demolizione pavimento','m²',140,16],['Posa gres porcellanato','m²',140,38],['Punto luce','cad',58,60],['Tinteggiatura pareti','m²',420,9]]]].map((x,i)=>({id:'esempio-p'+i,ts:t-x[0]*D,data:new Date(t-x[0]*D).toISOString().slice(0,10),titolo:x[1],comune:x[2],importo:x[3],cond:x[4],coef:x[5],contesto:x[6],voci:x[7].map(v=>({n:v[0],u:v[1],q:v[2],pu:v[3]}))}))});
     mk(2,'Impresa Esempio Due S.n.c.','Verona','VR',{stato:'attiva',piano:'start',crm:{attivo:false},ultima:{t:'Contratto firmato, manca l’allegato.',ts:t-9*D,tipo:'nota'}});
     mk(3,'Impresa Esempio Tre S.r.l.','Padova','PD',{stato:'firmato',ultima:{t:'Firmato in videochiamata, da attivare.',ts:t-2*D,tipo:'meet'}});
     mk(4,'Impresa Esempio Quattro','Bolzano','BZ',{stato:'inviato',ultima:{t:'Contratto inviato per email, richiamare giovedì.',ts:t-4*D,tipo:'email'}});
@@ -263,9 +326,19 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
   if(q('[data-inc]'))return;
   if(b=q('[data-newlav]')){S.open={k:'lav',id:uid('l'),draft:{impresa:b.dataset.newlav==='1'?'':b.dataset.newlav,stato:'inviato',data:today()}};$('#dr').hidden=false;scheda();return}
   if(b=q('[data-lav]')){S.open={k:'lav',id:b.dataset.lav};$('#dr').hidden=false;scheda();return}
+  if(t.id==='newimp'){S.open={k:'new',d:{n:'',c:'',v:S.f.prov||'',p:''}};$('#dr').hidden=false;scheda();return}
   if(b=q('[data-open]')){openImp(b.dataset.open);return}
-  if(q('[data-close]')||t.id==='dr'){$('#dr').hidden=true;S.open=null;if(unNote){try{unNote()}catch(x){}unNote=null}draw();return}
-  if(!S.open)return;const s=S.open.slug;
+  if(q('[data-close]')||t.id==='dr'){$('#dr').hidden=true;S.open=null;if(unNote){try{unNote()}catch(x){}unNote=null}if(unPrev){try{unPrev()}catch(x){}unPrev=null}draw();return}
+  if(!S.open)return;
+  if(t.id==='nisave'){const n=$('#nin').value.trim();if(n.length<2){$('#nin').focus();return}const slug=(nk(n).replace(/ /g,'-').slice(0,48)||'impresa')+'-'+Math.random().toString(36).slice(2,6),ex={s:slug,n:n.slice(0,120),p:$('#nip').value.replace(/\D/g,'').slice(0,11),c:$('#nic').value.trim().slice(0,60),v:$('#niv').value,m:0};
+    t.disabled=true;const ok=await saveImp(slug,{slug,nome:ex.n,extra:ex,stato:'nuova',aggiunta:true});if(ok)openImp(slug);else t.disabled=false;return}
+  const s=S.open.slug;
+  if(b=q('[data-dtab]')){S.open.tab=b.dataset.dtab;scheda();$('#drb').scrollTop=0;return}
+  if(t.id==='padd'){S.open.pf=pfNew();scheda();const x=$('#pt');if(x)x.focus();return}
+  if(t.id==='pcanc'){S.open.pf=null;scheda();return}
+  if(t.id==='psave'){t.disabled=true;await savePrev(s);if($('#psave'))$('#psave').disabled=false;return}
+  if(b=q('[data-delp]')){b.disabled=true;await delPrev(s,b.dataset.delp);return}
+  if(t.id==='cadd'){const n=$('#cn').value.trim(),u=$('#cu').value.trim(),pu=dec($('#cp').value);if(!n){$('#cn').focus();return}if(!(pu>0)){$('#cp').focus();return}S.open.cf={n:'',u:'',p:''};await saveConv(s,nk(n)+'|'+nk(u),n,u,pu);scheda();return}
   if(b=q('.steps [data-st]')){await saveImp(s,{stato:b.dataset.st});scheda();return}
   if(q('[data-delc]')){await saveImp(s,{contratto:null});scheda();return}
   if(t.id==='nadd'){const tx=$('#ntxt').value.trim();if(!tx){$('#ntxt').focus();return}const n={tipo:$('#ntipo').value,data:$('#ndata').value,t:tx.slice(0,2000),link:https($('#nlink').value.trim())};t.disabled=true;await addNote(s,n);$('#ntxt').value='';scheda();return}
@@ -273,11 +346,17 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
     const ok=await saveLav(id,{titolo:$('#lt').value.trim().slice(0,160),comune:$('#lc').value.trim().slice(0,80),data:$('#ld').value,importo:imp,fee:fee===''?null:+fee,impresa:$('#lim').value,stato:$('#ls').value,incassata:$('#lin').value==='1',note:$('#ln').value.slice(0,2000)});
     if(ok){$('#dr').hidden=true;S.open=null;draw()}return}
   if(t.id==='ldel'){const id=S.open.id;$('#dr').hidden=true;S.open=null;await delLav(id);return}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='fq'){S.f.q=t.value;S.lim=60;drawList()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='fq'){S.f.q=t.value;S.lim=60;drawList()}
+  if(t.dataset.cf&&S.open&&S.open.cf){S.open.cf[t.dataset.cf]=t.value;return}
+  if(t.dataset.pf&&S.open&&S.open.pf){S.open.pf[t.dataset.pf]=t.value;if(t.id==='pv'){const n=parseVoci(t.value).length;$('#pvn').textContent=n?n+' voci riconosciute':'Puoi incollarle da Excel: le colonne si riconoscono da sole.'}}});
 document.addEventListener('change',async e=>{const t=e.target,s=S.open&&S.open.slug,I=s&&(S.imp[s]||{});
   if(t.id==='freg'){S.f.reg=t.value;S.f.prov='';S.lim=60;draw();return}if(t.id==='fprov'){S.f.prov=t.value;S.lim=60;draw();return}if(t.id==='fst'){S.f.st=t.value;S.lim=60;draw();return}if(t.id==='flav'){S.f.lav=t.value;S.lim=60;draw();return}
   if(t.dataset.inc){await saveLav(t.dataset.inc,{incassata:t.checked});return}
   if(t.id==='ntipo'){$('#nlinkw').hidden=t.value!=='meet';return}
+  if(t.id==='pcond'&&S.open&&S.open.pf){S.open.pf.cond=t.value;S.open.pf.coef=String(COND[t.value][1]);$('#pcoef').value=S.open.pf.coef;return}
+  if(t.id==='pfile'){const n=$('#pfn');if(n)n.textContent=t.files[0]?t.files[0].name:'';return}
+  if(t.dataset.pf||t.dataset.cf)return;
+  if(t.dataset.conv&&s){const r=listinoOf(s).find(x=>x.key===t.dataset.conv);if(r){const ok=await saveConv(s,r.key,r.n,r.u,dec(t.value));if(ok)toast(dec(t.value)>0?'Prezzo convenzionato salvato':'Prezzo convenzionato tolto')}return}
   if(!s)return;
   if(t.dataset.k){await saveImp(s,{contatti:Object.assign({},I.contatti,{[t.dataset.k]:t.value.trim().slice(0,120)})});return}
   if(t.id==='piano'){await saveImp(s,{piano:t.value,canone:null});scheda();return}
@@ -288,7 +367,7 @@ document.addEventListener('change',async e=>{const t=e.target,s=S.open&&S.open.s
   if(t.id==='clink'){const u=https(t.value.trim());if(!u){toast('Serve un link che inizia con https://');return}await saveImp(s,{contratto:{url:u,nome:'Contratto firmato',ts:Date.now()}});scheda();return}
   if(t.id==='cfile'&&t.files[0]){const f=t.files[0];if(!assets){toast('Caricamento non disponibile');return}toast('Carico il contratto…');
     try{const r=await assets.upload(f);await saveImp(s,{contratto:{id:r.id,nome:f.name.slice(0,120),ts:Date.now()}});scheda()}catch(x){toast(x&&x.message?x.message:'Caricamento non riuscito')}}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dr').hidden){$('#dr').hidden=true;S.open=null;draw()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dr').hidden){$('#dr').hidden=true;S.open=null;if(unNote){try{unNote()}catch(x){}unNote=null}if(unPrev){try{unPrev()}catch(x){}unPrev=null}draw()}});
 /* ---------- avvio: la pagina si vede subito, i dati arrivano quando il db risponde ---------- */
 function sync(c,t){const e=$('#sync');e.className='sync '+c;e.lastElementChild.textContent=t}
 draw();
