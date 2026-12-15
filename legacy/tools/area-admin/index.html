@@ -117,7 +117,11 @@ const ST={nuova:['Da contattare','s6'],contattata:['Contattata','s1'],inviato:['
 const FLOW=['nuova','contattata','inviato','firmato','attiva'];
 const PIANI={start:['Start',0],pro:['Pro',240],premium:['Premium',400]};
 const FT={da:['Da emettere','s6'],emessa:['Emessa','s2'],pagata:['Pagata','s4'],scaduta:['Scaduta','s5']},FTO=['da','emessa','pagata','scaduta'];
-const LS={inviato:['Inviato','s1'],confermato:['Confermato','s3'],sopralluogo:['Sopralluogo','s2'],aggiudicato:['Aggiudicato','s4'],perso:['Perso','s5']},LSO=['inviato','confermato','sopralluogo','aggiudicato','perso'];
+const LS={inviato:['Inviato','s1'],confermato:['Confermato','s3'],sopralluogo:['Sopralluogo','s2'],aggiudicato:['Aggiudicato','s3'],concluso:['Concluso','s4'],perso:['Perso','s5']},LSO=['inviato','confermato','sopralluogo','aggiudicato','concluso','perso'];
+const WON=['aggiudicato','concluso'];
+/* Rating: nasce solo da lavori conclusi e assegnati a un'impresa. La valutazione sta nel lavoro (lavori/{id}.val) e non si può inserire altrove. */
+function ratingOf(s){const J=Object.values(S.lav).filter(l=>l.impresa===s&&l.stato==='concluso'),V=J.filter(l=>l.val&&+l.val.voto>0).map(l=>l.val);return {conclusi:J.length,n:V.length,media:V.length?V.reduce((a,v)=>a+ +v.voto,0)/V.length:null,prezzo:V.filter(v=>v.prezzo==='si').length,tempi:V.filter(v=>v.tempi==='si').length}}
+const ratingTxt=s=>{const r=ratingOf(s);return r.n?`Rating <b>${String(Math.round(r.media*10)/10).replace('.',',')} su 5</b> · ${r.n} ${r.n===1?'lavoro concluso valutato':'lavori conclusi valutati'} · prezzo rispettato ${r.prezzo} su ${r.n} · tempi ${r.tempi} su ${r.n}`:(r.conclusi?'Lavori conclusi: '+r.conclusi+'. Manca la valutazione del cliente.':'Nessun rating: nasce solo da lavori conclusi e verificati.')};
 const TIPI={chiamata:'📞 Chiamata',meet:'🎥 Google Meet',nota:'📝 Nota',email:'✉️ Email'};
 const num=n=>String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),eur=n=>num(n)+' €';
 const day=ts=>ts?new Date(ts).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'',today=()=>new Date().toISOString().slice(0,10),MESE=new Date().toISOString().slice(0,7);
@@ -151,7 +155,7 @@ async function addNote(slug,n){n.id=uid('n');n.ts=Date.now();
 function stats(){const c={nuova:0,contattata:0,inviato:0,firmato:0,attiva:0,sospesa:0,no:0};let canoni=0,inc=0;
   Object.keys(S.imp).forEach(s=>{const I=S.imp[s],st=I.stato||'nuova';c[st]=(c[st]||0)+1;if(st==='attiva'){const k=canone(I);canoni+=k;if((I.fatt||{})[MESE]==='pagata')inc+=k}});
   const tot=ALL.length+Object.keys(S.imp).filter(s=>!BY[s]).length;c.nuova=tot-(c.contattata+c.inviato+c.firmato+c.attiva+c.sospesa+c.no);
-  const L=Object.values(S.lav),conf=L.filter(l=>['confermato','sopralluogo','aggiudicato'].includes(l.stato)),agg=L.filter(l=>l.stato==='aggiudicato');
+  const L=Object.values(S.lav),conf=L.filter(l=>['confermato','sopralluogo','aggiudicato','concluso'].includes(l.stato)),agg=L.filter(l=>WON.includes(l.stato));
   return {c,tot,canoni,inc,lav:L.length,conf:conf.length,impAgg:agg.reduce((s,l)=>s+(+l.importo||0),0),fee:agg.reduce((s,l)=>s+feeOf(l),0),feeInc:agg.filter(l=>l.incassata).reduce((s,l)=>s+feeOf(l),0)}}
 const canone=I=>I.canone!=null&&I.canone!==''?+I.canone:(PIANI[I.piano||'start']||PIANI.start)[1];
 const feeOf=l=>Math.round((+l.importo||0)*(l.fee!=null&&l.fee!==''?+l.fee:feePct(+l.importo||0))/100);
@@ -206,7 +210,7 @@ function vLavori(){const L=Object.values(S.lav).sort((a,b)=>(b.data||'').localeC
   <div class="kpis">${k('Inviati',num(x.lav))}${k('Confermati',num(x.conf))}${k('Importo aggiudicato',eur(x.impAgg))}${k('Fee maturate',eur(x.fee),'incassate '+eur(x.feeInc))}</div>
   <div class="card tw">${L.length?`<table><thead><tr><th>Lavoro</th><th class="hid">Impresa</th><th class="n">Importo</th><th class="n">Fee</th><th>Stato</th><th class="hid">Fee incassata</th></tr></thead><tbody>${L.map(l=>{const pct=l.fee!=null&&l.fee!==''?+l.fee:feePct(+l.importo||0);
    return `<tr class="clk" data-lav="${esc(l.id)}"><td><span class="nm">${esc(l.titolo||'Senza titolo')}${l.demo?' <span class="pill ex">Esempio</span>':''}</span><span class="sub">${esc(l.comune||'')}${l.data?' · '+esc(l.data.split('-').reverse().join('/')):''}</span></td><td class="hid">${l.impresa?esc(rowOf(l.impresa).n):'<span class="sub">da assegnare</span>'}</td><td class="n">${eur(+l.importo||0)}</td><td class="n">${eur(feeOf(l))}<span class="sub">${pct}%</span></td>
-   <td><button type="button" class="pill ${LS[lsOf(l)][1]}" data-ls="${esc(l.id)}" title="Tocca per cambiare">${LS[lsOf(l)][0]}</button></td><td class="hid"><input type="checkbox" class="chk" data-inc="${esc(l.id)}" ${l.incassata?'checked':''} ${l.stato==='aggiudicato'?'':'disabled'} aria-label="Fee incassata"></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Ancora nessun lavoro. Aggiungi il primo con «Nuovo lavoro».</p>'}</div>
+   <td><button type="button" class="pill ${LS[lsOf(l)][1]}" data-ls="${esc(l.id)}" title="Tocca per cambiare">${LS[lsOf(l)][0]}</button></td><td class="hid"><input type="checkbox" class="chk" data-inc="${esc(l.id)}" ${l.incassata?'checked':''} ${WON.includes(l.stato)?'':'disabled'} aria-label="Fee incassata"></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Ancora nessun lavoro. Aggiungi il primo con «Nuovo lavoro».</p>'}</div>
   <p class="sub" style="margin-top:8px">Fee a scaglioni sull’importo: 8% fino a 20.000 €, 6% fino a 300.000 €, 4% oltre. Si può cambiare su ogni lavoro.</p>`}
 function draw(){nav();const V={home:vHome,imprese:vImprese,tratt:vTratt,conv:vConv,lavori:vLavori}[S.tab];
   const a=document.activeElement;if(S.tab==='imprese'&&a&&a.id==='fq'&&drawList())return;
@@ -236,7 +240,7 @@ function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();
   <div class="sec"><b>Storico: chiamate, Google Meet, note</b><div class="f"><label>Tipo<select id="ntipo">${Object.keys(TIPI).map(t=>`<option value="${t}">${TIPI[t]}</option>`).join('')}</select></label><label>Data<input id="ndata" type="date" value="${today()}"></label>
    <label class="w">Nota<textarea id="ntxt" placeholder="Che cosa vi siete detti, prossimo passo…"></textarea></label><label class="w" id="nlinkw" hidden>Link Google Meet o registrazione (https)<input id="nlink" placeholder="https://meet.google.com/…"></label></div>
    <p style="margin:8px 0 0"><button type="button" class="btn" id="nadd">Aggiungi allo storico</button></p><ul class="log" id="log"></ul></div>
-  <div class="sec"><b>Lavori inviati a questa impresa</b>${lav.length?`<ul class="log">${lav.map(l=>`<li><small><span>${esc(LS[lsOf(l)][0])}</span><span>${eur(+l.importo||0)} · fee ${eur(feeOf(l))}</span></small>${esc(l.titolo||'')}</li>`).join('')}</ul>`:'<p class="sub">Nessun lavoro inviato.</p>'}<p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav="${esc(s)}">＋ Invia un lavoro</button></p></div>`;
+  <div class="sec"><b>Lavori inviati a questa impresa</b><p class="sub" style="margin:0 0 8px">${ratingTxt(s)}</p>${lav.length?`<ul class="log">${lav.map(l=>`<li><small><span>${esc(LS[lsOf(l)][0])}</span><span>${eur(+l.importo||0)} · fee ${eur(feeOf(l))}</span></small>${esc(l.titolo||'')}</li>`).join('')}</ul>`:'<p class="sub">Nessun lavoro inviato.</p>'}<p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav="${esc(s)}">＋ Invia un lavoro</button></p></div>`;
   if(keepN&&$('#ntxt'))$('#ntxt').value=keepN;noteList()}
 /* ---------- storico preventivi e listino dell'impresa ----------
    imprese/{slug}/preventivi/{id}: un preventivo già fatto dall'impresa, con le sue voci (lavorazione, unità, quantità, prezzo unitario) e le condizioni del lavoro.
@@ -301,6 +305,8 @@ function schedaLav(){const id=S.open.id,l=S.lav[id]||S.open.draft,conv=Object.ke
    <label>Stato<select id="ls">${LSO.map(x=>`<option value="${x}"${lsOf(l)===x?' selected':''}>${LS[x][0]}</option>`).join('')}</select></label><label>Fee incassata<select id="lin"><option value="0">No</option><option value="1"${l.incassata?' selected':''}>Sì</option></select></label>
    <label class="w">Note<textarea id="ln">${esc(l.note||'')}</textarea></label></div>
   <p class="sub" style="margin:8px 0 0">L’elenco mostra le imprese convenzionate o con contratto firmato.</p>
+  ${(()=>{const V=l.val||{},ok=S.lav[id]&&lsOf(l)==='concluso'&&l.impresa,yn=(i,c)=>`<select id="${i}"><option value="">Da chiedere</option><option value="si"${c==='si'?' selected':''}>Sì</option><option value="no"${c==='no'?' selected':''}>No</option></select>`;
+   return `<div class="sec"><b>Valutazione a fine lavori</b>${ok?`<div class="f"><label>Voto del cliente<select id="vv"><option value="">Da chiedere</option>${[5,4,3,2,1].map(n=>`<option value="${n}"${+V.voto===n?' selected':''}>${n} su 5</option>`).join('')}</select></label><label>Data del giudizio<input id="vd" type="date" value="${esc(V.data||today())}"></label><label>Prezzo rispettato${yn('vp',V.prezzo)}</label><label>Tempi rispettati${yn('vt',V.tempi)}</label><label class="w">Giudizio scritto del cliente<textarea id="vx" placeholder="Le parole del cliente, come le ha scritte">${esc(V.testo||'')}</textarea></label></div>`:'<p class="sub">Si apre quando il lavoro è salvato come <b>Concluso</b> ed è assegnato a un’impresa: il rating nasce solo da lavori reali e verificati.</p>'}</div>`})()}
   <div class="row" style="margin-top:12px"><button type="button" class="btn" id="lsave">Salva</button>${S.lav[id]?'<button type="button" class="btn g" id="ldel">Elimina</button>':''}</div>`}
 /* ---------- esempi: solo in memoria, mai salvati ---------- */
 function demo(on){S.demo=on;Object.keys(S.imp).forEach(s=>{if(S.imp[s].demo)delete S.imp[s]});Object.keys(S.lav).forEach(s=>{if(S.lav[s].demo)delete S.lav[s]});
@@ -343,7 +349,7 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
   if(q('[data-delc]')){await saveImp(s,{contratto:null});scheda();return}
   if(t.id==='nadd'){const tx=$('#ntxt').value.trim();if(!tx){$('#ntxt').focus();return}const n={tipo:$('#ntipo').value,data:$('#ndata').value,t:tx.slice(0,2000),link:https($('#nlink').value.trim())};t.disabled=true;await addNote(s,n);$('#ntxt').value='';scheda();return}
   if(t.id==='lsave'){const id=S.open.id,imp=+$('#li').value||0,fee=$('#lf').value;if(!$('#lt').value.trim()){$('#lt').focus();return}
-    const ok=await saveLav(id,{titolo:$('#lt').value.trim().slice(0,160),comune:$('#lc').value.trim().slice(0,80),data:$('#ld').value,importo:imp,fee:fee===''?null:+fee,impresa:$('#lim').value,stato:$('#ls').value,incassata:$('#lin').value==='1',note:$('#ln').value.slice(0,2000)});
+    const ok=await saveLav(id,{titolo:$('#lt').value.trim().slice(0,160),comune:$('#lc').value.trim().slice(0,80),data:$('#ld').value,importo:imp,fee:fee===''?null:+fee,impresa:$('#lim').value,stato:$('#ls').value,incassata:$('#lin').value==='1',note:$('#ln').value.slice(0,2000),val:$('#ls').value==='concluso'&&$('#lim').value?($('#vv')?{voto:+$('#vv').value||null,prezzo:$('#vp').value,tempi:$('#vt').value,testo:$('#vx').value.trim().slice(0,1500),data:$('#vd').value}:((S.lav[id]||{}).val||null)):((S.lav[id]||{}).val||null)});
     if(ok){$('#dr').hidden=true;S.open=null;draw()}return}
   if(t.id==='ldel'){const id=S.open.id;$('#dr').hidden=true;S.open=null;await delLav(id);return}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='fq'){S.f.q=t.value;S.lim=60;drawList()}
