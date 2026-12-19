@@ -91,6 +91,40 @@ tr.clk{cursor:pointer}@media(hover:hover){tr.clk:hover td{background:#F6FAFF}}
 .bot{display:none}
 .tw{overflow-x:auto}
 .chk{width:20px;height:20px;accent-color:var(--blue)}
+/* 19/12/2026 · elenco imprese per gestire le trattative a colpo d'occhio */
+table.imp td{vertical-align:top}
+.ct{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ci{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;max-width:230px;overflow:hidden}
+.ci span{overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){.ci:hover{text-decoration:underline}}
+.ib{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#EEF4FF;text-decoration:none;font-size:16px;flex:none}
+.ctr{margin-left:6px;text-decoration:none;font-size:15px;vertical-align:-1px}
+span.ctr{opacity:.55}
+.nx{display:block;font-size:12.5px;color:var(--navy);font-weight:600;margin-top:3px;line-height:1.35}.nx b{font-weight:800;white-space:nowrap}
+.nx.late{color:var(--bad)}.nx.today{color:var(--warn)}.nx.none{color:#9AA7BF;font-weight:500}
+.ln{display:block;font-size:12.5px;color:#44557A;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fase{display:flex;gap:3px;margin-top:6px}.fase i{width:15px;height:4px;border-radius:2px;background:#DCE3EE}.fase i.on{background:var(--blue)}.fase.ok i{background:var(--ok)}.fase.no i{background:#F2C9C9}
+.mo{display:none}
+.f label[hidden]{display:none}
+.qb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.qb a{text-decoration:none;display:inline-flex;align-items:center}
+.nxbox{border:1px solid #F3D98A;background:#FFFBEF;border-radius:12px;padding:10px 12px;margin:10px 0 2px}
+.nxbox.late{border-color:#F0B4B4;background:#FFF6F6}
+.nxbox>b{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}.nxbox.late>b{color:var(--bad)}
+.f.fx{grid-template-columns:1fr 150px auto;align-items:end}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #EDF1F6;cursor:pointer}.todo li:last-child{border-bottom:0}
+@media(hover:hover){.todo li:hover{background:#F6FAFF}}
+.todo li>div{flex:1;min-width:0}.todo .nx{margin-top:1px}
+.cardh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:800;color:var(--navy);font-family:Manrope,Inter,sans-serif}
+.cardh small{font:600 12.5px Inter,sans-serif;color:var(--mut)}
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.fun button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;text-align:left;position:relative}
+.fun button small{display:block;font-size:12px;color:var(--mut);font-weight:600}.fun button b{font:800 20px/1.2 Manrope,Inter,sans-serif;color:var(--navy)}
+.fun button em{font-style:normal;font-size:11.5px;color:var(--ok);font-weight:700;margin-left:6px}
+@media(hover:hover){.fun button:hover{border-color:var(--blue)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;align-items:start}
+.tk .mo2{display:flex;gap:6px;margin:6px 0 2px}
+@media(max-width:900px){.mo{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}.mo .nx{margin:0;flex-basis:100%}.fun{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.f.fx{grid-template-columns:1fr 1fr}.f.fx label:first-child{grid-column:1/-1}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}.board .col{display:none}.board .col.on{display:block}.seg{display:flex}
  .top .tabs{display:none}.top{height:50px;padding:0 12px}.flt{top:50px}main{padding:12px 12px 90px}
  .bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -162,6 +196,29 @@ const feeOf=l=>Math.round((+l.importo||0)*(l.fee!=null&&l.fee!==''?+l.fee:feePct
 const ftOf=I=>{const v=(I.fatt||{})[MESE];return FT[v]?v:'da'},lsOf=l=>LS[l.stato]?l.stato:'inviato';
 const pill=(k,M)=>`<span class="pill ${M[k]?M[k][1]:''}">${esc(M[k]?M[k][0]:k)}</span>`;
 const exTag=I=>I&&I.demo?' <span class="pill ex">Esempio</span>':'';
+/* 19/12/2026 · contatti, prossima azione, contratto, utilizzo e fee a colpo d'occhio */
+const dIso=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),dmyS=d=>d?String(d).split('-').reverse().join('/'):'';
+const telN=x=>String(x||'').replace(/[^\d+]/g,'');
+const waN=x=>{let d=String(x||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(/^3\d{8,9}$/.test(d)||/^0\d{5,10}$/.test(d))d='39'+d;return 'https://wa.me/'+d};
+const cHref=c=>c?(c.id?'/_blob/'+encodeURIComponent(c.id):https(c.url)):'';
+const dueOf=I=>{const P=I&&I.prossima;if(!P||!P.az)return null;const d=P.data||'',t=today();return {az:P.az,data:d,late:!!d&&d<t,oggi:d===t}};
+function dueHtml(I){const p=dueOf(I);if(!p)return '<span class="nx none">Nessuna prossima azione</span>';
+  return `<span class="nx${p.late?' late':p.oggi?' today':''}">→ ${esc(p.az)}${p.data?` · <b>${p.late?'scaduta il '+dmyS(p.data):p.oggi?'oggi':'entro il '+dmyS(p.data)}</b>`:''}</span>`}
+function ctHtml(k){k=k||{};const t=telN(k.tel);if(!t&&!k.email)return '<span class="sub">Contatti da inserire</span>';
+  return `<span class="ct">${k.ref?`<span class="sub" style="color:var(--ink);font-weight:600">${esc(k.ref)}</span>`:''}${t?`<a class="ci" data-stop href="tel:${esc(t)}" title="Chiama">📞 <span>${esc(k.tel)}</span></a>`:''}${k.email?`<a class="ci" data-stop href="mailto:${esc(k.email)}" title="Scrivi">✉️ <span>${esc(k.email)}</span></a>`:''}</span>`}
+const icons=k=>{k=k||{};const t=telN(k.tel),w=waN(k.tel);return (t?`<a class="ib" data-stop href="tel:${esc(t)}" aria-label="Chiama ${esc(k.tel)}">📞</a>`:'')+(w?`<a class="ib" data-stop href="${esc(w)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>`:'')+(k.email?`<a class="ib" data-stop href="mailto:${esc(k.email)}" aria-label="Email ${esc(k.email)}">✉️</a>`:'')};
+const ctrIcon=I=>{const c=I&&I.contratto,h=cHref(c);return c?(h?`<a class="ctr" data-stop href="${esc(h)}" target="_blank" rel="noopener noreferrer" title="Apri il contratto firmato" aria-label="Apri il contratto firmato">📄</a>`:'<span class="ctr" title="Contratto firmato (file non allegato)">📄</span>'):''};
+function fase(st){if(st==='nuova')return '';const i=FLOW.indexOf(st==='sospesa'?'attiva':st),cls=st==='no'?' no':st==='attiva'?' ok':'';
+  return `<span class="fase${cls}" title="Fase ${i+1} di ${FLOW.length}">${FLOW.map((x,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span>`}
+const sumAcq=A=>(A||[]).reduce((a,x)=>a+(+x.eur||0),0);
+function feeImp(s){const J=Object.values(S.lav).filter(l=>l.impresa===s&&WON.includes(l.stato));return {n:J.length,mat:J.reduce((a,l)=>a+feeOf(l),0),inc:J.filter(l=>l.incassata).reduce((a,l)=>a+feeOf(l),0)}}
+const oreTxt=c=>c&&c.ore!=null&&c.ore!==''?`${String(c.ore).replace('.',',')} h${c.mese&&c.mese!==MESE?' ('+c.mese.split('-').reverse().join('/')+')':' questo mese'}`:'';
+function numHtml(s,I,st){const conv=['attiva','sospesa','firmato'].includes(st),c=I.contratto,f=feeImp(s),crm=I.crm||{},A=I.acq||[],out=[];
+  if(c){const h=cHref(c);out.push(h?`<a class="ci" data-stop href="${esc(h)}" target="_blank" rel="noopener noreferrer">📄 <span>Contratto firmato</span></a>`:'<span class="sub">📄 Contratto (file da allegare)</span>')}else if(conv)out.push('<span class="pill s5">Contratto da allegare</span>');
+  if(conv)out.push(`<span class="sub">${crm.attivo?'🖥 EdilManager '+(oreTxt(crm)||'in uso')+(crm.ultimo?' · ultimo accesso '+dmyS(crm.ultimo):''):'🖥 EdilManager non collegato'}</span>`);
+  if(A.length)out.push(`<span class="sub">🛒 ${A.length} ${A.length===1?'acquisto':'acquisti'} in app · ${eur(sumAcq(A))}</span>`);
+  if(f.n)out.push(`<span class="sub">💶 Fee ${eur(f.mat)} · incassate ${eur(f.inc)}</span>`);
+  return out.length?out.join(''):'<span class="sub">—</span>'}
 /* ---------- viste ---------- */
 const TABS=[['home','Cruscotto','📊'],['imprese','Imprese','🏢'],['tratt','Trattative','🤝'],['conv','Convenzionate','✅'],['lavori','Lavori','🧱']];
 function nav(){const h=TABS.map(([k,t])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}">${t}</button>`).join('');$('#tabs').innerHTML=h;
@@ -173,37 +230,61 @@ function vHome(){const x=stats(),c=x.c;
   return ban()+`<div class="h"><div><h1>Cruscotto</h1><p>Tutto sotto controllo, in una schermata.</p></div>${!S.demo&&!Object.keys(S.imp).length&&!x.lav?'<button type="button" class="btn g" data-demo="1">Vedi con dati di esempio</button>':''}</div>
   <div class="kpis">${k('Imprese in elenco',num(x.tot),'dati pubblici, 13 province','data-go="imprese"')}${k('In trattativa',num(c.contattata+c.inviato+c.firmato),`${c.contattata} contattate · ${c.inviato} contratti inviati`,'data-go="tratt"')}${k('Convenzionate',num(c.attiva),c.sospesa?c.sospesa+' sospese':'attive','data-go="conv"')}${k('Canoni di '+meseTxt.split(' ')[0],eur(x.canoni),'incassati '+eur(x.inc),'data-go="conv"')}
   ${k('Lavori inviati',num(x.lav),x.conf+' confermati','data-go="lavori"')}${k('Importo aggiudicato',eur(x.impAgg),'','data-go="lavori"')}${k('Fee maturate',eur(x.fee),'incassate '+eur(x.feeInc),'data-go="lavori"')}${k('Da contattare',num(c.nuova),'','data-go="imprese" data-st="nuova"')}</div>
+  ${funnel(c)}<div class="two">${todoCard()}${convCard()}</div>
   <div class="card tw"><table><thead><tr><th>Provincia</th><th class="n">In elenco</th><th class="n">Contattate</th><th class="n hid">Contratto inviato</th><th class="n hid">Firmato</th><th class="n">Convenzionate</th></tr></thead><tbody>
   ${REG.map(R=>{const ps=Object.keys(PROV).filter(p=>PROV[p][1]===R&&per[p]);const sum=f=>ps.reduce((s,p)=>s+per[p][f],0);
     return `<tr class="reg clk" data-go="imprese" data-reg="${R}"><td>${R}</td><td class="n">${num(sum('t'))}</td><td class="n">${sum('contattata')}</td><td class="n hid">${sum('inviato')}</td><td class="n hid">${sum('firmato')}</td><td class="n">${sum('attiva')}</td></tr>`+
     ps.map(p=>`<tr class="clk" data-go="imprese" data-prov="${p}"><td>${PROV[p][0]}</td><td class="n">${num(per[p].t)}</td><td class="n">${per[p].contattata}</td><td class="n hid">${per[p].inviato}</td><td class="n hid">${per[p].firmato}</td><td class="n">${per[p].attiva}</td></tr>`).join('')}).join('')}</tbody></table></div>`}
+function funnel(c){const r=[['contattata','Contattate',c.contattata+c.inviato+c.firmato+c.attiva+c.sospesa+c.no],['inviato','Contratto inviato',c.inviato+c.firmato+c.attiva+c.sospesa],['firmato','Contratto firmato',c.firmato+c.attiva+c.sospesa],['attiva','Convenzionate',c.attiva+c.sospesa]];
+  return `<div class="fun">${r.map(([k,t,v],i)=>{const pv=i?r[i-1][2]:0;return `<button type="button" data-go="${k==='attiva'?'conv':'tratt'}"${k!=='attiva'?` data-col="${k}"`:''}><small>${i+1}. ${t}</small><b>${num(v)}</b>${i&&pv?`<em>${Math.round(v/pv*100)}% dalla fase prima</em>`:''}</button>`}).join('')}</div>`}
+function todoList(){return Object.keys(S.imp).map(s=>({s,p:dueOf(S.imp[s])})).filter(x=>x.p&&stOf(x.s)!=='no').sort((a,b)=>(a.p.data||'9999').localeCompare(b.p.data||'9999'))}
+function todoCard(){const L=todoList(),late=L.filter(x=>x.p.late||x.p.oggi).length;
+  return `<div class="card"><div class="cardh">Prossime azioni<small>${late?`<span style="color:var(--bad)">${late} da fare oggi o scadute</span>`:L.length?L.length+' in agenda':''}</small></div>${L.length?`<ul class="todo">${L.slice(0,8).map(({s})=>{const a=rowOf(s),I=S.imp[s];return `<li data-open="${esc(s)}"><div><span class="nm">${esc(a.n)}${exTag(I)}</span>${dueHtml(I)}</div>${icons(I.contatti)}</li>`}).join('')}</ul>${L.length>8?`<p class="sub" style="padding:8px 12px;margin:0">e altre ${L.length-8}: le trovi in Imprese, in cima.</p>`:''}`:'<p class="empty">Nessuna azione in agenda. Dopo ogni chiamata scrivi la prossima azione nella scheda dell’impresa.</p>'}</div>`}
+function convCard(){const L=Object.keys(S.imp).filter(s=>['attiva','sospesa'].includes(stOf(s)));let ore=0,acq=0,nacq=0,ctr=0;L.forEach(s=>{const I=S.imp[s];if(I.crm&&I.crm.mese===MESE)ore+=+I.crm.ore||0;const A=I.acq||[];nacq+=A.length;acq+=sumAcq(A);if(I.contratto)ctr++});const x=stats();
+  return `<div class="card"><div class="cardh">Convenzionate: utilizzo e incassi<small>${L.length} imprese</small></div><ul class="todo">
+   <li data-go="conv"><div><span class="nm">📄 Contratti allegati</span><span class="sub">${ctr} su ${L.length}${L.length-ctr?' · <b style="color:var(--bad)">'+(L.length-ctr)+' da allegare</b>':''}</span></div></li>
+   <li data-go="conv"><div><span class="nm">🖥 Utilizzo di EdilManager</span><span class="sub">${String(ore).replace('.',',')} ore in totale questo mese</span></div></li>
+   <li data-go="conv"><div><span class="nm">🛒 Acquisti in app</span><span class="sub">${nacq} acquisti · ${eur(acq)}</span></div></li>
+   <li data-go="lavori"><div><span class="nm">💶 Fee sui lavori</span><span class="sub">maturate ${eur(x.fee)} · incassate ${eur(x.feeInc)} · da incassare ${eur(x.fee-x.feeInc)}</span></div></li></ul></div>`}
 function listAll(){const extra=Object.keys(S.imp).filter(s=>!BY[s]).map(rowOf);return extra.concat(ALL)}
-function filt(){const f=S.f,q=f.q.trim().toLowerCase();return listAll().filter(a=>(!f.prov||a.v===f.prov)&&(!f.reg||(PROV[a.v]&&PROV[a.v][1]===f.reg))&&(!f.st||stOf(a.s)===f.st)&&(!f.lav||(a.m>>+f.lav&1))&&(!q||a.n.toLowerCase().includes(q)||a.c.toLowerCase().includes(q)||a.p.includes(q)))}
+function rankOf(a){const I=S.imp[a.s];if(!I)return '3';const p=dueOf(I);if(p&&stOf(a.s)!=='no')return '0'+(p.data||'9999-99-99');if(stOf(a.s)!=='nuova')return '1'+String(9e15-(I.agg||0)).padStart(17,'0');return '2'}
+function filt(){const f=S.f,q=f.q.trim().toLowerCase();return listAll().map((a,i)=>({a,i,r:rankOf(a)})).filter(({a})=>(f.st!=='_due'||dueOf(S.imp[a.s]))&&(f.st==='_due'||!f.st||stOf(a.s)===f.st)).sort((x,y)=>x.r<y.r?-1:x.r>y.r?1:x.i-y.i).map(x=>x.a).filter(a=>(!f.prov||a.v===f.prov)&&(!f.reg||(PROV[a.v]&&PROV[a.v][1]===f.reg))&&(!f.lav||(a.m>>+f.lav&1))&&(!q||a.n.toLowerCase().includes(q)||a.c.toLowerCase().includes(q)||a.p.includes(q)))}
 function vImprese(){const f=S.f,L=filt(),o=(v,t,c)=>`<option value="${v}"${c===v?' selected':''}>${t}</option>`;
-  return ban()+`<div class="h"><div><h1>Imprese</h1><p id="cnt">${num(L.length)} imprese · dati pubblici</p></div><button type="button" class="btn g" id="newimp">＋ Aggiungi impresa</button></div>
+  return ban()+`<div class="h"><div><h1>Imprese</h1><p id="cnt">${num(L.length)} imprese · in cima quelle con una prossima azione</p></div><button type="button" class="btn g" id="newimp">＋ Aggiungi impresa</button></div>
   <div class="flt"><input id="fq" type="search" placeholder="Cerca per nome, comune o partita IVA" value="${esc(f.q)}" aria-label="Cerca">
    <select id="freg" aria-label="Regione">${o('','Tutte le regioni',f.reg)}${REG.map(r=>o(r,r,f.reg)).join('')}</select>
    <select id="fprov" aria-label="Provincia">${o('','Tutte le province',f.prov)}${Object.keys(PROV).filter(p=>!f.reg||PROV[p][1]===f.reg).map(p=>o(p,PROV[p][0],f.prov)).join('')}</select>
-   <select id="fst" aria-label="Stato">${o('','Tutti gli stati',f.st)}${Object.keys(ST).map(k=>o(k,ST[k][0],f.st)).join('')}</select>
+   <select id="fst" aria-label="Stato">${o('','Tutti gli stati',f.st)}${o('_due','⏰ Con prossima azione',f.st)}${Object.keys(ST).map(k=>o(k,ST[k][0],f.st)).join('')}</select>
    <select id="flav" aria-label="Lavori">${o('','Tutti i lavori',f.lav)}${LAV.map((l,i)=>o(String(i),l,f.lav)).join('')}</select></div>
   <div id="lstw">${listHtml(L)}</div>`}
 const listHtml=L=>`<div class="card tw">${rows(L)}</div>${L.length>S.lim?`<button type="button" class="btn g more" id="more">Mostra altre ${Math.min(60,L.length-S.lim)}</button>`:''}`;
-function drawList(){const L=filt(),w=$('#lstw');if(!w)return false;w.innerHTML=listHtml(L);$('#cnt').textContent=num(L.length)+' imprese · dati pubblici';return true}
+function drawList(){const L=filt(),w=$('#lstw');if(!w)return false;w.innerHTML=listHtml(L);$('#cnt').textContent=num(L.length)+' imprese · in cima quelle con una prossima azione';return true}
 function rows(L){if(!L.length)return '<p class="empty">Nessuna impresa con questi filtri.</p>';
-  return `<table><thead><tr><th>Impresa</th><th class="hid">Lavori</th><th class="hid">Partita IVA</th><th>Stato</th></tr></thead><tbody>${L.slice(0,S.lim).map(a=>`<tr class="clk" data-open="${esc(a.s)}"><td><span class="nm">${esc(a.n)}${exTag(S.imp[a.s])}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}</span></td><td class="hid"><span class="sub">${lavOf(a).join(' · ')}</span></td><td class="hid n" style="text-align:left">${esc(a.p)}</td><td>${pill(stOf(a.s),ST)}</td></tr>`).join('')}</tbody></table>`}
+  return `<table class="imp"><thead><tr><th>Impresa</th><th class="hid">Contatti</th><th>Stato</th><th class="hid">Ultima nota e prossima azione</th><th class="hid">Contratto, utilizzo e fee</th></tr></thead><tbody>${L.slice(0,S.lim).map(a=>{const I=S.imp[a.s]||{},st=stOf(a.s),k=I.contatti||{},u=I.ultima,vuota=st==='nuova'&&!u&&!k.tel&&!k.email&&!I.prossima;
+   return `<tr class="clk" data-open="${esc(a.s)}"><td><span class="nm">${esc(a.n)}${ctrIcon(I)}${exTag(I)}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · '+esc(a.p):''}</span>${vuota?'':`<span class="mo">${icons(k)}${dueOf(I)?dueHtml(I):''}</span>`}</td>
+   <td class="hid">${vuota?'<span class="sub">—</span>':ctHtml(k)}</td>
+   <td>${pill(st,ST)}${fase(st)}</td>
+   <td class="hid">${vuota?'<span class="sub">—</span>':(u?`<span class="ln" title="${esc(u.t)}">${esc((TIPI[u.tipo]||'').split(' ')[0])} ${esc(u.t)}</span><span class="sub">${day(u.ts)}</span>`:'')+dueHtml(I)}</td>
+   <td class="hid">${vuota?'<span class="sub">—</span>':numHtml(a.s,I,st)}</td></tr>`}).join('')}</tbody></table>`}
 function vTratt(){const cols=[['contattata','Contattate'],['inviato','Contratto inviato'],['firmato','Contratto firmato'],['no','Non interessate']];
   const by={};Object.keys(S.imp).forEach(s=>{const st=stOf(s);(by[st]=by[st]||[]).push(s)});
   return ban()+`<div class="h"><div><h1>Trattative</h1><p>Le imprese non ancora convenzionate, passo per passo.</p></div><button type="button" class="btn g" data-go="imprese" data-st="nuova">＋ Scegli chi contattare</button></div>
   <div class="seg">${cols.map(([k,t])=>`<button type="button" class="btn sm ${S.col===k?'':'g'}" data-col="${k}">${t} · ${(by[k]||[]).length}</button>`).join('')}</div>
-  <div class="board">${cols.map(([k,t])=>{const L=(by[k]||[]).sort((a,b)=>(S.imp[b].agg||0)-(S.imp[a].agg||0));const nx=FLOW[FLOW.indexOf(k)+1];
+  <div class="board">${cols.map(([k,t])=>{const L=(by[k]||[]).sort((a,b)=>rankOf({s:a}).localeCompare(rankOf({s:b})));const nx=FLOW[FLOW.indexOf(k)+1];
    return `<div class="col${S.col===k?' on':''}"><b>${t}<i>${L.length}</i></b>${L.length?L.map(s=>{const a=rowOf(s),I=S.imp[s],u=I.ultima;
-    return `<div class="tk" data-open="${esc(s)}"><span class="nm">${esc(a.n)}${exTag(I)}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}</span>${u?`<p>${esc(u.t)}</p>`:'<p>Nessuna nota</p>'}<div class="r"><small>${u?day(u.ts):day(I.agg)}</small>${nx&&k!=='no'?`<button type="button" class="btn sm" data-next="${esc(s)}" data-to="${nx}">${nx==='attiva'?'Attiva la convenzione':ST[nx][0]} →</button>`:''}</div></div>`}).join(''):'<p class="empty">Nessuna</p>'}</div>`}).join('')}</div>`}
+    return `<div class="tk" data-open="${esc(s)}"><span class="nm">${esc(a.n)}${ctrIcon(I)}${exTag(I)}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${I.contatti&&I.contatti.ref?' · '+esc(I.contatti.ref):''}</span>${u?`<p>${esc(u.t)}</p>`:'<p>Nessuna nota</p>'}${dueHtml(I)}<span class="mo2">${icons(I.contatti)}</span><div class="r"><small>${u?day(u.ts):day(I.agg)}</small>${nx&&k!=='no'?`<button type="button" class="btn sm" data-next="${esc(s)}" data-to="${nx}">${nx==='attiva'?'Attiva la convenzione':ST[nx][0]} →</button>`:''}</div></div>`}).join(''):'<p class="empty">Nessuna</p>'}</div>`}).join('')}</div>`}
 function vConv(){const L=Object.keys(S.imp).filter(s=>['attiva','sospesa'].includes(stOf(s))).sort((a,b)=>rowOf(a).n.localeCompare(rowOf(b).n)),x=stats();
-  return ban()+`<div class="h"><div><h1>Convenzionate</h1><p>${L.length} imprese · canoni di ${meseTxt}: ${eur(x.canoni)}, incassati ${eur(x.inc)}</p></div></div>
-  <div class="card tw">${L.length?`<table><thead><tr><th>Impresa</th><th>Piano</th><th>Contratto</th><th class="hid">EdilManager</th><th>Fattura di ${meseTxt.split(' ')[0]}</th><th class="hid">Stato</th></tr></thead><tbody>${L.map(s=>{const a=rowOf(s),I=S.imp[s],k=canone(I),ft=ftOf(I),c=I.contratto;
-   return `<tr class="clk" data-open="${esc(s)}"><td><span class="nm">${esc(a.n)}${exTag(I)}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}</span></td><td>${esc((PIANI[I.piano||'start']||PIANI.start)[0])}<span class="sub">${eur(k)}/mese</span></td>
-   <td>${c?'<span class="pill s4">📎 Allegato</span>':'<span class="pill s5">Manca</span>'}</td><td class="hid">${I.crm&&I.crm.attivo?`<span class="pill s4">In uso</span><span class="sub">${I.crm.ultimo?'ultimo accesso '+esc(I.crm.ultimo):''}</span>`:'<span class="pill">Non collegato</span>'}</td>
-   <td>${k?`<button type="button" class="pill ${FT[ft][1]}" data-ft="${esc(s)}" title="Tocca per cambiare">${FT[ft][0]}</button>`:'<span class="sub">nessun canone</span>'}</td><td class="hid">${pill(stOf(s),ST)}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Ancora nessuna impresa convenzionata. Quando un contratto è firmato, attiva la convenzione dalla scheda dell’impresa.</p>'}</div>`}
+  return ban()+`<div class="h"><div><h1>Convenzionate</h1><p>${L.length} imprese · canoni di ${meseTxt}: ${eur(x.canoni)}, incassati ${eur(x.inc)} · fee incassate ${eur(x.feeInc)} su ${eur(x.fee)}</p></div></div>
+  <div class="card tw">${L.length?`<table class="imp"><thead><tr><th>Impresa</th><th class="hid">Contatti</th><th>Contratto</th><th class="hid">Piano</th><th class="hid">Utilizzo EdilManager</th><th class="hid">Acquisti in app</th><th class="hid">Fee</th><th>Fattura di ${meseTxt.split(' ')[0]}</th></tr></thead><tbody>${L.map(s=>{const a=rowOf(s),I=S.imp[s],k=canone(I),ft=ftOf(I),c=I.contratto,h=cHref(c),crm=I.crm||{},A=I.acq||[],f=feeImp(s);
+   return `<tr class="clk" data-open="${esc(s)}"><td><span class="nm">${esc(a.n)}${exTag(I)}</span><span class="sub">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${stOf(s)==='sospesa'?' · <b style="color:var(--bad)">sospesa</b>':''}</span><span class="mo">${icons(I.contatti)}${dueOf(I)?dueHtml(I):''}</span></td>
+   <td class="hid">${ctHtml(I.contatti)}</td>
+   <td>${c?(h?`<a class="pill s4" data-stop href="${esc(h)}" target="_blank" rel="noopener noreferrer" title="Apri il contratto firmato" style="text-decoration:none">📄 Apri</a>`:'<span class="pill s2">📄 File da allegare</span>'):'<span class="pill s5">Manca</span>'}${c&&c.ts?`<span class="sub">${day(c.ts)}</span>`:''}</td>
+   <td class="hid">${esc((PIANI[I.piano||'start']||PIANI.start)[0])}<span class="sub">${eur(k)}/mese</span></td>
+   <td class="hid">${crm.attivo?`<span class="pill s4">In uso</span><span class="sub">${oreTxt(crm)||'ore non indicate'}${crm.ultimo?' · '+dmyS(crm.ultimo):''}</span>`:'<span class="pill">Non collegato</span>'}</td>
+   <td class="hid">${A.length?`<b>${eur(sumAcq(A))}</b><span class="sub">${A.length} ${A.length===1?'acquisto':'acquisti'} · ultimo ${dmyS(A.slice().sort((p,q)=>String(q.data).localeCompare(String(p.data)))[0].data)}</span>`:'<span class="sub">Nessuno</span>'}</td>
+   <td class="hid">${f.n?`<b>${eur(f.mat)}</b><span class="sub">incassate ${eur(f.inc)}</span>`:'<span class="sub">Nessun lavoro aggiudicato</span>'}</td>
+   <td>${k?`<button type="button" class="pill ${FT[ft][1]}" data-ft="${esc(s)}" title="Tocca per cambiare">${FT[ft][0]}</button>`:'<span class="sub">nessun canone</span>'}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Ancora nessuna impresa convenzionata. Quando un contratto è firmato, attiva la convenzione dalla scheda dell’impresa.</p>'}</div>
+  <p class="sub" style="margin-top:8px">Utilizzo e acquisti si inseriscono per ora a mano nella scheda dell’impresa: quando EdilManager li manderà da solo, si aggiorneranno qui.</p>`}
 function vLavori(){const L=Object.values(S.lav).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.agg||0)-(a.agg||0)),x=stats();
   const k=(l,v,e)=>`<div class="kpi"><small>${l}</small><b>${v}</b><em>${e||'&nbsp;'}</em></div>`;
   return ban()+`<div class="h"><div><h1>Lavori</h1><p>Archivio dei lavori inviati alle imprese, con importi e fee.</p></div><button type="button" class="btn" data-newlav="1">＋ Nuovo lavoro</button></div>
@@ -226,21 +307,29 @@ function noteList(){const e=$('#log');if(!e)return;e.innerHTML=S.note.length?S.n
 function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();if(O.k==='new')return schedaNew();
   const keepN=$('#ntxt')?$('#ntxt').value:'';const s=O.slug,a=rowOf(s),I=S.imp[s]||{},st=stOf(s),conv=['attiva','sospesa'].includes(st),c=I.contratto,k=I.contatti||{},crm=I.crm||{},ft=ftOf(I),lav=Object.values(S.lav).filter(l=>l.impresa===s);
   const head=`<div class="drh"><h2>${esc(a.n)}${exTag(I)}</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
-  <p class="meta">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · P.IVA '+esc(a.p):''}${lavOf(a).length?' · '+lavOf(a).join(', '):''}${BY[s]?` · <a href="https://www.edilmen.it/imprese/${esc(s)}" target="_blank" rel="noopener noreferrer">Scheda pubblica</a>`:''}</p>${dtabs()}`;
+  <p class="meta">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · P.IVA '+esc(a.p):''}${lavOf(a).length?' · '+lavOf(a).join(', '):''}${BY[s]?` · <a href="https://www.edilmen.it/imprese/${esc(s)}" target="_blank" rel="noopener noreferrer">Scheda pubblica</a>`:''}</p>${qbar(k,c)}${dtabs()}`;
   if(O.tab==='list'){const sc=$('#drb').scrollTop;$('#drb').innerHTML=head+prevHtml(s);$('#drb').scrollTop=sc;return}
-  $('#drb').innerHTML=head+`  <div class="steps">${FLOW.map(x=>`<button type="button" class="${st===x||(x==='attiva'&&st==='sospesa')?'on':''}" data-st="${x}">${ST[x][0]}</button>`).join('')}<button type="button" class="no ${st==='no'?'on':''}" data-st="no">Non interessata</button></div>
+  $('#drb').innerHTML=head+`  <div class="steps">${FLOW.map(x=>`<button type="button" class="${st===x||(x==='attiva'&&st==='sospesa')?'on':''}" data-st="${x}">${ST[x][0]}</button>`).join('')}<button type="button" class="no ${st==='no'?'on':''}" data-st="no">Non interessata</button></div>${fase(st)}
+  ${(()=>{const P=I.prossima||{},pd=dueOf(I);return `<div class="nxbox${pd&&pd.late?' late':''}"><b><span>⏰ Prossima azione</span><span>${pd?(pd.late?'scaduta':pd.oggi?'oggi':''):''}</span></b><div class="f fx"><label>Cosa fare<input id="pxa" value="${esc(P.az||'')}" placeholder="Es. Richiamare per il contratto" autocomplete="off"></label><label>Entro il<input id="pxd" type="date" value="${esc(P.data||'')}"></label><button type="button" class="btn sm" id="pxok"${P.az?'':' disabled'}>✓ Fatta</button></div></div>`})()}
   <div class="sec"><b>Contatti</b><div class="f"><label>Referente<input data-k="ref" value="${esc(k.ref)}" autocomplete="off"></label><label>Telefono<input data-k="tel" type="tel" value="${esc(k.tel)}" autocomplete="off"></label><label class="w">Email<input data-k="email" type="email" value="${esc(k.email)}" autocomplete="off"></label></div></div>
+  <div class="sec"><b>Dopo la chiamata: nota e prossima azione</b><div class="f"><label>Tipo<select id="ntipo">${Object.keys(TIPI).map(t=>`<option value="${t}">${TIPI[t]}</option>`).join('')}</select></label><label>Data<input id="ndata" type="date" value="${today()}"></label>
+   <label class="w">Nota<textarea id="ntxt" placeholder="Che cosa vi siete detti"></textarea></label><label>Prossima azione<input id="nxa" placeholder="Es. Mandare il contratto" autocomplete="off"></label><label>Entro il<input id="nxd" type="date" value="${dIso(3)}"></label>
+   <label class="w" id="nlinkw" hidden>Link Google Meet o registrazione (https)<input id="nlink" placeholder="https://meet.google.com/…"></label></div>
+   <p style="margin:8px 0 0"><button type="button" class="btn" id="nadd">Salva nota e prossima azione</button></p><ul class="log" id="log"></ul></div>
   ${conv||st==='firmato'||st==='inviato'?`<div class="sec"><b>Contratto</b><div class="row">${c?`<a class="btn g sm" href="${esc(c.id?'/_blob/'+encodeURIComponent(c.id):https(c.url))}" target="_blank" rel="noopener noreferrer">📎 ${esc(c.nome||'Contratto firmato')}</a><span class="sub">${day(c.ts)}</span><button type="button" class="btn g sm" data-delc="1">Togli</button>`:'<span class="sub">Nessun contratto allegato.</span>'}
    <label class="btn sm" id="upl"${assets?'':' hidden'}>Allega il contratto firmato<input type="file" id="cfile" accept="application/pdf,image/*" hidden></label></div>
    ${assets?'':'<div class="f" style="margin-top:8px"><label class="w">Oppure incolla il link al contratto (https)<input id="clink" placeholder="https://…" value=""></label></div>'}</div>`:''}
   ${conv?`<div class="sec"><b>Convenzione</b><div class="f"><label>Piano<select id="piano">${Object.keys(PIANI).map(p=>`<option value="${p}"${(I.piano||'start')===p?' selected':''}>${PIANI[p][0]} · ${PIANI[p][1]} €/mese</option>`).join('')}</select></label>
     <label>Stato<select id="stato2"><option value="attiva"${st==='attiva'?' selected':''}>Attiva</option><option value="sospesa"${st==='sospesa'?' selected':''}>Sospesa</option></select></label>
     <label>Canone mensile (€)<input id="canone" type="number" min="0" step="10" value="${esc(canone(I))}"></label><label>Fattura di ${meseTxt.split(' ')[0]}<select id="fatt">${FTO.map(x=>`<option value="${x}"${ft===x?' selected':''}>${FT[x][0]}</option>`).join('')}</select></label></div></div>
-   <div class="sec"><b>EdilManager</b><div class="f"><label>Utilizzo del CRM<select id="crmon"><option value="0"${crm.attivo?'':' selected'}>Non collegato</option><option value="1"${crm.attivo?' selected':''}>In uso</option></select></label><label>Ultimo accesso<input id="crmlast" type="date" value="${esc(crm.ultimo||'')}"></label><label class="w">Link al profilo in EdilManager (https)<input id="crmurl" placeholder="https://…" value="${esc(crm.url||'')}"></label></div>${https(crm.url)?`<p style="margin:8px 0 0"><a class="btn g sm" href="${esc(https(crm.url))}" target="_blank" rel="noopener noreferrer">Apri in EdilManager</a></p>`:''}</div>`:''}
-  <div class="sec"><b>Storico: chiamate, Google Meet, note</b><div class="f"><label>Tipo<select id="ntipo">${Object.keys(TIPI).map(t=>`<option value="${t}">${TIPI[t]}</option>`).join('')}</select></label><label>Data<input id="ndata" type="date" value="${today()}"></label>
-   <label class="w">Nota<textarea id="ntxt" placeholder="Che cosa vi siete detti, prossimo passo…"></textarea></label><label class="w" id="nlinkw" hidden>Link Google Meet o registrazione (https)<input id="nlink" placeholder="https://meet.google.com/…"></label></div>
-   <p style="margin:8px 0 0"><button type="button" class="btn" id="nadd">Aggiungi allo storico</button></p><ul class="log" id="log"></ul></div>
-  <div class="sec"><b>Lavori inviati a questa impresa</b><p class="sub" style="margin:0 0 8px">${ratingTxt(s)}</p>${lav.length?`<ul class="log">${lav.map(l=>`<li><small><span>${esc(LS[lsOf(l)][0])}</span><span>${eur(+l.importo||0)} · fee ${eur(feeOf(l))}</span></small>${esc(l.titolo||'')}</li>`).join('')}</ul>`:'<p class="sub">Nessun lavoro inviato.</p>'}<p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav="${esc(s)}">＋ Invia un lavoro</button></p></div>`;
+   <div class="sec"><b>Utilizzo e acquisti in app</b><div class="f"><label>EdilManager<select id="crmon"><option value="0"${crm.attivo?'':' selected'}>Non collegato</option><option value="1"${crm.attivo?' selected':''}>In uso</option></select></label><label>Ultimo accesso<input id="crmlast" type="date" value="${esc(crm.ultimo||'')}"></label><label>Ore di utilizzo a ${meseTxt.split(' ')[0]}<input id="crmore" type="number" min="0" step="0.5" value="${esc(crm.mese===MESE&&crm.ore!=null?crm.ore:'')}" placeholder="${crm.ore!=null&&crm.mese!==MESE?'mese prima: '+esc(crm.ore)+' h':''}"></label><label class="w">Link al profilo in EdilManager (https)<input id="crmurl" placeholder="https://…" value="${esc(crm.url||'')}"></label></div>${https(crm.url)?`<p style="margin:8px 0 0"><a class="btn g sm" href="${esc(https(crm.url))}" target="_blank" rel="noopener noreferrer">Apri in EdilManager</a></p>`:''}
+   <p class="sub" style="margin:12px 0 6px"><b style="color:var(--navy)">Acquisti in app</b> · ${(I.acq||[]).length?eur(sumAcq(I.acq))+' in totale':'nessuno'}</p>
+   ${(I.acq||[]).length?`<ul class="log">${I.acq.slice().sort((p,q)=>String(q.data).localeCompare(String(p.data))).map(x=>`<li><small><span>${esc(dmyS(x.data))}</span><span>${eur2(x.eur)}</span></small><span class="row" style="justify-content:space-between">${esc(x.t)}<button type="button" class="btn g sm" data-dela="${esc(x.id)}">Togli</button></span></li>`).join('')}</ul>`:''}
+   <div class="f f3" style="margin-top:8px"><label>Che cosa ha acquistato<input id="aqt" placeholder="Es. Pacchetto 10 lead" autocomplete="off"></label><label>Importo (€)<input id="aqe" inputmode="decimal" autocomplete="off"></label><label>Data<input id="aqd" type="date" value="${today()}"></label></div>
+   <p style="margin:8px 0 0"><button type="button" class="btn g sm" id="aqadd">＋ Aggiungi acquisto</button></p>
+   <p class="sub" style="margin:8px 0 0">Per ora si inseriscono a mano: quando EdilManager li manderà da solo, si aggiorneranno qui.</p></div>`:''}
+
+  <div class="sec"><b>Lavori e fee</b>${(()=>{const f=feeImp(s);return f.n?`<p style="margin:0 0 6px;font-size:14px">Fee maturate <b>${eur(f.mat)}</b> · incassate <b>${eur(f.inc)}</b>${f.mat-f.inc?` · <b style="color:var(--bad)">da incassare ${eur(f.mat-f.inc)}</b>`:''}</p>`:''})()}<p class="sub" style="margin:0 0 8px">${ratingTxt(s)}</p>${lav.length?`<ul class="log">${lav.map(l=>`<li><small><span>${esc(LS[lsOf(l)][0])}</span><span>${eur(+l.importo||0)} · fee ${eur(feeOf(l))}</span></small>${esc(l.titolo||'')}</li>`).join('')}</ul>`:'<p class="sub">Nessun lavoro inviato.</p>'}<p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav="${esc(s)}">＋ Invia un lavoro</button></p></div>`;
   if(keepN&&$('#ntxt'))$('#ntxt').value=keepN;noteList()}
 /* ---------- storico preventivi e listino dell'impresa ----------
    imprese/{slug}/preventivi/{id}: un preventivo già fatto dall'impresa, con le sue voci (lavorazione, unità, quantità, prezzo unitario) e le condizioni del lavoro.
@@ -257,6 +346,10 @@ function listinoOf(s){const M={},C=(S.imp[s]||{}).listino||{};
   Object.keys(C).forEach(key=>{if(!M[key]&&C[key])M[key]={key,n:C[key].n,u:C[key].u,px:[],np:0}});
   return Object.values(M).map(r=>{const a=r.px.slice().sort((x,y)=>x-y),h=a.length>>1;return Object.assign(r,{std:a.length?(a.length%2?a[h]:(a[h-1]+a[h])/2):null,min:a[0],max:a[a.length-1],conv:C[r.key]&&+C[r.key].pu>0?+C[r.key].pu:null})}).sort((x,y)=>x.n.localeCompare(y.n,'it'))}
 const solid=n=>n>=6?['Solido','s4']:n>=3?['In consolidamento','s2']:n>=1?['Indicativo','s1']:['Servono preventivi','s6'];
+function qbar(k,c){const t=telN(k.tel),w=waN(k.tel),h=cHref(c),o=[];
+  if(t)o.push(`<a class="btn sm" href="tel:${esc(t)}">📞 Chiama</a>`);if(w)o.push(`<a class="btn sm g" href="${esc(w)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>`);if(k.email)o.push(`<a class="btn sm g" href="mailto:${esc(k.email)}">✉️ Email</a>`);
+  if(h)o.push(`<a class="btn sm g" href="${esc(h)}" target="_blank" rel="noopener noreferrer">📄 Contratto firmato</a>`);
+  return o.length?`<div class="qb">${o.join('')}</div>`:''}
 const dtabs=()=>{const l=S.open.tab==='list';return `<div class="dtabs"><button type="button" data-dtab="crm" class="${l?'':'on'}">Scheda</button><button type="button" data-dtab="list" class="${l?'on':''}">Preventivi e listino${S.prev.length?' · '+S.prev.length:''}</button></div>`};
 const fileA=f=>f&&(f.id||https(f.url))?`<a href="${esc(f.id?'/_blob/'+encodeURIComponent(f.id):https(f.url))}" target="_blank" rel="noopener noreferrer">📎 ${esc(f.nome||'Apri il file')}</a>`:'';
 function prevHtml(s){const L=listinoOf(s),F=S.open.pf,sd=solid(S.prev.length),nv=F?parseVoci(F.voci).length:0;
@@ -311,19 +404,20 @@ function schedaLav(){const id=S.open.id,l=S.lav[id]||S.open.draft,conv=Object.ke
 /* ---------- esempi: solo in memoria, mai salvati ---------- */
 function demo(on){S.demo=on;Object.keys(S.imp).forEach(s=>{if(S.imp[s].demo)delete S.imp[s]});Object.keys(S.lav).forEach(s=>{if(S.lav[s].demo)delete S.lav[s]});
   if(on){const t=Date.now(),D=864e5,mk=(i,n,c,v,o)=>{S.imp['esempio-'+i]=Object.assign({slug:'esempio-'+i,nome:n,demo:true,extra:{s:'esempio-'+i,n,p:'',c,v,m:3},agg:t-i*D},o)};
-    mk(1,'Impresa Esempio Uno S.r.l.','Trento','TN',{stato:'attiva',piano:'pro',contratto:{url:'',nome:'Contratto firmato.pdf',ts:t-40*D},crm:{attivo:true,ultimo:today()},fatt:{[MESE]:'pagata'},ultima:{t:'Rinnovo confermato, usano il CRM ogni giorno.',ts:t-3*D,tipo:'meet'},demoNote:[{tipo:'meet',data:today(),t:'Rinnovo confermato, usano il CRM ogni giorno.',link:''},{tipo:'chiamata',t:'Primo contatto: interessati ai lavori in zona.',ts:t-60*D}],nprev:3,listino:{'tinteggiatura pareti|m2':{n:'Tinteggiatura pareti',u:'m²',pu:9.5}},demoPrev:[[30,'Ristrutturazione appartamento 85 m²','Trento',46500,'norm',1,'',[['Demolizione pavimento','m²',85,18],['Posa gres porcellanato','m²',85,42],['Punto luce','cad',34,65],['Tinteggiatura pareti','m²',240,10]]],[95,'Bagno completo','Trento',11800,'diff',1.1,'centro storico, 3° piano senza ascensore',[['Demolizione pavimento','m²',6,24],['Posa gres porcellanato','m²',28,50],['Punto luce','cad',6,72]]],[160,'Ristrutturazione villetta 140 m²','Pergine',92000,'gran',.95,'',[['Demolizione pavimento','m²',140,16],['Posa gres porcellanato','m²',140,38],['Punto luce','cad',58,60],['Tinteggiatura pareti','m²',420,9]]]].map((x,i)=>({id:'esempio-p'+i,ts:t-x[0]*D,data:new Date(t-x[0]*D).toISOString().slice(0,10),titolo:x[1],comune:x[2],importo:x[3],cond:x[4],coef:x[5],contesto:x[6],voci:x[7].map(v=>({n:v[0],u:v[1],q:v[2],pu:v[3]}))}))});
-    mk(2,'Impresa Esempio Due S.n.c.','Verona','VR',{stato:'attiva',piano:'start',crm:{attivo:false},ultima:{t:'Contratto firmato, manca l’allegato.',ts:t-9*D,tipo:'nota'}});
-    mk(3,'Impresa Esempio Tre S.r.l.','Padova','PD',{stato:'firmato',ultima:{t:'Firmato in videochiamata, da attivare.',ts:t-2*D,tipo:'meet'}});
-    mk(4,'Impresa Esempio Quattro','Bolzano','BZ',{stato:'inviato',ultima:{t:'Contratto inviato per email, richiamare giovedì.',ts:t-4*D,tipo:'email'}});
-    mk(5,'Impresa Esempio Cinque S.r.l.','Udine','UD',{stato:'contattata',ultima:{t:'Vuole capire meglio le fee: mandare la scheda.',ts:t-1*D,tipo:'chiamata'}});
+    mk(1,'Impresa Esempio Uno S.r.l.','Trento','TN',{stato:'attiva',piano:'pro',contatti:{ref:'Mario Rossi',tel:'333 123 4567',email:'info@esempiouno.it'},prossima:{az:'Presentare il nuovo listino da firmare',data:dIso(6)},acq:[{id:'a1',data:dIso(-3),t:'Pacchetto 10 lead extra',eur:49},{id:'a2',data:dIso(-20),t:'Modulo SAL e scadenziario',eur:29}],contratto:{url:'',nome:'Contratto firmato.pdf',ts:t-40*D},crm:{attivo:true,ultimo:today(),ore:14,mese:MESE},fatt:{[MESE]:'pagata'},ultima:{t:'Rinnovo confermato, usano il CRM ogni giorno.',ts:t-3*D,tipo:'meet'},demoNote:[{tipo:'meet',data:today(),t:'Rinnovo confermato, usano il CRM ogni giorno.',link:''},{tipo:'chiamata',t:'Primo contatto: interessati ai lavori in zona.',ts:t-60*D}],nprev:3,listino:{'tinteggiatura pareti|m2':{n:'Tinteggiatura pareti',u:'m²',pu:9.5}},demoPrev:[[30,'Ristrutturazione appartamento 85 m²','Trento',46500,'norm',1,'',[['Demolizione pavimento','m²',85,18],['Posa gres porcellanato','m²',85,42],['Punto luce','cad',34,65],['Tinteggiatura pareti','m²',240,10]]],[95,'Bagno completo','Trento',11800,'diff',1.1,'centro storico, 3° piano senza ascensore',[['Demolizione pavimento','m²',6,24],['Posa gres porcellanato','m²',28,50],['Punto luce','cad',6,72]]],[160,'Ristrutturazione villetta 140 m²','Pergine',92000,'gran',.95,'',[['Demolizione pavimento','m²',140,16],['Posa gres porcellanato','m²',140,38],['Punto luce','cad',58,60],['Tinteggiatura pareti','m²',420,9]]]].map((x,i)=>({id:'esempio-p'+i,ts:t-x[0]*D,data:new Date(t-x[0]*D).toISOString().slice(0,10),titolo:x[1],comune:x[2],importo:x[3],cond:x[4],coef:x[5],contesto:x[6],voci:x[7].map(v=>({n:v[0],u:v[1],q:v[2],pu:v[3]}))}))});
+    mk(2,'Impresa Esempio Due S.n.c.','Verona','VR',{stato:'attiva',piano:'start',crm:{attivo:false},contatti:{ref:'Luisa Bianchi',tel:'045 123 4567',email:'amministrazione@esempiodue.it'},prossima:{az:'Farsi mandare il contratto firmato in PDF',data:today()},ultima:{t:'Contratto firmato, manca l’allegato.',ts:t-9*D,tipo:'nota'}});
+    mk(3,'Impresa Esempio Tre S.r.l.','Padova','PD',{stato:'firmato',contatti:{ref:'Paolo Verdi',tel:'347 765 4321',email:''},prossima:{az:'Attivare la convenzione e scegliere il piano',data:dIso(2)},ultima:{t:'Firmato in videochiamata, da attivare.',ts:t-2*D,tipo:'meet'}});
+    mk(4,'Impresa Esempio Quattro','Bolzano','BZ',{stato:'inviato',contatti:{ref:'',tel:'0471 123456',email:'ufficio@esempioquattro.it'},prossima:{az:'Richiamare per il contratto',data:dIso(-2)},ultima:{t:'Contratto inviato per email, richiamare giovedì.',ts:t-4*D,tipo:'email'}});
+    mk(5,'Impresa Esempio Cinque S.r.l.','Udine','UD',{stato:'contattata',contatti:{ref:'Andrea Neri',tel:'339 111 2222',email:'andrea@esempiocinque.it'},prossima:{az:'Mandare la scheda con le fee',data:today()},ultima:{t:'Vuole capire meglio le fee: mandare la scheda.',ts:t-1*D,tipo:'chiamata'}});
     mk(6,'Impresa Esempio Sei','Treviso','TV',{stato:'no',ultima:{t:'Agenda piena fino all’estate.',ts:t-12*D,tipo:'chiamata'}});
     [['Bagno chiavi in mano','Trento',9500,'esempio-1','aggiudicato',true],['Ristrutturazione completa 85 m²','Rovereto',48000,'esempio-1','sopralluogo',false],['Fotovoltaico 6 kWp','Verona',14700,'esempio-2','confermato',false],['Ampliamento 60 m²','Pergine',81000,'','inviato',false]].forEach((x,i)=>{S.lav['esempio-l'+i]={id:'esempio-l'+i,titolo:x[0],comune:x[1],importo:x[2],impresa:x[3],stato:x[4],incassata:x[5],data:new Date(t-i*5*D).toISOString().slice(0,10),demo:true}})}
   draw()}
 /* ---------- eventi ---------- */
 document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);let b;
   if(b=q('[data-tab]')){if(document.activeElement)document.activeElement.blur();S.tab=b.dataset.tab;S.lim=60;draw();scrollTo(0,0);return}
+  if(q('[data-stop]'))return;
   if(b=q('[data-demo]')){demo(b.dataset.demo==='1');return}
-  if(b=q('[data-go]')){if(document.activeElement)document.activeElement.blur();S.tab=b.dataset.go;if(b.dataset.go==='imprese'){S.f={q:'',reg:b.dataset.reg||'',prov:b.dataset.prov||'',st:b.dataset.st||'',lav:''};if(b.dataset.prov)S.f.reg=PROV[b.dataset.prov][1]}S.lim=60;draw();scrollTo(0,0);return}
+  if(b=q('[data-go]')){if(document.activeElement)document.activeElement.blur();S.tab=b.dataset.go;if(b.dataset.go==='imprese'){S.f={q:'',reg:b.dataset.reg||'',prov:b.dataset.prov||'',st:b.dataset.st||'',lav:''};if(b.dataset.prov)S.f.reg=PROV[b.dataset.prov][1]}if(b.dataset.col)S.col=b.dataset.col;S.lim=60;draw();scrollTo(0,0);return}
   if(t.id==='more'){S.lim+=60;drawList();return}
   if(b=q('[data-col]')){S.col=b.dataset.col;draw();return}
   if(b=q('[data-next]')){e.stopPropagation();await saveImp(b.dataset.next,{stato:b.dataset.to});return}
@@ -347,7 +441,11 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
   if(t.id==='cadd'){const n=$('#cn').value.trim(),u=$('#cu').value.trim(),pu=dec($('#cp').value);if(!n){$('#cn').focus();return}if(!(pu>0)){$('#cp').focus();return}S.open.cf={n:'',u:'',p:''};await saveConv(s,nk(n)+'|'+nk(u),n,u,pu);scheda();return}
   if(b=q('.steps [data-st]')){await saveImp(s,{stato:b.dataset.st});scheda();return}
   if(q('[data-delc]')){await saveImp(s,{contratto:null});scheda();return}
-  if(t.id==='nadd'){const tx=$('#ntxt').value.trim();if(!tx){$('#ntxt').focus();return}const n={tipo:$('#ntipo').value,data:$('#ndata').value,t:tx.slice(0,2000),link:https($('#nlink').value.trim())};t.disabled=true;await addNote(s,n);$('#ntxt').value='';scheda();return}
+  if(t.id==='nadd'){const tx=$('#ntxt').value.trim(),nx=$('#nxa').value.trim(),nd=$('#nxd').value;if(!tx){$('#ntxt').focus();return}const n={tipo:$('#ntipo').value,data:$('#ndata').value,t:tx.slice(0,2000),link:https($('#nlink').value.trim())};if(nx)n.prossima={az:nx.slice(0,160),data:nd};t.disabled=true;await addNote(s,n);if(nx)await saveImp(s,{prossima:{az:nx.slice(0,160),data:nd}});$('#ntxt').value='';scheda();return}
+  if(t.id==='pxok'){const P=(S.imp[s]||{}).prossima;if(!P||!P.az)return;t.disabled=true;await addNote(s,{tipo:'nota',data:today(),t:'Fatto: '+P.az,link:''});await saveImp(s,{prossima:null});toast('Fatta. Scrivi la prossima azione.');scheda();const x=$('#pxa');if(x)x.focus();return}
+  if(t.id==='aqadd'){const tt=$('#aqt').value.trim(),v=dec($('#aqe').value);if(!tt){$('#aqt').focus();return}if(!(v>0)){$('#aqe').focus();return}
+    const A=((S.imp[s]||{}).acq||[]).concat([{id:uid('a'),data:$('#aqd').value||today(),t:tt.slice(0,120),eur:Math.round(v*100)/100}]);t.disabled=true;await saveImp(s,{acq:A});scheda();return}
+  if(b=q('[data-dela]')){const A=((S.imp[s]||{}).acq||[]).filter(x=>x.id!==b.dataset.dela);await saveImp(s,{acq:A});scheda();return}
   if(t.id==='lsave'){const id=S.open.id,imp=+$('#li').value||0,fee=$('#lf').value;if(!$('#lt').value.trim()){$('#lt').focus();return}
     const ok=await saveLav(id,{titolo:$('#lt').value.trim().slice(0,160),comune:$('#lc').value.trim().slice(0,80),data:$('#ld').value,importo:imp,fee:fee===''?null:+fee,impresa:$('#lim').value,stato:$('#ls').value,incassata:$('#lin').value==='1',note:$('#ln').value.slice(0,2000),val:$('#ls').value==='concluso'&&$('#lim').value?($('#vv')?{voto:+$('#vv').value||null,prezzo:$('#vp').value,tempi:$('#vt').value,testo:$('#vx').value.trim().slice(0,1500),data:$('#vd').value}:((S.lav[id]||{}).val||null)):((S.lav[id]||{}).val||null)});
     if(ok){$('#dr').hidden=true;S.open=null;draw()}return}
@@ -369,7 +467,8 @@ document.addEventListener('change',async e=>{const t=e.target,s=S.open&&S.open.s
   if(t.id==='stato2'){await saveImp(s,{stato:t.value});scheda();return}
   if(t.id==='canone'){await saveImp(s,{canone:t.value===''?null:Math.max(0,+t.value)});return}
   if(t.id==='fatt'){await saveImp(s,{fatt:Object.assign({},I.fatt,{[MESE]:t.value})});return}
-  if(t.id==='crmon'||t.id==='crmlast'||t.id==='crmurl'){await saveImp(s,{crm:{attivo:$('#crmon').value==='1',ultimo:$('#crmlast').value,url:https($('#crmurl').value.trim())}});if(t.id==='crmurl')scheda();return}
+  if(t.id==='pxa'||t.id==='pxd'){const az=$('#pxa').value.trim();await saveImp(s,{prossima:az?{az:az.slice(0,160),data:$('#pxd').value}:null});scheda();return}
+  if(t.id==='crmon'||t.id==='crmlast'||t.id==='crmurl'||t.id==='crmore'){const o=$('#crmore').value,old=I.crm||{};await saveImp(s,{crm:{attivo:$('#crmon').value==='1',ultimo:$('#crmlast').value,url:https($('#crmurl').value.trim()),ore:o===''?(old.mese===MESE?null:(old.ore!=null?old.ore:null)):Math.max(0,+o),mese:o===''?(old.mese||''):MESE}});if(t.id==='crmurl')scheda();return}
   if(t.id==='clink'){const u=https(t.value.trim());if(!u){toast('Serve un link che inizia con https://');return}await saveImp(s,{contratto:{url:u,nome:'Contratto firmato',ts:Date.now()}});scheda();return}
   if(t.id==='cfile'&&t.files[0]){const f=t.files[0];if(!assets){toast('Caricamento non disponibile');return}toast('Carico il contratto…');
     try{const r=await assets.upload(f);await saveImp(s,{contratto:{id:r.id,nome:f.name.slice(0,120),ts:Date.now()}});scheda()}catch(x){toast(x&&x.message?x.message:'Caricamento non riuscito')}}});
