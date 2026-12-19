@@ -6219,9 +6219,9 @@ if(PAT_ALIGN){const compOf=k=>{let c=CMP.comp[workPackages[k].code]||[];if(k==='
   Object.keys(G).forEach(k=>{const P=workPackages[k],add=compOf(k).reduce((s,[V,inc])=>s+(PATD[V]?inc*PATD[V]:0),0)*Math.max(1,G[k]);if(add<=0)return;
     PATF[k]=1+add/P.price.standard;['standard','medium','premium'].forEach(L=>{const v=P.price[L]+add;P.price[L]=v>=40?Math.round(v):Math.round(v*10)/10})})}
 window.EM_PATF=PATF;window.EM_PATD=PATD;
-/* ---------- v7.42 (19/12/2026) · prezzi di partenza tarati sul mercato di Trento: competitivi ma non da ribasso.
+/* ---------- v7.42 (19/12/2026) · prezzi di partenza tarati sul mercato di Trento: competitivi ma non da ribasso. I pavimenti restano al prezzo allineato al prezzario PAT (sotto non si scende).
    Livello Base = «da … €»; Medio e Pro salgono nella stessa proporzione. Per tornare ai prezzi di prima: TN_CAL=false. ---------- */
-const TN_CAL=true,TN_DA={renovation:640,aesthetic:260,bathroom:8400,floors:110};
+const TN_CAL=true,TN_DA={renovation:640,aesthetic:260,bathroom:8400};
 if(TN_CAL)Object.keys(TN_DA).forEach(k=>{const P=workPackages[k];if(!P||!P.price||!P.price.standard)return;const f=TN_DA[k]/P.price.standard;['standard','medium','premium'].forEach(L=>{const v=P.price[L]*f;P.price[L]=v>=1000?Math.round(v/10)*10:Math.round(v)})});
 /* ---------- v7.25 · la mascotte a figura intera, fisico atletico, costruita come il mezzobusto ufficiale (maglietta, pettorina, bretelle).
    Quattro pose: in volo, capriola raggruppata, atterraggio a tre appoggi, posa da eroe. La testa è il ritaglio del file ufficiale
