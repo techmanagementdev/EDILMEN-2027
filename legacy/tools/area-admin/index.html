@@ -106,6 +106,10 @@ span.ctr{opacity:.55}
 .fase{display:flex;gap:3px;margin-top:6px}.fase i{width:15px;height:4px;border-radius:2px;background:#DCE3EE}.fase i.on{background:var(--blue)}.fase.ok i{background:var(--ok)}.fase.no i{background:#F2C9C9}
 .mo{display:none}
 .f label[hidden]{display:none}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;padding:0 5px;margin-left:5px;vertical-align:1px}
+.bot button{position:relative}.bot .badge{position:absolute;top:3px;right:calc(50% - 22px);margin:0}
+tr.nuova td{background:#FFFBEF}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:13.5px;margin:6px 0 10px}.kv dt{color:var(--mut);font-weight:700}.kv dd{margin:0;word-break:break-word}
 .qb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.qb a{text-decoration:none;display:inline-flex;align-items:center}
 .nxbox{border:1px solid #F3D98A;background:#FFFBEF;border-radius:12px;padding:10px 12px;margin:10px 0 2px}
 .nxbox.late{border-color:#F0B4B4;background:#FFF6F6}
@@ -125,9 +129,9 @@ span.ctr{opacity:.55}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;align-items:start}
 .tk .mo2{display:flex;gap:6px;margin:6px 0 2px}
 @media(max-width:900px){.mo{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}.mo .nx{margin:0;flex-basis:100%}.fun{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.f.fx{grid-template-columns:1fr 1fr}.f.fx label:first-child{grid-column:1/-1}}
-@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}.board .col{display:none}.board .col.on{display:block}.seg{display:flex}
+@media(max-width:900px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}.board .col{display:none}.board .col.on{display:block}.seg{display:flex}
  .top .tabs{display:none}.top{height:50px;padding:0 12px}.flt{top:50px}main{padding:12px 12px 90px}
- .bot{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bot{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .bot button{background:none;border:0;padding:8px 2px 9px;font-size:11px;font-weight:700;color:var(--mut);display:grid;gap:1px;justify-items:center}
  .bot button span{font-size:19px;line-height:1}.bot button.on{color:var(--blue)}
  .h h1{font-size:21px}.kpi b{font-size:22px}.hid{display:none}td:first-child{min-width:46vw}.ban{font-size:12.5px;padding:8px 10px;margin-bottom:10px}.f{grid-template-columns:1fr}.drb{padding:14px 14px 28px}}
@@ -219,10 +223,47 @@ function numHtml(s,I,st){const conv=['attiva','sospesa','firmato'].includes(st),
   if(A.length)out.push(`<span class="sub">🛒 ${A.length} ${A.length===1?'acquisto':'acquisti'} in app · ${eur(sumAcq(A))}</span>`);
   if(f.n)out.push(`<span class="sub">💶 Fee ${eur(f.mat)} · incassate ${eur(f.inc)}</span>`);
   return out.length?out.join(''):'<span class="sub">—</span>'}
+/* ---------- richieste dei clienti (19/12/2026) ----------
+   Il server del sito manda un'email «[EdilMen] Nuova richiesta · …» per ogni richiesta (lead.mjs). Qui la leggiamo dalla Gmail di chi apre
+   la pagina (connettore Gmail di Claude) e teniamo lo stato nel db: richieste/{threadId} = {stato, nota, impresa, prossima}. */
+const RS={nuova:['Nuova','s5'],contattato:['Contattato','s1'],fissato:['Sopralluogo fissato','s2'],offerta:['Offerta inviata','s3'],vinta:['Lavoro confermato','s4'],persa:['Persa','s6']},RSO=Object.keys(RS);
+const R={list:[],ok:null,err:'',ts:0,st:{},det:{}};let MCP=null,richTm=null;
+const richStato=id=>(R.st[id]&&RS[R.st[id].stato]?R.st[id].stato:'nuova');
+const richNuove=()=>R.list.filter(x=>richStato(x.id)==='nuova').length;
+function richParse(t){const m=t.messages||[],m0=m[0]||{},sub=String(t.subject||m0.subject||''),pz=sub.replace(/^\[EdilMen\]\s*Nuova richiesta\s*·\s*/,'').split(' · ');
+  return {id:String(t.id||''),sub,tipo:pz[0]||'Richiesta',nome:pz[1]||'',comune:pz[2]||'',date:t.date||m0.date||'',snip:String(t.snippet||m0.snippet||''),url:https(t.viewUrl||m0.viewUrl||'')}}
+async function gm(tool,input){if(!MCP)throw new Error('mcp');const sv=await MCP.server('Gmail');const r=await sv[tool](input);return r&&r.payload!==undefined?r.payload:r}
+async function richLoad(){if(!MCP)return;try{const P=await gm('search_threads',{query:'subject:"EdilMen Nuova richiesta" newer_than:90d',pageSize:50,view:'THREAD_VIEW_MINIMAL'});
+    const T=(P&&(P.threads||P.thread))||[];const prev=new Set(R.list.map(x=>x.id));R.list=T.map(richParse).filter(x=>x.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const nuove=R.list.filter(x=>!prev.has(x.id)&&richStato(x.id)==='nuova');if(R.ts&&nuove.length)toast('🔔 '+nuove.length+(nuove.length===1?' nuova richiesta':' nuove richieste'));
+    R.ok=true;R.err='';R.ts=Date.now()}catch(e){R.ok=false;R.err=(e&&(e.code||e.message))||'errore'}
+  if(!$('#drb').contains(document.activeElement))draw()}
+async function saveRich(id,patch){const cur=Object.assign({},R.st[id]||{},patch,{agg:Date.now()});R.st[id]=cur;draw();if(S.mem||!db)return;try{await db.doc('richieste/'+id).set(cur)}catch(e){toast('Non salvato')}}
+function richBanner(){const n=richNuove();return n?`<button type="button" class="ban" data-tab="rich" style="display:block;width:100%;text-align:left;border-color:#F0B4B4;background:#FFF6F6;color:#7A1F1F">🔔 <b>${n} ${n===1?'richiesta nuova':'richieste nuove'}</b> da clienti: rispondi entro 2 ore. Apri le richieste →</button>`:''}
+function vRich(){const L=R.list;
+  const head=`<div class="h"><div><h1>Richieste dei clienti</h1><p>Sopralluoghi, computi, imprese e contatti arrivati dal sito${R.ts?' · aggiornato alle '+new Date(R.ts).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</p></div><button type="button" class="btn g" id="rload">↻ Aggiorna</button></div>`;
+  if(R.ok===null&&!MCP)return ban()+head+'<p class="empty">Collegamento a Gmail in corso… Le richieste si leggono dalle email «[EdilMen] Nuova richiesta» che il sito manda per ogni contatto.</p>';
+  if(R.ok===false)return ban()+head+`<div class="ban">Non riesco a leggere Gmail (${esc(R.err)}). Le richieste arrivano comunque per email e su Telegram. Per vederle qui, apri la pagina da Claude con il connettore Gmail attivo sull’account che riceve le email di EdilMen.</div>`;
+  return ban()+head+`<div class="card tw">${L.length?`<table class="imp"><thead><tr><th>Cliente</th><th>Richiesta</th><th class="hid">Dettaglio</th><th>Stato</th></tr></thead><tbody>${L.map(x=>{const st=richStato(x.id),I=R.st[x.id]||{};
+   return `<tr class="clk${st==='nuova'?' nuova':''}" data-rich="${esc(x.id)}"><td><span class="nm">${esc(x.nome||'Senza nome')}</span><span class="sub">${esc(x.comune)}${x.date?' · '+esc(day(Date.parse(x.date))||x.date):''}</span>${I.prossima?`<span class="nx">→ ${esc(I.prossima)}</span>`:''}</td><td>${esc(x.tipo)}</td><td class="hid"><span class="ln" title="${esc(x.snip)}">${esc(x.snip)}</span></td><td>${pill(st,RS)}</td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Nessuna richiesta negli ultimi 90 giorni.</p>'}</div>
+  <p class="sub" style="margin-top:8px">Ogni richiesta arriva anche per email e, se attivo, su Telegram. Qui ne segui lo stato fino al lavoro confermato.</p>`}
+function kvList(txt){return String(txt||'').split(/\n/).map(r=>{const i=r.indexOf(': ');return i>0?[r.slice(0,i).trim(),r.slice(i+2).trim()]:null}).filter(x=>x&&x[0].length<40)}
+function schedaRich(){const id=S.open.id,x=R.list.find(z=>z.id===id)||{id},I=R.st[id]||{},st=richStato(id),D=R.det[id];
+  const kv=D&&D.kv||[],get=k=>(kv.find(r=>r[0]===k)||[])[1]||'',tel=get('Telefono'),wa=get('WhatsApp'),em=get('Email');
+  $('#drb').innerHTML=`<div class="drh"><h2>${esc(x.nome||'Richiesta')}</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
+  <p class="meta">${esc(x.tipo||'')}${x.comune?' · '+esc(x.comune):''}${x.url?` · <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Apri l’email</a>`:''}</p>
+  <div class="qb">${telN(tel)?`<a class="btn sm" href="tel:${esc(telN(tel))}">📞 Chiama</a>`:''}${https(wa)&&/^https:\/\/wa\.me\//.test(wa)?`<a class="btn sm g" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>`:''}${/^[^@\s]+@[^@\s]+$/.test(em)?`<a class="btn sm g" href="mailto:${esc(em)}">✉️ Email</a>`:''}</div>
+  <div class="steps">${RSO.map(k=>`<button type="button" class="${st===k?'on':''}${k==='persa'?' no':''}" data-rst="${k}">${RS[k][0]}</button>`).join('')}</div>
+  <div class="nxbox"><b><span>⏰ Prossima azione</span></b><div class="f fx"><label>Cosa fare<input id="rpx" value="${esc(I.prossima||'')}" placeholder="Es. Fissare il sopralluogo con l’impresa" autocomplete="off"></label><label>Entro il<input id="rpd" type="date" value="${esc(I.entro||'')}"></label><span></span></div></div>
+  <div class="sec"><b>Dati della richiesta</b>${D?(kv.length?`<dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${https(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v)}</dd>`).join('')}</dl>`:`<p class="sub">${esc(D.err||'Nessun dettaglio leggibile.')}</p>`):'<p class="sub">Carico il dettaglio…</p>'}</div>
+  <div class="sec"><b>Impresa assegnata e note</b><div class="f"><label class="w">Impresa<select id="rimp"><option value="">Da assegnare</option>${Object.keys(S.imp).filter(s=>['attiva','firmato','sospesa'].includes(stOf(s))).map(s=>`<option value="${esc(s)}"${I.impresa===s?' selected':''}>${esc(rowOf(s).n)}</option>`).join('')}</select></label><label class="w">Note<textarea id="rnote" placeholder="Com’è andata la chiamata, data del sopralluogo…">${esc(I.nota||'')}</textarea></label></div>
+  <p style="margin:8px 0 0"><button type="button" class="btn g sm" data-newlav-rich="${esc(id)}">＋ Crea il lavoro nell’archivio</button></p></div>`;
+  if(!D&&MCP){R.det[id]={loading:true};gm('get_thread',{threadId:id,messageFormat:'PLAIN_TEXT'}).then(P=>{const m=(P&&P.messages||[])[0]||{};R.det[id]={kv:kvList(m.plaintextBody||m.snippet||'')};if(S.open&&S.open.id===id)schedaRich()}).catch(e=>{R.det[id]={kv:[],err:'Dettaglio non disponibile: '+((e&&e.code)||'errore')};if(S.open&&S.open.id===id)schedaRich()})}}
 /* ---------- viste ---------- */
-const TABS=[['home','Cruscotto','📊'],['imprese','Imprese','🏢'],['tratt','Trattative','🤝'],['conv','Convenzionate','✅'],['lavori','Lavori','🧱']];
-function nav(){const h=TABS.map(([k,t])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}">${t}</button>`).join('');$('#tabs').innerHTML=h;
-  $('#bot').innerHTML=TABS.map(([k,t,e])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${e}</span>${t}</button>`).join('')}
+const TABS=[['home','Cruscotto','📊'],['rich','Richieste','🔔'],['imprese','Imprese','🏢'],['tratt','Trattative','🤝'],['conv','Convenzionate','✅'],['lavori','Lavori','🧱']];
+function nav(){const nb=k=>k==='rich'&&richNuove()?`<i class="badge">${richNuove()}</i>`:'';const h=TABS.map(([k,t])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}">${t}${nb(k)}</button>`).join('');$('#tabs').innerHTML=h;
+  $('#bot').innerHTML=TABS.map(([k,t,e])=>`<button type="button" data-tab="${k}" class="${S.tab===k?'on':''}"><span aria-hidden="true">${e}</span>${t}${nb(k)}</button>`).join('');
+  const n=richNuove();document.title=(n?'('+n+') ':'')+'Area admin · EdilMen'}
 function ban(){return (S.mem?'<div class="ban"><b>Modalità prova.</b> Il salvataggio non è disponibile in questa vista: le modifiche restano solo finché la pagina è aperta. Apri l’artefatto da Claude con il tuo account per salvarle.</div>':'')+(S.demo?'<div class="ban"><b>Dati di esempio attivi.</b> Le righe con l’etichetta «Esempio» sono inventate e non vengono salvate. <button type="button" class="btn sm g" data-demo="0">Togli gli esempi</button></div>':'')}
 function vHome(){const x=stats(),c=x.c;
   const k=(l,v,e,go)=>`<button type="button" class="kpi" ${go}><small>${l}</small><b>${v}</b><em>${e||'&nbsp;'}</em></button>`;
@@ -230,7 +271,7 @@ function vHome(){const x=stats(),c=x.c;
   return ban()+`<div class="h"><div><h1>Cruscotto</h1><p>Tutto sotto controllo, in una schermata.</p></div>${!S.demo&&!Object.keys(S.imp).length&&!x.lav?'<button type="button" class="btn g" data-demo="1">Vedi con dati di esempio</button>':''}</div>
   <div class="kpis">${k('Imprese in elenco',num(x.tot),'dati pubblici, 13 province','data-go="imprese"')}${k('In trattativa',num(c.contattata+c.inviato+c.firmato),`${c.contattata} contattate · ${c.inviato} contratti inviati`,'data-go="tratt"')}${k('Convenzionate',num(c.attiva),c.sospesa?c.sospesa+' sospese':'attive','data-go="conv"')}${k('Canoni di '+meseTxt.split(' ')[0],eur(x.canoni),'incassati '+eur(x.inc),'data-go="conv"')}
   ${k('Lavori inviati',num(x.lav),x.conf+' confermati','data-go="lavori"')}${k('Importo aggiudicato',eur(x.impAgg),'','data-go="lavori"')}${k('Fee maturate',eur(x.fee),'incassate '+eur(x.feeInc),'data-go="lavori"')}${k('Da contattare',num(c.nuova),'','data-go="imprese" data-st="nuova"')}</div>
-  ${funnel(c)}<div class="two">${todoCard()}${convCard()}</div>
+  ${richBanner()}${funnel(c)}<div class="two">${todoCard()}${convCard()}</div>
   <div class="card tw"><table><thead><tr><th>Provincia</th><th class="n">In elenco</th><th class="n">Contattate</th><th class="n hid">Contratto inviato</th><th class="n hid">Firmato</th><th class="n">Convenzionate</th></tr></thead><tbody>
   ${REG.map(R=>{const ps=Object.keys(PROV).filter(p=>PROV[p][1]===R&&per[p]);const sum=f=>ps.reduce((s,p)=>s+per[p][f],0);
     return `<tr class="reg clk" data-go="imprese" data-reg="${R}"><td>${R}</td><td class="n">${num(sum('t'))}</td><td class="n">${sum('contattata')}</td><td class="n hid">${sum('inviato')}</td><td class="n hid">${sum('firmato')}</td><td class="n">${sum('attiva')}</td></tr>`+
@@ -293,7 +334,7 @@ function vLavori(){const L=Object.values(S.lav).sort((a,b)=>(b.data||'').localeC
    return `<tr class="clk" data-lav="${esc(l.id)}"><td><span class="nm">${esc(l.titolo||'Senza titolo')}${l.demo?' <span class="pill ex">Esempio</span>':''}</span><span class="sub">${esc(l.comune||'')}${l.data?' · '+esc(l.data.split('-').reverse().join('/')):''}</span></td><td class="hid">${l.impresa?esc(rowOf(l.impresa).n):'<span class="sub">da assegnare</span>'}</td><td class="n">${eur(+l.importo||0)}</td><td class="n">${eur(feeOf(l))}<span class="sub">${pct}%</span></td>
    <td><button type="button" class="pill ${LS[lsOf(l)][1]}" data-ls="${esc(l.id)}" title="Tocca per cambiare">${LS[lsOf(l)][0]}</button></td><td class="hid"><input type="checkbox" class="chk" data-inc="${esc(l.id)}" ${l.incassata?'checked':''} ${WON.includes(l.stato)?'':'disabled'} aria-label="Fee incassata"></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">Ancora nessun lavoro. Aggiungi il primo con «Nuovo lavoro».</p>'}</div>
   <p class="sub" style="margin-top:8px">Fee a scaglioni sull’importo: 8% fino a 20.000 €, 6% fino a 300.000 €, 4% oltre. Si può cambiare su ogni lavoro.</p>`}
-function draw(){nav();const V={home:vHome,imprese:vImprese,tratt:vTratt,conv:vConv,lavori:vLavori}[S.tab];
+function draw(){nav();const V={rich:vRich,home:vHome,imprese:vImprese,tratt:vTratt,conv:vConv,lavori:vLavori}[S.tab];
   const a=document.activeElement;if(S.tab==='imprese'&&a&&a.id==='fq'&&drawList())return;
   $('#main').innerHTML=V();setTimeout(()=>{if(S.open&&!$('#dr').hidden&&!$('#drb').contains(document.activeElement))scheda()},0)}
 /* ---------- scheda impresa (mini CRM) ---------- */
@@ -304,7 +345,7 @@ function openImp(slug,tab){S.open={k:'imp',slug,tab:tab||'crm',pf:null,cf:{n:'',
   else if(I&&I.demoPrev)S.prev=I.demoPrev.slice().sort(byData);
   $('#dr').hidden=false;scheda()}
 function noteList(){const e=$('#log');if(!e)return;e.innerHTML=S.note.length?S.note.map(n=>`<li><small><span>${esc(TIPI[n.tipo]||TIPI.nota)}</span><span>${esc(n.data?n.data.split('-').reverse().join('/'):day(n.ts))}</span></small>${esc(n.t)}${https(n.link)?`<br><a href="${esc(https(n.link))}" target="_blank" rel="noopener noreferrer">Apri il link</a>`:''}</li>`).join(''):'<li class="empty" style="border:0">Ancora nessuna nota.</li>'}
-function scheda(){const O=S.open;if(!O)return;if(O.k==='lav')return schedaLav();if(O.k==='new')return schedaNew();
+function scheda(){const O=S.open;if(!O)return;if(O.k==='rich')return schedaRich();if(O.k==='lav')return schedaLav();if(O.k==='new')return schedaNew();
   const keepN=$('#ntxt')?$('#ntxt').value:'';const s=O.slug,a=rowOf(s),I=S.imp[s]||{},st=stOf(s),conv=['attiva','sospesa'].includes(st),c=I.contratto,k=I.contatti||{},crm=I.crm||{},ft=ftOf(I),lav=Object.values(S.lav).filter(l=>l.impresa===s);
   const head=`<div class="drh"><h2>${esc(a.n)}${exTag(I)}</h2><button type="button" class="x" data-close="1" aria-label="Chiudi">✕</button></div>
   <p class="meta">${esc(a.c)}${a.v?' ('+esc(a.v)+')':''}${a.p?' · P.IVA '+esc(a.p):''}${lavOf(a).length?' · '+lavOf(a).join(', '):''}${BY[s]?` · <a href="https://www.edilmen.it/imprese/${esc(s)}" target="_blank" rel="noopener noreferrer">Scheda pubblica</a>`:''}</p>${qbar(k,c)}${dtabs()}`;
@@ -419,6 +460,8 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
   if(b=q('[data-demo]')){demo(b.dataset.demo==='1');return}
   if(b=q('[data-go]')){if(document.activeElement)document.activeElement.blur();S.tab=b.dataset.go;if(b.dataset.go==='imprese'){S.f={q:'',reg:b.dataset.reg||'',prov:b.dataset.prov||'',st:b.dataset.st||'',lav:''};if(b.dataset.prov)S.f.reg=PROV[b.dataset.prov][1]}if(b.dataset.col)S.col=b.dataset.col;S.lim=60;draw();scrollTo(0,0);return}
   if(t.id==='more'){S.lim+=60;drawList();return}
+  if(t.id==='rload'){t.disabled=true;await richLoad();return}
+  if(b=q('[data-rich]')){S.open={k:'rich',id:b.dataset.rich};$('#dr').hidden=false;scheda();return}
   if(b=q('[data-col]')){S.col=b.dataset.col;draw();return}
   if(b=q('[data-next]')){e.stopPropagation();await saveImp(b.dataset.next,{stato:b.dataset.to});return}
   if(b=q('[data-ft]')){const s=b.dataset.ft,I=S.imp[s],cur=ftOf(I);await saveImp(s,{fatt:Object.assign({},I.fatt,{[MESE]:FTO[(FTO.indexOf(cur)+1)%FTO.length]})});return}
@@ -430,6 +473,8 @@ document.addEventListener('click',async e=>{const t=e.target,q=s=>t.closest(s);l
   if(b=q('[data-open]')){openImp(b.dataset.open);return}
   if(q('[data-close]')||t.id==='dr'){$('#dr').hidden=true;S.open=null;if(unNote){try{unNote()}catch(x){}unNote=null}if(unPrev){try{unPrev()}catch(x){}unPrev=null}draw();return}
   if(!S.open)return;
+  if(b=q('[data-rst]')){await saveRich(S.open.id,{stato:b.dataset.rst});scheda();return}
+  if(b=q('[data-newlav-rich]')){const id=b.dataset.newlavRich,x=R.list.find(z=>z.id===id)||{},I=R.st[id]||{};S.open={k:'lav',id:uid('l'),draft:{titolo:(x.tipo||'Lavoro')+(x.nome?' · '+x.nome:''),comune:x.comune||'',impresa:I.impresa||'',stato:'inviato',data:today(),note:'Da richiesta del sito'}};scheda();return}
   if(t.id==='nisave'){const n=$('#nin').value.trim();if(n.length<2){$('#nin').focus();return}const slug=(nk(n).replace(/ /g,'-').slice(0,48)||'impresa')+'-'+Math.random().toString(36).slice(2,6),ex={s:slug,n:n.slice(0,120),p:$('#nip').value.replace(/\D/g,'').slice(0,11),c:$('#nic').value.trim().slice(0,60),v:$('#niv').value,m:0};
     t.disabled=true;const ok=await saveImp(slug,{slug,nome:ex.n,extra:ex,stato:'nuova',aggiunta:true});if(ok)openImp(slug);else t.disabled=false;return}
   const s=S.open.slug;
@@ -456,6 +501,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='fq'){S.f.q=t.v
 document.addEventListener('change',async e=>{const t=e.target,s=S.open&&S.open.slug,I=s&&(S.imp[s]||{});
   if(t.id==='freg'){S.f.reg=t.value;S.f.prov='';S.lim=60;draw();return}if(t.id==='fprov'){S.f.prov=t.value;S.lim=60;draw();return}if(t.id==='fst'){S.f.st=t.value;S.lim=60;draw();return}if(t.id==='flav'){S.f.lav=t.value;S.lim=60;draw();return}
   if(t.dataset.inc){await saveLav(t.dataset.inc,{incassata:t.checked});return}
+  if(S.open&&S.open.k==='rich'){const id=S.open.id;if(t.id==='rpx'||t.id==='rpd'){await saveRich(id,{prossima:$('#rpx').value.trim().slice(0,160),entro:$('#rpd').value});return}
+    if(t.id==='rimp'){await saveRich(id,{impresa:t.value});return}if(t.id==='rnote'){await saveRich(id,{nota:t.value.slice(0,2000)});return}}
   if(t.id==='ntipo'){$('#nlinkw').hidden=t.value!=='meet';return}
   if(t.id==='pcond'&&S.open&&S.open.pf){S.open.pf.cond=t.value;S.open.pf.coef=String(COND[t.value][1]);$('#pcoef').value=S.open.pf.coef;return}
   if(t.id==='pfile'){const n=$('#pfn');if(n)n.textContent=t.files[0]?t.files[0].name:'';return}
@@ -478,11 +525,14 @@ function sync(c,t){const e=$('#sync');e.className='sync '+c;e.lastElementChild.t
 draw();
 (async()=>{let got=false;const slow=setTimeout(()=>{if(!got)sync('','I dati tardano ad arrivare…')},10000);
   try{db=window.claude&&typeof claude.use==='function'?await claude.use('db'):null}catch(e){db=null}
-  if(!db){got=true;clearTimeout(slow);S.mem=true;sync('mem','Modalità prova');draw();return}
+  if(!db){got=true;clearTimeout(slow);S.mem=true;R.ok=false;R.err='anteprima senza connettori';sync('mem','Modalità prova');draw();return}
   const fail=()=>{sync('','Dati non raggiungibili')};
   try{db.collection('imprese').onSnapshot(s=>{const keep={};Object.keys(S.imp).forEach(k=>{if(S.imp[k].demo)keep[k]=S.imp[k]});S.imp=keep;s.docs.forEach(d=>{const x=d.data(),id=d.id||x.slug;if(id)S.imp[id]=Object.assign({},x)});S.ready.imp=true;got=true;clearTimeout(slow);if(S.ready.lav)sync('ok','Salvataggio attivo');draw()},fail);
     db.collection('lavori').onSnapshot(s=>{const keep={};Object.keys(S.lav).forEach(k=>{if(S.lav[k].demo)keep[k]=S.lav[k]});S.lav=keep;s.docs.forEach(d=>{const x=d.data(),id=d.id||x.id;if(id)S.lav[id]=Object.assign({},x)});S.ready.lav=true;if(S.ready.imp)sync('ok','Salvataggio attivo');draw()},fail)}catch(e){fail()}
+  try{db.collection('richieste').onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});R.st=o;if(!$('#drb').contains(document.activeElement))draw()},()=>{})}catch(e){}
   try{assets=await claude.use('assets')}catch(e){assets=null}
+  try{MCP=await claude.use('mcp')}catch(e){MCP=null}
+  if(MCP){richLoad();richTm=setInterval(()=>{if(!document.hidden)richLoad()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-R.ts>60000)richLoad()})}else{R.ok=false;R.err='connettore Gmail non disponibile in questa vista';draw()}
   if(assets&&S.open&&S.open.k==='imp'&&!$('#drb').contains(document.activeElement))scheda()})();
 </script>
 </body>
