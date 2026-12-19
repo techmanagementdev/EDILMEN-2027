@@ -1117,7 +1117,11 @@ body:not(.started):not(.is-compare) main.wrap{padding-bottom:34px}
 .pkxi b{color:#001E6C}
 .pkxe{margin:14px 0 0}
 .pkxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pkxc{background:#fff;border:1px solid #E1E7F0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pkxc{background:#fff;border:1px solid #E1E7F0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pkxgo{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer;border-radius:inherit}
+.pkxgo:focus-visible{outline:3px solid #0A5BFF;outline-offset:2px}
+.pkxc:hover{border-color:#9DB6E8;box-shadow:0 6px 18px rgba(0,30,108,.10);transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.pkxc:hover{transform:none}}
 .pkxp{aspect-ratio:16/9;background:#E6ECF6 center/cover no-repeat;position:relative}
 .pkxb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
 .pkxb h3{font:800 16px/1.2 Manrope,Inter,sans-serif;margin:0 0 2px;color:#001E6C;letter-spacing:-.01em}
@@ -5729,6 +5733,7 @@ function stepArea(){
 function choiceGrid(keys){return `<div class="cgrid">${keys.map(k=>{const P=workPackages[k];return `<button type="button" class="opt copt${state.scope.includes(k)?' active':''}" data-v="${k}" aria-pressed="${state.scope.includes(k)}"><span class="em" aria-hidden="true">${P.emoji}</span><span class="otx">${esc(P.name)}</span></button>`}).join('')}</div>`}
 function stepScope(){
   if(window._prePk){if(!state.pk&&!state.scope.length&&state.kind!=='single'){state.scopeMode='pacchetti';pickPk(window._prePk)}window._prePk=null}
+  if(window._preMode){if(!state.pk&&!state.scope.length)state.scopeMode=window._preMode;window._preMode=null}
   if(!state.scopeMode)state.scopeMode=state.scope.length&&!state.pk?'componi':'pacchetti';
   const m=state.scopeMode,single=state.kind==='single';
   const sw=`<div class="smode" role="tablist" aria-label="Come vuoi comporre i lavori"><button type="button" role="tab" aria-selected="${m==='pacchetti'}" class="smb${m==='pacchetti'?' on':''}" data-sm="pacchetti"><span class="smi" aria-hidden="true">🔑</span><b>Pacchetti<span class="hs"> chiavi in mano</span></b></button><div class="sdiv" aria-hidden="true"><span>oppure</span></div><button type="button" role="tab" aria-selected="${m==='componi'}" class="smb${m==='componi'?' on':''}" data-sm="componi"><span class="smi" aria-hidden="true">🧩</span><b>Personalizza<span class="hs"> la tua ristrutturazione</span></b></button></div>`;
@@ -5936,16 +5941,16 @@ function exPrice(P){const snap={};EXK.forEach(k=>snap[k]=state[k]);let v=0,d=nul
   return {v,d,pat}}
 let PKXC=null;window.EM_PKX=()=>pkxData();
 function pkxData(){if(PKXC)return PKXC;
-  const reno=PKX.map(P=>{const K=PKS.find(x=>x.id===P.id);return {t:K.t,ph:K.ph,ex:P.ex,inc:P.inc||K.s,p:exPrice(P)}});
+  const reno=PKX.map(P=>{const K=PKS.find(x=>x.id===P.id);return {id:P.id,t:K.t,ph:K.ph,ex:P.ex,inc:P.inc||K.s,p:exPrice(P)}});
   const casa=SISTEMI.map(s=>({s,p:exPrice({kind:'new',property:'house',area:150,floors:2,newLevel:'turnkey',sistema:s.id})}));
   const amp=exPrice({kind:'new',property:'house',area:40,floors:1,newLevel:'extension',sistema:'telaio'});
   return PKXC={reno,casa,amp}}
 function renderPacchetti(){const box=$('pacchetti');if(!box)return;const D=pkxData(),casa=pkTab==='costruzione',base=D.casa[0].p.v;
   const price=(v,sub='')=>`<div class="pkxpr"><small>a partire da${sub}</small><b>${money(v)}</b></div>`;
   const cards=casa?D.casa.map(({s,p})=>{const dd=Math.round((p.v/base-1)*100),[t,sub]=SYSX[s.id]||[s.t,s.sub];
-      return `<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${s.ph}.webp')"><i class="pkxk">Classe A</i><span class="pkxw" title="Sezione della parete: ${esc(strati(s.id))}">${wallSvg(s.id)}</span></div><div class="pkxb"><h3>${t}</h3><p>${sub}</p><div class="pkxt"><span>Cantiere ${p.d?p.d.lo+'–'+p.d.hi:'—'} settimane</span><span>Parete U ≈ ${s.U}</span>${dd?`<span class="pkxd">${dd>0?'+':'−'}${Math.abs(dd)}% sul laterizio</span>`:'<span class="pkxd">riferimento</span>'}</div>${price(p.v,`<em>${money(Math.round(p.v/150/10)*10)} al m²</em>`)}</div></article>`}).join('')
-    :D.reno.map(P=>`<article class="pkxc"><div class="pkxp" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkxb"><h3>${P.t}</h3><p><b>${P.ex}</b></p><p>${P.inc}</p>${price(P.p.v)}</div></article>`).join('')
-     ,perso=casa?'':`<article class="pkxc pkxm"><div class="pkxb"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="44" height="44"><h3>Personalizza la tua ristrutturazione</h3><p>Scegli le lavorazioni stanza per stanza, anche partendo dal catastino.</p><div class="pkxpr"><small>prezzo</small><b>su misura</b></div></div></article>`;
+      return `<article class="pkxc"><button type="button" class="pkxgo" data-gpsys="${s.id}" aria-label="Calcola il prezzo: ${esc(t)}"></button><div class="pkxp" style="background-image:url('${IMG}${s.ph}.webp')"><i class="pkxk">Classe A</i><span class="pkxw" title="Sezione della parete: ${esc(strati(s.id))}">${wallSvg(s.id)}</span></div><div class="pkxb"><h3>${t}</h3><p>${sub}</p><div class="pkxt"><span>Cantiere ${p.d?p.d.lo+'–'+p.d.hi:'—'} settimane</span><span>Parete U ≈ ${s.U}</span>${dd?`<span class="pkxd">${dd>0?'+':'−'}${Math.abs(dd)}% sul laterizio</span>`:'<span class="pkxd">riferimento</span>'}</div>${price(p.v,`<em>${money(Math.round(p.v/150/10)*10)} al m²</em>`)}</div></article>`}).join('')
+    :D.reno.map(P=>`<article class="pkxc"><button type="button" class="pkxgo" data-gppk="${P.id}" aria-label="Calcola il prezzo: ${esc(P.t)}"></button><div class="pkxp" style="background-image:url('${IMG}${P.ph}.webp')"></div><div class="pkxb"><h3>${P.t}</h3><p><b>${P.ex}</b></p><p>${P.inc}</p>${price(P.p.v)}</div></article>`).join('')
+     ,perso=casa?'':`<article class="pkxc pkxm"><button type="button" class="pkxgo" data-gpmode="componi" aria-label="Personalizza la tua ristrutturazione"></button><div class="pkxb"><img class="msc" src="${IMG_B}mascot.webp" alt="" width="44" height="44"><h3>Personalizza la tua ristrutturazione</h3><p>Scegli le lavorazioni stanza per stanza, anche partendo dal catastino.</p><div class="pkxpr"><small>prezzo</small><b>su misura</b></div></div></article>`;
   box.innerHTML=`<div class="pkx"><div class="pkxh"><div><div class="kicker">Esempi di prezzo</div><h2>Cosa si intende per pacchetti edili?</h2><p class="pkxs">Lavori chiavi in mano con <b>materiali, lavorazioni e tempi già definiti</b>: costano meno perché non c’è niente da reinventare.</p><a class="pkxm2" href="#guide" data-metodo>Scopri il metodo EdilMen →</a></div>
   <div class="pktabs" role="tablist">${[['ristrutturazione','Ristrutturare'],['costruzione','Costruire casa']].map(([k,l])=>`<button type="button" role="tab" class="${pkTab===k?'on':''}" data-pt="${k}" aria-selected="${pkTab===k}">${l}</button>`).join('')}</div></div>
   ${casa?'<p class="pkxi"><b>Stessa casa, sistemi diversi:</b> 150 m² su 2 piani, chiavi in mano, classe A. <b>Prezzi IVA esclusa, con finiture Base:</b> serramenti in PVC a doppio vetro, porte in laminato, ceramica e sanitari di serie, pittura bianca, pompa di calore e pavimento radiante. Con finiture Medio o Pro il prezzo sale: lo vedi nel preventivo.</p>':''}
@@ -6954,6 +6959,9 @@ $('popHome').innerHTML=`<div class="popin pzx"><div class="pzhd"><div><h2>Prezzi
  T.addEventListener('click',e=>{const b=e.target.closest('[data-gcat]');if(!b)return;cat=b.dataset.gcat;T.querySelectorAll('[data-gcat]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});apply()});
  $('pzQ').addEventListener('input',apply);$('pzF').addEventListener('submit',e=>{e.preventDefault();apply();const t=$('pzSecP').hidden?$('gdNews'):$('pzSecP');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-gppk]');if(p){e.preventDefault();goHome();window._prePk=p.dataset.gppk;startKind('renovation');return}
+  /* vetrina dei pacchetti (19/12/2026): anche i sistemi costruttivi e «Personalizza» aprono il preventivo */
+  const y=e.target.closest('[data-gpsys]');if(y){e.preventDefault();goHome();state.sistema=y.dataset.gpsys;startKind('new');return}
+  const c=e.target.closest('[data-gpmode]');if(c){e.preventDefault();goHome();window._preMode=c.dataset.gpmode;startKind('renovation');return}
   const s=e.target.closest('[data-gsc]');if(s){const r=$(s.dataset.gsc);if(r)r.scrollBy({left:(+s.dataset.d)*Math.max(260,r.clientWidth*.8),behavior:'smooth'})}});
 /* ---------- v7.29 · computo completo: acquisto con Satispay, notifica a EdilMen, preparazione di circa 5 minuti, due versioni ----------
    Per collegarlo: window.EM_PAY={satispay:'https://…',attesa:300} prima di questo script.
