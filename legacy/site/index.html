@@ -7116,6 +7116,8 @@ if(typeof pkNotes==='function'){const _pkN=pkNotes;pkNotes=function(){return _pk
   mb.addEventListener('click',()=>set(!tp.classList.contains('mopen')));tp.addEventListener('click',e=>{if(e.target.closest('.links a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}}
 
 renderPacchetti();route();
+/* 19/12/2026 · link diretti per campagne: ?lavoro=bagno apre il preventivo con quel pacchetto (completa, leggera, bagno, pavimenti, pitture, cartongesso, fotovoltaico, bolletta); ?lavoro=casa apre la nuova costruzione */
+{try{const lv=new URLSearchParams(location.search).get('lavoro');if(lv==='casa')setTimeout(()=>startKind('new'),80);else if(lv&&PKS.some(x=>x.id===lv)){window._prePk=lv;setTimeout(()=>startKind('renovation'),80)}}catch(e){}}
 window.EM_Q={state,workPackages,total,activeKeys,showCompare,openBook,dayPlan,geoCoef,flow,bolSim,bolRec,bolFeasible,energyCalc,openGara};
 render();
 })();
