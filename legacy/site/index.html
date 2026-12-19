@@ -2076,6 +2076,29 @@ body[data-page=cd] #condizioni{display:block}
 .gdmx .on{background:#EEF4FF;border-color:#9FC0F5}.gdmx .res{background:#FFC21A;border-color:#E0A800}.gdmx .res small{color:#5A3B00}
 @media(max-width:600px){.gdmx b{font-size:15px;white-space:normal;line-height:1.15;display:block}.gdmx span{padding:8px}.gdm{padding:13px}}
 .gdca{background:#EAF1FB}.gdca svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* v7.15: attesa prima dei prezzi */
+#ldx{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(16,44,99,.55);backdrop-filter:blur(4px);animation:ldin .25s ease}
+#ldx.ldout{opacity:0;transition:opacity .25s}body.ldon{overflow:hidden}
+.ldc{width:min(440px,100%);background:#fff;border-radius:22px;padding:18px 20px 16px;box-shadow:0 30px 70px -20px rgba(16,44,99,.6);text-align:center;border-top:6px solid #ffc400}
+.ldart{position:relative;height:118px;margin:-4px auto 4px;width:220px}.ldart svg{width:220px;height:118px}.ldart img{position:absolute;left:-6px;bottom:0;animation:ldbob 1.1s ease-in-out infinite}
+.ldcr{fill:none;stroke:#ffc400;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.ldgr{stroke:#dfe6f2;stroke-width:4}
+.ldrope{stroke:#102c63;stroke-width:2;animation:ldrp 2.2s ease-in-out infinite}.ldbl{fill:#1559f6;animation:ldlift 2.2s ease-in-out infinite}
+.ldst rect{fill:#102c63;opacity:0;animation:ldstk 6s ease infinite}.ldst rect:nth-child(2){animation-delay:.6s}.ldst rect:nth-child(3){animation-delay:1.2s}
+.ldk{font-size:12.5px;color:var(--muted);font-weight:600}
+#ldmsg{font-size:19px;line-height:1.2;margin:4px 0 10px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.ldn{background:#f2f6ff;border-radius:14px;padding:8px 10px}.ldn small{display:block;font-size:12px;color:var(--muted)}
+#ldv{display:block;font-size:34px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}#ldv.ldpop{animation:ldpop .25s ease}
+#ldd{display:block;font-style:normal;font-size:13px;font-weight:700;color:#159447;min-height:1.2em}
+.ldb{height:8px;border-radius:9px;background:#e6ecf7;margin:12px 0 8px;overflow:hidden}.ldb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1559f6,#ffc400);border-radius:9px}
+.ldl{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:3px;font-size:13px;color:#9aa8c4}.ldl li::before{content:"○ ";color:#c5d0e4}
+.ldl li.on{color:var(--navy);font-weight:700}.ldl li.on::before{content:"◔ ";color:#1559f6}.ldl li.ok{color:#159447}.ldl li.ok::before{content:"✓ ";color:#159447}
+@keyframes ldin{from{opacity:0}}@keyframes ldbob{50%{transform:translateY(-6px)}}@keyframes ldpop{40%{transform:scale(1.06);color:#1559f6}}
+@keyframes ldlift{0%,100%{transform:translateY(0)}50%{transform:translateY(38px)}}@keyframes ldrp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.05)}}
+.ldrope{transform-origin:160px 22px}
+@keyframes ldstk{0%,8%{opacity:0;transform:translateY(-14px)}16%,85%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:420px){.ldl{font-size:12.5px}#ldv{font-size:30px}.ldart{height:100px}.ldart svg{height:100px}}
+@media(prefers-reduced-motion:reduce){#ldx *{animation:none!important}.ldst rect{opacity:1}}
 </style>
 </head>
 <body>
@@ -5558,7 +5581,7 @@ function stepLocation(){
     $('loc').addEventListener('input',e=>{state.location=e.target.value;updateLive();$('next').disabled=state.location.trim().length<2});
     $('parea').addEventListener('input',e=>{state.area=Math.max(10,Math.min(2000,Number(e.target.value)||10));state.qty={};updateLive()});
     question.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{state.finish=b.dataset.plv;question.querySelectorAll('[data-plv]').forEach(x=>x.classList.toggle('active',x===b));updateLive()});
-    $('next').onclick=()=>{showCompare()};
+    $('next').onclick=()=>{goCompare()};
     $('pkBack').onclick=()=>{state.pkg=null;resetAll();const s=$('pacchetti');if(s)setTimeout(()=>s.scrollIntoView({behavior:'smooth'}),30)};
     $('pkCustom').onclick=()=>{state.pkg=null;state.step=Math.max(1,flow().indexOf(P.kind==='new'?'level':'scope'));render()};
     return}}
@@ -5725,7 +5748,7 @@ function stepComputo(){const n=pos('computo');
   question.querySelectorAll('[data-on]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.on;state.off=c.checked?state.off.filter(x=>x!==k):[...state.off,k];stepComputo();updateLive()}));
   question.querySelectorAll('[data-q]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,Number(String(i.value).replace(',','.'))||0);state.qty[i.dataset.q]=v;stepComputo();updateLive()}));
   question.querySelectorAll('.del').forEach(b=>b.addEventListener('click',()=>removeScope(b.dataset.key)));
-  $('back').onclick=()=>go(-1);const nx=$('next');nx.disabled=activeKeys().length===0;nx.onclick=showCompare}
+  $('back').onclick=()=>go(-1);const nx=$('next');nx.disabled=activeKeys().length===0;nx.onclick=()=>goCompare()}
 
 /* ---------- rimozione da qualsiasi punto: aggiorna laterale, computo e confronto ---------- */
 function removeScope(k){state.scope=state.scope.filter(x=>x!==k);state.off=state.off.filter(x=>x!==k);delete state.qty[k];
@@ -5975,6 +5998,26 @@ function drawGara(){const body=$('bkBody'),cur=Math.round(total(state.finish)/10
     if(!$('bk').hidden&&bk.type==='gara'){bk.gs=3;drawGara()}if(state.view==='compare')showCompare(true);renderQuest()}}
 function consStrip(){if(!needCons())return '';
   return `<div class="cstrip"><span>📐 Ti aiutiamo con <b>${consTopics()}</b>: consulenza con un nostro tecnico.</span>${state.consulenza?`<b class="cok">✓ ${esc(cap1(state.consulenza))}</b>`:'<button type="button" class="btn next" data-book="consulenza">Fissa la consulenza</button>'}</div>`}
+/* ===== v7.15 (19/12/2026): attesa a tema prima dei prezzi, 8–10 s; i numeri partono alti e scendono a velocità diverse ===== */
+const LDK=[[0,1.62],[.07,1.47],[.16,1.41],[.27,1.395],[.36,1.27],[.44,1.235],[.53,1.228],[.63,1.13],[.72,1.085],[.8,1.072],[.88,1.03],[.95,1.008],[1,1]];
+const LDS=['Leggiamo i lavori che hai scelto','Applichiamo i prezzi della tua zona','Confrontiamo i listini delle imprese convenzionate','Scartiamo i prezzi fuori media','Calcoliamo il prezzo medio delle 3 soluzioni'];
+function goCompare(){
+  if(state.view==='compare'||document.getElementById('ldx')){showCompare();return}
+  const fin=Math.max(10,Math.round(total(state.finish)/10)*10),T=8000+Math.random()*2000,lab=jobLabel();
+  const o=document.createElement('div');o.id='ldx';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
+  o.innerHTML=`<div class="ldc"><div class="ldart" aria-hidden="true"><svg viewBox="0 0 220 150"><path class="ldcr" d="M40 142V22M40 22h150M40 40l22-18M58 22v120" /><line class="ldrope" x1="160" y1="22" x2="160" y2="58"/><rect class="ldbl" x="146" y="58" width="28" height="18" rx="3"/><g class="ldst"><rect x="92" y="124" width="54" height="18" rx="3"/><rect x="98" y="104" width="44" height="18" rx="3"/><rect x="104" y="84" width="34" height="18" rx="3"/></g><path d="M8 142h204" class="ldgr"/></svg><img src="${IMG_B}mascot.webp" alt="" width="74" height="74"></div>
+  <div class="ldk">${esc(lab)} · ${esc(LEVELS[state.finish])}</div><h3 id="ldmsg">${LDS[0]}</h3>
+  <div class="ldn"><small>Prezzo in calcolo</small><b id="ldv">${money(Math.round(fin*LDK[0][1]/10)*10)}</b><em id="ldd"></em></div>
+  <div class="ldb"><i id="ldp"></i></div><ol class="ldl">${LDS.map((t,i)=>`<li data-i="${i}">${t}</li>`).join('')}</ol></div>`;
+  document.body.appendChild(o);document.body.classList.add('ldon');
+  const v=$('ldv'),pb=$('ldp'),msg=$('ldmsg'),dd=$('ldd'),li=[...o.querySelectorAll('.ldl li')],t0=performance.now(),top=Math.round(fin*LDK[0][1]/10)*10;let last=-1,shown=top,ns=0;
+  const at=f=>{for(let i=1;i<LDK.length;i++)if(f<=LDK[i][0]){const [a,x]=LDK[i-1],[b,y]=LDK[i],u=(f-a)/(b-a),e=u<.5?2*u*u:1-((-2*u+2)**2)/2;return x+(y-x)*e}return 1};
+  const tick=now=>{const f=Math.min(1,(now-t0)/T),val=Math.round(fin*at(f)/10)*10;
+    if(val!==shown&&now>=ns){shown=val;v.textContent=money(val);dd.textContent='−'+money(top-val);v.classList.remove('ldpop');void v.offsetWidth;v.classList.add('ldpop');ns=now+(f<.5?90:f<.85?160:260)}
+    const fp=f<.3?f*1.6:f<.6?.48+(f-.3)*.6:f<.85?.66+(f-.6)*1.04:.92+(f-.85)*.533;pb.style.width=Math.min(100,fp*100)+'%';
+    const st=Math.min(LDS.length-1,Math.floor(f*LDS.length));if(st!==last){last=st;msg.textContent=LDS[st];li.forEach((x,i)=>{x.classList.toggle('ok',i<st);x.classList.toggle('on',i===st)})}
+    if(f<1)requestAnimationFrame(tick);else{v.textContent=money(fin);li.forEach(x=>x.classList.add('ok'));setTimeout(()=>{o.classList.add('ldout');setTimeout(()=>{o.remove();document.body.classList.remove('ldon')},260);showCompare();scrollTo(0,0)},350)}};
+  requestAnimationFrame(tick)}
 /* ---------- risultato: le tre soluzioni e il sopralluogo in una schermata, i dettagli in schede ---------- */
 const RTABS=()=>[['voci','Cosa comprende'],...(state.kind==='new'?[['sistema','Sistema costruttivo']]:[]),['tempi','Stima cronoprogramma'],['permessi','Permessi e bonus'],...(state.unlocked?[['computo','Computo completo']]:[])];
 function rPanel(t){if(t==='sistema')return sistemiBlock();if(t==='tempi')return cronoBlock();if(t==='garanzie')return protBlock(false);if(t==='permessi')return consultBlock();if(t==='computo')return proBlock();
