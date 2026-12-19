@@ -5,6 +5,7 @@ import compression from 'compression';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gestisciLead } from './lead.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.join(here, 'site');
@@ -47,13 +48,19 @@ try {
 
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 
-app.use('/api', (req, res, next) => {
+function apiGuard(req, res, next) {
   // il proxy non deve mai chiamare se stesso: se ORIGIN punta a questo stesso server, la richiesta girerebbe in tondo
   if (req.headers['x-edilmen-proxy']) return res.status(508).json({ error: 'Configurazione: LEGACY_ORIGIN punta a questo stesso server' });
   const write = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
   if (limited((write ? 'w:' : 'r:') + req.ip, write ? 30 : 300)) { res.setHeader('Retry-After', '600'); return res.status(429).json({ error: 'Troppe richieste: riprova tra qualche minuto' }); }
   next();
-}, express.raw({ type: '*/*', limit: '15mb' }), async (req, res) => {
+}
+
+// richieste dei clienti: le gestiamo qui (salvataggio + avvisi email e Telegram), vedi lead.mjs
+const LEGACY = /^https?:\/\//.test(process.env.LEGACY_ORIGIN || '') ? process.env.LEGACY_ORIGIN.replace(/\/$/, '') : '';
+app.post('/api/lead', apiGuard, express.raw({ type: '*/*', limit: '300kb' }), (req, res) => gestisciLead(req, res, LEGACY).catch((e) => { console.error('[lead]', e && e.message); res.status(500).json({ ok: false }); }));
+
+app.use('/api', apiGuard, express.raw({ type: '*/*', limit: '15mb' }), async (req, res) => {
   try {
     const headers = { ...req.headers };
     for (const h of ['host', 'content-length', 'accept-encoding', 'connection', 'cookie', 'x-forwarded-host']) delete headers[h];
