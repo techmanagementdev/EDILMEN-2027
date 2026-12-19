@@ -11,7 +11,32 @@ const SITE = path.join(here, 'site');
 const ORIGIN = process.env.LEGACY_ORIGIN || 'https://www.edilmen.it';
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // Railway: l'IP vero del visitatore arriva in X-Forwarded-For
 app.use(compression());
+
+// Sicurezza (19/12/2026): intestazioni standard su tutte le risposte.
+// Niente script-src restrittivo: la pagina usa script in linea; si blocca però l'inserimento in altri siti, i plugin e i form verso domini estranei.
+app.use((req, res, next) => {
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), geolocation=(self), microphone=(self), payment=(), usb=(), interest-cohort=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests");
+  next();
+});
+
+// Limite di richieste per IP verso /api (moduli, contatti): evita spam e abusi. In memoria: basta un solo processo.
+const hits = new Map();
+const WINDOW = 10 * 60 * 1000;
+function limited(ip, max) {
+  const now = Date.now(), h = hits.get(ip) || [];
+  const recent = h.filter((t) => now - t < WINDOW);
+  recent.push(now); hits.set(ip, recent);
+  if (hits.size > 20000) for (const [k, v] of hits) if (!v.length || now - v[v.length - 1] > WINDOW) hits.delete(k);
+  return recent.length > max;
+}
 
 // Redirect registrati durante la copia
 const redirects = new Map();
@@ -22,13 +47,20 @@ try {
 
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 
-app.use('/api', express.raw({ type: '*/*', limit: '25mb' }), async (req, res) => {
+app.use('/api', (req, res, next) => {
+  // il proxy non deve mai chiamare se stesso: se ORIGIN punta a questo stesso server, la richiesta girerebbe in tondo
+  if (req.headers['x-edilmen-proxy']) return res.status(508).json({ error: 'Configurazione: LEGACY_ORIGIN punta a questo stesso server' });
+  const write = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+  if (limited((write ? 'w:' : 'r:') + req.ip, write ? 30 : 300)) { res.setHeader('Retry-After', '600'); return res.status(429).json({ error: 'Troppe richieste: riprova tra qualche minuto' }); }
+  next();
+}, express.raw({ type: '*/*', limit: '15mb' }), async (req, res) => {
   try {
     const headers = { ...req.headers };
-    delete headers.host; delete headers['content-length']; delete headers['accept-encoding'];
-    const r = await fetch(ORIGIN + req.originalUrl, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : req.body, redirect: 'manual' });
+    for (const h of ['host', 'content-length', 'accept-encoding', 'connection', 'cookie', 'x-forwarded-host']) delete headers[h];
+    headers['x-edilmen-proxy'] = '1';
+    const r = await fetch(ORIGIN + req.originalUrl, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : req.body, redirect: 'manual', signal: AbortSignal.timeout(25000) });
     res.status(r.status);
-    r.headers.forEach((v, k) => { if (!['content-encoding', 'content-length', 'transfer-encoding', 'connection'].includes(k)) res.setHeader(k, v); });
+    r.headers.forEach((v, k) => { if (!['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'set-cookie', 'strict-transport-security', 'content-security-policy', 'x-frame-options'].includes(k)) res.setHeader(k, v); });
     res.send(Buffer.from(await r.arrayBuffer()));
   } catch (e) {
     res.status(502).json({ error: 'Servizio non raggiungibile' });
@@ -51,13 +83,14 @@ app.use((req, res, next) => {
 });
 
 // cache: pagine sempre fresche; immagini, font, video e librerie per 7 giorni
-app.use(express.static(SITE, { extensions: ['html'], index: 'index.html', redirect: false,
+app.use(express.static(SITE, { extensions: ['html'], index: 'index.html', redirect: false, dotfiles: 'deny',
   setHeaders: (res, file) => { res.setHeader('Cache-Control', /\.(html)$/.test(file) ? 'no-cache' : /[\/](img|fonts|video|vendor)[\/]/.test(file) ? 'public, max-age=604800' : 'public, max-age=3600'); } }));
 
 // /percorso -> /percorso/index.html
 app.use((req, res, next) => {
-  const p = path.join(SITE, decodeURIComponent(req.path), 'index.html');
-  if (p.startsWith(SITE) && fs.existsSync(p)) return res.sendFile(p);
+  let p;
+  try { p = path.join(SITE, decodeURIComponent(req.path), 'index.html'); } catch { return next(); }
+  if (p.startsWith(SITE + path.sep) && fs.existsSync(p)) return res.sendFile(p);
   next();
 });
 
@@ -66,6 +99,13 @@ app.use((req, res) => {
   res.status(404);
   if (nf) return res.sendFile(nf);
   res.send('Pagina non trovata');
+});
+
+// errori: niente dettagli tecnici al visitatore
+app.use((err, req, res, next) => {
+  console.error(err && err.stack || err);
+  if (res.headersSent) return next(err);
+  res.status(err && err.status && err.status < 500 ? err.status : 500).send('Si è verificato un errore. Riprova tra poco.');
 });
 
 const port = process.env.PORT || 3000;
