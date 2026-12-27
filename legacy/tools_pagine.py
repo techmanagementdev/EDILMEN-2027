@@ -62,7 +62,7 @@ PROV = {'trento': ('Trento', 'Trentino-Alto Adige'), 'bolzano': ('Bolzano', 'Tre
         'belluno': ('Belluno', 'Veneto'), 'rovigo': ('Rovigo', 'Veneto'), 'udine': ('Udine', 'Friuli Venezia Giulia'),
         'pordenone': ('Pordenone', 'Friuli Venezia Giulia'), 'gorizia': ('Gorizia', 'Friuli Venezia Giulia'), 'trieste': ('Trieste', 'Friuli Venezia Giulia')}
 
-CSS = '<link rel="stylesheet" href="/css/edm-pagine.css?v=2">'
+CSS = '<link rel="stylesheet" href="/css/edm-pagine.css?v=3">'
 
 def euro(s):
     return int(re.sub(r'[^\d]', '', s.split(',')[0]))
@@ -102,13 +102,26 @@ def comune(t, cta, corrente):
         t = t.replace(a, b)
     return t
 
+SOGLIA_PICCOLI = 20000   # come lo scaglione della fee: fino a 20.000 € è un lavoro piccolo
+
+def partenza(prezzo):
+    """Prezzo «a partire da» (decisione 27/12/2026): listino EdilMen tarato sull'Elenco prezzi PAT dell'ultimo anno;
+    lavori piccoli al prezzo pieno, lavori medi e grandi con il 10% in meno. Arrotondato per difetto alla decina."""
+    v = euro(prezzo) if isinstance(prezzo, str) else int(prezzo)
+    if v > SOGLIA_PICCOLI: v = v * 0.9
+    return int(v // 10 * 10)
+
+def nota_partenza(v):
+    return ('Prezzo di partenza: listino EdilMen tarato sull\'Elenco prezzi della Provincia autonoma di Trento 2026'
+            + (', con il 10% in meno per i lavori oltre 20.000 €' if v > SOGLIA_PICCOLI * 0.9 else '') + '. IVA esclusa.')
+
 PUNTI = ('<ul class="em-punti"><li>Gratis e senza impegno</li><li>Sulle tue misure, voce per voce</li>'
          '<li>Sopralluogo gratuito con un\'impresa della zona</li><li>I tuoi dati restano a EdilMen</li></ul>')
 
-def senza_prezzi(t, lavoro, dove, h1=''):
+def senza_prezzi(t, lavoro, dove, h1='', da=0, scen=''):
     """Decisione del 27/12/2026: in pagina nessun prezzo medio, forchetta o prezzo al metro.
     Il prezzo si ottiene solo con il calcolatore, sulle misure di chi chiede."""
-    t = re.sub(r'<p class="pz-pk-p">.*?</p>', '', t, flags=re.S)                       # prezzi dei pacchetti
+    t = re.sub(r'<p class="pz-pk-p"><b>([^<]*)</b>.*?</p>', lambda m: f'<p class="pz-pk-p em-da"><small>a partire da</small><b>{fmt(partenza(m.group(1)))}</b></p>', t, flags=re.S)
     t = re.sub(r'\s*\((?:fornitura )?[\d.,]+(?:-[\d.,]+)? ?€ ?/ ?(?:m²|mq|m2|ml)\)', '', t)   # materiali al m²
     t = re.sub(r'<section id="pz-reali"[^>]*>.*?</section>', '', t, flags=re.S)          # medie dalle quotazioni caricate
     # prezzi per zona: restano i collegamenti, senza cifre
@@ -116,7 +129,8 @@ def senza_prezzi(t, lavoro, dove, h1=''):
     t = re.sub(r'(<li><a href="/prezzi/[^"]*"[^>]*>[^<]*</a>)<b>[^<]*</b>(</li>)', r'\1\2', t)
     t = re.sub(r'(<li><span>[^<]*</span>)<b>[^<]*</b>(</li>)', r'\1\2', t)
     t = t.replace('Altri dettagli: cosa è compreso, prezzi per zona, domande', 'Altri dettagli: cosa è compreso, province, domande')
-    risposta = (f'Dipende dalle misure, dal livello delle finiture e dallo stato della casa: un prezzo medio porterebbe fuori strada. '
+    risposta = ((f'A partire da {fmt(da)} IVA esclusa{(" per " + scen[0].lower() + scen[1:]) if scen else ""}. ' if da else '') +
+                f'Il prezzo esatto dipende dalle misure, dal livello delle finiture e dallo stato della casa. '
                 f'Con il calcolatore EdilMen ottieni in 2 minuti il prezzo del tuo lavoro{(" " + dove) if dove else ""}, gratis e senza impegno, '
                 'con i prezzi delle imprese convenzionate; si conferma al sopralluogo gratuito.')
     t = re.sub(r'(<h3>Quanto costa[^<]*\?</h3><p>).*?(</p>)', lambda m: m.group(1) + risposta + m.group(2), t, count=1, flags=re.S)
@@ -127,7 +141,9 @@ def senza_prezzi(t, lavoro, dove, h1=''):
             return m.group(0)
         def fix(x):
             if isinstance(x, dict):
-                x.pop('offers', None)
+                if 'offers' in x:
+                    if da: x['offers'] = {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': da, 'description': 'Prezzo di partenza, IVA esclusa' + (': ' + scen if scen else '')}
+                    else: x.pop('offers', None)
                 if x.get('@type') == 'Question' and x.get('name', '').startswith('Quanto costa'):
                     x['acceptedAnswer']['text'] = risposta
                 for v in x.values(): fix(v)
@@ -137,7 +153,7 @@ def senza_prezzi(t, lavoro, dove, h1=''):
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '</script>'
     t = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, t, flags=re.S)
     testa = re.sub(r'\s*:.*$', '', html.unescape(h1)) or lavoro
-    descr = f'{testa}: quanto costa? Calcola gratis in 2 minuti il prezzo del tuo lavoro con le imprese convenzionate EdilMen. Sopralluogo gratuito.'
+    descr = f'{testa}: quanto costa? ' + (f'A partire da {fmt(da)}. ' if da else '') + 'Calcola gratis in 2 minuti il prezzo del tuo lavoro con le imprese convenzionate EdilMen. Sopralluogo gratuito.'
     t = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(descr)}">', t, count=1)
     t = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(descr)}">', t, count=1)
     return t
@@ -162,23 +178,28 @@ def pagina_prezzo(f, t):
     lavoro = next((a or b for a, b in nome if (a or b)), re.sub(r':.*$', '', h1)).strip()
     citta = PROV.get(citta_slug, ('', ''))[0]
     dove = f'a {citta}' if citta else ''
-    t = senza_prezzi(t, lavoro, dove, h1)
+    std = re.search(r'<h2>Standard</h2>.*?<p class="pz-pk-p"><b>([^<]*)</b>', t, flags=re.S)
+    med = re.search(r'class="pz-medio2"><span>[^<]*</span><b>[^<]*</b><small>([^<]*)</small>', testa)
+    scen = re.sub(r',?\s*IVA esclusa\s*$', '', med.group(1)) if med else ''
+    da = partenza(std.group(1)) if std else 0
+    t = senza_prezzi(t, lavoro, dove, h1, da, scen)
     msg = f'Ciao EdilMen, vorrei sapere quanto costa: {lavoro}{(" " + dove) if dove else ""}. [{codice}]'
     eroe = (f'<section class="em-hero">{crumb}<h1>{h1}</h1>'
-            f'<p class="em-ans">Il prezzo del <b>tuo</b> lavoro lo calcoli qui in <b>2 minuti</b>: sulle tue misure, con i prezzi delle imprese convenzionate{(" " + dove) if dove else " della tua zona"}.</p>'
+            + (f'<p class="em-da-big"><small>a partire da</small><b>{fmt(da)}</b><span>{scen[0].upper() + scen[1:] if scen else ""}, IVA esclusa</span></p>' if da else '')
+            + f'<p class="em-ans">Il prezzo del <b>tuo</b> lavoro lo calcoli qui in <b>2 minuti</b>: sulle tue misure, con i prezzi delle imprese convenzionate{(" " + dove) if dove else " della tua zona"}.</p>'
             + PUNTI +
             f'<div class="em-acts"><a class="em-btn" href="{cta}" data-codice="{codice}">Calcola il tuo prezzo <span aria-hidden="true">→</span></a>'
             f'<a class="em-wa" href="{wa(msg)}" target="_blank" rel="noopener">Mandaci foto o vocale su WhatsApp</a></div></section>')
     t = re.sub(r'<section class="pz-testa">.*?</section>', lambda _: eroe, t, count=1, flags=re.S)
-    cambia = ('<section class="em-cambia"><h2>Perché qui non trovi un prezzo medio</h2>'
-              '<p>Un prezzo medio, o al metro, sembra comodo ma porta fuori strada: lascia fuori proprio le voci che fanno lievitare il conto.</p><ul>'
+    cambia = ('<section class="em-cambia"><h2>Da dove parte il prezzo, e perché il tuo può essere diverso</h2>'
+              '<p>Il prezzo di partenza viene dal listino EdilMen sull\'Elenco prezzi della Provincia di Trento: è un punto di partenza onesto, non un prezzo medio. Il tuo dipende da:</p><ul>'
               '<li><b>Misure vere</b>: metri, altezze e accessi della tua casa, non di una casa tipo.</li>'
               '<li><b>Finiture</b>: tre livelli, Standard, Intermedio e Premium, con i materiali scritti.</li>'
               '<li><b>Voci nascoste</b>: ponteggio, demolizioni, smaltimento, impianti da adeguare. Il calcolatore le mette, voce per voce.</li>'
               '<li><b>Zona</b>: i prezzi delle imprese convenzionate della tua provincia.</li></ul>'
               '<p class="em-es"><b>Come non farti fregare</b>: diffida dal preventivo basso che poi «trova sempre un imprevisto». Con EdilMen il lavoro è descritto prima, a pacchetti, e si verifica al sopralluogo.</p>'
               f'<a class="em-btn em-btn-s" href="{cta}">Calcola il prezzo del tuo lavoro</a></section>')
-    fonte = (f'<p class="em-fonte">Pagina rivista il {OGGI} dalla redazione EdilMen. I prezzi del calcolatore vengono dai listini delle imprese convenzionate, '
+    fonte = (f'<p class="em-fonte">{nota_partenza(da) + " " if da else ""}Pagina rivista il {OGGI} dalla redazione EdilMen. I prezzi del calcolatore vengono dai listini delle imprese convenzionate, '
              'costruiti sui loro lavori reali e confrontati con l\'Elenco prezzi della Provincia autonoma di Trento 2026.</p>')
     t = re.sub(r'<section class="em-cambia">.*?</section>|<p class="em-fonte">.*?</p>', '', t, flags=re.S)
     t = re.sub(r'<p class="pz-nota-p[^"]*">.*?</p>', lambda _: cambia + fonte, t, count=1, flags=re.S)
@@ -201,7 +222,7 @@ def lavori_citta(slug):
     for f in sorted(glob.glob(os.path.join(SITE, 'prezzi', '*', slug, 'index.html'))):
         s = open(f, encoding='utf-8').read()
         nome = re.search(r'<p class="crumb"><a href="/prezzi/">Prezzi</a> / <a href="[^"]*">([^<]*)</a>', s)
-        med = re.search(r'<p class="em-ans">.*?circa <b>([^<]*)</b>', s, flags=re.S) or re.search(r'class="pz-medio2"><span>[^<]*</span><b>([^<]*)</b>', s)
+        med = re.search(r'<p class="em-da-big"><small>a partire da</small><b>([^<]*)</b>', s)
         if nome:
             out.append((nome.group(1), '/prezzi/' + f.split(os.sep)[-3] + '/' + slug + '/', med.group(1) if med else ''))
     return out
@@ -212,7 +233,7 @@ def imprese_citta(f, t):
     c, reg = PROV.get(slug, (slug.title(), ''))
     cta = con_codice('/#preventivo', 'I-' + slug)
     lav = lavori_citta(slug)
-    righe = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u, m in lav)
+    righe = ''.join(f'<li><a href="{u}">{n}{(" · da " + m) if m else ""}</a></li>' for n, u, m in lav)
     corpo = (f'<main><div class="wrap pz-wrap"><section class="em-hero"><p class="crumb"><a href="/imprese">Imprese</a> / {reg} / {c}</p>'
              f'<h1>Imprese edili a {c}: il prezzo prima, l\'impresa giusta dopo</h1>'
              f'<p class="em-ans">Calcola quanto costa il tuo lavoro in provincia di {c}. EdilMen lo affida a <b>un\'impresa convenzionata della zona</b>, con prezzi controllati.</p>'
@@ -247,7 +268,12 @@ def elenco_imprese(t):
 
 def indice_prezzi(t):
     """Elenco dei lavori senza cifre: ogni lavoro porta alla sua pagina e al calcolatore."""
-    t = re.sub(r'(<a href="/prezzi/[^"]+/">[^<]*</a>)<small>[^<]*</small>', r'\1', t)
+    def sost(m):
+        f = os.path.join(SITE, m.group(2).strip('/'), 'index.html')
+        s = open(f, encoding='utf-8').read() if os.path.exists(f) else ''
+        k = re.search(r'<p class="em-da-big"><small>a partire da</small><b>([^<]*)</b>', s)
+        return m.group(1) + (f'<small>da {k.group(1)}</small>' if k else '')
+    t = re.sub(r'(<a href="(/prezzi/[^"]+/)">[^<]*</a>)<small>[^<]*</small>', sost, t)
     t = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Quanto costano 52 lavori edili: cosa è compreso, tre livelli di finiture e il calcolatore EdilMen per avere in 2 minuti il prezzo del tuo lavoro.">', t, count=1)
     return t
 
