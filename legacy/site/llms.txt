@@ -1,28 +1,23 @@
 # EdilMen
 
-> Rete di imprese edili verificate con rating, in Trentino-Alto Adige, Veneto e Friuli-Venezia Giulia. Calcola il prezzo dei lavori edili e coordina l'impresa fino alla fine del cantiere, con pagamento a stato avanzamento lavori. Servizio gratuito per i privati: EdilMen è pagata dall'impresa solo sui lavori confermati.
+> EdilMen calcola il prezzo dei lavori edili e li affida a imprese convenzionate in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia. Gratuito per chi chiede il prezzo: EdilMen è pagata dall'impresa, solo sui lavori confermati.
 
 EdilMen è un servizio di European Management Institute S.r.l., Via dei Solteri 74, 38121 Trento (P.IVA 02604960225).
 
-## Due modi per chiedere un preventivo
+## Come avere un prezzo
 
-- **Quotazione digitale (prezzo subito)**: per ristrutturazione completa, rifacimento bagno e nuova costruzione. Il cliente risponde a qualche domanda e vede il prezzo del pacchetto nella sua zona, calcolato dal listino EdilMen. Il prezzo è prudente: al sopralluogo può solo scendere.
-- **Vecchia scuola**: per tutti gli altri lavori (cucina, tetto, impianti, fotovoltaico, pompa di calore, singole stanze) e per chi preferisce raccontare. Il cliente scrive o registra un vocale, aggiunge le foto e lascia un contatto: un referente lo richiama con una quotazione su misura.
+- **Calcolatore online**: per i lavori più richiesti (ristrutturazione completa o leggera, bagno, pavimenti, pitture, cartongesso, fotovoltaico, casa nuova). Si risponde a qualche domanda e in 2–3 minuti si vede il prezzo sulle proprie misure. Il prezzo si conferma al sopralluogo gratuito.
+- **Messaggio o vocale con foto**: per tutti gli altri lavori e per chi preferisce raccontare. Un referente risponde con una quotazione su misura.
 
-## Pacchetti con prezzo subito (prezzi di partenza, livello standard, IVA esclusa)
+## Da che cosa dipende il prezzo
 
-- Ristrutturazione completa chiavi in mano: da 429 €/m² (demolizioni, impianti nuovi, massetti, pavimenti, rivestimenti, porte, pitture).
-- Rinnovo completo senza rifare gli impianti: da 139 €/m².
-- Rifacimento bagno chiavi in mano: da 7.130 € a bagno.
-- Nuova costruzione in classe A chiavi in mano: da 1.718 €/m².
+EdilMen non pubblica prezzi medi né prezzi al metro quadro: portano a conti sbagliati. Il prezzo dipende da misure reali, livello dei materiali, stato di partenza, cantiere (piano, accessi, ponteggio, smaltimento) e zona. Le pagine dei lavori spiegano i criteri di calcolo e i parametri che contano, lavoro per lavoro.
 
-Ogni pacchetto ha un capitolato con le voci comprese, quelle a misura (solo se servono) e quelle escluse. Pagamento a stato avanzamento lavori: 10% firma, 30% avvio, 30% metà opere, 20% fine opere, 10% collaudo.
+Ogni pacchetto ha le voci comprese scritte prima. Fino al sopralluogo l'impresa non vede nome né contatti del cliente. I pagamenti seguono lo stato di avanzamento dei lavori.
 
 ## Pagine utili
 
 - [Calcola il prezzo](https://www.edilmen.it/#preventivo)
-- [Prezzi dei lavori edili](https://www.edilmen.it/prezzi/)
-- [Elenco imprese con rating](https://www.edilmen.it/imprese)
-- [Come calcoliamo il rating](https://www.edilmen.it/rating)
-- [Per le imprese](https://www.edilmen.it/aziende)
-- [Guide e risorse](https://www.edilmen.it/blog.html)
+- [Come si calcola il prezzo, lavoro per lavoro](https://www.edilmen.it/prezzi/)
+- [Guide](https://www.edilmen.it/blog)
+- [Per le imprese](https://www.edilmen.it/#aziende)

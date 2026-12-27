@@ -80,3 +80,11 @@ h1,h2,h3,.pz-pk-p b,.em-ans b{font-family:'Manrope',Inter,sans-serif;font-weight
 .em-da-big b{font-family:Manrope,Inter,sans-serif;font-weight:800;color:var(--em-y);font-size:clamp(2rem,6vw,2.8rem);line-height:1}
 .em-da-big span{flex-basis:100%;color:#C9D8FF;font-size:.88rem}
 .em-da small{display:block;color:var(--muted);font-size:.85rem;font-weight:600}
+.em-acts2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.em-wa2{color:var(--em-navy);font-weight:700;text-decoration:none;padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.em-wa2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#25D366;margin-right:8px}
+.em-cambia .muted{margin:0 0 8px}
+@media(max-width:600px){.em-acts2>*{flex:1 1 100%;text-align:center}}
+/* guide del blog: riquadro finale su fondo scuro */
+.cta h3{color:#fff}
+.cta .em-gwa{color:#FFC21A;font-weight:700;white-space:nowrap}
