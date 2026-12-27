@@ -59,3 +59,14 @@ h1,h2,h3,.pz-pk-p b,.em-ans b{font-family:'Manrope',Inter,sans-serif;font-weight
 .em-ftr{background:var(--em-navy)!important;color:#DCE6FF}
 .em-ftr a{color:#fff}
 .em-soc{flex-basis:100%;display:block;margin-top:10px;font-size:.78rem;opacity:.75}
+
+/* pagine imprese anonime */
+.em-passi{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.em-passi li{counter-increment:p;background:var(--bg);border-radius:14px;padding:12px 14px 12px 52px;position:relative}
+.em-passi li::before{content:counter(p);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--em-y);color:var(--em-navy);font:800 1rem/30px Manrope,Inter,sans-serif;text-align:center}
+.em-passi b{display:block;font-family:Manrope,Inter,sans-serif;color:var(--em-navy)}
+.em-passi span{color:var(--muted);font-size:.95rem}
+.em-prov{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.em-prov a{display:inline-block;background:var(--blue-soft);color:var(--em-navy);font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px}
+.em-cambia h3{font-size:1.05rem;margin:10px 0 8px}
+.em-imp-box{border:2px dashed var(--blue)}

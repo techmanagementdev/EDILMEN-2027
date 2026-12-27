@@ -13,7 +13,7 @@ import datetime, os, subprocess, sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else 'site'
 BASE = 'https://www.edilmen.it'
 OGGI = datetime.date.today().isoformat()
-REINDIRIZZATE = {'/aziende', '/chi-siamo', '/rating', '/privacy', '/termini', '/quotatore'}
+REINDIRIZZATE = {'/rivendica', '/aziende', '/chi-siamo', '/rating', '/privacy', '/termini', '/quotatore'}
 
 def modificati():
     out = subprocess.run(['git', 'status', '--porcelain', '--', SITE], capture_output=True, text=True).stdout
