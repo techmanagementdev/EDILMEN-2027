@@ -39,6 +39,7 @@ export function riassunto(b) {
     ['Zona', zona],
     ['Indirizzo', clean(L.indirizzo, 200)],
     ['Sopralluogo richiesto', clean(L.sopralluogo_richiesto, 120)],
+    ['Vuole iniziare', clean(L.inizio || b.inizio, 40)],
     ['Lavori', clean(L.descrizione, 400) || list(L.lavori).join(', ')],
     ['Livello', clean(L.livello, 40)],
     ['Prezzo stimato', eur(q.offerta || q.media || L.importo)],
@@ -48,6 +49,8 @@ export function riassunto(b) {
     ['Note', clean(L.note, 1500)],
     ['Consenso condivisione con imprese', b.consensi && b.consensi.condivisione_imprese ? 'sì' : 'no'],
     ['Pagina', clean(L.pagina || b.pagina_ingresso, 120)],
+    ['Origine', (() => { const o = b.utm && typeof b.utm === 'object' ? b.utm : (b.origine || {}); return ['da', 'z', 'c', 'utm_source', 'utm_campaign'].map((k) => o[k] && k + '=' + clean(o[k], 60)).filter(Boolean).join(' · ') || clean(o.referrer, 120); })()],
+    ['Consenso marketing', b.consensi ? (b.consensi.marketing ? 'sì' : 'no') : ''],
   ].filter(([, v]) => v);
   const titolo = `[EdilMen] Nuova richiesta · ${TIPI[kind] || kind} · ${nome}${zona ? ' · ' + clean(b.comune, 60) : ''}`;
   const testo = righe.map(([k, v]) => `${k}: ${v}`).join('\n') + `\nRicevuta: ${new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' })}`;
