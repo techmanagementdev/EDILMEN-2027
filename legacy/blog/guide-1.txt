@@ -1,0 +1,508 @@
+=== cappotto-termico-come-funziona
+titolo: Cappotto termico esterno o interno: come funziona, svantaggi e trucchi
+seo: Cappotto termico: esterno o interno, svantaggi, trucchi
+meta: Cappotto termico esterno o interno: come funziona, i 5 strati, quale isolante e quanto spessore, svantaggi, cappotti sottili da 2 cm, bonus 2027.
+kw: cappotto termico
+cat: energia
+cover: involucro-0.webp
+alt: Casa a due piani con cappotto termico sulla facciata bianca e giardino
+lead: Meglio il cappotto termico esterno, quando si può: elimina i punti freddi e non ruba spazio. Interno solo se la facciata non si può toccare. Gli svantaggi veri sono ponteggi, spessori da adattare e una posa che non perdona errori. E due centimetri non fanno il lavoro di dodici.
+domanda: Voglio fare il cappotto termico: meglio esterno o interno? Quali sono gli svantaggi, e quelli sottili da 2 cm funzionano davvero?
+calc: Calcola il prezzo del cappotto
+breve:
+- È un **sistema** di cinque strati, non un semplice pannello.
+- Lo spessore lo decide un **calcolo** (zona climatica e muro di partenza), non l'occhio.
+- I guai nascono nei **dettagli**: zoccolo, finestre, davanzali, balconi.
+---
+## Come funziona il cappotto termico, in parole semplici
+
+D'inverno il calore esce dai muri verso fuori. Il cappotto mette uno strato **isolante continuo** all'esterno. Il muro resta caldo e la casa perde meno calore. La parete interna non è più fredda al tatto. ==Muro caldo vuol dire meno condensa e meno muffa.== D'estate lo stesso strato rallenta il caldo che entra.
+
+@fig cappotto || Gli strati del cappotto, da dentro a fuori. Disegno non in scala.
+
+## I 5 strati
+
+1. **Collante**: fissa il pannello al muro.
+2. **Isolante**: il pannello vero e proprio.
+3. **Tasselli**: tengono i pannelli contro vento e peso.
+4. **Rasatura con rete**: due mani di rasante con una rete in fibra di vetro annegata dentro. È la pelle che evita le crepe.
+5. **Finitura**: intonachino colorato che protegge da pioggia e sole.
+
+!trucco Chiedi un sistema **certificato come kit**: collante, pannello, rete e finitura dello stesso produttore, con valutazione tecnica europea (ETA). Mescolare prodotti di marche diverse fa cadere la garanzia.
+
+## Quale isolante scegliere
+
+| Materiale | Punto forte | Punto debole |
+| Polistirene (EPS), anche con grafite | Leggero, isola molto in poco spessore, è il più economico | Poco traspirante, poca massa contro il caldo estivo |
+| Lana di roccia | Non brucia, isola bene anche dai rumori, traspira | Pesa di più, in cantiere teme l'acqua |
+| Fibra di legno | Ottima d'estate: tiene fuori il caldo più a lungo | Più spessore e più peso, va protetta dall'umidità |
+| Sughero | Naturale, stabile, dura a lungo | Meno diffuso, posa più curata |
+
+Negli edifici alti le regole antincendio per le facciate limitano i materiali: lo verifica il progettista.
+
+## Quanto spessore serve
+
+Dipende da due cose: la **zona climatica** del Comune e com'è fatto il muro di partenza. Trento, Bolzano, Verona, Padova e Udine sono in zona E; Belluno e molti comuni di montagna in zona F, la più fredda. Il tecnico calcola la **trasmittanza**: più è bassa, meno calore passa. Per avere le detrazioni sul risparmio energetico la parete finita deve stare sotto un valore massimo fissato per ogni zona.
+
+==Lo spessore non si sceglie a occhio e non si copia dal vicino.==
+
+## Dove si sbaglia (e si paga)
+
+- **Zoccolo**: a contatto col terreno serve un pannello che non assorbe acqua e un profilo di partenza.
+- **Finestre**: il cappotto deve girare nelle spallette. Se si ferma prima resta un punto freddo, ed è lì che compare la muffa.
+- **Davanzali e soglie**: vanno allungati o sostituiti, altrimenti l'acqua entra dietro il pannello.
+- **Balconi e gronde**: sono alette che portano fuori il calore. Si fasciano, oppure si accetta il limite sapendolo.
+- **Fissaggi**: tende, lampade e pluviali vogliono tasselli appositi, non un foro qualsiasi.
+
+!rischio Dopo cappotto e finestre nuove la casa è più ermetica. Se non arieggi, o non metti una **ventilazione meccanica** nei locali umidi, la muffa può comparire dove prima non c'era.
+
+!mito I muri devono respirare: il cappotto li soffoca. || L'aria in casa si cambia aprendo le finestre o con la ventilazione, non attraverso i muri. Conta che gli strati lascino uscire il vapore nel verso giusto: lo verifica il tecnico.
+
+## Gli svantaggi del cappotto, da mettere in conto
+
+- **Ponteggi e tempi**: il cantiere occupa la facciata per settimane.
+- **Spessore**: davanzali, balconi e gronde vanno adattati, e le finestre restano più incassate.
+- **Condominio**: decide l'assemblea, non il singolo.
+- **Posa**: se è fatta male compaiono crepe e muffa, e rimediare costa.
+
+## Cappotti sottili da 2 cm e «di ultima generazione»
+
+Esistono isolanti molto sottili, come i pannelli in aerogel: a parità di spessore isolano circa il doppio dei pannelli normali, ma costano molto di più. Gli intonaci termici isolano meno dei pannelli. In ogni caso ==due centimetri non fanno il lavoro di dodici==. Servono dove lo spazio manca: spallette delle finestre, balconi, pareti interne.
+
+!mito Con una pittura termica faccio il cappotto. || Un velo di pittura non isola come centimetri di materiale. Può limitare la condensa in superficie, non le dispersioni.
+
+## Cosa fa il prezzo
+
+Metri di facciata, materiale e spessore, ponteggio, davanzali e dettagli da rifare, stato dell'intonaco di partenza, finitura. Per questo un prezzo letto in rete dice poco sulla tua casa.
+
+## Condominio, permessi, bonus
+
+In condominio il cappotto si decide in **assemblea**. Sulla facciata serve una pratica edilizia e, nelle zone vincolate, l'autorizzazione paesaggistica: chiedi al Comune prima di montare i ponteggi. Nel 2027 il cappotto rientra nelle detrazioni per il risparmio energetico: vedi la [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+Per il prezzo nella tua provincia vedi [quanto costa il cappotto termico](https://www.edilmen.it/prezzi/cappotto-termico/).
+
+@calc
+!zona Quasi tutti i capoluoghi di Trentino-Alto Adige, Veneto e Friuli Venezia Giulia sono in **zona climatica E**. Belluno e molti Comuni di montagna sono in **zona F**, la più fredda. Più la zona è fredda, più il cappotto pesa sulla bolletta. Le case in classe F o G sono ancora molte. Sono il 43,9% degli attestati in Veneto, il 41,9% in Friuli Venezia Giulia, il 43,4% in provincia di Bolzano.
+
+faq:
+? Meglio il cappotto esterno o interno?
+! Esterno quando si può: elimina i punti freddi e non ruba spazio. Interno solo se la facciata non si può toccare. Costa meno ma va progettato bene contro la condensa.
+? Quanto dura un cappotto?
+! I sistemi certificati sono provati per una vita utile di almeno 25 anni. Con la finitura tenuta bene e niente acqua che entra dai dettagli dura molto di più.
+? Si può fare d'inverno?
+! Collanti e rasanti vogliono temperature sopra i 5 °C, senza gelo né pioggia battente. Per questo i cantieri seri si fanno da primavera ad autunno o con ponteggio protetto.
+fonti:
+- UNI/TR 11715: progettazione e posa dei sistemi a cappotto
+- Decreto 26 giugno 2015 sui requisiti minimi di prestazione energetica degli edifici
+- Bonus 2027: Ediltecnico, 28/12/2026 | https://ediltecnico.it/bonus-ristrutturazione-2027/
+- Zone climatiche, tabella A del D.P.R. 412/1993: Certifico | https://www.certifico.com/impianti/documenti-impianti/documenti-impianti-riservati/zone-climatiche-tabella-a-aggiornata-d-p-r-412-1993
+- Attestati energetici per classe: SIAPE, ENEA | https://siape.enea.it/
+
+=== impianto-elettrico-casa-come-funziona
+titolo: Impianto elettrico di casa: come funziona, quando è a norma e cosa cambia con quelli nuovi
+seo: Impianto elettrico casa: come funziona e quando è a norma
+meta: Impianto elettrico di casa: come funziona dal contatore alle prese, quando è a norma, i tre livelli, il fai da te, domotica, induzione e auto elettrica.
+kw: impianto elettrico casa
+cat: energia
+cover: impianti-0.webp
+alt: Quadro elettrico e caldaia a parete in un locale di servizio
+lead: Da solo puoi guardare tre cose. Nel quadro c'è il salvavita? C'è la messa a terra? Esistono i documenti dell'impianto elettrico? La certezza te la dà la verifica di un tecnico abilitato. Si rifà quando i cavi sono vecchi o sottili o manca la terra; se l'impianto è sano, si adegua.
+domanda: Ho comprato una casa con l'impianto elettrico vecchio. Come capisco se è a norma e che cosa devo rifare?
+calc: Calcola il prezzo dell'impianto elettrico
+breve:
+- Tre pezzi: **contatore**, **quadro** con le protezioni, **linee** verso luci e prese.
+- La norma prevede tre livelli: **1 base, 2 standard, 3 domotico**.
+- A fine lavori devi ricevere la **dichiarazione di conformità**: senza, l'impianto non è in regola.
+---
+## Come funziona l'impianto elettrico: il viaggio della corrente
+
+Dal **contatore** parte un cavo fino al **quadro elettrico** di casa. Nel quadro ci sono le protezioni. Il **differenziale**, il salvavita, stacca se la corrente scappa verso terra, cioè anche attraverso una persona. I **magnetotermici** staccano se una linea è sovraccarica o va in corto circuito.
+
+@fig quadro || Il viaggio della corrente: dal contatore al quadro, poi una linea per ogni gruppo di utilizzi.
+
+Dal quadro partono linee separate: luci, prese, cucina, bagno, clima. ==Più linee separate vuol dire che un guasto spegne una stanza, non tutta la casa.==
+
+Poi c'è l'**impianto di terra**: il filo giallo-verde che porta a terra le dispersioni. Senza terra il salvavita lavora male.
+
+## I tre livelli della norma
+
+| Livello | Per chi | Cosa prevede |
+| 1 · Base | Il minimo per essere a norma | Numero minimo di prese, punti luce e linee in base ai metri della casa |
+| 2 · Standard | Chi ristruttura oggi | Più prese e più linee, videocitofono o antintrusione, controllo dei carichi |
+| 3 · Domotico | Chi vuole la casa connessa | Più funzioni automatiche: luci, tapparelle, clima, allarmi, carichi |
+
+!trucco Quando rifai l'impianto fai posare **tubi vuoti in più** verso tetto, garage e tapparelle. Domani ci passi fotovoltaico, colonnina dell'auto o motori senza rompere i muri.
+
+## Cosa cambia con gli impianti di nuova generazione
+
+- **Più potenza**: piano a induzione, pompa di calore e auto elettrica portano il contratto da 3 a 4,5 o 6 kW. Quadro e cavi vanno pensati per questo.
+- **Gestione dei carichi**: un dispositivo stacca per pochi minuti l'apparecchio meno urgente prima che salti il contatore.
+- **Domotica con cavo o senza fili**: quella con cavo dedicato è la più stabile e si fa quando i muri sono aperti. Quella senza fili si aggiunge dopo, con meno opere.
+- **Predisposizioni**: fotovoltaico con batteria, colonnina di ricarica, rete dati in ogni stanza.
+- **Protezioni in più**: scaricatori contro fulmini e sbalzi di tensione, differenziali adatti a inverter e colonnine.
+
+## Impianto non a norma: rifare tutto o adeguare?
+
+Conviene rifare quando i cavi sono vecchi o sottili, manca la terra, il quadro ha una sola linea per tutta la casa, le prese scaldano. Se l'impianto è sano si può **adeguare**: quadro nuovo, linee dedicate per cucina e clima, differenziali giusti. A fine lavori ricevi anche lo **schema dell'impianto**: linee, protezioni e sezioni dei cavi.
+
+!rischio Lavori tra amici, senza carta. Se manca la **dichiarazione di conformità** rischi problemi con l'assicurazione in caso di incendio, con l'agibilità e alla vendita. Per gli impianti fatti prima del 2008 e senza documenti, un tecnico abilitato può rilasciare una dichiarazione di rispondenza.
+
+!mito Più spine metto nella ciabatta, tanto regge. || Ogni linea ha un limite. Forno, lavatrice, asciugatrice e clima vogliono linee loro: così si evitano cavi caldi e scatti continui.
+
+## Cosa fa il prezzo
+
+Numero di punti luce e prese, livello scelto, tracce nei muri o canaline esterne, quadro, domotica, predisposizioni. In una casa di 100 m² il prezzo cambia soprattutto con il numero dei punti e con le tracce da aprire. Per questo due preventivi con scritto «impianto elettrico completo» possono essere lontani: ==conta il numero dei punti==, e va scritto.
+
+Per i prezzi vedi [quanto costa rifare l'impianto elettrico](https://www.edilmen.it/prezzi/impianto-elettrico/) e [quanto costa metterlo a norma](https://www.edilmen.it/prezzi/messa-a-norma-impianto-elettrico/).
+
+@calc
+!zona In Trentino-Alto Adige e in Veneto il 61% delle abitazioni è stato costruito prima del 1981, in Friuli Venezia Giulia il 67%. In quelle case l'impianto originale è nato prima del 1990, l'anno della prima legge sulla sicurezza degli impianti (la 46/90). Se non è mai stato rifatto, fallo controllare prima di comprare o di ristrutturare.
+
+faq:
+? Ogni quanto va rifatto l'impianto?
+! Per le case non c'è una scadenza di legge. Dopo 30 o 40 anni, o se compaiono scatti, prese annerite e odore di bruciato, fai fare una verifica.
+? Posso tenere il contatore da 3 kW con il piano a induzione?
+! Sì, con un piano che limita la potenza e un po' di attenzione. Con pompa di calore o auto elettrica conviene salire.
+? Chi può firmare la dichiarazione di conformità?
+! L'impresa installatrice abilitata per gli impianti elettrici. La firma di un conoscente senza abilitazione non vale.
+? Posso fare l'impianto elettrico da solo?
+! Solo la manutenzione ordinaria, come cambiare un interruttore con uno uguale. Linee nuove, modifiche e ampliamenti spettano a un'impresa abilitata, che rilascia la dichiarazione di conformità.
+fonti:
+- Norma CEI 64-8, capitolo 37: livelli di dotazione degli impianti nelle abitazioni
+- Decreto 22 gennaio 2008, n. 37: installazione degli impianti e dichiarazione di conformità
+- Abitazioni per epoca di costruzione e abitazioni non occupate: Istat, censimento permanente 2021
+
+=== riscaldamento-a-pavimento-o-termosifoni
+titolo: Riscaldamento a pavimento o termosifoni: quando conviene l'uno o l'altro
+seo: Riscaldamento a pavimento o termosifoni: quale conviene
+meta: Riscaldamento a pavimento o termosifoni? Comfort, temperatura dell'acqua, lavori e consumi. Quando scegliere l'uno, l'altro o una via di mezzo.
+kw: riscaldamento a pavimento o termosifoni
+cat: energia
+cover: pavimenti-0.webp
+alt: Soggiorno con pavimento in legno posato a spina
+lead: Stesso caldo, due modi di darlo. Il pavimento scalda piano e con acqua tiepida. I termosifoni scaldano in fretta con acqua più calda. La scelta dipende da casa, lavori e generatore.
+domanda: Sto ristrutturando: meglio il riscaldamento a pavimento o i termosifoni? Quando conviene l'uno e quando l'altro?
+calc: Calcola il prezzo dei lavori
+breve:
+- **Pavimento**: acqua a 30–35 °C, ideale con la pompa di calore, ma vanno rifatti i pavimenti.
+- **Termosifoni**: restano se restano i pavimenti; con la pompa di calore vanno verificati.
+- Le **vie di mezzo** esistono: sistemi ribassati, soffitto radiante, ventilconvettori.
+---
+## Pavimento o termosifoni: la differenza vera è la temperatura dell'acqua
+
+@fig temperature || Temperatura dell'acqua che gira nell'impianto.
+
+Un termosifone (radiatore) tradizionale lavora con acqua a **55–70 °C**. Un pavimento radiante con acqua a **30–35 °C**, perché scalda con una superficie enorme. ==Più bassa è la temperatura dell'acqua, meno consuma la pompa di calore e meglio rende la caldaia a condensazione.==
+
+| | Pavimento radiante | Termosifoni |
+| Comfort | Caldo uniforme dal basso | Più caldo vicino al termosifone |
+| Tempi | Lento: va tenuto acceso costante | Rapido: accendi e scalda |
+| Lavori | Demolire o rialzare i pavimenti | Nessuno, se restano quelli che ci sono |
+| Estate | Può rinfrescare, con un deumidificatore | No |
+| Arredo | Pareti libere | Occupano le pareti |
+
+## Quando conviene il riscaldamento a pavimento
+
+- Casa nuova, o ristrutturazione in cui **rifai comunque i pavimenti**.
+- Casa **ben isolata** e abitata tutti i giorni.
+- Vuoi la **pompa di calore** e magari anche il fresco d'estate.
+
+!trucco Se manca altezza chiedi i **sistemi ribassati**: pochi centimetri in tutto. E prima di scegliere il parquet chiedi la scheda tecnica: non tutti i legni e non tutti gli spessori vanno bene sul radiante.
+
+## Quando convengono i termosifoni
+
+- I pavimenti sono belli e restano.
+- Casa usata **a tratti**, come una seconda casa: serve caldo subito.
+- Condominio con impianto centralizzato.
+
+Con la pompa di calore i termosifoni si possono tenere, ma un tecnico deve verificare che bastino a temperatura più bassa. Le strade sono tre: **termosifoni più grandi**, modelli a bassa temperatura con ventola, **ventilconvettori** (fancoil) che fanno anche fresco.
+
+!rischio Pavimento radiante in una casa che disperde molto: per tenere il caldo l'acqua deve salire di temperatura, il comfort cala e la bolletta no. ==Prima si riducono le dispersioni, poi si sceglie l'impianto.==
+
+!mito Il riscaldamento a pavimento fa gonfiare le gambe. || Succedeva con gli impianti di una volta, che lavoravano ad alta temperatura. Oggi la norma tiene la superficie sotto i 29 °C nelle stanze in cui si vive.
+
+## Le vie di mezzo
+
+- **Soffitto o pareti radianti**: niente demolizione dei pavimenti.
+- **Impianto misto**: pavimento in zona giorno, termosifoni nelle camere.
+- **Scaldasalviette elettrico** in bagno, per le mezze stagioni.
+- **Climatizzatori a pompa di calore** (split): scaldano l'aria in fretta. Vanno bene in case piccole o come aiuto, ma scaldano in modo meno uniforme del pavimento.
+
+@calc
+!zona Quasi tutti i capoluoghi del Nord-Est sono in zona climatica E. Lì il riscaldamento si accende dal 15 ottobre al 15 aprile, fino a 14 ore al giorno. In zona F, a Belluno e in molti Comuni di montagna, non ci sono limiti. Con una stagione così lunga la scelta tra pavimento e termosifoni pesa per sei mesi l'anno.
+
+faq:
+? Il pavimento radiante consuma meno?
+! A parità di casa, lavorare a bassa temperatura fa rendere di più il generatore. Il risparmio vero dipende da isolamento e regolazione.
+? Si può spegnere di notte?
+! Meglio abbassare di poco che spegnere. L'impianto è lento e riportare la casa in temperatura costa.
+? Che pavimento va sopra?
+! Gres e pietra conducono meglio. Parquet sì, se adatto e incollato. Tappeti spessi e moquette frenano il calore.
+? Riscaldamento a pavimento o pompa di calore: cosa scelgo?
+! Non sono alternative. Il pavimento distribuisce il calore, la pompa di calore lo produce: insieme rendono al meglio.
+fonti:
+- UNI EN 1264: impianti radianti, temperature massime delle superfici
+- Zone climatiche, tabella A del D.P.R. 412/1993: Certifico | https://www.certifico.com/impianti/documenti-impianti/documenti-impianti-riservati/zone-climatiche-tabella-a-aggiornata-d-p-r-412-1993
+- Periodi di accensione per zona climatica: Tuttitalia | https://www.tuttitalia.it/trentino-alto-adige/80-trento/classificazione-climatica/
+
+=== pompa-di-calore-come-funziona
+titolo: Pompa di calore: cos'è, come funziona e cosa cambia in casa
+seo: Pompa di calore: cos'è, come funziona, cosa cambia
+meta: Pompa di calore: cos'è e come funziona, aria-acqua o aria-aria, cosa cambia al posto della caldaia, termosifoni, rumore, novità 2027 e incentivi.
+kw: pompa di calore come funziona
+cat: energia
+cover: impianti-1.webp
+alt: Locale tecnico con pompa di calore e serbatoio dell'acqua calda
+lead: La pompa di calore non brucia niente: sposta calore dall'aria di fuori all'acqua dell'impianto, tre o quattro kWh per ogni kWh di corrente. Con i termosifoni funziona se sono abbastanza grandi per lavorare a temperatura più bassa. Molte macchine lavorano anche a −15 o −20 °C, ma rendono meno quando fuori gela.
+domanda: Tutti mi parlano della pompa di calore. Come funziona, va bene con i termosifoni e scalda anche quando fuori gela?
+vedi: pompa-di-calore-conto-termico
+calc: Calcola il prezzo della pompa di calore
+pk: bolletta
+breve:
+- È un **frigorifero al contrario**: prende calore fuori e lo porta dentro.
+- Rende di più con **acqua tiepida** e casa isolata.
+- In casa servono posto per unità esterna e serbatoio, **contatore adeguato**, un progetto.
+---
+## Come funziona una pompa di calore
+
+@fig pdc || Con 1 kWh di corrente la pompa di calore porta in casa 3–4 kWh di calore.
+
+Un gas, il refrigerante, gira in un circuito chiuso. Fuori **evapora** prendendo calore dall'aria, anche quando è fredda. Un **compressore** elettrico lo comprime e lo scalda. Dentro cede il calore all'acqua dell'impianto, e ricomincia. ==La corrente serve a spostare il calore, non a produrlo: per questo rende più di quanto consuma.==
+
+Il numero da guardare è lo **SCOP**: quanti kWh di calore dà in una stagione per ogni kWh di corrente. Con un impianto adatto sta tra 3 e 4,5.
+
+## I tipi di pompa di calore
+
+| Tipo | Come scalda | Per chi |
+| Aria-acqua | Scalda l'acqua di pavimento o termosifoni e quella dei rubinetti | La più comune nelle case |
+| Aria-aria | Sono i climatizzatori: scaldano l'aria | Case piccole, seconde case, aiuto alla caldaia |
+| Scaldacqua a pompa di calore | Scalda solo l'acqua dei rubinetti | Chi tiene caldaia o climatizzatori per il riscaldamento |
+| Geotermica | Prende calore dal terreno con sonde | Rese alte e costanti, lavori più impegnativi |
+| Ibrida | Pompa di calore più caldaia, che entra col freddo forte | Case poco isolate con termosifoni |
+
+## Pompa di calore al posto della caldaia: cosa cambia in casa
+
+- **Fuori**: un'unità grande come una lavatrice, con una ventola. Va messa dove il **rumore** non disturba te e i vicini, e dove l'aria gira.
+- **Dentro**: un **serbatoio** per l'acqua calda, alto come un frigorifero.
+- **Contatore**: di solito si sale a 4,5 o 6 kW. Vedi [impianto elettrico di casa](#impianto-elettrico-casa-come-funziona).
+- **Gas**: se togli la caldaia e cucini a induzione puoi chiudere il contatore del gas e smettere di pagarne i costi fissi.
+- **Termosifoni**: da verificare. Vedi [pavimento o termosifoni](#riscaldamento-a-pavimento-o-termosifoni).
+
+## Funziona col freddo di montagna?
+
+Sì. Molte macchine lavorano anche a −15 o −20 °C, ma **rendono meno** quando fuori gela. Nei climi rigidi contano tre cose: casa isolata, acqua a bassa temperatura e macchina giusta. La macchina si sceglie sulla temperatura di progetto del tuo Comune, non su quella di pianura.
+
+!num Dal 2027 || In Europa non si possono più mettere in commercio alcune pompe di calore con gas refrigeranti ad alto effetto serra, compreso il diffuso R32. Lo stop riguarda le monoblocco fino a 50 kW e le split aria-acqua fino a 12 kW, salvo alcune eccezioni. Il mercato passa al **propano (R290)**. Le macchine già a magazzino si possono ancora vendere e installare.
+
+!trucco Fai regolare la **curva climatica**: la macchina abbassa da sola la temperatura dell'acqua quando fuori è mite. È la regolazione che separa una bolletta buona da una cattiva.
+
+!rischio Macchina troppo grande «per stare sicuri»: si accende e si spegne di continuo, consuma di più e dura meno. La potenza si sceglie col calcolo: vedi [come calcolare potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio).
+
+## Incentivi nel 2027
+
+Le strade sono due, e sono alternative. La prima è la **detrazione** del 50% o del 36% in dieci anni. La seconda è il **Conto Termico 3.0**. È un contributo che il GSE versa sul conto corrente, fino al 65% per i privati, quando sostituisci un impianto esistente. I dettagli sono nella [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+Per il prezzo vedi [quanto costa una pompa di calore al posto della caldaia](https://www.edilmen.it/prezzi/pompa-di-calore/).
+
+@calc
+!zona Tra Trento, Bolzano, Belluno e la pianura veneta o friulana la **temperatura di progetto** cambia molto. Belluno e molti Comuni di montagna sono in zona climatica F, la più fredda: lì la macchina va scelta con più cura. Sugli incentivi c'è anche la guida [Pompa di calore e Conto Termico](/blog/pompa-di-calore-conto-termico/).
+
+faq:
+? Fa anche fresco?
+! Le aria-acqua reversibili sì, con pavimento radiante e deumidificatore oppure con ventilconvettori. Con i termosifoni no.
+? Quanto rumore fa?
+! Dipende da modello e posizione. Chiedi i decibel a pieno carico e tienila lontana da camere e confine.
+? Serve per forza il fotovoltaico?
+! No, ma insieme rendono di più: di giorno la pompa di calore usa la corrente del tetto.
+? Pompa di calore e condizionatore sono la stessa cosa?
+! Il principio è lo stesso. Il condizionatore è una pompa di calore aria-aria: scalda e raffresca l'aria. Quella aria-acqua scalda l'acqua di termosifoni, pavimento e rubinetti.
+? La pompa di calore funziona con i termosifoni?
+! Sì, se sono abbastanza grandi per lavorare a temperatura più bassa. Va verificato stanza per stanza.
+fonti:
+- Gas refrigeranti dal 2027 (regolamento UE 2024/573): Selectra | https://selectra.net/energia/attualita/pompa-di-calore-monoblocco-2027-stop-r32-propano
+- Scadenze per tipo di macchina: Daikin Italia | https://www.daikin.it/it_it/commercial/news/regolamento-sui-refrigeranti-e-gas-fluorurati/air-to-water-heat-pumps.html
+- Conto Termico 3.0: Altroconsumo | https://www.altroconsumo.it/casa-energia/elettricita-e-gas/news/conto-termico-30
+- Zone climatiche, tabella A del D.P.R. 412/1993: Certifico | https://www.certifico.com/impianti/documenti-impianti/documenti-impianti-riservati/zone-climatiche-tabella-a-aggiornata-d-p-r-412-1993
+
+=== pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio
+titolo: Pompa di calore e fotovoltaico: come calcolare potenza e risparmio in bolletta
+seo: Pompa di calore e fotovoltaico: calcolo e risparmio
+meta: Pompa di calore e fotovoltaico: quanta potenza serve, quanti kW di pannelli, quanto risparmi in bolletta con e senza accumulo, cosa succede in inverno.
+kw: pompa di calore e fotovoltaico
+cat: energia
+cover: fotovoltaico-1.webp
+alt: Casa con pannelli fotovoltaici sul tetto e garage con batteria
+lead: Si parte dai consumi, non dai metri quadri e nemmeno dal tetto. Per la pompa di calore dalla bolletta del gas, per il fotovoltaico dalla corrente che usi. Il risparmio lo fa l'energia che usi subito: quella ceduta alla rete vale molto meno. Qui sotto i tre conti, passo per passo.
+domanda: Vorrei mettere pompa di calore e fotovoltaico insieme. Come calcolo la potenza che mi serve e quanto risparmio in bolletta?
+vedi: pompa-di-calore-conto-termico
+calc: Calcola il prezzo dell'impianto
+pk: bolletta
+breve:
+- **Pompa di calore**: si parte da quanto consumi oggi per scaldare, non dai metri quadri.
+- **Fotovoltaico**: si dimensiona sui consumi, non sul tetto disponibile.
+- Il risparmio lo fa l'energia che **usi subito**: quella che cedi alla rete vale molto meno.
+---
+## 1. Dimensionamento: quanta potenza serve alla pompa di calore
+
+Il dato giusto è il **fabbisogno di calore** della casa. Se non hai un calcolo, parti dalla bolletta del gas. È la versione semplice di quella che i tecnici chiamano **firma energetica**: stimare il fabbisogno dai consumi veri.
+
+1. Prendi i metri cubi di gas di un anno e tieni solo la parte del riscaldamento: i mesi freddi meno il consumo dei mesi estivi.
+2. Moltiplica per **10**: ogni metro cubo dà circa 10 kWh.
+3. Togli un 10% per le perdite della caldaia.
+
+Esempio: 1.200 metri cubi × 10 = 12.000 kWh, meno il 10% = **10.800 kWh di calore** in un anno. Con uno SCOP di 3,5 la pompa di calore userà 10.800 : 3,5 = circa **3.100 kWh di corrente**.
+
+La potenza in kW dipende invece dal giorno più freddo. Per farsi un'idea:
+
+| Casa | Potenza indicativa per metro quadro |
+| Nuova o ristrutturata a fondo | 30–50 W |
+| Isolata in parte: finestre nuove, tetto | 60–80 W |
+| Vecchia, non isolata | 100–120 W |
+
+Esempio: 120 m² isolati in parte × 70 W = **8,4 kW**. ==Sono ordini di grandezza: il valore vero lo dà il calcolo del termotecnico sulla temperatura di progetto del tuo Comune.==
+
+Conta anche l'impianto: con i termosifoni serve acqua più calda che con il pavimento radiante, e la macchina va scelta su quella temperatura. Vedi [pavimento o termosifoni](#riscaldamento-a-pavimento-o-termosifoni).
+
+## 2. Quanti kW di fotovoltaico
+
+Un kW di pannelli ben esposti produce in un anno circa **1.000 kWh al Nord e fino a 1.400 al Sud**. Con i moduli attuali occupa circa 5 m² di tetto.
+
+@fig resa || Quanto produce in un anno 1 kW di pannelli.
+
+Il trucco è non partire dal tetto ma dai consumi.
+
+1. Prendi i kWh di un anno dalla bolletta della luce.
+2. Aggiungi quelli futuri: pompa di calore, induzione, auto.
+3. Dividi per la resa della tua zona.
+
+Esempio: 3.000 kWh di casa + 3.100 della pompa di calore = 6.100 kWh. Al Nord: 6.100 : 1.000 = circa **6 kW**.
+
+!rischio «Riempiamo tutto il tetto». Più pannelli non vuol dire più risparmio, se la corrente la produci quando non sei in casa. Quella in più va in rete e ti viene pagata poco.
+
+## 3. Quanto risparmi davvero
+
+Il conto si fa con due prezzi diversi.
+
+- **Energia che usi subito**: vale quanto la paghi in bolletta, tasse comprese.
+- **Energia che cedi alla rete**: te la paga il GSE con il *ritiro dedicato*, a prezzi all'ingrosso. Lo *scambio sul posto* non esiste più per i nuovi impianti.
+
+==Risparmio = kWh usati subito × prezzo in bolletta + kWh ceduti × prezzo di ritiro.==
+
+Esempio con numeri tondi, da sostituire con i tuoi. Impianto da 6 kW al Nord: 6.000 kWh prodotti. Senza accumulo ne usi subito circa il 35%, cioè 2.100 kWh, e ne cedi 3.900.
+
+| | Senza accumulo | Con accumulo (batteria) |
+| Energia usata subito | 2.100 kWh | 3.900 kWh |
+| Energia ceduta | 3.900 kWh | 2.100 kWh |
+| Risparmio con luce a 0,30 € e ritiro a 0,10 € al kWh | 1.020 € l'anno | 1.380 € l'anno |
+
+A fine 2026 i prezzi sono molto più alti. Il prezzo di riferimento ARERA per i clienti vulnerabili in tutela è di 43,43 centesimi al kWh dal 1° ottobre. ==Usa sempre il prezzo che leggi sulla tua bolletta.==
+
+!trucco Sposta i consumi di giorno: lavatrice, lavastoviglie e acqua calda tra le 11 e le 15. È una batteria che non costa niente.
+
+## E in inverno?
+
+D'inverno i pannelli producono molto meno, proprio quando la pompa di calore consuma di più. ==Il fotovoltaico copre bene acqua calda e mezze stagioni, e solo in parte il riscaldamento di gennaio.== Il conto sull'anno resta buono, ma non aspettarti di scaldare gratis in pieno inverno.
+
+Per gli incentivi, detrazione o Conto Termico 3.0, vedi la [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+## In condominio
+
+Stesso metodo, due casi. Impianto per le **parti comuni**: ascensore, luci, riscaldamento centralizzato. Oppure impianto **condiviso** tra i condomini, come gruppo di autoconsumatori, con una tariffa premio del GSE per 20 anni sull'energia condivisa. Vedi [fotovoltaico in condominio](#fotovoltaico-condominio-singolo-appartamento).
+
+Per i prezzi vedi [quanto costa un impianto fotovoltaico da 6 kW](https://www.edilmen.it/prezzi/fotovoltaico-6-kw/) e [quanto costa una pompa di calore](https://www.edilmen.it/prezzi/pompa-di-calore/).
+
+@calc
+!zona Nei fondovalle alpini d'inverno il sole arriva tardi e se ne va presto: le montagne fanno ombra. La resa di un tetto dipende anche da questo, oltre che da inclinazione e orientamento. Chiedi la simulazione sul tuo tetto, con l'ombra delle montagne, e non una media.
+
+faq:
+? Accumulo (batteria) sì o no?
+! Sì se di giorno la casa è vuota e la sera consumi molto. Il conto si fa sui kWh in più che riesci a usare, come nella tabella.
+? Meglio pannelli a sud o a est e ovest?
+! A sud producono di più in totale. Est e ovest spalmano la produzione su mattina e pomeriggio: spesso è più utile a chi è in casa in quelle ore.
+? Dove trovo i dati della pompa di calore?
+! Nella scheda tecnica: SCOP e potenza alla temperatura di progetto, non solo a 7 °C.
+fonti:
+- Produzione per kW da Nord a Sud: GSE, rapporto sul solare fotovoltaico | https://gse.it/documenti_site/Documenti%20GSE/Rapporti%20statistici/Il-Solare-fotovoltaico-2009.pdf
+- Ritiro dedicato e fine dello scambio sul posto: Edilizia.com | https://www.edilizia.com/energie-rinnovabili/fotovoltaico/incentivi-fotovoltaico-gse-tutte-le-tipologie-di-contratto-e-le-differenze/
+- Prezzo di riferimento della luce a fine 2026: Ecoseven | https://www.ecoseven.net/economia/bolletta-gas-in-tutela/
+- Autoconsumo in Italia nel 2025: Rinnovabili.it | https://www.rinnovabili.it/energia/fotovoltaico/autoconsumo-fotovoltaico-italia-12415-gwh/
+
+=== fotovoltaico-condominio-singolo-appartamento
+titolo: Fotovoltaico in condominio per il singolo appartamento: come usare la tua parte di tetto
+seo: Fotovoltaico in condominio per il singolo appartamento
+meta: Fotovoltaico in condominio per un singolo appartamento: serve l'autorizzazione? Cosa dice il Codice civile, millesimi, passi, incentivi, alternative.
+kw: fotovoltaico condominio singolo appartamento
+cat: energia
+cover: fotovoltaico-0.webp
+alt: Pannelli fotovoltaici su un tetto in tegole
+lead: Sì: puoi mettere i pannelli sul tetto comune per il tuo appartamento anche se gli altri non lo fanno, e non serve il voto dell'assemblea. Ma solo su una parte del tetto, e senza danneggiare nessuno. Oppure potete farlo insieme e dividervi l'energia.
+domanda: Abito in condominio: posso mettere il fotovoltaico sul tetto solo per il mio appartamento, senza aspettare l'assemblea?
+vedi: bandi-casa-trentino-veneto-dove-trovarli
+calc: Calcola il prezzo del fotovoltaico
+pk: fotovoltaico
+breve:
+- L'**articolo 1122-bis** del Codice civile ti dà il diritto di installare un impianto tuo sulle parti comuni.
+- **Non serve il voto** dell'assemblea. Se tocchi le parti comuni avvisi l'amministratore, con il progetto.
+- L'alternativa: impianto di tutti ed **energia condivisa**, con tariffa premio per 20 anni.
+---
+## Serve l'autorizzazione? Cosa dice il Codice civile
+
+Ogni condomino può installare un impianto per la propria casa sul **lastrico solare**, su altre superfici comuni adatte e sulle parti di sua proprietà. ==Non serve l'autorizzazione dell'assemblea.==
+
+Se per farlo bisogna **modificare le parti comuni**, per esempio con ancoraggi o passaggi di cavi, mandi all'amministratore il progetto e le modalità dei lavori. A quel punto l'assemblea può soltanto:
+
+- chiedere modalità diverse o cautele per stabilità, sicurezza e decoro;
+- **ripartire l'uso del tetto** tra chi lo chiede;
+- chiedere una garanzia per eventuali danni.
+
+Non può dire di no.
+
+@fig tetto || Il tetto comune: usi una parte e lasci spazio agli altri.
+
+## Quanto tetto ti spetta: millesimi e pari uso
+
+Il tetto non è diviso a fette. Vale il **pari uso**: puoi usare lo spazio che ti serve senza impedire agli altri di fare lo stesso. In pratica ci si regola sui **millesimi**, ricordando che le falde non rendono tutte uguale: quella a sud vale più di quella a nord.
+
+## Fotovoltaico in condominio: come funziona, passo per passo
+
+1. Fatti fare un **progetto**: posizione dei pannelli, percorso dei cavi fino al tuo contatore, pesi e fissaggi.
+2. Invia tutto all'amministratore, per PEC o raccomandata.
+3. Se servono modifiche alle parti comuni attendi l'assemblea: può dare prescrizioni, non vietare.
+4. Verifica i **vincoli**: centro storico, paesaggio, regolamento di condominio.
+5. Lavori con ditta abilitata, dichiarazione di conformità, pratica di connessione.
+
+!trucco Proponi tu all'assemblea una **tabella di ripartizione del tetto** prima di installare. Chi arriva dopo trova regole chiare, e tu eviti contestazioni tra dieci anni.
+
+!rischio Occupare tutta la falda migliore. Se togli agli altri la possibilità di installare, l'uso diventa illegittimo e un giudice può farti ridurre o spostare l'impianto.
+
+## L'alternativa: farlo insieme
+
+| | Impianto tuo | Impianto condominiale condiviso |
+| Chi decide | Tu | L'assemblea |
+| Chi paga | Tu | I condomini che aderiscono |
+| Dove va l'energia | Al tuo contatore | Alle parti comuni e, come energia condivisa, ai partecipanti |
+| Incentivo | Detrazione fiscale | Tariffa premio del GSE per 20 anni sull'energia condivisa |
+
+Si chiama **gruppo di autoconsumatori**: bastano due partecipanti nello stesso edificio. L'energia condivisa è quella prodotta e consumata nella stessa ora.
+
+!mito In condominio il fotovoltaico non si fa se un vicino dice no. || Per l'impianto tuo non hai bisogno del sì degli altri. Per quello condominiale basta la maggioranza prevista dalla legge, non l'unanimità.
+
+Per capire quanti kW ti servono vedi [come calcolare potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio). Se hai solo un balcone vedi [kit fotovoltaico da balcone](#kit-fotovoltaico-fai-da-te-come-scegliere).
+
+Per il prezzo vedi [quanto costa il fotovoltaico condominiale](https://www.edilmen.it/prezzi/fotovoltaico-condominio-cer/).
+
+@calc
+!zona Provincia di Trento, Provincia di Bolzano, Veneto e Friuli Venezia Giulia pubblicano bandi propri per energia e casa, spesso a sportello. Prima di firmare guarda [dove trovare bandi e contributi per la casa](/blog/bandi-casa-trentino-veneto-dove-trovarli/).
+
+faq:
+? Devo pagare il condominio per lo spazio?
+! No: è un uso della cosa comune permesso dalla legge. Restano a tuo carico i danni e il ripristino del tetto dove intervieni.
+? E se il tetto va rifatto?
+! Smontaggio e rimontaggio dei tuoi pannelli sono a carico tuo. Per questo conviene installare dopo il rifacimento.
+? Vivo in affitto: posso?
+! Il diritto è del condomino, cioè del proprietario. Serve il suo accordo.
+fonti:
+- Codice civile, art. 1122-bis: Brocardi | https://brocardi.it/codice-civile/libro-terzo/titolo-vii/capo-ii/art1122bis.html
+- Chi decide e cosa può chiedere l'assemblea: Condominioweb | https://www.condominioweb.com/fotovoltaico-tetto-condominio-decide-cosa-chiedere-assemblea-cosa-serve-tecnico.25950
+- Gruppi di autoconsumatori e tariffa premio: Ediltecnico | https://ediltecnico.it/gruppi-di-autoconsumo-guida-incentivi-contributi/
+

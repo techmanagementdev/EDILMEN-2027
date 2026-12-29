@@ -1,0 +1,513 @@
+=== kit-fotovoltaico-fai-da-te-come-scegliere
+titolo: Kit fotovoltaico fai da te: da balcone o da 3 kW con accumulo, senza fregature
+seo: Kit fotovoltaico fai da te: da balcone o 3 kW con accumulo
+meta: Kit fotovoltaico fai da te: da balcone sotto gli 800 W o da 3-6 kW con accumulo. Quanto rende, permessi, cosa puoi fare da solo, 7 controlli.
+kw: kit fotovoltaico
+cat: energia
+cover: fotovoltaico-2.webp
+alt: Casa con pannelli fotovoltaici sul tetto al tramonto
+lead: I kit da balcone sì, entro certi limiti. Fino a 350 W si collegano a una presa dedicata; da 350 a 800 W serve l'elettricista. In ogni caso va fatta la comunicazione al distributore. I kit da 3 o 6 kW con accumulo si possono comprare, ma non collegare da soli. Per evitare fregature guarda certificazioni, fissaggi e promesse.
+domanda: Ho visto i kit fotovoltaici da balcone e quelli da 3 kW con accumulo. Posso installarli da solo? Come evito le fregature?
+calc: Calcola il prezzo di un impianto vero
+pk: fotovoltaico
+breve:
+- Sotto gli **800 W** basta una comunicazione al distributore, senza costi di pratica.
+- Fino a **350 W** si collega a una presa dedicata; sopra serve l'elettricista.
+- Copre i **consumi di fondo** della casa: non azzera la bolletta.
+---
+## Kit fotovoltaici: cosa sono, quanto rendono e quando convengono
+
+Uno o due pannelli, un **microinverter** e un cavo. La corrente entra nell'impianto di casa e viene usata dagli apparecchi accesi in quel momento.
+
+Un kW di pannelli ben esposti produce al Nord circa 1.000 kWh l'anno. Un kit da 800 W messo bene arriva quindi a circa **800 kWh**. ==Appeso in verticale alla ringhiera rende sensibilmente meno; inclinato verso sud rende di più.==
+
+Il risparmio è la parte che consumi mentre il kit produce: frigorifero, router, apparecchi in attesa.
+
+## Permessi e regole in tre righe
+
+| Potenza | Cosa serve |
+| Fino a 350 W (plug and play) | Presa **dedicata** e Comunicazione unica al distributore |
+| Da 350 a 800 W | Collegamento fatto da un elettricista, con dichiarazione di conformità, e Comunicazione unica |
+| Oltre 800 W | Pratica di connessione normale: è un impianto vero |
+
+La Comunicazione unica è un modulo dell'autorità per l'energia: si manda al distributore di zona e non si paga. Se hai già un impianto fotovoltaico questa via semplificata non vale.
+
+## 7 controlli per non farsi fregare
+
+1. **Potenza dell'inverter**, non dei pannelli: è quella che conta per il limite degli 800 W.
+2. **Certificazioni**: inverter conforme alla norma di connessione CEI 0-21 e marcatura CE. Da novembre 2026 esiste una specifica CEI dedicata ai kit sotto gli 800 W: chiedi se il prodotto la rispetta.
+3. **Spina e cavo**: niente adattatori, ciabatte o prolunghe.
+4. **Fissaggi**: staffe certificate per il vento. Un pannello pesa una ventina di chili e sta sopra la testa di qualcuno.
+5. **Garanzie scritte** su prodotto e rendimento, con assistenza in Italia.
+6. **Accumulo** (batteria): fa salire il prezzo e ha regole in più. Conviene valutarlo solo se di giorno la casa è vuota.
+7. **Promesse**: diffida di «bolletta dimezzata» e «si ripaga in un anno».
+
+@fig kit || Kit da balcone: i quattro punti da guardare prima di comprare.
+
+!rischio Collegare il kit a una presa qualsiasi di un impianto vecchio. I cavi possono scaldarsi e le protezioni non vedere il guasto. La presa dedicata non è burocrazia: è sicurezza.
+
+!trucco Prima di comprare misura i tuoi **consumi di fondo**: leggi il contatore a mezzogiorno con tutto spento. Se la casa assorbe 150–200 W, un kit da 400 W messo bene ti basta. Gli 800 W servono a chi di giorno ha qualcosa acceso.
+
+## Condominio e balcone
+
+Sul balcone di proprietà non serve il voto dell'assemblea, ma vanno rispettati **decoro e sicurezza** e gli eventuali vincoli di centro storico o paesaggio. Avvisa l'amministratore per iscritto. Per il tetto comune vedi [fotovoltaico in condominio](#fotovoltaico-condominio-singolo-appartamento).
+
+## Kit da 3 o 6 kW con accumulo: cosa puoi fare da solo
+
+Online si vendono kit completi da 3 o 6 kW con batteria. Comprarli si può. Collegarli da soli no:
+
+- serve la **pratica di connessione** con il distributore;
+- la parte elettrica va fatta da un'**impresa abilitata**, che rilascia la dichiarazione di conformità;
+- sul tetto si lavora con le protezioni contro le cadute;
+- senza fatture e documenti in regola perdi **detrazione e garanzie**.
+
+==Il fai da te vero è scegliere bene il kit e far fare a un installatore posa e pratiche.== Per capire quanti kW ti servono vedi [potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio). Per il prezzo vedi [quanto costa il fotovoltaico da balcone](https://www.edilmen.it/prezzi/fotovoltaico-balcone/).
+
+!nota **Riscontri di chi l'ha installato.** Questo spazio resta vuoto finché non ci sono riscontri veri e verificati di utenti EdilMen. Non pubblichiamo opinioni inventate.
+
+@calc
+!zona Molti centri storici e paesi di montagna del Nord-Est hanno **vincoli di paesaggio**. Prima di mettere un pannello sul balcone o sulla ringhiera chiedi al Comune se serve un'autorizzazione.
+
+faq:
+? Devo avvisare il GSE?
+! Per usare la corrente in casa no: basta la comunicazione al distributore. Di norma l'energia in più va in rete senza compenso.
+? Posso metterne due?
+! Il limite degli 800 W vale per ogni contatore. Oltre diventa un impianto con pratica normale.
+? D'inverno serve?
+! Produce meno, ma il frigorifero consuma anche a gennaio.
+fonti:
+- Regole semplificate sotto gli 800 W: ARERA | https://arera.it/comunicati-stampa/dettaglio/it/com-stampa/20/200807
+- Come funziona il fotovoltaico plug and play: Altroconsumo | https://www.altroconsumo.it/casa-energia/energia-rinnovabile/speciali/fotovoltaico-plug-and-play
+- CEI PAS 82-98:2026 sui sistemi solari assemblati sotto gli 800 W: Certifico | https://www.certifico.com/component/acym/archive/5439-cei-pas-82-98-2026-fotovoltaico-plug-play
+
+=== bonus-ristrutturazione-2027
+titolo: Bonus ristrutturazione 2027: resta il 50% sulla prima casa. Cosa comprende e come usarlo
+seo: Bonus ristrutturazione 2027: 50% prima casa, cosa comprende
+meta: Bonus ristrutturazione 2027: proroga del 50% sulla prima casa, 36% sulla seconda, cosa comprende, bonus mobili, Conto Termico, regole per non perderlo.
+kw: bonus ristrutturazione 2027
+cat: regole
+cover: serramenti-1.webp
+alt: Soggiorno dopo la ristrutturazione, con finestre nuove in legno
+lead: Nel 2027 il bonus ristrutturazione non scende: 50% sulla prima casa in cui abiti, 36% sulla seconda casa e negli altri casi. Ecco cosa c'è di concreto, cosa cambia e gli errori che lo fanno perdere.
+domanda: Nel 2027 il bonus ristrutturazione resta al 50%? Che cosa comprende e che cosa devo fare per non perderlo?
+vedi: bonus-ristrutturazione-2026, bonus-casa-cosa-controllare-prima-del-contratto, bandi-casa-trentino-veneto-dove-trovarli
+calc: Calcola il prezzo dei lavori
+breve:
+- **50%** ai proprietari sull'abitazione principale, **36%** negli altri casi. Fino a 96.000 € per casa, in 10 rate annuali.
+- Novità: **bonus mobili senza elettrodomestici** e un tetto unico per i lavori di risparmio energetico.
+- Per le pompe di calore c'è anche il **Conto Termico 3.0**: contributo sul conto fino al 65%.
+---
+!nota **Ultime notizie, 29 dicembre 2026.** La legge di bilancio 2027 è definitiva: il Senato l'ha approvata il 29 dicembre, nello stesso testo votato dalla Camera il 22 dicembre. Vale dal 1° gennaio 2027. Aggiorneremo la pagina con il numero della legge, quando sarà pubblicata in Gazzetta Ufficiale.
+
+## Bonus ristrutturazione 2027: il quadro in una tabella
+
+| Bonus | Prima casa in cui abiti | Seconda casa e altri casi | Spesa massima |
+| Ristrutturazioni | 50% | 36% | 96.000 € per casa |
+| Risparmio energetico | 50% | 36% | 96.000 €, tetto unico dal 2027 |
+| Antisismico | 50% | 36% | 96.000 € per casa |
+| Mobili | 50% | 50% | 5.000 €, solo mobili |
+
+@fig bonus || Detrazioni 2027: quanto recuperi e in quanto tempo.
+
+Il 50% spetta a chi è **proprietario**, o ha un diritto reale come l'usufrutto, sulla casa in cui ha la residenza. Familiari conviventi, inquilini e chi ha la casa in comodato detraggono il 36%.
+
+==La detrazione non è uno sconto: la recuperi in dieci anni dalle tasse. Se paghi poche tasse, la parte che non riesci a scalare la perdi.==
+
+## Cosa comprende il bonus ristrutturazione
+
+- Manutenzione straordinaria, restauro e ristrutturazione di case e appartamenti: impianti, bagni con impianti, spostamento di muri, tetto.
+- In condominio anche la manutenzione ordinaria delle **parti comuni**.
+- Eliminazione delle **barriere architettoniche**: ascensori, montascale, rampe.
+- **Sicurezza**: porte blindate, inferriate, impianti d'allarme.
+- Risparmio energetico e **fotovoltaico**.
+- Bonifica dell'amianto, cablatura, riduzione del rumore.
+
+Non comprende la sola manutenzione ordinaria di un appartamento, come pitture e pavimenti.
+
+## Cosa cambia rispetto al 2026
+
+- **Niente taglio**: senza la proroga, nel 2027 si scendeva a 36% e 30%. La riduzione è rinviata al 2028.
+- **Bonus mobili**: resta il 50% su 5.000 €, ma solo per i **mobili**. Per gli elettrodomestici è previsto un contributo a parte, piccolo e legato alla rottamazione, con regole ancora da pubblicare.
+- **Risparmio energetico**: i vecchi limiti diversi per ogni lavoro lasciano il posto a un tetto unico. Le **pompe di calore** sono citate espressamente tra i lavori ammessi.
+- **Caldaie solo a gas**: fuori dalle detrazioni già dal 2025.
+- **Barriere architettoniche**: il bonus al 75% è finito il 31 dicembre 2025. Ascensori, rampe e simili rientrano nel bonus ristrutturazioni.
+
+## Detrazione o Conto Termico?
+
+| | Detrazione | Conto Termico 3.0 |
+| Cos'è | Meno tasse da pagare | Contributo del GSE sul conto corrente |
+| Quanto | 50% o 36% | Fino al 65% per i privati, secondo il lavoro |
+| Tempi | 10 anni | Mesi |
+| Per cosa | Quasi tutti i lavori | Pompe di calore, solare termico, biomassa: al posto di impianti esistenti |
+| Adatto a | Chi ha tasse da scalare | Chi paga poche tasse o vuole i soldi presto |
+
+## 6 regole per non perderlo
+
+1. **Bonifico parlante**: causale di legge, tuo codice fiscale, partita IVA dell'impresa.
+2. **Chi paga detrae**: fattura e bonifico intestati alla persona che ha il diritto.
+3. **Pratica edilizia** in regola quando serve: vedi [permessi per ristrutturare](#permessi-ristrutturazione-casa-a-chi-chiedere).
+4. **Comunicazione ENEA** entro 90 giorni dalla fine dei lavori che fanno risparmiare energia.
+5. **Bonus mobili** solo se collegato a una ristrutturazione, con pagamenti tracciabili.
+6. **Conserva tutto**: fatture, bonifici, pratiche.
+
+!trucco Per i lavori a cavallo d'anno conta la **data del bonifico**, non quella della fattura. Con le aliquote uguali tra 2026 e 2027 la corsa a pagare entro dicembre non serve più.
+
+!rischio Sconto in fattura e cessione del credito non esistono più per i nuovi lavori ordinari. Diffida di chi li promette ancora.
+
+## Aiuti locali
+
+Trentino, Alto Adige, Veneto e Friuli Venezia Giulia hanno contributi propri che cambiano ogni anno: mutui agevolati per ristrutturare, bandi per la prima casa. Vanno verificati prima di firmare, perché spesso la domanda si presenta **prima** dei lavori.
+
+@calc
+!zona Oltre ai bonus nazionali ci sono i contributi di Provincia di Trento, Provincia di Bolzano, Veneto e Friuli Venezia Giulia. Li trovi nella guida [Bandi e contributi per la casa: dove trovarli](/blog/bandi-casa-trentino-veneto-dove-trovarli/). Per i lavori pagati entro il 31 dicembre 2026 valgono le regole del [bonus ristrutturazione 2026](/blog/bonus-ristrutturazione-2026/).
+
+faq:
+? Compro casa e la ristrutturo: 50 o 36%?
+! 50% se sei proprietario e ci porti la residenza entro la fine dei lavori.
+? Il bonus vale per i lavori che faccio da me?
+! Per i materiali sì, se acquistati con le regole. Non per il tuo lavoro.
+? Nel 2027 torna il 65%?
+! No. Nella legge di bilancio 2027 le detrazioni sono al 50% e al 36%. Il 65% oggi è il tetto del Conto Termico 3.0, che è un contributo e non una detrazione.
+? E dal 2028?
+! Oggi la legge prevede la discesa delle aliquote. Ogni legge di bilancio può cambiarla.
+fonti:
+- Bonus edilizi 2027, tutte le misure: Ediltecnico, 28/12/2026 | https://ediltecnico.it/bonus-ristrutturazione-2027/
+- Legge di bilancio 2027, novità per l'edilizia: BibLus | https://biblus.acca.it/legge-di-bilancio-2027/
+- Legge di bilancio 2027, via libera definitivo del Senato: Milano Finanza, 29/12/2026 | https://www.milanofinanza.it/news/manovra-2027-dal-senato-via-libera-definitivo-con-107-si-202612291310585001
+- Calendario dell'approvazione: PMI.it, 28/12/2026 | https://www.pmi.it/impresa/normativa/281376/legge-di-bilancio-iter-calendario.html
+- Conto Termico 3.0 per i privati: Altroconsumo | https://www.altroconsumo.it/casa-energia/elettricita-e-gas/news/conto-termico-30
+
+=== case-green-verita-obblighi-vendita
+titolo: Case Green: la verità su obblighi dal 2030, sanzioni, vendite e chi paga
+seo: Case Green 2030: significato, obblighi, sanzioni, chi paga
+meta: Case Green: cosa significa, cosa cambia dal 2030, sanzioni, chi paga. Nessun divieto di vendita o affitto; a che punto è l'Italia a fine 2026.
+kw: case green
+cat: regole
+cover: involucro-1.webp
+alt: Casa ristrutturata con facciata in intonaco e legno, montagne sullo sfondo
+lead: No: nessuno ti obbliga a rifare casa entro una data. Non ci sono sanzioni per il proprietario che non ristruttura. E nessuna norma europea vieta di vendere o affittare una casa in classe G. Ma la direzione è segnata, e le case che consumano molto lo sentono già.
+domanda: Con la direttiva Case Green dal 2030 dovrò ristrutturare per forza? Ci sono sanzioni, e potrò ancora vendere la mia casa?
+calc: Calcola il prezzo dei lavori
+breve:
+- La direttiva fissa **obiettivi per gli Stati**, non obblighi per il singolo proprietario.
+- L'Italia **non l'ha ancora recepita**: il termine era il 29 maggio 2026 e Bruxelles ha aperto una procedura.
+- Già deciso: niente incentivi alle caldaie solo a gas, pagella energetica da A a G, case nuove a zero emissioni dal 2030.
+---
+## Case Green: cosa significa e cosa dice davvero la direttiva
+
+È la direttiva europea 2024/1275, in vigore dal 28 maggio 2024. Chiede a ogni Stato di ridurre il **consumo medio** di energia delle case rispetto al 2020. Gli obiettivi sono −16% entro il 2030 e tra −20 e −22% entro il 2035. Più della metà del risparmio deve venire dalle case che consumano di più.
+
+==È una media nazionale. Come arrivarci lo decide ogni Stato, con incentivi e regole proprie.==
+
+@fig casegreen || Le date della direttiva. In giallo, dove l'Italia è in ritardo.
+
+!mito Dal 2030 le case in classe F e G non si potranno più vendere né affittare. || Nel testo approvato non c'è alcun divieto di vendita o di affitto, e non ci sono sanzioni per il proprietario che non ristruttura. Erano ipotesi delle prime bozze, poi tolte.
+
+## Cosa ha già fatto l'Europa
+
+| Misura | Quando | Riguarda |
+| Stop agli incentivi per le caldaie solo a combustibili fossili | 2025 | Tutti: in Italia sono già fuori dalle detrazioni |
+| Recepimento negli Stati | Entro il 29 maggio 2026 | Gli Stati: l'Italia è in ritardo |
+| Piano nazionale di ristrutturazione | Entro il 31 dicembre 2026 | Gli Stati |
+| Edifici nuovi a zero emissioni | 2028 i pubblici, 2030 tutti | Chi costruisce |
+| Uscita dalle caldaie a combustibili fossili | Obiettivo 2040 | Gli Stati, con i loro piani |
+
+In più arriva una **pagella energetica** con la stessa scala da A a G in tutta Europa. Arriva anche il **passaporto di ristrutturazione**, facoltativo: un piano a tappe dei lavori per la tua casa.
+
+## Ultime notizie: a che punto è l'Italia
+
+A fine dicembre 2026 il decreto di recepimento **non c'è**. La Commissione ha inviato una lettera di messa in mora a luglio e un **parere motivato il 16 dicembre 2026**. L'Italia ha due mesi per rispondere, poi il caso può arrivare alla Corte di giustizia. È aperta una seconda procedura per il piano nazionale, la cui bozza andava mandata entro il 2025.
+
+==Per i proprietari, oggi, non scatta nessun obbligo nuovo.==
+
+## Cosa può fare davvero l'Europa, e cosa no
+
+- **Può** sanzionare lo Stato che non recepisce, togliere incentivi alle tecnologie fossili e rendere più caro scaldarsi con gas e gasolio. Dal **2028** parte il sistema europeo che fa pagare la CO2 a chi vende combustibili per riscaldamento e carburanti: il costo può finire in bolletta.
+- **Non può** imporre lavori alla tua casa né bloccare una vendita. Regole su vendite e affitti può metterle solo lo Stato, con una sua legge.
+
+## Perché conviene muoversi lo stesso
+
+Nel Nord-Est più di quattro attestati energetici su dieci sono in classe F o G. Sono il 43,9% in Veneto, il 41,9% in Friuli Venezia Giulia e il 43,4% in provincia di Bolzano. Chi compra guarda la classe e la bolletta. Il modo intelligente è fare i lavori **nell'ordine giusto**: prima tetto, [cappotto termico](#cappotto-termico-come-funziona) e finestre, poi l'impianto.
+
+!trucco Se devi comunque rifare tetto o facciata, è il momento di isolare: ponteggio e manodopera li paghi una volta sola.
+
+@calc
+!zona In provincia di Bolzano il certificato **CasaClima** è già obbligatorio per le case nuove e per le ristrutturazioni importanti. Le case nuove devono rispettare i limiti della classe A. Lì l'efficienza ha già regole e controlli propri.
+
+faq:
+? Devo rifare l'attestato energetico?
+! No, finché quello che hai è valido e non vendi o affitti. La nuova scala arriverà con il recepimento.
+? Le caldaie a gas saranno vietate?
+! Non c'è un divieto per quelle installate. Ci sono lo stop agli incentivi e un obiettivo di uscita al 2040, da tradurre nei piani nazionali.
+? Ci sono sanzioni per chi non ristruttura?
+! La direttiva non prevede sanzioni per il proprietario che non ristruttura. Eventuali regole le deciderà l'Italia con il recepimento.
+? Chi paga i lavori?
+! Il proprietario, con gli aiuti che ogni Stato deve prevedere, soprattutto per le famiglie fragili. Oggi in Italia ci sono detrazioni e Conto Termico.
+fonti:
+- Direttiva Case Green, guida e stato del recepimento: BibLus | https://biblus.acca.it/direttiva-case-green/
+- Parere motivato del 16 dicembre 2026: Immobiliare.it | https://www.immobiliare.it/news/progettare-casa/ristrutturazione/case-green-litalia-finisce-sotto-infrazione-per-il-mancato-invio-della-bozza-di-piano-nazionale-di-ristrutturazione-degli-edifici-481025/
+- I miti da sfatare (documento di Rete Irene): QualEnergia | https://www.qualenergia.it/articoli/direttiva-case-green-miti-sfatare/
+- CO2 su riscaldamento e carburanti dal 2028: BUILD UP, Commissione europea | https://build-up.ec.europa.eu/mt/node/68581
+- Attestati energetici per classe: SIAPE-ENEA
+- Requisiti CasaClima per i nuovi edifici (decreto del Presidente della Provincia 6/2025): Agenzia CasaClima | https://www.agenziacasaclima.it/smartedit/documents/inhalte/_Inhalte_Downloads/_published/tabella-riepilogativa_dpp-6_180325v11.pdf
+
+=== permessi-ristrutturazione-casa-a-chi-chiedere
+titolo: Permessi per ristrutturare casa: a chi chiedere, quando serve il tecnico e cosa rischi
+seo: Permessi ristrutturazione casa: a chi chiedere, il tecnico
+meta: Permessi per la ristrutturazione di casa, bagno, interni o tetto: a chi chiedere, quando serve il tecnico, sanzioni, CILA in sanatoria, quando fai da solo.
+kw: permessi ristrutturazione casa
+cat: regole
+cover: guide.jpg
+alt: Proprietario e tecnico con casco si stringono la mano in una casa da ristrutturare
+lead: Dipende dal lavoro: tinteggiare è libero, spostare un muro no. I permessi si chiedono allo Sportello unico per l'edilizia del Comune, e il tecnico serve per tutto ciò che tocca muri, strutture o volumi. Ecco come capire in due minuti che pratica ti serve.
+domanda: Devo ristrutturare casa: quali permessi servono, a chi li chiedo e quando è obbligatorio un tecnico?
+vedi: cila-scia-edilizia-libera-che-permesso-serve
+calc: Calcola il prezzo dei lavori
+breve:
+- Quattro gradini: **edilizia libera, CILA, SCIA, permesso di costruire**.
+- Senza pratica la manutenzione ordinaria. Con il tecnico tutto ciò che tocca muri, strutture o volumi.
+- L'ufficio giusto è lo **Sportello unico per l'edilizia** del tuo Comune.
+---
+@fig permessi || Più il lavoro incide sull'edificio, più sale la pratica.
+
+## Permessi per ristrutturare: i quattro gradini
+
+| Gradino | Esempi | Chi la presenta |
+| Edilizia libera | Pitture, pavimenti, sanitari, porte, riparazioni | Nessuno |
+| CILA | Spostare tramezzi, cambiare la distribuzione delle stanze, rifare impianti con opere | Tu, con un tecnico che firma |
+| SCIA | Toccare le strutture: muri portanti, solai, tetto | Un tecnico |
+| Permesso di costruire | Casa nuova, ampliamenti, cambi di volume o sagoma | Un tecnico; lo rilascia il Comune |
+
+## Quando puoi fare da solo
+
+Tutto ciò che è **manutenzione ordinaria**: rinnovi le finiture senza cambiare muri, impianti e facciate. Nessuna pratica e nessun tecnico. Attenzione: la sola manutenzione ordinaria di un appartamento non dà diritto al bonus ristrutturazioni.
+
+!rischio In **condominio** e negli edifici **vincolati** (centri storici, paesaggio, beni culturali) anche un lavoro libero può richiedere un'autorizzazione: serramenti, colori di facciata, tende, pannelli.
+
+## Il tuo lavoro, il suo permesso
+
+| Lavoro | Di norma |
+| Rifare il bagno senza spostare muri | Edilizia libera |
+| Ristrutturazione interna con tramezzi spostati | CILA |
+| Cambiare le tegole con altre uguali | Edilizia libera |
+| Rifare il tetto con isolamento, senza toccare la struttura | CILA |
+| Tetto con struttura nuova o più alta | SCIA o permesso di costruire |
+| Aprire una porta in un muro portante | SCIA, con il progetto delle strutture |
+| Cappotto esterno | CILA; in zona vincolata anche l'autorizzazione paesaggistica |
+
+Sono i casi più comuni: il Comune può avere regole più strette.
+
+## Quando scatta la complessità
+
+Sali di gradino se:
+
+- **sposti o togli muri**, anche non portanti;
+- tocchi le **strutture**: muri portanti, solai, tetto, scale;
+- cambi la **destinazione d'uso**, oppure unisci o dividi appartamenti;
+- modifichi **facciata, volumi o sagoma**;
+- la casa ha **difformità**: se lo stato reale non corrisponde ai progetti depositati, prima va sistemato quello.
+
+!trucco Prima di qualsiasi progetto fai fare l'**accesso agli atti** in Comune e confronta i disegni depositati con la casa vera. Scoprire una difformità a lavori iniziati blocca cantiere e bonus.
+
+## A chi chiedere
+
+1. **Sportello unico per l'edilizia** del Comune: dice che pratica serve nel tuo caso.
+2. **Tecnico abilitato**, cioè geometra, architetto o ingegnere: prepara e firma la pratica e la chiude a fine lavori. Vedi [architetto o geometra: quando è obbligatorio](#architetto-o-geometra-per-ristrutturare-casa).
+3. **Amministratore** di condominio, se tocchi parti comuni o facciata.
+4. **Soprintendenza o ufficio paesaggio**, se c'è un vincolo.
+
+## Le regole locali
+
+Le categorie sono nazionali, ma Trento, Bolzano e il Friuli Venezia Giulia hanno **leggi proprie**, e alcuni lavori cambiano gradino. In Trentino vale la legge provinciale 15 del 2015, in Alto Adige la 9 del 2018, in Friuli Venezia Giulia il codice regionale dell'edilizia. In Parlamento c'è un disegno di legge per un nuovo **Codice dell'edilizia**: finché non arriva valgono le regole di oggi.
+
+## Cosa rischi senza pratica
+
+Per una CILA mancata c'è una sanzione di 1.000 €, ridotta se la presenti da solo a lavori in corso. Per lavori da SCIA o da permesso fatti senza titolo le sanzioni sono più pesanti. Si arriva all'ordine di rimettere tutto com'era e, nei casi gravi, al penale. In più: ==niente bonus e problemi il giorno della vendita.== Hai già fatto lavori da CILA senza presentarla? Si può rimediare con la **CILA in sanatoria**, pagando la sanzione.
+
+@calc
+!zona Le Province di Trento e di Bolzano e il Friuli Venezia Giulia hanno leggi proprie su edilizia e territorio. Nomi delle pratiche e moduli possono cambiare: chiedi al Comune. Lavoro per lavoro, con esempi, c'è la guida [CILA, SCIA o edilizia libera: che permesso serve](/blog/cila-scia-edilizia-libera-che-permesso-serve/).
+
+faq:
+? Rifare il bagno richiede la CILA?
+! Se cambi solo sanitari e piastrelle no. Se sposti muri e scarichi o rifai l'impianto con opere, sì.
+? Per la CILA serve il geometra?
+! Serve un tecnico abilitato che firma: geometra, architetto o ingegnere.
+? Quanto tempo serve?
+! CILA e SCIA valgono dal giorno in cui le presenti. Il permesso di costruire ha i tempi di istruttoria del Comune.
+? Chi risponde se la pratica è sbagliata?
+! Il tecnico per ciò che dichiara, tu come committente per i lavori fatti senza titolo.
+fonti:
+- Testo unico dell'edilizia, DPR 380 del 2001: articoli 3, 6, 6-bis, 22
+- Disegno di legge per il Codice dell'edilizia (A.C. 2826): Fisco e Tasse | https://www.fiscoetasse.com/normativa-prassi/13522-testo-unico-edilizia-la-bozza-del-ddl.html
+- Legge provinciale di Trento 15/2015; legge provinciale di Bolzano 9/2018; codice regionale dell'edilizia del Friuli Venezia Giulia
+
+=== architetto-o-geometra-per-ristrutturare-casa
+titolo: Architetto o geometra per ristrutturare casa: chi serve, quando è obbligatorio, come si paga
+seo: Architetto o geometra per ristrutturare casa: chi serve
+meta: Meglio architetto o geometra per ristrutturare casa? Quando un tecnico è obbligatorio, chi fa cosa tra architetto, geometra e ingegnere, come si paga.
+kw: architetto o geometra
+cat: regole
+cover: operaio.webp
+alt: Tecnico con casco e tablet davanti a un edificio con i ponteggi
+lead: Per legge non serve «l'architetto»: serve un tecnico abilitato quando c'è una pratica da firmare. Quale tecnico, dipende dal lavoro.
+domanda: Per ristrutturare casa è meglio un architetto o un geometra? Quando è obbligatorio e come si paga?
+vedi: come-scegliere-impresa-edile
+calc: Calcola il prezzo dei lavori
+breve:
+- **Nessun tecnico** per l'edilizia libera; un tecnico abilitato per CILA, SCIA e permesso.
+- **Geometra** per le costruzioni modeste, **ingegnere o architetto** per le strutture, **architetto** per gli edifici vincolati.
+- Il compenso è libero: chiedi sempre un **preventivo scritto** con le prestazioni elencate.
+---
+## Architetto, geometra, ingegnere: chi fa cosa
+
+| Lavoro | Tecnico |
+| Pitture, pavimenti, sanitari | Nessuno |
+| Spostare tramezzi, nuova distribuzione | Geometra, architetto o ingegnere |
+| Aprire un muro portante, rifare solai, sopraelevare | Ingegnere o architetto per le strutture |
+| Casa nuova | Architetto o ingegnere. Il geometra solo per costruzioni modeste, e non per le strutture in cemento armato |
+| Edificio vincolato come bene culturale | Architetto per il restauro; la parte tecnica può seguirla anche un ingegnere |
+| Impianti sopra certe soglie | Progettista iscritto all'albo |
+
+@fig tecnici || Più il lavoro tocca l'edificio, più sale il tecnico che serve.
+
+## Le figure che spuntano a cantiere aperto
+
+- **Direttore dei lavori**: controlla che si costruisca come da progetto. Obbligatorio con opere strutturali o permesso di costruire, consigliato in tutti i lavori importanti.
+- **Coordinatore della sicurezza**: obbligatorio quando in cantiere lavorano **più imprese**, anche in momenti diversi. Lo nomini tu.
+- **Certificatore energetico**: firma l'attestato a fine lavori, quando richiesto.
+
+!rischio La sicurezza è una responsabilità **tua**. Se entrano idraulico, elettricista e muratore con tre ditte diverse e non hai nominato il coordinatore, in caso di infortunio rispondi tu.
+
+## Meglio architetto o geometra?
+
+- **Geometra**: pratiche edilizie e catastali, piccoli interventi, cantieri semplici.
+- **Architetto**: quando conta il progetto degli spazi, o l'edificio è vincolato.
+- **Ingegnere**: quando si toccano strutture o impianti complessi.
+
+Per una ristrutturazione interna con CILA vanno bene tutti e tre: ==scegli chi ha già seguito lavori come il tuo, nel tuo Comune.==
+
+## Quanto costa: come si forma la parcella
+
+Le tariffe obbligatorie non esistono più: il compenso si concorda. Di solito è fatto così:
+
+- **Pratica edilizia**: un importo fisso.
+- **Progetto**: una percentuale sul costo dei lavori, che scende quando l'importo sale e sale con la complessità.
+- **Direzione lavori e sicurezza**: voci separate.
+- **Extra**: rilievo, accesso agli atti, catasto, attestato energetico, pratiche paesaggistiche, strutture.
+
+Il professionista è obbligato a darti un **preventivo scritto** con tutte le voci. ==Confronta le prestazioni, non solo il totale: due parcelle lontane spesso non contengono le stesse cose.==
+
+## Quando puoi evitare di pagarlo
+
+- Lavori di **edilizia libera**.
+- Scelte di arredo e finiture: un progetto d'interni è utile, non obbligatorio.
+- Piccoli impianti: basta la dichiarazione di conformità dell'installatore.
+
+## Quando conviene pagarlo anche se non è obbligatorio
+
+- Ristrutturazione completa: un **capitolato** fatto bene ti fa [confrontare i preventivi](#preventivo-ristrutturazione-casa-esempio-confronto) e taglia le varianti.
+- Casa vecchia con possibili difformità.
+- Più imprese in cantiere: qualcuno deve coordinare tempi e responsabilità.
+
+!trucco Chiedi di separare in offerta **progetto** e **direzione lavori**. Puoi tenere lo stesso progetto anche se cambi impresa, e sai quanto costa ogni fase.
+
+!mito L'impresa ha il suo tecnico, non mi serve altro. || Il tecnico dell'impresa lavora per l'impresa. Il direttore dei lavori lo paghi tu perché controlli nel tuo interesse.
+
+@calc
+!zona In alcune zone la proprietà risulta dal **Libro fondiario**, non solo dal catasto. Succede in Trentino-Alto Adige, nelle province di Trieste e Gorizia e in alcuni Comuni delle province di Udine, Belluno e Vicenza. Scegli un tecnico che lavora nella tua zona: conosce questi registri e le regole del tuo Comune.
+
+faq:
+? Geometra o architetto per una CILA?
+! Possono firmarla entrambi. Conta l'esperienza sul tipo di lavoro e sul tuo Comune.
+? Posso fare io il direttore dei lavori?
+! Solo se sei un tecnico abilitato.
+? Il tecnico serve per i bonus?
+! Serve una pratica edilizia in regola quando è prevista, e per alcuni lavori di risparmio energetico una dichiarazione tecnica.
+fonti:
+- Architetto e geometra, le differenze: Edilizia.com | https://www.edilizia.com/approfondimenti/architetto-e-geometra-quali-sono-le-differenze
+- Competenze su edifici vincolati (art. 52 del regio decreto 2537/1925): Certifico | https://www.certifico.com/costruzioni/news-costruzioni/le-competenze-professionali-ingegneri-e-architetti-beni-vincolati
+- Regio decreto 274/1929, art. 16: competenze del geometra
+- Decreto legislativo 81/2008, art. 90: obblighi del committente per la sicurezza
+- Libro fondiario: Provincia autonoma di Trento | https://www.provincia.tn.it/Argomenti/Territorio-urbanistica-ed-edilizia/Libro-fondiario-tavolare
+
+=== costruire-su-terreno-agricolo
+titolo: Costruire su terreno agricolo: cosa si può fare e i falsi miti su case mobili e prefabbricati
+seo: Costruire su terreno agricolo: regole, casa mobile, miti
+meta: Cosa si può costruire su un terreno agricolo, chi può farlo, perché case mobili e prefabbricati non sono una scorciatoia e cosa si rischia con un abuso.
+kw: costruire su terreno agricolo
+cat: regole
+cover: esterni-1.webp
+alt: Casa di campagna in zona agricola, con pergolato, giardino e ulivo
+lead: Sul terreno agricolo non si costruisce casa perché «è mio». Si può costruire ciò che serve a un'azienda agricola, con regole strette. E una casetta con le ruote non è una scorciatoia.
+domanda: Ho un terreno agricolo: posso costruirci una casa, o almeno metterci una casa mobile o un prefabbricato?
+calc: Calcola il prezzo dei lavori
+breve:
+- In zona agricola costruisce **chi fa agricoltura di mestiere**, per l'azienda. Le regole precise sono regionali e comunali.
+- Prefabbricati, case mobili e container usati per abitare sono **nuova costruzione**: serve il permesso.
+- L'abuso è un **reato**: demolizione a tue spese, sanzioni, terreno a rischio.
+---
+## Costruire su terreno agricolo: la regola di base
+
+Le zone agricole servono a coltivare. Per questo le leggi regionali permettono di costruire quasi solo a chi è **imprenditore agricolo** o coltivatore diretto. E solo ciò che serve all'azienda: stalle, depositi, serre e, a certe condizioni, la casa di chi la conduce. Di solito servono una **superficie minima** coltivata e un **piano aziendale** approvato.
+
+| Cosa | Di norma |
+| Casa per chi non è agricoltore | No |
+| Casa dell'imprenditore agricolo, legata all'azienda | Sì, con requisiti e piano aziendale |
+| Magazzino o capannone per l'azienda agricola | Sì, se serve all'attività e rispetta il piano |
+| Recupero di un edificio esistente | Spesso sì, secondo il piano del Comune |
+| Piccolo deposito per attrezzi | Dipende dal Comune, che fissa misure e materiali |
+| Serra stagionale senza muratura, per chi coltiva | Edilizia libera |
+| Casa mobile, casetta o container per abitarci | No, senza permesso di costruire |
+| Qualsiasi opera in zona con vincolo paesaggistico | Serve anche l'autorizzazione paesaggistica |
+
+## Case mobili e prefabbricati: i miti
+
+!mito Ha le ruote, quindi non è una costruzione. || Conta l'uso, non le ruote. Roulotte, case mobili e prefabbricati usati come abitazione, deposito o luogo di lavoro in modo non temporaneo sono nuova costruzione e chiedono il permesso. Lo dice il Testo unico dell'edilizia e lo ripete la Cassazione.
+
+@fig agricolo || Casa mobile su terreno agricolo: la domanda da farsi.
+
+!mito È solo appoggiata, senza fondamenta. || L'ancoraggio non c'entra. Se resta lì e ci vivi, serve il permesso. Gli allacci a luce, acqua e scarichi sono la prova che non è temporanea.
+
+!mito Sotto una certa metratura non serve niente. || Non esiste una soglia nazionale libera per abitare. Le misure libere riguardano piccoli manufatti da giardino, e le fissa il Comune.
+
+!mito Chi me la vende dice che è tutto in regola. || Chi vende il manufatto non risponde del tuo terreno. Se è in regola lo dice solo il Comune, per iscritto.
+
+Le eccezioni vere sono due: gli usi **davvero temporanei** e le strutture dentro **campeggi autorizzati**.
+
+## Cosa rischi
+
+- **Reato edilizio** per chi costruisce senza permesso: ammenda e, nei casi più gravi, arresto. Pesa di più in zona vincolata.
+- **Ordine di demolizione** a tue spese. Se non demolisci nei termini, il Comune può acquisire l'area.
+- Niente allacci regolari, niente residenza, niente vendita pulita.
+
+!rischio Comprare un terreno agricolo con la casetta già messa. L'abuso non scade con la vendita: l'ordine di demolizione arriva al nuovo proprietario.
+
+## Come muoversi bene
+
+1. Chiedi al Comune il **certificato di destinazione urbanistica** del terreno.
+2. Leggi le **norme di attuazione** della zona: dicono cosa e quanto si può fare.
+3. Se sei agricoltore, senti l'ufficio agricoltura di Provincia o Regione per i requisiti.
+4. Se non lo sei, cerca **edifici esistenti da recuperare**: è la strada più realistica.
+
+!trucco Fai una domanda scritta allo Sportello edilizia descrivendo il manufatto, con misure e uso. Una risposta scritta vale più di cento rassicurazioni a voce.
+
+Se cerchi un terreno su cui costruire davvero, vedi [terreno edificabile: cosa controllare prima di comprare](#terreno-edificabile-cosa-controllare).
+!zona Le regole sulle zone agricole cambiano da un territorio all'altro. In Trentino vale la legge provinciale 15 del 2015. In Alto Adige la legge Territorio e paesaggio (9 del 2018). In Veneto la legge regionale 11 del 2004. In Friuli Venezia Giulia le leggi regionali su urbanistica ed edilizia. Prima di comprare o di posare qualcosa chiedi al Comune.
+
+faq:
+? Su un terreno agricolo posso mettere una casa mobile?
+! Per abitarci stabilmente no, senza permesso di costruire. Conta l'uso, non le ruote.
+? Posso mettere un container per gli attrezzi?
+! Se resta lì stabilmente è un manufatto: va verificato col Comune se è ammesso e con quale pratica.
+? E una roulotte per qualche settimana d'estate?
+! Un uso davvero temporaneo, senza trasformare il terreno, non è una costruzione. Se diventa abituale sì.
+? Il terreno può diventare edificabile?
+! Solo con una variante al piano urbanistico, che decide il Comune. Non è un diritto e non ha tempi certi.
+fonti:
+- Roulotte e case mobili, quando serve il permesso (Cassazione 36481/2019): BibLus | https://biblus.acca.it/permesso-di-costruire-per-camper-e-roulotte/
+- Casa mobile usata in modo permanente: Ingenio | https://www.ingenio-web.it/articoli/serve-il-permesso-di-costruire-per-una-casa-mobile-se-si-quando/
+- Case mobili con ruote e amovibilità: Studio tecnico Pagliai | https://www.studiotecnicopagliai.it/case-mobili-serve-permesso-di-costruire-anche-con-ruote/
+- Testo unico dell'edilizia, DPR 380 del 2001: articoli 3, 6, 31 e 44
+- Legge provinciale di Trento 15/2015 per il governo del territorio: Legislazione Tecnica | https://legislazionetecnica.it/node/2158610
+- Legge provinciale di Bolzano 9/2018, Territorio e paesaggio: Legislazione Tecnica | https://legislazionetecnica.it/lt_link/normativa/WFRBQkxQOTIwMTg=
+

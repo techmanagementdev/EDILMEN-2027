@@ -1,0 +1,519 @@
+=== rifare-il-bagno-cosa-fa-il-prezzo
+titolo: Rifare il bagno: i parametri che fanno il prezzo e come risparmiare
+seo: Rifare il bagno: cosa fa il prezzo, risparmi, detrazione
+meta: Rifare il bagno: i 6 parametri che fanno il prezzo, come risparmiare, bagno tutto compreso, resina sopra le piastrelle, detrazione e legge 104.
+kw: rifare il bagno
+cat: costi
+cover: bagno-1.webp
+alt: Bagno ristrutturato con lavabo d'appoggio su mobile in legno e doccia
+lead: Rifare lo stesso bagno può costare il doppio a seconda di sei scelte. Ecco quali sono, cosa guardare nel preventivo e dove si risparmia senza pentirsi.
+domanda: Devo rifare il bagno. Da che cosa dipende il prezzo e come posso risparmiare senza pentirmene?
+vedi: quanto-costa-ristrutturare-bagno-trentino
+calc: Calcola il prezzo del bagno
+pk: bagno
+breve:
+- Il prezzo lo fanno soprattutto **scarichi, impianti, rivestimenti, doccia e livello dei prodotti**.
+- Si risparmia **lasciando gli scarichi dove sono** e scegliendo piastrelle facili da posare.
+- Non si risparmia su **impermeabilizzazione e tubi**: i danni si vedono dopo.
+---
+## Ristrutturazione del bagno: i 6 parametri che fanno il prezzo
+
+| Parametro | Fa salire il prezzo | Lo tiene basso |
+| Rivestimento | Piastrelle fino al soffitto su tutte le pareti | Piastrelle solo in doccia e dietro il lavabo, pittura lavabile sul resto |
+| Scarichi | Spostare wc e doccia | Tenerli dove sono |
+| Impianti | Rifare i tubi fino alla colonna, nuovi punti acqua | Sostituire solo i tratti nel bagno, se sani |
+| Doccia | Piatto a filo pavimento, nicchie, vetro su misura | Piatto e box di serie |
+| Posa | Grandi lastre, mosaico, posa a spina | Formati medi, posa dritta |
+| Prodotti | Sanitari sospesi, rubinetti a incasso, mobile su misura | Prodotti di serie di buona marca |
+
+@fig bagno || I sei parametri, sulla pianta di un bagno. Disegno non in scala.
+
+Poi contano le **condizioni del cantiere**: piano alto senza ascensore, casa abitata durante i lavori, accesso difficile. E un **bagno piccolo** non costa in proporzione meno: scarichi, sanitari e impianto sono gli stessi.
+
+!trucco Prima che chiudano i muri fotografa i tubi con un metro appoggiato accanto. Saprai sempre dove passano, anche tra vent'anni.
+
+## Bagno «tutto compreso»: cosa deve esserci scritto nel preventivo
+
+«Tutto compreso» vale solo se c'è l'elenco. Controlla che ci siano:
+
+- Demolizioni **e smaltimento**, con il trasporto.
+- Impianto idrico e scarichi: fin dove arrivano.
+- **Impermeabilizzazione** di doccia e pavimento.
+- Massetto, se viene rifatto.
+- Rivestimenti: metri, formato, **fornitura compresa o esclusa**.
+- Sanitari, rubinetti, box doccia, mobile: modello o livello.
+- Impianto elettrico: punti luce, prese, aspiratore.
+- Pittura, porta, pulizia finale.
+- **IVA** e pratiche, se servono.
+
+==Se una voce manca non è gratis: è un extra che arriverà dopo.== Per confrontare due offerte vedi [come confrontare i preventivi](#preventivo-ristrutturazione-casa-esempio-confronto).
+
+## Dove si risparmia davvero
+
+1. **Non spostare il wc**: è lo scarico più grande e meno flessibile.
+2. Rivesti dove serve: doccia e fascia del lavabo.
+3. Formati medi e posa dritta: meno tagli, meno ore.
+4. Sanitari e rubinetti di serie invece del design di fascia alta.
+5. Fai tutto in una volta: aprire il bagno due volte costa più di tutto.
+6. In economia: demolizioni leggere e pittura puoi farle da te. Impianti e impermeabilizzazione lasciali a chi li garantisce.
+
+## Rifare il bagno con la resina, senza togliere le piastrelle
+
+Si può, se le piastrelle sono ben attaccate e il fondo è asciutto: si riveste sopra con resina o con piastrelle sottili. Fa risparmiare demolizioni e giorni di lavoro. ==Non risolve tubi vecchi e infiltrazioni: quelli restano sotto.==
+
+## Dove non si risparmia
+
+!rischio Doccia piastrellata senza **impermeabilizzazione** sotto. Tubi vecchi lasciati sotto il pavimento nuovo. Sifoni senza ispezione. Sono le tre cause classiche di infiltrazioni al piano di sotto.
+
+## Permessi e bonus
+
+Solo sanitari e piastrelle: edilizia libera. Se sposti muri o rifai gli impianti con opere serve la CILA: vedi [permessi per ristrutturare](#permessi-ristrutturazione-casa-a-chi-chiedere). Il rifacimento con impianti può rientrare nel bonus ristrutturazioni: vedi [bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+## Il prezzo del tuo bagno
+
+Con questi parametri il calcolatore EdilMen ti mostra il prezzo del bagno chiavi in mano nella tua zona, con scritto cosa comprende. I livelli e i prezzi per provincia sono in [quanto costa rifare il bagno](https://www.edilmen.it/prezzi/rifacimento-bagno/).
+
+@calc
+!zona In Trentino-Alto Adige e in Veneto sei abitazioni su dieci sono state costruite prima del 1981, in Friuli Venezia Giulia quasi sette. Se la tua è una di queste e il bagno non è mai stato rifatto, metti in conto tubi e scarichi nuovi. Per il Trentino c'è anche la guida [Quanto costa ristrutturare un bagno in Trentino](/blog/quanto-costa-ristrutturare-bagno-trentino/).
+
+faq:
+? Quanto dura il cantiere?
+! Dipende da asciugature e consegne. Chiedi un programma scritto con le date di arrivo dei materiali.
+? La doccia a filo pavimento si può sempre fare?
+! Serve spazio sotto per scarico e pendenza. In appartamento non sempre c'è.
+? Rifare il bagno è detraibile?
+! Sì, con la detrazione del bonus ristrutturazione, se rifai anche gli impianti o sposti muri: è manutenzione straordinaria. Il solo cambio di piastrelle e sanitari in un appartamento no.
+? Con la legge 104 ci sono agevolazioni?
+! Per i lavori che eliminano le barriere, come il bagno accessibile con doccia a filo pavimento, c'è il bonus ristrutturazione. C'è anche l'IVA al 4%, se i lavori rispettano i requisiti tecnici. Per l'IVA al 4% non serve il verbale della 104. Il bonus al 75% è finito nel 2025.
+? Posso comprare io piastrelle e sanitari?
+! Sì, ma chiarisci prima chi risponde di rotture, ritardi e pezzi mancanti.
+fonti:
+- Metodo EdilMen: pacchetti di lavori standard con l'elenco di ciò che è compreso
+- Lavori del bagno e detrazione: Agenzia delle Entrate, guida alle ristrutturazioni edilizie | https://www1.agenziaentrate.gov.it/web_app_entrate/ristrutturazioni_edilizie.html
+- IVA al 4% per le barriere architettoniche: Ediltecnico | https://ediltecnico.it/iva-4-barriere-architettoniche/
+- Abitazioni per epoca di costruzione e abitazioni non occupate: Istat, censimento permanente 2021
+
+=== preventivo-ristrutturazione-casa-esempio-confronto
+titolo: Preventivo di ristrutturazione della casa: come confrontarne due, con un esempio
+seo: Preventivo ristrutturazione casa: esempio e confronto
+meta: Preventivo di ristrutturazione casa: esempio di tabella per confrontarne due, le 10 voci che mancano più spesso, segnali d'allarme, preventivo online.
+kw: preventivo ristrutturazione casa
+cat: costi
+cover: bonus.jpg
+alt: Uomo alla scrivania di sera tra fogli e preventivi
+lead: Non confrontare i totali. Riporta i preventivi sulle stesse voci, in una tabella unica: quantità, che cosa è compreso, livello dei materiali. Solo allora il prezzo più basso è davvero il più basso.
+domanda: Ho due preventivi per ristrutturare casa, scritti in modo diverso e con totali lontani. Come li confronto?
+vedi: come-leggere-preventivo-edile, come-scegliere-impresa-edile
+calc: Calcola il prezzo dei lavori
+breve:
+- Non confrontare i totali: confronta **quantità, cosa è compreso e livello dei materiali**.
+- Usa **una tabella unica** con le stesse righe per tutti.
+- Il preventivo generico costa meno all'inizio e di più alla fine.
+---
+## Perché due preventivi di ristrutturazione non sono confrontabili
+
+- **Quantità diverse**: uno ha misurato 62 m² di pavimento, l'altro 70.
+- **Voci a corpo e voci a misura** mescolate.
+- **Cose escluse**: smaltimento, ponteggi, pratiche, IVA, pulizia.
+- **Materiali**: «piastrelle di prima scelta» non vuol dire niente senza formato e fascia.
+- **Tempi e pagamenti**: anticipi diversi, nessuna data di fine.
+
+@fig preventivi || Esempio: stesse righe per tutti, e in giallo le caselle da chiarire.
+
+## Come confrontare due preventivi: il metodo in 5 passi
+
+1. **Scrivi tu l'elenco dei lavori**, stanza per stanza, con le misure. Meglio ancora un computo fatto da un tecnico.
+2. Manda a tutti **lo stesso elenco** e chiedi di compilare quello.
+3. Metti le risposte in **una tabella**: una riga per lavoro, una colonna per impresa.
+4. Evidenzia le caselle vuote e chiedi, per iscritto, se la voce è compresa o esclusa.
+5. Solo ora confronta i totali, **IVA compresa**.
+
+## Le 10 righe che mancano più spesso
+
+| Voce | Domanda da fare |
+| Demolizioni e smaltimento | Trasporto e discarica sono dentro? |
+| Protezioni e pulizia | Chi protegge pavimenti e scale? C'è la pulizia finale? |
+| Ponteggi | Compresi? Per quanti giorni? |
+| Assistenze murarie agli impianti | Tracce e chiusure chi le fa? |
+| Massetti e rasature | Se il fondo è rovinato, quanto costa in più? |
+| Materiali di finitura | Fornitura compresa? Di quale fascia? |
+| Pratiche e direzione lavori | Chi le paga? |
+| Oneri di sicurezza | Sono indicati a parte? |
+| IVA | Quale aliquota? |
+| Imprevisti | A che prezzi si pagano le varianti? |
+
+## Segnali d'allarme
+
+!rischio Preventivo di una pagina con tre righe e un totale. Prezzo molto sotto gli altri senza spiegazione. Anticipo alto prima di iniziare. Nessuna data di fine lavori. «Poi vediamo sul posto».
+
+## Cosa mettere nel contratto
+
+- Elenco di lavori e materiali **allegato e firmato**.
+- **Pagamenti ad avanzamento dei lavori**, non a date.
+- Data di inizio e di fine, con penale per i ritardi.
+- **Varianti solo per iscritto**, con il prezzo concordato prima di eseguirle.
+- Documenti finali: conformità degli impianti, schede dei prodotti.
+
+!trucco Prima di firmare chiedi il prezzo di tre varianti probabili: un punto luce in più, un metro di tramezzo, un metro di rasatura. Capisci subito come l'impresa ragiona sugli extra.
+
+## Cosa conta per chi sceglie
+
+Un'indagine Ipsos di dicembre 2025 ha chiesto come si sceglie un'impresa. Ai primi posti ci sono il **rapporto tra qualità e prezzo** (21%) e i **costi trasparenti e garantiti** (20%), prima ancora delle recensioni (19%).
+
+## Il metodo EdilMen
+
+EdilMen parte dal problema opposto. Invece di chiedere a ogni impresa un preventivo scritto a modo suo, usa **pacchetti di lavori standard**, con scritto cosa è compreso e cosa no. ==Il prezzo lo vedi prima del sopralluogo.== È un **preventivo online** nel senso utile: in pochi minuti hai un prezzo da mettere accanto agli altri. Al sopralluogo si verifica se il pacchetto va bene per la tua casa o se servono modifiche. Se hai già un computo o dei preventivi, puoi scriverci su WhatsApp.
+
+Per avere un ordine di grandezza vedi [quanto costa ristrutturare casa](https://www.edilmen.it/prezzi/ristrutturazione-casa/).
+
+@calc
+!zona Nel Nord-Est più di sei imprese di costruzioni su dieci hanno un solo addetto. Sono il 61% in Trentino-Alto Adige, il 63% in Veneto, il 68% in Friuli Venezia Giulia (dati 2024). Ognuna scrive il preventivo a modo suo: per questo servono le stesse voci per tutti. Quelle che non devono mancare sono nella guida [Come leggere un preventivo edile](/blog/come-leggere-preventivo-edile/).
+
+faq:
+? Quanti preventivi servono?
+! Due o tre sulle stesse voci bastano. Dieci scritti in modo diverso no.
+? Meglio a corpo o a misura?
+! A corpo per i lavori definiti bene: sai il totale. A misura dove le quantità sono incerte, con i prezzi unitari fissati.
+? Il più economico è da scartare?
+! No, se spiega perché costa meno e contiene le stesse voci.
+fonti:
+- Humans&Data Insight con Ipsos per Harley&Dikkinson, dicembre 2025: criteri di scelta dell'impresa
+- Metodo EdilMen: pacchetti di lavori standard con l'elenco di ciò che è compreso
+- Imprese di costruzioni per numero di addetti, 2024: Ance, Scenari regionali dell'edilizia 2026
+
+=== costruire-casa-da-zero-legno-o-muratura-costi
+titolo: Costruire casa da zero: legno o muratura? I costi veri da confrontare
+seo: Costruire casa da zero: legno o muratura, costi veri
+meta: Costruire casa da zero: meglio legno o muratura? Sistemi a confronto, i tre livelli di finitura e le nove voci di costo che il prezzo non dice.
+kw: costruire casa da zero
+cat: costi
+cover: nuova-1.webp
+alt: Casa nuova con facciata in legno e intonaco e giardino
+lead: Tra legno e muratura la differenza sul totale è più piccola di quanto si crede: pesano di più finiture, impianti, fondazioni e terreno. Il confronto vale solo allo stesso livello: grezzo, grezzo avanzato o chiavi in mano. O si confrontano le stesse cose, o non si confronta niente.
+domanda: Voglio costruire casa da zero: costa meno in legno o in muratura? Quali costi devo confrontare davvero?
+vedi: come-scegliere-impresa-edile
+calc: Calcola il prezzo della casa nuova
+pk: casa
+breve:
+- Sul totale il sistema costruttivo pesa meno di quanto si crede: pesano di più **finiture, impianti, fondazioni e terreno**.
+- Confronta sempre lo **stesso livello**: grezzo, grezzo avanzato o chiavi in mano.
+- I costi fuori preventivo sono quasi sempre gli stessi nove.
+---
+## Costruire casa da zero: i sistemi, in breve
+
+| Sistema | Cantiere | Punti forti | A cosa stare attenti |
+| Muratura | Lungo | Massa che tiene il fresco d'estate, imprese ovunque | Tempi, asciugature, punti freddi da curare |
+| Telaio in cemento armato | Lungo | Grandi luci, più piani | Isolamento tutto affidato al cappotto |
+| Legno a telaio | Breve | Molto isolamento in poco spessore | Protezione dall'acqua; l'estate va progettata |
+| Legno massiccio | Breve | Robustezza, precisione, leggerezza in zona sismica | Costo del materiale, dettagli a terra |
+| Blocchi cassero | Medio | Struttura e isolamento insieme | Impianti e finiture da coordinare |
+| Acciaio leggero | Breve | Leggerezza, sopraelevazioni | Rumore e punti freddi da curare |
+
+Nel 2024 nel Nord-Est sono state autorizzate circa **10.500 abitazioni nuove**. Sono 7.142 in Veneto, 2.561 in Trentino-Alto Adige e 835 in Friuli Venezia Giulia.
+
+## Stesso livello, o niente confronto
+
+| Livello | Cosa comprende di solito | Cosa manca |
+| Grezzo | Struttura, tetto, a volte i muri esterni | Tutto il resto |
+| Grezzo avanzato | In più: finestre, cappotto, impianti predisposti, intonaci | Pavimenti, bagni, pitture, porte, impianti finiti |
+| Chiavi in mano | Casa finita dentro | Spesso: fondazioni, allacci, esterni, cucina |
+
+==Chiedi a tutti l'elenco di cosa è compreso e cosa no, con la stessa data di consegna.==
+
+## Le 9 voci che non stanno nel prezzo che ti dicono
+
+1. **Terreno** e imposte d'acquisto: vedi [terreno edificabile](#terreno-edificabile-cosa-controllare).
+2. **Indagine geologica** e scavi, con le sorprese di roccia o falda.
+3. **Fondazioni**: molti costruttori in legno le escludono.
+4. **Allacci**: luce, acqua, fognatura, dati.
+5. **Contributo di costruzione** al Comune.
+6. **Progetto, direzione lavori, sicurezza, collaudi**.
+7. **Esterni**: muri di sostegno, accessi, recinzioni, giardino.
+8. **IVA**: ridotta al 4% per la prima casa con i requisiti, più alta negli altri casi.
+9. **Cucina e arredi**.
+
+@fig iceberg || Il prezzo che ti dicono è la punta. Il resto va chiesto prima.
+
+!rischio Confrontare una casa in legno «chiavi in mano dal piano terra in su» con una in muratura «tutto compreso». Sembrano lontane, o vicine, per finta.
+
+## Cosa cambia davvero tra un sistema e l'altro
+
+- **Tempo**: mesi di cantiere in meno vuol dire meno affitto e meno interessi sul mutuo durante i lavori.
+- **Spessore dei muri**: a parità di isolamento, pareti più sottili regalano metri calpestabili.
+- **Estate**: i sistemi leggeri vogliono più attenzione a ombra e ventilazione.
+- **Varianti**: nei prefabbricati si decide tutto prima. Cambiare idea dopo costa.
+- **Rivendita**: nella tua zona, chi compra come guarda quel sistema?
+
+!trucco Chiedi a ogni costruttore la stessa casa: stessa pianta, stessa classe energetica, stesse finiture. Poi somma tu le voci escluse.
+
+!mito La casa in legno costa meno. || Può costare meno, uguale o di più: dipende dal livello di finitura e da cosa è compreso. Il vantaggio certo sono i tempi.
+
+## Il prezzo per la tua casa
+
+Il calcolatore EdilMen parte da dimensioni, sistema costruttivo e livello di finitura, e ti mostra un prezzo con scritto cosa comprende. Per i sistemi prefabbricati vedi anche [casa prefabbricata](#casa-prefabbricata-sistemi-economici-che-durano). Per il prezzo vedi [quanto costa costruire una casa](https://www.edilmen.it/prezzi/costruire-casa/).
+
+@calc
+!zona In provincia di Bolzano le case nuove devono rispettare i limiti della classe **CasaClima A**. In Trentino esiste **ARCA**, una certificazione per le case in legno promossa da Trentino Sviluppo. Sono due modi per farsi garantire la qualità da un ente terzo.
+
+faq:
+? Qual è il sistema più sicuro col terremoto?
+! Tutti possono esserlo, se progettati per la zona. I sistemi leggeri partono avvantaggiati perché pesano meno.
+? Costa di più una casa in legno o in muratura?
+! Dipende dal livello di finitura e da cosa è compreso. Spesso i prezzi sono vicini: il legno fa risparmiare soprattutto tempo.
+? Una casa in legno dura quanto una in muratura?
+! Sì, se l'acqua resta fuori: legno rialzato da terra, tetto e dettagli curati.
+? Posso cambiare sistema a progetto fatto?
+! Si può, ma il progetto delle strutture e quello energetico vanno rifatti.
+fonti:
+- Abitazioni autorizzate nel 2024: Ance, Scenari regionali dell'edilizia 2026
+- Norme tecniche per le costruzioni 2018
+- Requisiti CasaClima per i nuovi edifici (decreto del Presidente della Provincia 6/2025): Agenzia CasaClima | https://www.agenziacasaclima.it/smartedit/documents/inhalte/_Inhalte_Downloads/_published/tabella-riepilogativa_dpp-6_180325v11.pdf
+- Certificazione ARCA per le case in legno: Provincia autonoma di Trento | https://www.ufficiostampa.provincia.tn.it/Comunicati/L-EDILIZIA-IN-LEGNO-DI-QUALITA-TRENTINA-PROTAGONISTA-A-KLIMAHOUSE
+
+=== terreno-edificabile-cosa-controllare
+titolo: Terreno edificabile: cosa controllare prima di comprare
+seo: Terreno edificabile: cosa controllare prima di comprare
+meta: Terreno edificabile: i 10 controlli prima di comprare, perché a volte è edificabile ma non si può costruire, costi nascosti, tutele nel contratto.
+kw: terreno edificabile
+cat: costruire
+cover: home-paesaggio.webp
+alt: Vallata alpina con lago, terreni e una casa sul pendio
+lead: Un terreno edificabile sulla carta può essere un pessimo affare nella realtà. Dieci controlli da fare prima di firmare, e i casi in cui è meglio lasciar perdere.
+domanda: Sto per comprare un terreno edificabile. Che cosa devo controllare prima di firmare?
+calc: Calcola il prezzo della casa nuova
+pk: casa
+breve:
+- Si parte dal **certificato di destinazione urbanistica**: dice cosa e quanto puoi costruire.
+- I costi nascosti sono **sotto terra e ai bordi**: geologia, allacci, accesso, muri di sostegno.
+- Compra con una **condizione scritta**: l'acquisto vale solo se arriva il permesso di costruire.
+---
+## Terreno edificabile: i 10 controlli
+
+1. **Destinazione urbanistica**: zona, indice di edificabilità, altezza massima, distanze.
+2. **Metri che puoi fare davvero**: l'indice per la superficie, tolte le fasce di rispetto.
+3. **Vincoli**: paesaggio, idrogeologico, fasce da strade, fiumi, elettrodotti, cimiteri.
+4. **Pericolosità del sito**: frane, alluvioni, valanghe. In Trentino si guarda la Carta di sintesi della pericolosità; in Veneto e Friuli Venezia Giulia i piani sul rischio idraulico e geologico.
+5. **Geologia**: tipo di terreno, falda, roccia. Decide le fondazioni.
+6. **Pendenza ed esposizione**: sole d'inverno, scavi, muri di sostegno.
+7. **Accesso**: strada pubblica o servitù di passaggio scritta? Ci arriva una betoniera?
+8. **Allacci**: distanza da luce, acqua, fognatura, fibra.
+9. **Proprietà e pesi**: visura, ipoteche, servitù, confini reali.
+10. **Oneri**: contributo di costruzione ed eventuali opere a tuo carico.
+
+@fig lotto || Sei dei dieci controlli, sul disegno di un lotto. Disegno non in scala.
+
+!trucco Vai sul terreno dopo due giorni di pioggia, e a dicembre alle tre del pomeriggio. Vedi dove ristagna l'acqua e quanta ombra fanno il monte e le case vicine.
+
+## Edificabile ma non si può costruire: quando succede
+
+- L'**indice è già stato usato** da un edificio vicino, e il lotto è rimasto senza metri.
+- Le **fasce di rispetto** e le distanze si mangiano l'area utile.
+- Il lotto è sotto la **misura minima** chiesta dal piano.
+- Serve prima un **piano attuativo** dell'intera zona, non ancora approvato.
+- Mancano accesso o allacci, e portarli tocca a te.
+
+## Quando lasciar perdere
+
+!rischio Accesso solo a voce sul terreno del vicino. Lotto in fascia di pericolosità elevata. Fognatura lontana e terreno che non assorbe. Pendenza forte con roccia affiorante e budget stretto. Edificabilità «in arrivo con la prossima variante»: finché non è approvata non esiste.
+
+## I costi che il prezzo del terreno non dice
+
+| Situazione | Cosa comporta |
+| Terreno in pendenza | Scavi, muri di sostegno, fondazioni più complesse |
+| Falda alta o terreno debole | Platea, drenaggi, a volte pali |
+| Allacci lontani | Scavi e linee a tuo carico fino al punto di consegna |
+| Lotto senza accesso | Servitù da costituire dal notaio, se il vicino accetta |
+| Zona senza fognatura | Impianto di depurazione tuo, da autorizzare |
+| Vincolo paesaggistico | Materiali, colori e forme da concordare; tempi più lunghi |
+
+## Come comprare in sicurezza
+
+1. **Relazione di un tecnico** prima della proposta: fattibilità e stima dei costi in più.
+2. **Preliminare con condizione sospensiva**: l'acquisto si completa solo se ottieni il permesso di costruire per il progetto che vuoi.
+3. Dal **notaio**: provenienza, ipoteche, servitù e certificato di destinazione urbanistica aggiornato.
+
+## Il conto giusto
+
+==Terreno + imposte + costi del lotto + casa + oneri e tecnici = costo vero.== Il terreno più economico spesso è quello che fa spendere di più dopo. Per la parte casa vedi [costruire casa da zero: i costi da confrontare](#costruire-casa-da-zero-legno-o-muratura-costi) e usa il calcolatore.
+
+!mito È edificabile, quindi costruisco quello che voglio. || L'indice fissa un massimo. Distanze, altezze, vincoli e forma del lotto decidono quanto di quel massimo si può fare davvero.
+
+@calc
+!zona In alcune zone la proprietà si controlla sul **Libro fondiario**, che è pubblico. Succede in Trentino-Alto Adige, nelle province di Trieste e Gorizia e in alcuni Comuni delle province di Udine, Belluno e Vicenza. Lì si leggono proprietari, servitù e ipoteche: fallo consultare prima del preliminare.
+
+faq:
+? Terreno edificabile: cosa vuol dire?
+! Che il piano urbanistico del Comune permette di costruirci, entro limiti di volume, altezza e distanze.
+? Zona B2 o B3: cosa significa?
+! Le zone B sono aree già in buona parte costruite. Il numero indica la sottozona, con indici e regole sue: cambiano da Comune a Comune e si leggono nelle norme del piano.
+? Terreno senza utenze: cosa significa?
+! Che mancano gli allacci a luce, acqua, fognatura o dati. Portarli costa, e di norma tocca a chi costruisce.
+? Chi rilascia il certificato di destinazione urbanistica?
+! Il Comune, su richiesta. È obbligatorio per l'atto di vendita dei terreni.
+? Un terreno agricolo vicino alle case diventerà edificabile?
+! Non contarci: vedi la guida su cosa si può costruire su terreno agricolo.
+? Posso dividere il lotto per fare due case?
+! Dipende da indice, lotto minimo e distanze fissati dal piano comunale.
+fonti:
+- Testo unico dell'edilizia, DPR 380 del 2001, art. 30: certificato di destinazione urbanistica
+- Provincia autonoma di Trento: Carta di sintesi della pericolosità
+- Zone territoriali omogenee (A, B, C, D, E, F): decreto ministeriale 1444 del 1968, art. 2
+- Libro fondiario: Provincia autonoma di Trento | https://www.provincia.tn.it/Argomenti/Territorio-urbanistica-ed-edilizia/Libro-fondiario-tavolare
+
+=== casa-prefabbricata-sistemi-economici-che-durano
+titolo: Casa prefabbricata in legno o cemento: i sistemi più economici che durano, zona per zona
+seo: Casa prefabbricata: legno o cemento, i sistemi che durano
+meta: Casa prefabbricata in legno o in cemento, chiavi in mano: quali sistemi costano meno, cosa le fa durare, quando è abitabile, cosa cambia per zona.
+kw: casa prefabbricata
+cat: costruire
+cover: nuova-0.webp
+alt: Casa nuova a due piani appena finita
+lead: Casa prefabbricata non vuol dire scadente, e nemmeno per forza economica. Vuol dire costruita in fabbrica e montata in pochi giorni. Ecco quali sistemi costano meno, cosa li fa durare e cosa cambia da zona a zona.
+domanda: Una casa prefabbricata costa davvero meno? Meglio in legno o in cemento, e quanto dura?
+calc: Calcola il prezzo della casa nuova
+pk: casa
+breve:
+- Tra i sistemi seri il più economico è in genere il **telaio in legno**.
+- La durata la fanno tre cose: **acqua lontana dal legno, tenuta all'aria, certificazioni**.
+- Il progetto giusto cambia col clima: più isolamento al Nord, più massa e ombra al Sud.
+---
+## I sistemi prefabbricati
+
+| Sistema | Costo rispetto agli altri | Per chi |
+| Telaio in legno, a pannelli | Il più contenuto | Case singole fino a due o tre piani |
+| Legno massiccio a strati incrociati | Più alto | Più piani, zone sismiche, chi vuole più massa |
+| Moduli finiti in fabbrica | Variabile; tempi minimi | Piante semplici, dove il trasporto è possibile |
+| Pannelli in calcestruzzo | Medio | Chi vuole massa e velocità insieme |
+| Acciaio leggero | Medio | Sopraelevazioni, terreni deboli |
+
+==Il risparmio vero del prefabbricato è il tempo e la certezza: prezzo fissato prima, pochi imprevisti di cantiere.==
+
+## Cosa fa durare una casa in legno
+
+1. **Attacco a terra**: legno rialzato dal terreno, su un cordolo, con le guaine. È il punto dove nascono i guai.
+2. **Tetto e sporti**: gronde che proteggono le facciate.
+3. **Tenuta all'aria**: teli e nastri posati bene. Chiedi la **prova di tenuta** a fine lavori.
+4. **Finestre, balconi, terrazze**: l'acqua deve sempre avere una via d'uscita.
+5. **Certificazione** dell'edificio da parte di un ente terzo, come ARCA, nata in Trentino per le case in legno, o CasaClima.
+
+## Dove si risparmia senza perdere qualità
+
+- **Forma compatta**: un rettangolo su due piani costa meno di una pianta articolata su un piano.
+- **Tetto semplice**, a due falde.
+- **Misure standard** per finestre e pannelli.
+- **Decidere tutto prima**: le varianti in fabbrica costano, quelle in cantiere di più.
+- Finiture interne di serie, da migliorare negli anni.
+
+!rischio Offerte molto basse di case in kit, anche sui grandi negozi online. Controlla che siano progettate per **neve, vento e terremoto del tuo Comune**, e che qualcuno firmi il progetto delle strutture in Italia. Un kit pensato per un altro clima può non essere autorizzabile.
+
+## Materiali e metodi, zona per zona
+
+| Zona | Cosa conta di più | Scelte tipiche |
+| Alpi e Prealpi | Freddo, neve, sbalzi | Isolamento forte, tetto calcolato per la neve, triplo vetro |
+| Pianura padana e Nord-Est | Inverno freddo, estate umida | Isolamento più protezione dal sole, ventilazione meccanica, fibra di legno per l'estate |
+| Centro | Estati calde | Massa interna, schermature, tetto ventilato |
+| Sud e isole | Caldo lungo, sole forte | Massa, colori chiari, ombra, ventilazione naturale |
+| Coste | Salsedine e vento | Fissaggi in acciaio inox, finiture resistenti |
+| Zone sismiche | Terremoto | Sistemi leggeri e giunzioni progettate: il legno parte avvantaggiato |
+
+!trucco Chiedi al costruttore lo **sfasamento** di pareti e tetto: sono le ore che il caldo impiega ad attraversarli. Sopra le 10 ore, il caldo del pomeriggio arriva dentro di notte, quando puoi arieggiare.
+
+## Prima di firmare
+
+Per essere **abitabile** una casa prefabbricata ha bisogno di permesso di costruire, impianti certificati e agibilità: vale anche per le casette vendute online. Anche con un'offerta **chiavi in mano** chiedi il capitolato completo e cosa è escluso. Di solito sono fondazioni, allacci ed esterni: vedi [costruire casa da zero: i costi da confrontare](#costruire-casa-da-zero-legno-o-muratura-costi). Chiedi anche tempi di consegna con penali e garanzie. E fatti indicare case già abitate da qualche inverno, da andare a vedere.
+
+@fig chiavi || Chiedi sempre che cosa resta fuori dal prezzo.
+
+!mito Le case prefabbricate non hanno bisogno di permessi. || Sono case: serve il permesso di costruire, come per ogni nuova costruzione. Vale anche sui terreni agricoli: vedi [costruire su terreno agricolo](#costruire-su-terreno-agricolo).
+
+@calc
+!zona In Veneto dal 2021 tutti i Comuni sono in **zona sismica** 1, 2 o 3, e il Friuli ha conosciuto il terremoto del 1976. Chiedi sempre il calcolo strutturale per il tuo Comune, non un progetto uguale per tutti. Per le case in legno in Trentino esiste la certificazione **ARCA**.
+
+faq:
+? Quanto ci vuole?
+! Il montaggio dura giorni o settimane. Progetto, permesso e fondazioni richiedono mesi, come per le altre case.
+? Si può avere il mutuo?
+! Sì: è una casa a tutti gli effetti. La banca eroga ad avanzamento dei lavori.
+? Il legno brucia?
+! Brucia lentamente e in modo prevedibile. Le strutture sono calcolate per resistere al fuoco per il tempo richiesto.
+fonti:
+- Norme tecniche per le costruzioni 2018: azioni di neve, vento e sisma
+- ARCA e CasaClima: protocolli di certificazione degli edifici
+- Classificazione sismica dei Comuni: Regione del Veneto | https://www.regione.veneto.it/web/sismica
+- Certificazione ARCA per le case in legno: Provincia autonoma di Trento | https://www.ufficiostampa.provincia.tn.it/Comunicati/L-EDILIZIA-IN-LEGNO-DI-QUALITA-TRENTINA-PROTAGONISTA-A-KLIMAHOUSE
+
+=== futuro-dell-abitare-italia-2030
+titolo: Il futuro dell'abitare in Italia: sette tendenze verso il 2030
+seo: Il futuro dell'abitare in Italia: 7 tendenze al 2030
+meta: Il futuro dell'abitare in sette tendenze già in corso, con i numeri: più ristrutturazioni che case nuove, casa elettrica, famiglie più piccole, clima.
+kw: futuro dell'abitare
+cat: vivere
+cover: nuova-2.webp
+alt: Casa moderna con grandi vetrate e montagne sullo sfondo
+lead: Il futuro dell'abitare è già cominciato: meno case nuove, più case rifatte. Famiglie più piccole e più anziane, energia prodotta sul tetto, impianti elettrici al posto del gas. Sette tendenze già in corso, con i numeri.
+domanda: Come cambierà il modo di abitare in Italia nei prossimi anni? Su che cosa conviene puntare se sistemo casa adesso?
+calc: Calcola il prezzo dei lavori
+breve:
+- Si costruirà poco e si rinnoverà molto: nel Nord-Est **più di sei case su dieci** sono di prima del 1981.
+- La casa diventa **elettrica**: pompa di calore, fotovoltaico, auto in garage.
+- Cresce la domanda di case **piccole, accessibili e vicine ai servizi**.
+---
+@fig tendenze || Le sette tendenze, in ordine.
+
+## 1. Si rinnova più di quanto si costruisce
+
+Nel Nord-Est oltre sei abitazioni su dieci sono state costruite **prima del 1981**. Sono il 61% in Trentino-Alto Adige e in Veneto, il 67% in Friuli Venezia Giulia. Le nuove sono poche: circa 10.500 autorizzate nel 2024 nelle tre regioni, contro più di 4 milioni esistenti.
+
+!num 2,52 milioni || Le abitazioni del Nord-Est costruite prima del 1981: il vero cantiere dei prossimi anni.
+
+## 2. Le case nuove a zero emissioni
+
+Dal 2030 tutti gli edifici nuovi in Europa dovranno essere a zero emissioni; dal 2028 quelli pubblici. Per chi costruisce bene cambia poco. Per chi vende case vecchie cresce il distacco. Vedi [la verità sulle Case Green](#case-green-verita-obblighi-vendita).
+
+## 3. La casa diventa elettrica
+
+Le caldaie solo a gas sono senza incentivi dal 2025, e dal 2028 il costo della CO2 entrerà nel prezzo di gas e gasolio da riscaldamento. La risposta è [pompa di calore](#pompa-di-calore-come-funziona) più fotovoltaico. Nel 2025 gli italiani hanno usato sul posto 12.415 GWh di energia solare: ==il Veneto è la seconda regione.==
+
+## 4. Famiglie più piccole e più anziane
+
+L'età media supera i 47 anni in Veneto e sfiora i 49 in Friuli Venezia Giulia. Servono case **più piccole, senza barriere, con assistenza a distanza**: bagno accessibile, niente gradini, [domotica per anziani e telesoccorso](#domotica-per-anziani-soluzioni-a-confronto). Molte case grandi verranno divise in due.
+
+## 5. Si sceglie dove ci sono lavoro e servizi
+
+Secondo le previsioni Istat il Nord è l'unica grande area che cresce ancora fino al 2030, da 27,5 a 27,7 milioni di abitanti. Poi cala anche lì. Le aree interne perdono popolazione. Il valore si concentra dove ci sono lavoro, sanità, trasporti e connessione: vedi [dove conviene comprare casa](#dove-conviene-comprare-casa-italia).
+
+## 6. Il clima entra nel progetto
+
+Estati più calde e piogge più violente. Contano ombra, ventilazione, tetti e scarichi ben dimensionati, e la posizione rispetto ad acqua e versanti. Chi compra chiederà sempre più spesso: quanto è al sicuro?
+
+## 7. Più fabbrica, meno cantiere
+
+La manodopera manca: tra i finitori edili circa tre figure su quattro sono difficili da trovare. Per questo crescono prefabbricazione, pacchetti di lavori standard e prezzi definiti prima. È la stessa logica con cui lavora EdilMen.
+
+## Il futuro dell'abitare, in pratica: cosa fare adesso
+
+| Se hai | La mossa sensata |
+| Una casa degli anni '60–'80 | Un piano di lavori a tappe: involucro, poi impianto, poi fotovoltaico |
+| Genitori anziani in casa loro | Bagno accessibile, luci notturne, telesoccorso |
+| Una casa troppo grande | Valutare la divisione in due unità |
+| Un terreno | Verificare cosa cambia con le regole sugli edifici nuovi |
+
+!trucco Ogni volta che apri un cantiere chiediti: questo lavoro mi impedisce o mi prepara il prossimo? Tubi vuoti, quadro elettrico capiente e tetto pronto per i pannelli costano poco oggi e tanto domani.
+
+@calc
+!zona In provincia di Trento il 39,2% delle abitazioni non è occupato stabilmente. A Bolzano è il 22,8%, in Veneto il 22%, in Friuli Venezia Giulia il 23,7%. Sono seconde case e case vuote: prima di costruire del nuovo c'è molto da sistemare.
+
+faq:
+? Le case vecchie perderanno valore?
+! Dipende da posizione e stato. A parità di zona, il mercato paga sempre di più i consumi bassi e i lavori già fatti.
+? Conviene aspettare nuovi incentivi?
+! Gli incentivi cambiano ogni anno. I lavori che fanno risparmiare energia rendono anche senza.
+? Il gas sparirà?
+! Non da un giorno all'altro. Ma costerà di più e avrà meno incentivi.
+fonti:
+- Previsioni della popolazione, base 1° gennaio 2025: Istat | https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-delle-famiglie-e-delle-forze-di-lavoro-base-1-1-2025/
+- Autoconsumo fotovoltaico 2025: Rinnovabili.it su dati GSE | https://www.rinnovabili.it/energia/fotovoltaico/autoconsumo-fotovoltaico-italia-12415-gwh/
+- Costo della CO2 su riscaldamento dal 2028: BUILD UP, Commissione europea | https://build-up.ec.europa.eu/mt/node/68581
+- Abitazioni autorizzate (Ance, 2026) e figure difficili da trovare (Excelsior, 2026)
+- Abitazioni per epoca di costruzione e abitazioni non occupate: Istat, censimento permanente 2021
+

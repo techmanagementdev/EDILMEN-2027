@@ -1,0 +1,517 @@
+=== domotica-per-anziani-soluzioni-a-confronto
+titolo: Domotica per anziani e disabili: telesoccorso e soluzioni a confronto per una casa sicura
+seo: Domotica per anziani e disabili: soluzioni a confronto
+meta: Domotica per anziani e disabili: telesoccorso, sensori di caduta, luci notturne, valvole per gas e acqua. Soluzioni a confronto e servizi pubblici.
+kw: domotica per anziani
+cat: vivere
+cover: interni-1.webp
+alt: Soggiorno luminoso con divano e pavimento in legno
+lead: Il telesoccorso è un buon inizio, ma da solo non basta: va indossato, e chi sviene non lo preme. Rendono la casa più sicura pochi dispositivi che lavorano da soli: sensori di caduta, luci notturne, sensori di gas, fumo e acqua. Con la domotica per anziani l'obiettivo non è la casa intelligente: è che mamma o papà restino a casa loro in sicurezza.
+domanda: I miei genitori sono anziani e vivono da soli. Quali soluzioni rendono la casa più sicura? Il telesoccorso basta?
+calc: Calcola il prezzo dei lavori
+breve:
+- Parti dai **rischi veri**: cadute, notte, gas e acqua dimenticati, porta di casa.
+- Meglio **pochi dispositivi semplici** che lavorano da soli, senza app da imparare.
+- Esiste anche il **telesoccorso pubblico**: in Veneto è gratuito.
+---
+## Domotica per anziani: le soluzioni a confronto
+
+| Soluzione | A cosa serve | Pro | Contro |
+| Telesoccorso con pulsante al polso o al collo | Chiamare aiuto dopo una caduta o un malore | Semplice; risponde una centrale a ogni ora | Va indossato; chi sviene non lo preme |
+| Sensori di caduta a muro, senza telecamera | Rilevare una caduta da soli | Niente da indossare; rispettano la riservatezza | Vanno messi nelle stanze giuste; qualche falso allarme |
+| Orologio con rilevamento delle cadute | Caduta e posizione anche fuori casa | Funziona ovunque | Va ricaricato, e accettato |
+| Luci notturne automatiche | Il tragitto dal letto al bagno | Costano poco, si montano subito | Nessuno |
+| Sensori di gas, fumo e acqua con valvola che chiude | Fornello dimenticato, perdita | Agiscono da soli | Per le valvole serve un tecnico |
+| Sensore sulla porta e serratura con codice | Uscite di notte, chiavi perse, accesso ai soccorsi | I familiari entrano senza chiavi | Va spiegata bene |
+| Videocitofono e videochiamata semplice | Vedere chi suona, parlarsi | Compagnia e controllo | Serve una buona connessione |
+| Assistente vocale | Chiamare, ricordare le medicine, accendere luci a voce | Niente tasti | Dipende da internet; non è un dispositivo d'emergenza |
+
+!nota Confrontiamo **tipi di soluzione**, non marche: i modelli cambiano in fretta, e nessun produttore ci paga per comparire.
+
+## Da dove partire: tre livelli
+
+1. **Base**, in un pomeriggio: luci notturne con sensore, pulsante di emergenza, sensore di fumo e gas.
+2. **Sicurezza completa**: in più sensori di caduta in bagno e camera e valvole che chiudono acqua e gas. Poi sensore sulla porta e serratura con codice per familiari e soccorsi.
+3. **Assistenza a distanza**: in più videocitofono o schermo per le videochiamate, e avvisi ai familiari se la giornata cambia ritmo, per esempio nessun movimento al mattino.
+
+@fig casasicura || Dove si mettono gli aiuti, stanza per stanza. Disegno non in scala.
+
+È lo schema del pacchetto **Domotica per anziani** di EdilMen. Comprende pulsante di emergenza indossabile, sensori di caduta e luce automatica sul percorso notturno. Poi sensori su porta e finestre e videocitofono con audio per i familiari.
+
+## Telesoccorso per anziani: come funziona il servizio pubblico
+
+| Dove | Come si chiede |
+| Veneto | Ai Servizi sociali del Comune: molti lo cercano come «telesoccorso ULSS». Il servizio regionale è gratuito dal 2018 |
+| Trentino | Ai servizi sociali della Comunità di valle o del Comune, tramite Spazio Argento |
+| Friuli Venezia Giulia | Al Distretto sanitario o al Servizio sociale del Comune: servizio «Sicuri a casa» |
+
+Una centrale risponde alle chiamate e fa telefonate periodiche di controllo.
+
+## Prima della tecnologia, la casa
+
+I sensori avvisano dopo. Le cadute si evitano prima: **doccia a filo** al posto della vasca, maniglioni, pavimenti non scivolosi. E ancora: niente tappeti liberi, niente soglie, luci migliori, prese ad altezza comoda. Per il bagno vedi [rifare il bagno](#rifare-il-bagno-cosa-fa-il-prezzo).
+
+!trucco Fai la prova della notte: percorri al buio il tragitto dal letto al bagno. Ogni ostacolo che trovi è un lavoro da fare prima di comprare qualsiasi sensore.
+
+!rischio Telecamere in camera e in bagno «per sicurezza». Tolgono dignità, e spesso finiscono spente. I sensori senza immagini fanno lo stesso lavoro. Ogni controllo va **deciso insieme** alla persona, non su di lei.
+
+## Detrazioni
+
+I lavori per eliminare le barriere, come doccia accessibile, rampe e montascale, rientrano nel bonus ristrutturazioni. Vedi la [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+Per il prezzo vedi [quanto costa la domotica per anziani](https://www.edilmen.it/prezzi/domotica-anziani/).
+
+@calc
+faq:
+? Serve internet?
+! Per molti sensori sì. I telesoccorsi con scheda telefonica propria funzionano anche senza la linea di casa.
+? E se salta la corrente?
+! Scegli dispositivi d'emergenza con batteria di riserva.
+? Chi riceve gli allarmi?
+! Decidetelo prima: una centrale operativa, due o tre familiari in ordine, un vicino che ha le chiavi o il codice.
+fonti:
+- Telesoccorso e telecontrollo: Regione del Veneto | https://www.regione.veneto.it/web/sociale/telesoccorso-e-telecontrollo
+- Servizio «Sicuri a casa»: Regione Friuli Venezia Giulia | https://www.regione.fvg.it/rafvg/cms/RAFVG/salute-sociale/sistema-sociale-sanitario/FOGLIA16/
+- Spazio Argento, guida ai servizi (Comunità di Primiero) | https://www.primiero.tn.it/media/files/cpc/Spazio-Argento/guida-ai-servizi-vers-2024-rev-2.pdf
+- Pacchetto EdilMen «Domotica per anziani»
+
+=== compostiera-e-rifiuti-di-casa
+titolo: Compostiera, calcinacci e rifiuti di casa: cosa puoi smaltire da solo e cosa no
+seo: Compostiera e rifiuti di casa: cosa puoi smaltire da solo
+meta: Compostiera da giardino, da balcone o elettrica: come funziona. E poi calcinacci, ramaglie, amianto: cosa puoi smaltire da solo e cosa è vietato.
+kw: compostiera
+cat: vivere
+cover: cucina-0.webp
+alt: Cucina bianca e luminosa con finestra
+lead: Smaltire tutto da soli non si può: bruciare o interrare i rifiuti è vietato. Ma con una compostiera e qualche regola una buona parte si può ridurre e gestire in casa, pagando anche meno tassa.
+domanda: Posso smaltire da solo i rifiuti di casa e i calcinacci di un piccolo lavoro? La compostiera conviene?
+calc: Calcola il prezzo dei lavori
+breve:
+- In casa puoi gestire l'**organico** e ridurre il resto.
+- **Calcinacci** del fai da te in piccole quantità: al centro di raccolta. **Amianto** mai da soli.
+- **Niente fuochi**: bruciare rifiuti è un reato, e anche i falò di ramaglie hanno limiti.
+---
+## Cosa puoi fare da solo e cosa no
+
+| Rifiuto | Da solo? | Come |
+| Scarti di cucina e giardino | Sì | Compostiera: in molti Comuni dà uno sconto sulla tassa rifiuti |
+| Calcinacci di piccoli lavori fatti da te | Portandoli tu | Centro di raccolta comunale, nei limiti fissati dal Comune |
+| Calcinacci dei lavori fatti da un'impresa | No | Li smaltisce l'impresa, con il formulario |
+| Ramaglie e sfalci | In parte | Compost, biotrituratore, centro di raccolta |
+| Acque di scarico, dove manca la fognatura | Solo con impianto autorizzato | Fossa e depurazione, con autorizzazione allo scarico |
+| Amianto | No | Solo ditte autorizzate |
+| Vernici, solventi, oli, batterie | No | Centro di raccolta |
+| Ingombranti ed elettrodomestici | No | Ritiro del Comune o del negoziante |
+
+@fig rifiuti || Tre strade, a seconda del rifiuto.
+
+## Compostiera: come funziona
+
+Scarti umidi di cucina e scarti secchi (foglie, rametti, cartone) a strati, aria e un po' di umidità. In alcuni mesi diventano terriccio. ==Per il fai da te basta un contenitore aerato appoggiato sulla terra.==
+
+## Compostiera da giardino, da balcone o elettrica: il confronto
+
+| Soluzione | Dove sta | Pro | Contro |
+| Compostiera da giardino | In giardino | Semplice, non consuma niente | Tempi lunghi, va seguita |
+| Compostiera a lombrichi | Balcone o cantina | Piccola, compost ottimo | Chiede un po' di cura |
+| Fermentazione in secchio chiuso | In cucina | Rapida, senza odori | Il prodotto va poi interrato o compostato |
+| Compostiera elettrica | Sul piano cucina | Riduce molto il volume in poche ore | Consuma corrente; non dà compost maturo |
+| Dissipatore sotto il lavello | Sotto il lavello | Comodo | Ammesso solo se il gestore della fognatura lo consente |
+
+## Le regole che contano
+
+- **Compostaggio domestico**: dove previsto ti iscrivi all'elenco dei compostatori del Comune e ottieni la riduzione della tassa.
+- **Dissipatore**: prima di installarlo chiedi al gestore del servizio idrico se nella tua zona è ammesso.
+- **Fuochi**: bruciare rifiuti è un **reato**. Per i residui vegetali esistono deroghe limitate ai piccoli cumuli agricoli, ma molte ordinanze le sospendono, soprattutto d'inverno in pianura, per lo smog.
+- **Calcinacci dell'impresa**: non possono finire nel tuo cassonetto né al centro di raccolta a nome tuo.
+
+!rischio Abbandonare o bruciare rifiuti costa caro: sanzioni e, nei casi previsti, il penale. L'amianto maneggiato da soli mette a rischio la salute tua e dei vicini.
+
+## Durante una ristrutturazione
+
+Nel preventivo deve esserci la voce **demolizioni e smaltimento**, con trasporto e conferimento. Chiedi all'impresa copia del **formulario** dei rifiuti: è la prova che i calcinacci sono finiti in un impianto autorizzato. Vedi anche [come confrontare i preventivi](#preventivo-ristrutturazione-casa-esempio-confronto).
+
+!trucco Separare in cantiere fa risparmiare: calcinacci puliti, legno, metalli e cartongesso costano meno da smaltire se non sono mescolati.
+
+## Ridurre prima di smaltire
+
+Acqua del rubinetto in caraffa, prodotti sfusi, riparare, portare al centro del riuso ciò che funziona ancora. Dove c'è la tariffa a misura, meno sacchi vuol dire meno tassa. E il compost fatto in casa finisce nell'[orto sul balcone](#orto-sul-balcone-e-idroponica-in-casa) o in giardino.
+
+!mito Con la compostiera elettrica non devo più fare l'umido. || Riduce volume e odori, ma quello che esce va comunque nel compost, nell'orto o nell'organico.
+!zona I centri di raccolta cambiano nome da zona a zona: spesso **CRM** in Trentino, **centri di riciclaggio** in Alto Adige, **ecocentri** in Veneto. Quantità e regole per calcinacci e ingombranti le decide il gestore del tuo Comune.
+
+faq:
+? La compostiera puzza?
+! No, se alterni scarti umidi e secchi, come foglie e cartone, e la arieggi.
+? Quanti calcinacci posso portare al centro di raccolta?
+! Lo decide il regolamento del Comune: di solito piccole quantità per volta.
+? Posso bruciare le potature nel mio giardino?
+! In molti Comuni no, o solo in certi periodi. Controlla l'ordinanza in vigore.
+fonti:
+- Compostaggio domestico e riduzione della tassa: Ministero dell'ambiente, nota del 7 marzo 2019 | https://www.mase.gov.it/sites/default/files/archivio/allegati/rifiuti/nota_7mar2019_compostaggio.pdf
+- Codice dell'ambiente, decreto legislativo 152/2006: articoli 107, 182, 184 e 256-bis
+
+=== arredamento-completo-casa-pacchetti
+titolo: Arredamento completo casa: i pacchetti chiavi in mano a confronto
+seo: Arredamento completo casa: pacchetti chiavi in mano
+meta: Arredamento completo della casa senza scegliere ogni pezzo: pacchetti chiavi in mano a confronto, dove sta il risparmio vero, bonus mobili 2027.
+kw: arredamento completo casa
+cat: vivere
+cover: interni-2.webp
+alt: Soggiorno con arredamento completo, divano chiaro e pavimento in legno
+lead: Spesso sì: i pacchetti di arredamento completo fanno risparmiare tempo, e spesso soldi, se sai che cosa c'è dentro. Il prezzo lo fanno cucina, elettrodomestici, trasporto e montaggio.
+domanda: Ho finito i lavori e devo arredare tutta la casa. I pacchetti di arredamento completo convengono?
+calc: Calcola il prezzo dei lavori
+breve:
+- Cinque strade: pacchetto di catena, pacchetto di showroom, progetto d'interni, su misura, noleggio.
+- Il prezzo lo fanno **cucina, elettrodomestici, trasporto e montaggio**.
+- Nel 2027 il **bonus mobili** copre i mobili, non più gli elettrodomestici.
+---
+## Le soluzioni a confronto
+
+| Soluzione | Tempi | Quanto la personalizzi | Per chi |
+| Pacchetto casa completa di una grande catena | Brevi | Poco: moduli e finiture di catalogo | Prima casa, casa da affittare, budget definito |
+| Pacchetto di uno showroom con più marche | Medi | Abbastanza: scegli tra più linee | Chi vuole qualità con un solo interlocutore |
+| Progetto d'interni chiavi in mano | Medi o lunghi | Molto | Ristrutturazioni complete: un progettista coordina arredo e lavori |
+| Su misura, dal falegname | Lunghi | Del tutto | Spazi difficili: mansarde, nicchie, case storiche |
+| Arredo a noleggio | Brevi | Poco | Affitti brevi, trasferimenti temporanei |
+
+## Cosa c'è, e cosa manca, in un pacchetto
+
+- Cucina: con o senza **elettrodomestici**? Piano di lavoro, lavello e rubinetto?
+- Camera: rete e materasso?
+- Bagno: il mobile sì, i sanitari di solito no.
+- **Luci e tende**: quasi sempre fuori.
+- **Rilievo delle misure, trasporto, montaggio, ritiro degli imballi**: compresi?
+- Piano alto senza ascensore o scala stretta: c'è un supplemento?
+
+## Arredamento completo economico: come confrontare due offerte
+
+1. Stessa **lista di stanze e pezzi**.
+2. Stessa **cucina**: metri, tipo di ante, piano, elettrodomestici e loro classe.
+3. Stesso **servizio**: rilievo, consegna al piano, montaggio, assistenza dopo.
+4. **Tempi di consegna scritti**, e cosa succede se slittano.
+5. Totale con **IVA**.
+
+!trucco Lo sconto pacchetto si misura sul totale delle stesse cose comprate separate nello stesso negozio. Chiedi il listino voce per voce: lo sconto vero è la differenza, non la percentuale in vetrina.
+
+!rischio Ordinare la cucina **prima** che siano definiti impianti e misure finite. Un attacco dell'acqua fuori posto o un muro più corto di tre centimetri si paga in modifiche.
+
+## Arredo e lavori: l'ordine giusto
+
+1. Progetto dell'arredo **prima** degli impianti: prese, scarichi e punti luce nascono da lì.
+2. Lavori.
+3. Rilievo finale delle misure.
+4. Ordine definitivo e montaggio.
+
+@fig ordine || Prima il progetto dell'arredo: gli impianti nascono da lì.
+
+## Bonus mobili 2027
+
+Detrazione del **50% su una spesa fino a 5.000 €**, in dieci rate, solo se collegata a una ristrutturazione e con pagamenti tracciabili. Dal 2027 vale per i **mobili**: per gli elettrodomestici è previsto un contributo separato, più piccolo. Stato della norma e dettagli nella [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+
+!num 2.500 € || È il massimo che si recupera con il bonus mobili: il 50% di 5.000 €, in dieci anni.
+
+## Casa da affittare o al mare
+
+In una casa da mettere a reddito, o usata poche settimane l'anno, contano robustezza, pezzi sostituibili e tempi. Qui i pacchetti di catalogo hanno senso: la stessa serie si riordina tra cinque anni.
+
+!mito Chiavi in mano vuol dire che non devo pensare a niente. || Vuol dire un solo responsabile. Le scelte restano tue e vanno scritte: misure, finiture, cosa è compreso.
+!zona Nel 2025 in Veneto sono state comprate 67.159 case (+5,2%) e in Friuli Venezia Giulia 11.040 (+7,7%). Chi compra spesso deve arredare da zero: è lì che un pacchetto completo fa risparmiare tempo.
+
+faq:
+? Meglio arredare tutto subito o a tappe?
+! Subito cucina, bagno e letto. Il resto può aspettare, e si sceglie meglio vivendo la casa.
+? Posso avere il bonus mobili senza fare lavori?
+! No: serve un intervento di recupero edilizio collegato all'acquisto.
+? Chi risponde dei difetti?
+! Il venditore, con la garanzia legale di due anni. Per il montaggio, chi lo ha eseguito.
+fonti:
+- Bonus mobili 2027 senza elettrodomestici: Ediltecnico, 28/12/2026 | https://ediltecnico.it/bonus-ristrutturazione-2027/
+- Bonus edilizi 2027, elenco completo: TiConsiglio | https://www.ticonsiglio.com/bonus-ristrutturazione-2027/
+- Compravendite 2025: Idealista sul Rapporto immobiliare 2026 dell'Agenzia delle Entrate | https://www.idealista.it/news/immobiliare/residenziale/2026/05/25/377138-rapporto-immobiliare-2026-omi-nel-2025-cresce-il-mercato-della-casa-quasi
+
+=== orto-sul-balcone-e-idroponica-in-casa
+titolo: Orto sul balcone e in pochi metri: cosa piantare, come iniziare, idroponica in casa
+seo: Orto sul balcone: cosa piantare e idroponica in casa
+meta: Orto sul balcone, in giardino o in casa: cosa piantare mese per mese, consigli per principianti, orto verticale, idroponica in casa a confronto.
+kw: orto sul balcone
+cat: vivere
+cover: esterni-0.webp
+alt: Striscia di giardino con prato accanto a un vialetto
+lead: Per un orto sul balcone bastano pochi vasi. Con dieci metri di giardino o uno scaffale con le luci giuste fai di più. Così porti in tavola insalata, erbe e pomodori per buona parte dell'anno.
+domanda: Ho solo un balcone e pochi metri di giardino. Che cosa posso coltivare, e l'idroponica in casa funziona?
+calc: Calcola il prezzo dei lavori esterni
+breve:
+- **Fuori**: cassoni rialzati e orto verticale rendono molto in poco spazio.
+- **Dentro**: coltivazione in acqua con luci LED, per insalate ed erbe tutto l'anno.
+- Prima di comprare misura **sole, peso sul balcone, acqua**.
+---
+## Orto sul balcone, in giardino o in casa: le soluzioni a confronto
+
+| Soluzione | Spazio | Cosa ci cresce | Impegno |
+| Cassoni rialzati | Da 2 m² in giardino | Quasi tutto: insalate, pomodori, zucchine, radici | Medio |
+| Orto verticale e vasi | Balcone o parete al sole | Insalate, fragole, erbe, pomodorini | Medio; molta acqua d'estate |
+| Serra piccola o tunnel | Da 4 m² | Allunga la stagione di due o tre mesi | Medio |
+| Idroponica da interno con luci | Uno scaffale | Insalate, basilico, erbe, germogli | Basso; costa la corrente |
+| Torre idroponica | Mezzo metro quadro, fuori o dentro | Molte piante da foglia, in verticale | Basso |
+| Irrigazione e sensori automatici | Variabile | Come sopra | Minimo, dopo l'installazione |
+
+## Per principianti: tre cose da misurare prima
+
+1. **Sole**: gli ortaggi da frutto vogliono almeno 6 ore di sole diretto. Insalate ed erbe si accontentano di 3 o 4.
+2. **Peso**: un cassone pieno di terra bagnata pesa molto. I balconi delle case recenti sono calcolati per carichi dell'ordine di 400 kg per metro quadro, persone comprese; quelli vecchi vanno verificati. Metti i vasi grandi vicino al muro, non sul bordo.
+3. **Acqua**: un punto acqua e un'irrigazione a goccia con timer fanno la differenza tra un orto e un'estate di annaffiatoi.
+
+## Orto sul balcone: cosa piantare e quando
+
+| Periodo | Sul balcone e nei cassoni |
+| Marzo e aprile | Insalate, ravanelli, piselli, erbe aromatiche |
+| Maggio e giugno | Pomodori, peperoni, zucchine, basilico, dopo le ultime gelate |
+| Luglio e agosto | Radicchi, cavoli, finocchi, insalate estive |
+| Settembre e ottobre | Spinaci, valeriana, rucola, lattughe da taglio, aglio |
+| Da novembre a febbraio | Aglio e fave dove il clima è mite; sotto tunnel valeriana e spinaci |
+
+@fig calendario || Il calendario dell'orto in vaso e nei cassoni. In montagna si parte più tardi.
+
+## Fuori: far rendere pochi metri
+
+- **Cassoni larghi 120 cm**: arrivi al centro dai due lati senza calpestare la terra.
+- **In verticale**: reti per fagioli, cetrioli e zucchine rampicanti.
+- **A turno**: dopo l'insalata di primavera i pomodori, dopo i pomodori radicchi e cavoli.
+- **Pacciamatura**: paglia o telo sul terreno. Metà acqua e niente erbacce.
+- **Compost** fatto in casa: vedi [come funziona la compostiera](#compostiera-e-rifiuti-di-casa).
+
+## Idroponica in casa: come funziona
+
+Le radici stanno in acqua con i nutrienti, senza terra. Servono una vasca, una piccola pompa, **luci LED** per 12–16 ore al giorno e i nutrienti. Funziona benissimo per **foglie ed erbe**. Pomodori e peperoni chiedono luci potenti: in casa non convengono.
+
+!trucco Parti da ciò che paghi caro e usi poco alla volta: basilico, prezzemolo, rucola, insalatine. È lì che l'orto piccolo rende di più.
+
+!rischio Impianti da interno lasciati senza controllo. Una perdita d'acqua vicino a prese e luci è un problema serio: vasca su un vassoio di raccolta, presa protetta dal salvavita, timer.
+
+## Regole da sapere
+
+- **Serre stagionali** senza muratura per coltivare: in genere libere. Per le strutture fisse senti il Comune.
+- **Condominio**: sul balcone puoi coltivare rispettando decoro e sicurezza. Niente acqua che gocciola sotto.
+- **Acqua piovana**: un serbatoio sotto la grondaia riduce i consumi.
+
+## Con EdilMen
+
+Punto acqua esterno, impianto a goccia, piccola serra, presa elettrica esterna: sono lavori da inserire quando rifai giardino o terrazzo. Nel catalogo c'è anche un pacchetto di coltivazione idroponica automatizzata.
+
+@calc
+!zona Tra pianura, fondovalle e montagna le ultime gelate arrivano in date diverse. Per le semine guarda le temperature minime della notte nel tuo Comune, non il calendario.
+
+faq:
+? Quanto si produce?
+! Dipende da sole, cura e stagione. Un orto piccolo tenuto bene copre per mesi insalate ed erbe di una famiglia, non tutta la spesa.
+? Si coltiva anche d'inverno?
+! Fuori radicchi, cavoli, spinaci e valeriana sotto tunnel. Dentro tutto l'anno, con le luci.
+? Serve terra speciale?
+! Nei cassoni un misto di terra, compost e materiale drenante. Mai solo terriccio universale.
+fonti:
+- Norme tecniche per le costruzioni 2018: carichi di progetto per i balconi
+- Testo unico dell'edilizia, DPR 380 del 2001, art. 6: serre stagionali
+
+=== casa-ereditata-tasse-imu-documenti
+titolo: Casa ereditata: tasse, IMU, documenti e cosa fare se un erede non vuole vendere
+seo: Casa ereditata: tasse, IMU e se un erede non vuole vendere
+meta: Casa ereditata: calcolo delle tasse di successione, IMU, documenti da controllare, se si può vendere subito e cosa fare se un erede non vuole vendere.
+kw: casa ereditata
+cat: immobili
+cover: permessi.jpg
+alt: Uomo al telefono in una casa vecchia da sistemare
+lead: Su una casa ereditata ci sono subito tre imposte: quella di successione, spesso zero tra genitori e figli, più ipotecaria e catastale. Poi, ogni anno, l'IMU sulle case in cui non si abita. Per vendere serve l'accordo di tutti: se manca, ogni erede può chiedere al giudice la divisione.
+domanda: Abbiamo ereditato una casa in due fratelli. Che tasse si pagano, che documenti servono, e che cosa succede se uno non vuole vendere?
+calc: Calcola il prezzo dei lavori
+breve:
+- **Subito**: imposta di successione, spesso zero tra genitori e figli, più ipotecaria e catastale.
+- **Ogni anno**: IMU sulle case in cui non abiti, più le imposte sul reddito.
+- **Prima di accettare** guarda debiti, stato delle case e costi per tenerle.
+---
+## Le tre imposte dell'eredità
+
+@fig successione || Le tre imposte sugli immobili ereditati.
+
+| Imposta | Quanto | Su cosa |
+| Successione | 4% per coniuge e figli, oltre 1.000.000 € a testa. 6% per fratelli e sorelle, oltre 100.000 €. 6% per gli altri parenti. 8% per tutti gli altri | Valore dell'eredità oltre la franchigia |
+| Ipotecaria | 2%, minimo 200 € | Valore catastale degli immobili |
+| Catastale | 1%, minimo 200 € | Valore catastale degli immobili |
+
+Se almeno un erede ha i requisiti **prima casa**, per quell'immobile ipotecaria e catastale diventano **200 € ciascuna**.
+
+## Calcolo delle tasse di successione sulla casa
+
+Rendita catastale × 1,05 × **110** per la prima casa, oppure × **120** per le altre abitazioni.
+
+Esempio: rendita di 600 €. 600 × 1,05 × 120 = **75.600 €**. Ipotecaria al 2% = 1.512 €. Catastale all'1% = 756 €. Tra genitori e figli l'imposta di successione su questo importo è zero, perché sta sotto la franchigia.
+
+==Il valore catastale è quasi sempre più basso del prezzo di mercato.==
+
+## Le scadenze
+
+- **Dichiarazione di successione**: entro **12 mesi**, solo online. È obbligatoria quando ci sono immobili.
+- **Pagamento**: per le successioni aperte dal 2025 l'imposta la calcoli e la versi tu, entro 90 giorni dal termine della dichiarazione. Sopra certi importi si può pagare a rate.
+- **Voltura catastale**: si chiede insieme alla dichiarazione.
+
+## Cosa costa tenerle, ogni anno
+
+| Voce | Quando pesa |
+| IMU | Su tutte le case che non sono la tua abitazione principale, dal giorno dell'eredità. L'aliquota la decide il Comune |
+| Imposta sul reddito della casa sfitta | Se è nello stesso Comune in cui abiti, una parte del reddito catastale entra nella dichiarazione |
+| Tasse sull'affitto | Se la affitti: cedolare secca o tassazione ordinaria |
+| Condominio, assicurazione, manutenzione | Sempre |
+| Tassa rifiuti e utenze | Finché restano attive |
+
+Casa **inagibile e non usata**: l'IMU si dimezza, con le modalità del regolamento comunale.
+
+## Casa ereditata: i documenti da guardare
+
+1. **Visure catastali** e planimetrie: rendita, categoria, intestatari.
+2. **Atti di provenienza** e ispezione ipotecaria: ipoteche, pignoramenti, servitù.
+3. **Pratiche edilizie** in Comune: la casa corrisponde ai progetti? Una difformità blocca vendita e lavori.
+4. **Debiti** del defunto e spese condominiali arretrate.
+5. **Contratti di affitto** in corso.
+6. **Attestato energetico** e stato degli impianti.
+
+!rischio Accettare senza guardare i debiti. Se temi che superino i beni esiste l'**accettazione con beneficio d'inventario**: rispondi solo fino al valore di ciò che ricevi. Ha tempi stretti: parlane subito con un notaio.
+
+## Tenere, affittare, vendere o ristrutturare
+
+- **Vendere**: di norma la casa ricevuta in eredità non paga imposta sul guadagno alla vendita. Tra più eredi serve l'accordo di tutti.
+- **Affittare**: prima i conti dei lavori minimi, come impianti a norma e attestato energetico. Per arredarla vedi [arredamento completo](#arredamento-completo-casa-pacchetti).
+- **Ristrutturare**: sulle case in cui non abiti la detrazione 2027 è al 36%. Vedi [bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
+- **Tenere chiusa**: è la scelta che costa di più senza rendere niente.
+
+!trucco Per ogni immobile fai stimare due numeri: quanto vale così com'è, e quanto costano i lavori per renderlo affittabile o vendibile bene. Per il secondo c'è il calcolatore: vedi anche [quanto costa sgomberare casa](https://www.edilmen.it/prezzi/sgombero-casa/) e [quanto costa ristrutturare casa](https://www.edilmen.it/prezzi/ristrutturazione-casa/).
+
+@calc
+
+!nota Sono informazioni generali. Aliquote, agevolazioni e scadenze vanno verificate sul tuo caso con notaio o commercialista.
+!zona In alcune zone vale il **Libro fondiario**. Succede in Trentino-Alto Adige, nelle province di Trieste e Gorizia e in alcuni Comuni delle province di Udine, Belluno e Vicenza. Lì la dichiarazione di successione non basta: per far risultare la casa a tuo nome serve il **certificato di eredità**, un decreto del Tribunale. Solo dopo si può vendere o donare.
+
+faq:
+? Un erede non vuole vendere: cosa succede?
+! Serve l'accordo di tutti. Se manca, ogni erede può chiedere al giudice la divisione: se la casa non si può dividere viene venduta e il ricavato ripartito. Prima conviene trattare: uno può rilevare le quote degli altri.
+? La casa ereditata si può vendere subito?
+! Sì, dopo la dichiarazione di successione, con l'accordo di tutti gli eredi e la casa in regola con catasto e pratiche edilizie.
+? Casa occupata da un erede: chi paga l'IMU?
+! Ogni comproprietario per la sua quota. Chi ci abita con la residenza non la paga sulla propria quota, perché è la sua abitazione principale.
+? La casa ereditata conta come prima casa?
+! Per l'IMU è abitazione principale solo se ci vivi con la residenza. E se vuoi comprare un'altra casa con l'agevolazione prima casa? Se quella ereditata è nello stesso Comune ed è tutta tua, può bloccare l'agevolazione. Se ne hai solo una quota con altri eredi, di norma no. Chiedi al notaio prima del preliminare.
+? Posso rinunciare all'eredità?
+! Sì, con un atto dal notaio o in tribunale. La rinuncia riguarda tutto, non un singolo immobile.
+? Il coniuge che resta paga l'IMU sulla casa di famiglia?
+! Ha il diritto di abitazione sulla casa coniugale: per quell'immobile valgono le regole dell'abitazione principale.
+fonti:
+- Imposte di successione, ipotecaria e catastale: Altroconsumo | https://www.altroconsumo.it/soldi/imposte-e-tasse/speciali/tasse-di-successione
+- Aliquote e franchigie (aggiornato il 16/12/2026): PMI.it | https://www.pmi.it/impresa/contabilita-e-fisco/456785/imposta-di-successione-in-italia-aliquote-e-franchigie-per-il-2024-e-il-2025.html
+- Dichiarazione online e autoliquidazione: Ingenio | https://www.ingenio-web.it/articoli/successione-precompilata-web-aliquote-franchigie-e-autoliquidazione-la-guida-del-fisco/
+- IMU sulla casa ereditata: PMI.it | https://www.pmi.it/impresa/contabilita-e-fisco/esperto/156168/imu-casa-regole-per-eredi.html
+- Agevolazione prima casa e casa già posseduta nello stesso Comune: Ediltecnico | https://ediltecnico.it/agevolazioni-prima-casa-seconda-volta/
+- Libro fondiario: Provincia autonoma di Trento | https://www.provincia.tn.it/Argomenti/Territorio-urbanistica-ed-edilizia/Libro-fondiario-tavolare
+- Successioni nel sistema tavolare e certificato di eredità: Provincia autonoma di Trento | https://www.provincia.tn.it/News/Approfondimenti/Le-successioni-mortis-causa-nel-sistema-tavolare
+
+=== dove-conviene-comprare-casa-italia
+titolo: Dove comprare casa in Italia: mare, montagna o investimento, i criteri guardando al 2030
+seo: Dove comprare casa in Italia: mare, montagna, investimento
+meta: Dove comprare casa in Italia, al mare, in montagna o per investimento: cinque criteri, dati 2025-2026, quando conviene una casa in classe energetica F.
+kw: dove comprare casa
+cat: immobili
+cover: prezzi.jpg
+alt: Uomo di spalle guarda il panorama da un soggiorno luminoso
+lead: Non esiste la zona giusta per tutti. Esistono cinque criteri che separano le zone che terranno il valore da quelle che rischiano di perderlo. Qui li trovi con i dati per leggerli.
+domanda: Vorrei comprare casa, al mare o in montagna, anche come investimento. Dove conviene guardando ai prossimi anni?
+calc: Calcola il prezzo dei lavori
+breve:
+- Il mercato regge: **767 mila compravendite** nel 2025, prezzi a **+4%** nel terzo trimestre 2026.
+- Le previsioni sulla popolazione premiano il **Nord** e le città con lavoro e servizi.
+- Sul valore futuro pesano sempre di più **consumi della casa** e **rischio del territorio**.
+---
+!nota Questa guida dà criteri e dati pubblici, non consigli di investimento su misura. Ogni acquisto va valutato sul proprio caso.
+
+## Dove siamo: i numeri
+
+!num 766.757 || Case compravendute in Italia nel 2025: +6,4% sull'anno prima.
+
+- Terzo trimestre 2026: 174.207 compravendite, −0,4%. Ma **+14,8% le case nuove**. Quasi tre acquisti su quattro con l'agevolazione prima casa.
+- Prezzi nel terzo trimestre 2026: **+4,0%** in un anno. +5,1% le case nuove, +3,8% le esistenti.
+- Nord-Est, 2025: 67.159 compravendite in Veneto (+5,2%), 11.040 in Friuli Venezia Giulia (+7,7%).
+
+==Il segnale: il nuovo ed efficiente sale più dell'usato.==
+
+## I 5 criteri che contano
+
+| Criterio | Perché conta | Dove guardare |
+| Popolazione e lavoro | Dove la gente arriva, le case si rivendono | Previsioni Istat per provincia e Comune |
+| Servizi e collegamenti | Sanità, scuole, treno, fibra | Orari e distanze reali, non la mappa |
+| Rapporto tra prezzo e affitto | Dice se il prezzo poggia su una domanda vera | Quotazioni dell'Agenzia delle Entrate e canoni di zona |
+| Efficienza della casa | Bollette e regole in arrivo | Classe energetica e costo dei lavori |
+| Rischio del territorio | Alluvioni, frane, caldo, assicurazioni | Mappe di pericolosità |
+
+## Cosa dicono le previsioni
+
+Secondo le previsioni Istat pubblicate ad agosto 2026 il **Nord** è l'unica grande area che cresce ancora nei prossimi anni. Passa da 27,5 milioni di abitanti nel 2025 a 27,7 nel 2030. Poi cala anche lì. Le **aree interne**, soprattutto nel Mezzogiorno, continuano a perdere popolazione.
+
+In pratica:
+
+- **Città medie e grandi con lavoro**: domanda solida, prezzi alti. Si compra bene nei quartieri ben collegati in via di rinnovamento.
+- **Cintura delle città**: funziona se c'è il treno o un collegamento veloce.
+- **Al mare e in montagna**: valore legato alla stagione, ai collegamenti e alle regole sugli affitti brevi.
+- **Per investimento**: conta il rapporto tra affitto vero e prezzo, non il prezzo basso.
+- **Piccoli centri lontani dai servizi**: prezzi bassi oggi, rivendita difficile domani. Hanno senso per viverci.
+
+## Il Nord-Est in tre righe
+
+- **Trentino-Alto Adige**: molte seconde case (un'abitazione su tre non è occupata stabilmente) e nuove costruzioni in ripresa.
+- **Veneto**: mercato grande e vivace, con forte differenza tra capoluoghi e aree periferiche.
+- **Friuli Venezia Giulia**: popolazione più anziana e patrimonio più datato, con due case su tre costruite prima del 1981.
+
+## Conviene comprare una casa in classe energetica F o G?
+
+Può convenire, se il prezzo sconta i lavori. In Veneto e in Friuli Venezia Giulia più di quattro attestati energetici su dieci sono in classe F o G (dati SIAPE-ENEA). Il prezzo va trattato mettendo in conto i lavori. Il conto da fare è ==prezzo + lavori per portarla a una classe migliore==. Prima verifica cosa si può fare davvero: in condominio il cappotto lo decide l'assemblea.
+
+@fig conto || Il conto da fare prima dell'offerta.
+
+## La casa, più che la zona
+
+A parità di zona, tra dieci anni varrà di più la casa che:
+
+- consuma poco, o si può **rendere efficiente** con una spesa nota;
+- è in un punto **sicuro** rispetto ad acqua e versanti;
+- ha **ascensore o piano terra** e spazi divisibili;
+- è **in regola** con le pratiche edilizie.
+
+!trucco Fai sempre la somma: **prezzo + lavori = costo vero**. Una casa da ristrutturare in una zona forte spesso batte una casa pronta in una zona debole. Il prezzo dei lavori lo puoi stimare prima di fare l'offerta: vedi [quanto costa ristrutturare casa](https://www.edilmen.it/prezzi/ristrutturazione-casa/).
+
+@calc
+
+!rischio Comprare perché costa poco in un Comune che perde abitanti e servizi. Lì il prezzo basso è l'informazione, non l'occasione.
+
+## Cosa controllare prima dell'offerta
+
+1. Quotazioni della zona e prezzi di case simili vendute.
+2. Classe energetica e prezzo dei lavori.
+3. Mappe di pericolosità idraulica e geologica.
+4. Regolarità edilizia e catastale.
+5. Spese condominiali e lavori già deliberati.
+
+Se hai ricevuto case in eredità vedi [casa ereditata](#casa-ereditata-tasse-imu-documenti). Per capire come cambierà la domanda vedi [il futuro dell'abitare](#futuro-dell-abitare-italia-2030).
+!zona In provincia di Trento il 39,2% delle abitazioni non è occupato stabilmente: nelle valli turistiche molte sono seconde case. Se compri in montagna per affittare, controlla prima le regole del Comune sugli affitti brevi.
+
+faq:
+? Meglio città o provincia?
+! Per rivendere, dove ci sono lavoro e collegamenti. Per vivere, dove stai bene: ma calcola i tempi veri di spostamento.
+? I prezzi scenderanno?
+! Nessuno lo sa. I dati dicono che oggi salgono di più le case nuove ed efficienti.
+? Conviene comprare per affittare?
+! Dipende dal rapporto tra canone reale e prezzo, tolte tasse, spese e mesi vuoti. Va calcolato zona per zona.
+fonti:
+- Compravendite 2025: Idealista sul Rapporto immobiliare 2026 dell'Agenzia delle Entrate | https://www.idealista.it/news/immobiliare/residenziale/2026/05/25/377138-rapporto-immobiliare-2026-omi-nel-2025-cresce-il-mercato-della-casa-quasi
+- Compravendite del terzo trimestre 2026: Agenzia delle Entrate, 3/12/2026 | https://www.agenziaentrate.gov.it/portale/-/compravendite-immobiliari-online-i-report-omi-del-iii-trimestre-2026.-in-crescita-gli-acquisti-con-le-agevolazioni-prima-casa-1
+- Prezzi delle abitazioni, terzo trimestre 2026 (Istat): Requadro | https://requadro.com/istat-nel-q3-26-prezzi-delle-case-4-e-compravendite-04/
+- Previsioni della popolazione: Istat | https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-delle-famiglie-e-delle-forze-di-lavoro-base-1-1-2025/
+- Abitazioni occupate e per epoca di costruzione: Istat, censimento permanente 2021
+- Attestati energetici per classe: SIAPE, ENEA | https://siape.enea.it/
+

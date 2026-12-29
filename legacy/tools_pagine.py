@@ -327,7 +327,9 @@ def main():
     for d in glob.glob(os.path.join(SITE, 'imprese', '*', '')):
         shutil.rmtree(d); n['schede tolte'] = n.get('schede tolte', 0) + 1
     for f in glob.glob(os.path.join(SITE, 'blog', '**', 'index.html'), recursive=True):
-        t = open(f, encoding='utf-8').read(); t2 = guida_blog(f, comune(t, '/#preventivo', ''))
+        t = open(f, encoding='utf-8').read()
+        if 'edm-blog.css' in t: continue   # pagine del blog: le scrive per intero tools_blog.py (29/12/2026)
+        t2 = guida_blog(f, comune(t, '/#preventivo', ''))
         if t2 != t:
             open(f, 'w', encoding='utf-8').write(t2); n['blog' if os.sep + 'blog' + os.sep in f else 'imprese'] += 1
     print(n)
