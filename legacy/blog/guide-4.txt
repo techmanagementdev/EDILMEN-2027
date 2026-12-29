@@ -59,7 +59,7 @@ I sensori avvisano dopo. Le cadute si evitano prima: **doccia a filo** al posto 
 
 I lavori per eliminare le barriere, come doccia accessibile, rampe e montascale, rientrano nel bonus ristrutturazioni. Vedi la [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
 
-Per il prezzo vedi [quanto costa la domotica per anziani](https://www.edilmen.it/prezzi/domotica-anziani/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa la domotica per anziani](https://www.edilmen.it/prezzi/domotica-anziani/).
 
 @calc
 faq:

@@ -169,6 +169,31 @@ def senza_prezzi(t, lavoro, dove, h1='', da=0, scen='', par=()):
     t = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(descr)}">', t, count=1)
     return t
 
+# 29/12/2026 · dalla pagina prezzo alla risposta del blog sullo stesso lavoro (collegamento nel riquadro «Come non farti fregare»)
+_R = {'cappotto': ('cappotto-termico-come-funziona', 'cappotto termico esterno o interno: come funziona e svantaggi'),
+      'elettrico': ('impianto-elettrico-casa-come-funziona', 'impianto elettrico di casa: come funziona e quando è a norma'),
+      'pdc': ('pompa-di-calore-come-funziona', 'pompa di calore: come funziona e cosa cambia in casa'),
+      'caldo': ('riscaldamento-a-pavimento-o-termosifoni', 'riscaldamento a pavimento o termosifoni: quando conviene'),
+      'fv': ('pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio', 'pompa di calore e fotovoltaico: come calcolare potenza e risparmio'),
+      'condominio': ('fotovoltaico-condominio-singolo-appartamento', 'fotovoltaico in condominio per il singolo appartamento'),
+      'kit': ('kit-fotovoltaico-fai-da-te-come-scegliere', 'kit fotovoltaico fai da te: come scegliere senza fregature'),
+      'bagno': ('rifare-il-bagno-cosa-fa-il-prezzo', 'rifare il bagno: i parametri che fanno il prezzo'),
+      'preventivo': ('preventivo-ristrutturazione-casa-esempio-confronto', 'preventivo di ristrutturazione: come confrontarne due'),
+      'permessi': ('permessi-ristrutturazione-casa-a-chi-chiedere', 'permessi per ristrutturare casa: a chi chiedere'),
+      'costruire': ('costruire-casa-da-zero-legno-o-muratura-costi', 'costruire casa da zero: legno o muratura, i costi veri'),
+      'prefabbricata': ('casa-prefabbricata-sistemi-economici-che-durano', 'casa prefabbricata in legno o cemento: i sistemi che durano'),
+      'terreno': ('terreno-edificabile-cosa-controllare', 'terreno edificabile: cosa controllare prima di comprare'),
+      'anziani': ('domotica-per-anziani-soluzioni-a-confronto', 'domotica per anziani: soluzioni a confronto'),
+      'eredita': ('casa-ereditata-tasse-imu-documenti', 'casa ereditata: tasse, IMU e documenti')}
+RISPOSTE = {'cappotto-termico': 'cappotto', 'involucro-isolato': 'cappotto', 'rifacimento-facciata': 'cappotto',
+            'impianto-elettrico': 'elettrico', 'messa-a-norma-impianto-elettrico': 'elettrico', 'impianto-elettrico-casa-nuova': 'elettrico', 'domotica': 'elettrico',
+            'pompa-di-calore': 'pdc', 'scaldacqua-pompa-di-calore': 'pdc', 'climatizzatori': 'pdc', 'caldaia-condensazione': 'pdc', 'riscaldamento-casa-nuova': 'caldo',
+            'fotovoltaico-3-kw': 'fv', 'fotovoltaico-6-kw': 'fv', 'fotovoltaico-6-kw-batteria': 'fv', 'fotovoltaico-10-kw-batteria': 'fv', 'batteria-fotovoltaico': 'fv', 'fotovoltaico-casa-nuova': 'fv',
+            'fotovoltaico-condominio-cer': 'condominio', 'fotovoltaico-balcone': 'kit', 'rifacimento-bagno': 'bagno',
+            'ristrutturazione-casa': 'preventivo', 'rinnovo-casa-senza-impianti': 'preventivo', 'spostare-muri-interni': 'permessi', 'rifacimento-tetto': 'permessi',
+            'costruire-casa': 'costruire', 'casa-grezzo-avanzato': 'costruire', 'ampliamento-legno': 'prefabbricata', 'scavi-fondazioni': 'terreno',
+            'domotica-anziani': 'anziani', 'sgombero-casa': 'eredita'}
+
 def pagina_prezzo(f, t):
     parti = f.split(os.sep)
     i = parti.index('prezzi')
@@ -181,6 +206,10 @@ def pagina_prezzo(f, t):
     t = comune(t, cta, 'Prezzi')
     m = re.search(r'<section class="pz-testa">(.*?)</section>', t, flags=re.S)
     if not m:
+        # pagina già trasformata: si aggiunge solo, una volta, il collegamento alla risposta del blog
+        if slug in RISPOSTE and f'/blog/{_R[RISPOSTE[slug]][0]}/' not in t:
+            t = t.replace('e si verifica al sopralluogo.</p>', 'e si verifica al sopralluogo.'
+                          f' Per capire prima di decidere: <a href="/blog/{_R[RISPOSTE[slug]][0]}/">{_R[RISPOSTE[slug]][1]}</a>.</p>', 1)
         return t
     testa = m.group(1)
     crumb = re.search(r'<p class="crumb">.*?</p>', testa, flags=re.S).group(0)
@@ -211,7 +240,8 @@ def pagina_prezzo(f, t):
                '<li><b>Sopralluogo</b><span>Un\'impresa convenzionata controlla le misure e conferma l\'offerta.</span></li></ol></section>')
     voci = ''.join(f'<li><b>{a}</b>: {b}</li>' for a, b in par)
     cambia = (criteri + f'<section class="em-cambia"><h2>Che cosa fa cambiare il prezzo</h2><p class="muted">{lavoro}{(" " + dove) if dove else ""}: i parametri che contano.</p><ul>{voci}</ul>'
-              '<p class="em-es"><b>Come non farti fregare</b>: diffida dal preventivo basso che poi «trova sempre un imprevisto». Con EdilMen il lavoro è descritto prima, a pacchetti, e si verifica al sopralluogo.</p>'
+              '<p class="em-es"><b>Come non farti fregare</b>: diffida dal preventivo basso che poi «trova sempre un imprevisto». Con EdilMen il lavoro è descritto prima, a pacchetti, e si verifica al sopralluogo.'
+              + (f' Per capire prima di decidere: <a href="/blog/{_R[RISPOSTE[slug]][0]}/">{_R[RISPOSTE[slug]][1]}</a>.' if slug in RISPOSTE else '') + '</p>'
               f'<h3>Mettilo in pratica</h3><div class="em-acts2"><a class="em-btn em-btn-s" href="{cta}">Calcola il prezzo del tuo lavoro</a>'
               f'<a class="em-wa2" href="{wa(msg)}" target="_blank" rel="noopener">Oppure scrivici su WhatsApp</a></div></section>')
     fonte = (f'<p class="em-fonte">{nota_partenza(da) + " " if da else ""}Pagina rivista il {OGGI} dalla redazione EdilMen. I prezzi del calcolatore vengono dai listini delle imprese convenzionate, '

@@ -71,7 +71,7 @@ Solo sanitari e piastrelle: edilizia libera. Se sposti muri o rifai gli impianti
 
 ## Il prezzo del tuo bagno
 
-Con questi parametri il calcolatore EdilMen ti mostra il prezzo del bagno chiavi in mano nella tua zona, con scritto cosa comprende. I livelli e i prezzi per provincia sono in [quanto costa rifare il bagno](https://www.edilmen.it/prezzi/rifacimento-bagno/).
+Con questi parametri il calcolatore EdilMen ti mostra il prezzo del bagno chiavi in mano nella tua zona, con scritto cosa comprende. I tre livelli e che cosa comprendono sono in [quanto costa rifare il bagno](https://www.edilmen.it/prezzi/rifacimento-bagno/).
 
 @calc
 !zona In Trentino-Alto Adige e in Veneto sei abitazioni su dieci sono state costruite prima del 1981, in Friuli Venezia Giulia quasi sette. Se la tua è una di queste e il bagno non è mai stato rifatto, metti in conto tubi e scarichi nuovi. Per il Trentino c'è anche la guida [Quanto costa ristrutturare un bagno in Trentino](/blog/quanto-costa-ristrutturare-bagno-trentino/).
@@ -164,7 +164,7 @@ Un'indagine Ipsos di dicembre 2025 ha chiesto come si sceglie un'impresa. Ai pri
 
 EdilMen parte dal problema opposto. Invece di chiedere a ogni impresa un preventivo scritto a modo suo, usa **pacchetti di lavori standard**, con scritto cosa è compreso e cosa no. ==Il prezzo lo vedi prima del sopralluogo.== È un **preventivo online** nel senso utile: in pochi minuti hai un prezzo da mettere accanto agli altri. Al sopralluogo si verifica se il pacchetto va bene per la tua casa o se servono modifiche. Se hai già un computo o dei preventivi, puoi scriverci su WhatsApp.
 
-Per avere un ordine di grandezza vedi [quanto costa ristrutturare casa](https://www.edilmen.it/prezzi/ristrutturazione-casa/).
+Per capire come si forma il prezzo vedi [quanto costa ristrutturare casa](https://www.edilmen.it/prezzi/ristrutturazione-casa/).
 
 @calc
 !zona Nel Nord-Est più di sei imprese di costruzioni su dieci hanno un solo addetto. Sono il 61% in Trentino-Alto Adige, il 63% in Veneto, il 68% in Friuli Venezia Giulia (dati 2024). Ognuna scrive il preventivo a modo suo: per questo servono le stesse voci per tutti. Quelle che non devono mancare sono nella guida [Come leggere un preventivo edile](/blog/come-leggere-preventivo-edile/).
@@ -250,7 +250,7 @@ Nel 2024 nel Nord-Est sono state autorizzate circa **10.500 abitazioni nuove**. 
 
 ## Il prezzo per la tua casa
 
-Il calcolatore EdilMen parte da dimensioni, sistema costruttivo e livello di finitura, e ti mostra un prezzo con scritto cosa comprende. Per i sistemi prefabbricati vedi anche [casa prefabbricata](#casa-prefabbricata-sistemi-economici-che-durano). Per il prezzo vedi [quanto costa costruire una casa](https://www.edilmen.it/prezzi/costruire-casa/).
+Il calcolatore EdilMen parte da dimensioni, sistema costruttivo e livello di finitura, e ti mostra un prezzo con scritto cosa comprende. Per i sistemi prefabbricati vedi anche [casa prefabbricata](#casa-prefabbricata-sistemi-economici-che-durano). Per calcolare il prezzo sul tuo caso vedi [quanto costa costruire una casa](https://www.edilmen.it/prezzi/costruire-casa/).
 
 @calc
 !zona In provincia di Bolzano le case nuove devono rispettare i limiti della classe **CasaClima A**. In Trentino esiste **ARCA**, una certificazione per le case in legno promossa da Trentino Sviluppo. Sono due modi per farsi garantire la qualità da un ente terzo.

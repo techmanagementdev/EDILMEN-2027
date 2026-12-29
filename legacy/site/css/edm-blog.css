@@ -47,6 +47,8 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0;font-size:13px;color:var(--muted)}
 .bl-cat,.bc-c{font:800 11px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d)}
 .bl-cat{background:var(--soft);padding:6px 10px;border-radius:99px}
+.bl-tempo{display:inline-flex;align-items:center;gap:5px;background:#FFF0BF;color:var(--navy);font-weight:700;padding:5px 10px;border-radius:99px}
+.bl-tempo svg{flex:none}
 
 /* la domanda e la risposta */
 .bl-q,.bl-a,.bl-let{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}

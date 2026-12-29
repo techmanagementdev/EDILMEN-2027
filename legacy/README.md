@@ -14,3 +14,4 @@
 - Domande ed esperienze dei lettori da pubblicare: `blog/domande.json`, un oggetto per voce con `testo`, `risposta` (HTML breve) e, facoltativi, `tipo` e `dove`. Mai nomi di persone o di imprese.
 - Il modulo «Fai la tua domanda» arriva come richiesta di informazioni su `/api/lead` (vedi `lead.mjs`), con pagina «Blog · domanda» o «Blog · esperienza».
 - Lo stesso script aggiorna il blocco «Domande e risposte» nella sezione `#guide` di `site/index.html` (tra `<!--EDM-QA-->` e `<!--/EDM-QA-->`) e l'elenco in `site/llms.txt`.
+- Le pagine prezzo collegano la risposta del blog sullo stesso lavoro, nel riquadro «Come non farti fregare»: la tabella è `RISPOSTE` in `tools_pagine.py` (il collegamento si aggiunge una volta sola, anche sulle pagine già trasformate).

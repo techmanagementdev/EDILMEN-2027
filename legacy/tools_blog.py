@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 2, 2                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 3, 3                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -265,6 +265,12 @@ def carica():
 ICO_WA = ('<svg class="wai" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.800z'
           'm-3 4c-.2 0-.5 0-.7.300-.3.300-1 1-1 2.400s1 2.800 1.200 3c.1.200 2 3.200 5 4.400 2.500 1 3 .800 3.500.700.600-.100 1.800-.700 2-1.400.300-.700.300-1.300.200-1.400l-.400-.300-1.800-.900c-.300-.100-.500-.100-.700.200l-.800 1c-.100.200-.300.200-.600.100-1.500-.800-2.500-1.400-3.500-3.100-.200-.300 0-.400.100-.600l.500-.600.300-.500v-.500l-.800-2c-.200-.500-.400-.500-.600-.500z"/></svg>')
 
+ICO_ORA = ('<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+           '<path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+def minuti(n):
+    return '1 minuto' if n == 1 else f'{n} minuti'
+
 def testa(titolo, descr, canonico, img, tipo, ld, extra=''):
     return ('<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
             '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">'
@@ -283,16 +289,17 @@ def tasto_wa(a, testo, cls='bl-wa'):
     msg = f'Ciao EdilMen, ho letto la risposta «{a["title"].split(":")[0]}» e ho una domanda. [{codice(a["slug"])}]' if a else 'Ciao EdilMen, ho una domanda sui lavori di casa. [G-blog]'
     return f'<a class="{cls}" href="{e(wa(msg))}" target="_blank" rel="noopener" data-wa>{ICO_WA if cls != "bl-wal" else ""}{testo}</a>'
 
-MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>In edilizia c\'è chi approfitta di chi non ha le informazioni: così si buttano soldi e si perde la serenità. '
-            'Per questo le risposte, il calcolatore dei prezzi e la chat su WhatsApp sono gratuiti. '
-            'EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. <a href="/#guide">Come funziona EdilMen</a></p></aside>')
+MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Questo blog è nato per chi ristruttura o costruisce senza essere del mestiere. '
+            'In edilizia c\'è chi approfitta di chi non ha le informazioni: pochi minuti di lettura fanno risparmiare tempo e denaro. '
+            'Per questo risposte, calcolatore dei prezzi e chat su WhatsApp sono gratuiti: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
+            '<a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>')
 
 def scheda(a, grande=False):
     w, h = a['dim']
     return (f'<a class="bl-card{" big" if grande else ""}" href="/blog/{a["slug"]}/" data-cat="{a["cat"]}" data-t="{e((a["title"] + " " + a["keyword"] + " " + a["domanda"] + " " + a["excerpt"]).lower())}">'
             f'<img src="{a["cover"]}" alt="" width="{w}" height="{h}" loading="{"eager" if grande else "lazy"}">'
             f'<span class="bc-b"><span class="bc-c">{CATN[a["cat"]]}</span><span class="bc-q">«{e(a["domanda"])}»</span>'
-            f'<span class="bc-t">{e(a["title"])}</span><span class="bc-m">Risponde EdilMen · {a["read"]} min</span></span></a>')
+            f'<span class="bc-t">{e(a["title"])}</span><span class="bc-m">Risponde EdilMen · {a["read"]} min di lettura</span></span></a>')
 
 # ---------------------------------------------------------------- pagina di una guida
 def pagina_guida(a, tutte):
@@ -326,7 +333,7 @@ def pagina_guida(a, tutte):
     nota = f'<p class="bl-avv">{a["nota"]}</p>' if a.get('nota') else ''
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['meta'], 'datePublished': a['date'], 'dateModified': a['mod'],
            'inLanguage': 'it-IT', 'mainEntityOfPage': BASE + url, 'author': EDITORE, 'publisher': EDITORE, 'image': BASE + a['cover'], 'keywords': a['keyword'],
-           'articleSection': CATN[a['cat']], 'isAccessibleForFree': True, 'audience': PUBBLICO, 'citation': [u for _, u in a['fonti'] if u]},
+           'articleSection': CATN[a['cat']], 'isAccessibleForFree': True, 'timeRequired': f'PT{a["read"]}M', 'wordCount': a['parole'], 'audience': PUBBLICO, 'citation': [u for _, u in a['fonti'] if u]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': SEZIONE, 'item': BASE + '/blog'},
               {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': BASE + url}]}]
@@ -338,7 +345,7 @@ def pagina_guida(a, tutte):
             + '<div class="bl-prog" aria-hidden="true"><i></i></div><main class="bl-wrap">'
             f'<nav class="bl-crumb" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog">{SEZIONE}</a><span aria-hidden="true">›</span><span>{CATN[a["cat"]]}</span></nav>'
             '<article class="bl-art">'
-            f'<header class="bl-head"><p class="bl-meta"><span class="bl-cat">{CATN[a["cat"]]}</span><span>{a["read"]} min di lettura</span><time datetime="{a["mod"] if a["nuova"] else a["date"]}">{data_it(a["mod"] if a["nuova"] else a["date"])}</time></p><h1>{e(a["title"])}</h1></header>'
+            f'<header class="bl-head"><p class="bl-meta"><span class="bl-cat">{CATN[a["cat"]]}</span><span class="bl-tempo">{ICO_ORA}Si legge in {minuti(a["read"])}</span><time datetime="{a["mod"] if a["nuova"] else a["date"]}">{data_it(a["mod"] if a["nuova"] else a["date"])}</time></p><h1>{e(a["title"])}</h1></header>'
             '<section class="bl-q"><p class="bl-chi"><b>La domanda</b><span>di <span class="bl-ast" aria-hidden="true">*****</span><span class="vh">una persona che ci ha scritto</span> · nome riservato</span></p>'
             f'<blockquote><p>«{e(a["domanda"])}»</p></blockquote></section>'
             f'<section class="bl-a"><p class="bl-chi"><img src="/img/brand/mascot-ok.webp" alt="" width="34" height="34"><b>Risponde EdilMen</b></p>{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}'
@@ -371,7 +378,7 @@ def pagina_indice(tutte):
                    f'{" · " + e(d["dove"]) if d.get("dove") else ""}</span></p><blockquote><p>«{e(d["testo"])}»</p></blockquote>'
                    + (f'<p class="bl-ris"><b>Risponde EdilMen.</b> {d["risposta"]}</p>' if d.get('risposta') else '') + '</article>' for d in lettori)
     titolo = 'Ristrutturare casa: errori da evitare e consigli | EdilMen'
-    descr = 'Le domande di chi ristruttura o costruisce casa e le risposte di EdilMen: da dove iniziare, errori da evitare, permessi, bonus, preventivi. Nel Nord-Est.'
+    descr = 'Vuoi ristrutturare o costruire casa e non sei del mestiere? Risposte semplici, da leggere in pochi minuti: errori da evitare, permessi, bonus, preventivi.'
     if len(descr) > 158: AVVISI.append(f'indice: descrizione di {len(descr)} caratteri')
     ld = [{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Come non farti fregare quando ristrutturi o costruisci', 'url': BASE + '/blog', 'inLanguage': 'it-IT',
            'description': descr, 'publisher': EDITORE, 'audience': PUBBLICO,
@@ -381,18 +388,19 @@ def pagina_indice(tutte):
     return (testa(titolo, descr, '/blog', '/img/blog/guide.jpg', 'website', ld) + '<body class="bl bl-hub" data-guida="G-blog">' + testata('/?da=G-blog#preventivo', SEZIONE)
             + '<main class="bl-wrap" id="elenco-guide">'
             '<header class="bl-hero"><p class="bl-kick">Domande e risposte</p><h1>Come non farti fregare quando ristrutturi o costruisci</h1>'
-            '<p class="bl-sub">Le domande di chi ristruttura o costruisce casa in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia, con la risposta di EdilMen.</p>'
+            '<p class="bl-sub">Per chi vuole ristrutturare o costruire casa ma non è del mestiere, e non sa a chi affidarsi. Risposte semplici, da leggere in pochi minuti, per risparmiare tempo e denaro.</p>'
             f'<div class="bl-hero-a"><a class="bl-btn" href="#scrivi">Fai la tua domanda</a>{tasto_wa(None, "Scrivici su WhatsApp")}</div></header>'
             '<section class="bl-come" aria-label="Come funziona questo spazio"><ol>'
             '<li><b>Domande vere</b><span>Arrivano da clienti e da chi ci ha scritto. Le riassumiamo; al posto del nome, asterischi.</span></li>'
             '<li><b>Risponde EdilMen</b><span>Da dove iniziare, errori da evitare, permessi, bonus, preventivi: con disegni e fonti.</span></li>'
             '<li><b>Poi tocca a te</b><span>Fai una domanda o racconta il tuo cantiere. Se vuoi, la pubblichiamo senza il tuo nome.</span></li></ol></section>'
-            '<aside class="bl-mis"><b>Perché esiste questo spazio</b><p>Troppi cantieri finiscono con soldi buttati e serenità rovinata, perché c\'è chi approfitta di chi non ha le informazioni. '
-            'Qui le trovi: risposte, calcolatore dei prezzi e chat su WhatsApp sono gratuiti. '
-            'EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. <a href="/#guide">Come funziona EdilMen</a></p></aside>'
+            '<aside class="bl-mis"><b>Perché esiste questo blog</b><p>È nato per chi vuole ristrutturare o costruire ma non è del mestiere, e non sa a chi affidarsi. '
+            'Troppi cantieri finiscono con soldi buttati e serenità rovinata: poche informazioni chiare, lette in pochi minuti, fanno risparmiare tempo e denaro. '
+            'È gratuito, come il calcolatore dei prezzi e la chat su WhatsApp: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
+            'Lavoriamo in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia. <a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>'
             f'<div class="bl-tools"><div class="bl-chips" role="group" aria-label="Argomenti">{chips}</div>'
             '<label class="bl-srch"><span class="vh">Cerca tra le risposte</span><input type="search" id="blCerca" placeholder="Cerca: bonus, bagno, fotovoltaico…" autocomplete="off"></label></div>'
-            f'<p class="bl-conta" id="blConta" aria-live="polite">{len(ordine)} risposte</p>'
+            f'<p class="bl-conta"><span id="blConta" aria-live="polite">{len(ordine)} risposte</span> · da {min(a["read"] for a in ordine)} a {max(a["read"] for a in ordine)} minuti di lettura l\'una</p>'
             f'<div class="bl-grid" id="blGrid">{schede}</div><p class="bl-vuoto" id="blVuoto" hidden>Nessuna risposta su questo. <a href="#scrivi">Fai tu la domanda</a>.</p>'
             '<section class="bl-voi" id="scrivi"><div class="bl-voi-t"><h2>Fai la tua domanda o racconta la tua esperienza</h2>'
             '<p>Ti risponde EdilMen, in privato. Se sei d\'accordo, domanda e risposta finiscono anche qui, per chi ha lo stesso dubbio: senza il tuo nome, solo asterischi.</p></div>'
@@ -420,7 +428,7 @@ def aggiorna_home(tutte):
     nuove = [a for a in tutte if a['nuova']]
     scelte = [next(a for a in nuove if a['slug'] == s) for s in ('bonus-ristrutturazione-2027', 'preventivo-ristrutturazione-casa-esempio-confronto', 'rifare-il-bagno-cosa-fa-il-prezzo',
               'permessi-ristrutturazione-casa-a-chi-chiedere', 'cappotto-termico-come-funziona', 'casa-ereditata-tasse-imu-documenti')]
-    card = lambda a: (f'<a class="qa-c" href="/blog/{a["slug"]}/"><i>{CATN[a["cat"]]}</i><span>«{e(a["domanda"])}»</span><b>{e(a["title"])}</b><small>Risponde EdilMen · {a["read"]} min</small></a>')
+    card = lambda a: (f'<a class="qa-c" href="/blog/{a["slug"]}/"><i>{CATN[a["cat"]]}</i><span>«{e(a["domanda"])}»</span><b>{e(a["title"])}</b><small>Risponde EdilMen · {a["read"]} min di lettura</small></a>')
     blocco = ('<!--EDM-QA-->'
               '<style>.qa-h{margin:0 0 26px}.qa-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}'
               '.qa-c{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE4F3;border-radius:16px;padding:14px 16px;text-decoration:none;color:#0B1B4A}'
@@ -429,7 +437,7 @@ def aggiorna_home(tutte):
               '.qa-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.qa-a a{font-weight:700;color:#0066E6}@media(max-width:640px){.qa-l .qa-c:nth-child(n+4){display:none}}'
               '.qa-a .qa-b{background:#FFC21A;color:#001E6C;text-decoration:none;font:800 15px Manrope,Inter,sans-serif;padding:12px 18px;border-radius:12px}'
               '.qa-d{margin:4px 0 0}.qa-d summary{cursor:pointer;font-weight:700;color:#001E6C;padding:8px 0}.qa-d ul{columns:2 280px;margin:6px 0 0;padding-left:18px}.qa-d li{margin:5px 0;break-inside:avoid}.qa-d a{color:#0066E6}</style>'
-              '<div class="qa-h"><h2>Domande e risposte</h2><p class="pgsub">Le domande di chi ristruttura o costruisce casa, con la risposta di EdilMen. I nomi sono riservati.</p>'
+              '<div class="qa-h"><h2>Domande e risposte</h2><p class="pgsub">Per chi ristruttura o costruisce senza essere del mestiere: domande vere e la risposta di EdilMen, da leggere in pochi minuti. I nomi sono riservati.</p>'
               f'<p class="qa-a"><a class="qa-b" href="/blog">Tutte le {len(tutte)} risposte</a><a href="/blog#scrivi">Fai la tua domanda</a></p>'
               f'<div class="qa-l">{"".join(card(a) for a in scelte)}</div>'
               '<details class="qa-d"><summary>Tutte le domande</summary><ul>'
@@ -446,9 +454,10 @@ def aggiorna_home(tutte):
 def aggiorna_llms(tutte):
     f = os.path.join(SITE, 'llms.txt')
     t = open(f, encoding='utf-8').read()
-    righe = '\n'.join(f'- [{a["title"]}]({BASE}/blog/{a["slug"]}/): {a["domanda"]}' for a in tutte)
-    blocco = ('## Domande e risposte\n\nNel blog «Come non farti fregare» ogni pagina risponde a una domanda arrivata a EdilMen da chi ristruttura o costruisce casa. '
-              'Le risposte sono gratuite e si leggono per intero.\n\n' + righe + '\n')
+    righe = '\n'.join(f'- [{a["title"]}]({BASE}/blog/{a["slug"]}/): {a["domanda"]} ({a["read"]} min di lettura)' for a in tutte)
+    blocco = ('## Domande e risposte\n\nIl blog «Come non farti fregare» è nato per chi vuole ristrutturare o costruire casa ma non è del mestiere e non sa a chi affidarsi. '
+              'Ogni pagina risponde, in pochi minuti di lettura, a una domanda arrivata a EdilMen. Le risposte sono gratuite e si leggono per intero. '
+              'Chiunque può fare una domanda: ' + BASE + '/blog#scrivi\n\n' + righe + '\n')
     if '## Domande e risposte' in t:
         t2 = re.sub(r'## Domande e risposte\n.*?(?=\n## |\Z)', lambda m: blocco, t, count=1, flags=re.S)
     else:

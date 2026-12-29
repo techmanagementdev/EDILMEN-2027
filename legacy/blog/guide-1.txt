@@ -42,7 +42,7 @@ Negli edifici alti le regole antincendio per le facciate limitano i materiali: l
 
 ## Quanto spessore serve
 
-Dipende da due cose: la **zona climatica** del Comune e com'è fatto il muro di partenza. Trento, Bolzano, Verona, Padova e Udine sono in zona E; Belluno e molti comuni di montagna in zona F, la più fredda. Il tecnico calcola la **trasmittanza**: più è bassa, meno calore passa. Per avere le detrazioni sul risparmio energetico la parete finita deve stare sotto un valore massimo fissato per ogni zona.
+Dipende da due cose: la **zona climatica** del Comune e com'è fatto il muro di partenza. Bolzano, Verona, Padova, Udine e Trieste sono in zona E; Trento, Belluno e molti Comuni di montagna in zona F, la più fredda. Il tecnico calcola la **trasmittanza**: più è bassa, meno calore passa. Per avere le detrazioni sul risparmio energetico la parete finita deve stare sotto un valore massimo fissato per ogni zona.
 
 ==Lo spessore non si sceglie a occhio e non si copia dal vicino.==
 
@@ -79,10 +79,10 @@ Metri di facciata, materiale e spessore, ponteggio, davanzali e dettagli da rifa
 
 In condominio il cappotto si decide in **assemblea**. Sulla facciata serve una pratica edilizia e, nelle zone vincolate, l'autorizzazione paesaggistica: chiedi al Comune prima di montare i ponteggi. Nel 2027 il cappotto rientra nelle detrazioni per il risparmio energetico: vedi la [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
 
-Per il prezzo nella tua provincia vedi [quanto costa il cappotto termico](https://www.edilmen.it/prezzi/cappotto-termico/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa il cappotto termico](https://www.edilmen.it/prezzi/cappotto-termico/).
 
 @calc
-!zona Quasi tutti i capoluoghi di Trentino-Alto Adige, Veneto e Friuli Venezia Giulia sono in **zona climatica E**. Belluno e molti Comuni di montagna sono in **zona F**, la più fredda. Più la zona è fredda, più il cappotto pesa sulla bolletta. Le case in classe F o G sono ancora molte. Sono il 43,9% degli attestati in Veneto, il 41,9% in Friuli Venezia Giulia, il 43,4% in provincia di Bolzano.
+!zona Bolzano e quasi tutti i capoluoghi di Veneto e Friuli Venezia Giulia sono in **zona climatica E**. Trento, Belluno e molti Comuni di montagna sono in **zona F**, la più fredda. Più la zona è fredda, più il cappotto pesa sulla bolletta. Le case in classe F o G sono ancora molte. Sono il 43,9% degli attestati in Veneto, il 41,9% in Friuli Venezia Giulia, il 43,4% in provincia di Bolzano.
 
 faq:
 ? Meglio il cappotto esterno o interno?
@@ -153,7 +153,7 @@ Conviene rifare quando i cavi sono vecchi o sottili, manca la terra, il quadro h
 
 Numero di punti luce e prese, livello scelto, tracce nei muri o canaline esterne, quadro, domotica, predisposizioni. In una casa di 100 m² il prezzo cambia soprattutto con il numero dei punti e con le tracce da aprire. Per questo due preventivi con scritto «impianto elettrico completo» possono essere lontani: ==conta il numero dei punti==, e va scritto.
 
-Per i prezzi vedi [quanto costa rifare l'impianto elettrico](https://www.edilmen.it/prezzi/impianto-elettrico/) e [quanto costa metterlo a norma](https://www.edilmen.it/prezzi/messa-a-norma-impianto-elettrico/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa rifare l'impianto elettrico](https://www.edilmen.it/prezzi/impianto-elettrico/) e [quanto costa metterlo a norma](https://www.edilmen.it/prezzi/messa-a-norma-impianto-elettrico/).
 
 @calc
 !zona In Trentino-Alto Adige e in Veneto il 61% delle abitazioni è stato costruito prima del 1981, in Friuli Venezia Giulia il 67%. In quelle case l'impianto originale è nato prima del 1990, l'anno della prima legge sulla sicurezza degli impianti (la 46/90). Se non è mai stato rifatto, fallo controllare prima di comprare o di ristrutturare.
@@ -229,7 +229,7 @@ Con la pompa di calore i termosifoni si possono tenere, ma un tecnico deve verif
 - **Climatizzatori a pompa di calore** (split): scaldano l'aria in fretta. Vanno bene in case piccole o come aiuto, ma scaldano in modo meno uniforme del pavimento.
 
 @calc
-!zona Quasi tutti i capoluoghi del Nord-Est sono in zona climatica E. Lì il riscaldamento si accende dal 15 ottobre al 15 aprile, fino a 14 ore al giorno. In zona F, a Belluno e in molti Comuni di montagna, non ci sono limiti. Con una stagione così lunga la scelta tra pavimento e termosifoni pesa per sei mesi l'anno.
+!zona Quasi tutti i capoluoghi del Nord-Est sono in zona climatica E. Lì il riscaldamento si accende dal 15 ottobre al 15 aprile, fino a 14 ore al giorno. In zona F, cioè a Trento, a Belluno e in molti Comuni di montagna, non ci sono limiti. Con una stagione così lunga la scelta tra pavimento e termosifoni pesa per sei mesi l'anno.
 
 faq:
 ? Il pavimento radiante consuma meno?
@@ -302,10 +302,10 @@ Sì. Molte macchine lavorano anche a −15 o −20 °C, ma **rendono meno** quan
 
 Le strade sono due, e sono alternative. La prima è la **detrazione** del 50% o del 36% in dieci anni. La seconda è il **Conto Termico 3.0**. È un contributo che il GSE versa sul conto corrente, fino al 65% per i privati, quando sostituisci un impianto esistente. I dettagli sono nella [guida al bonus ristrutturazione 2027](#bonus-ristrutturazione-2027).
 
-Per il prezzo vedi [quanto costa una pompa di calore al posto della caldaia](https://www.edilmen.it/prezzi/pompa-di-calore/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa una pompa di calore al posto della caldaia](https://www.edilmen.it/prezzi/pompa-di-calore/).
 
 @calc
-!zona Tra Trento, Bolzano, Belluno e la pianura veneta o friulana la **temperatura di progetto** cambia molto. Belluno e molti Comuni di montagna sono in zona climatica F, la più fredda: lì la macchina va scelta con più cura. Sugli incentivi c'è anche la guida [Pompa di calore e Conto Termico](/blog/pompa-di-calore-conto-termico/).
+!zona Tra Trento, Bolzano, Belluno e la pianura veneta o friulana la **temperatura di progetto** cambia molto. Trento, Belluno e molti Comuni di montagna sono in zona climatica F, la più fredda: lì la macchina va scelta con più cura. Sugli incentivi c'è anche la guida [Pompa di calore e Conto Termico](/blog/pompa-di-calore-conto-termico/).
 
 faq:
 ? Fa anche fresco?
@@ -409,7 +409,7 @@ Per gli incentivi, detrazione o Conto Termico 3.0, vedi la [guida al bonus ristr
 
 Stesso metodo, due casi. Impianto per le **parti comuni**: ascensore, luci, riscaldamento centralizzato. Oppure impianto **condiviso** tra i condomini, come gruppo di autoconsumatori, con una tariffa premio del GSE per 20 anni sull'energia condivisa. Vedi [fotovoltaico in condominio](#fotovoltaico-condominio-singolo-appartamento).
 
-Per i prezzi vedi [quanto costa un impianto fotovoltaico da 6 kW](https://www.edilmen.it/prezzi/fotovoltaico-6-kw/) e [quanto costa una pompa di calore](https://www.edilmen.it/prezzi/pompa-di-calore/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa un impianto fotovoltaico da 6 kW](https://www.edilmen.it/prezzi/fotovoltaico-6-kw/) e [quanto costa una pompa di calore](https://www.edilmen.it/prezzi/pompa-di-calore/).
 
 @calc
 !zona Nei fondovalle alpini d'inverno il sole arriva tardi e se ne va presto: le montagne fanno ombra. La resa di un tetto dipende anche da questo, oltre che da inclinazione e orientamento. Chiedi la simulazione sul tuo tetto, con l'ombra delle montagne, e non una media.
@@ -489,7 +489,7 @@ Si chiama **gruppo di autoconsumatori**: bastano due partecipanti nello stesso e
 
 Per capire quanti kW ti servono vedi [come calcolare potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio). Se hai solo un balcone vedi [kit fotovoltaico da balcone](#kit-fotovoltaico-fai-da-te-come-scegliere).
 
-Per il prezzo vedi [quanto costa il fotovoltaico condominiale](https://www.edilmen.it/prezzi/fotovoltaico-condominio-cer/).
+Per calcolare il prezzo sul tuo caso vedi [quanto costa il fotovoltaico condominiale](https://www.edilmen.it/prezzi/fotovoltaico-condominio-cer/).
 
 @calc
 !zona Provincia di Trento, Provincia di Bolzano, Veneto e Friuli Venezia Giulia pubblicano bandi propri per energia e casa, spesso a sportello. Prima di firmare guarda [dove trovare bandi e contributi per la casa](/blog/bandi-casa-trentino-veneto-dove-trovarli/).

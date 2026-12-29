@@ -61,9 +61,9 @@ Online si vendono kit completi da 3 o 6 kW con batteria. Comprarli si può. Coll
 - sul tetto si lavora con le protezioni contro le cadute;
 - senza fatture e documenti in regola perdi **detrazione e garanzie**.
 
-==Il fai da te vero è scegliere bene il kit e far fare a un installatore posa e pratiche.== Per capire quanti kW ti servono vedi [potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio). Per il prezzo vedi [quanto costa il fotovoltaico da balcone](https://www.edilmen.it/prezzi/fotovoltaico-balcone/).
+==Il fai da te vero è scegliere bene il kit e far fare a un installatore posa e pratiche.== Per capire quanti kW ti servono vedi [potenza e risparmio](#pompa-di-calore-fotovoltaico-calcolo-potenza-risparmio). Per calcolare il prezzo vedi [quanto costa il fotovoltaico da balcone](https://www.edilmen.it/prezzi/fotovoltaico-balcone/).
 
-!nota **Riscontri di chi l'ha installato.** Questo spazio resta vuoto finché non ci sono riscontri veri e verificati di utenti EdilMen. Non pubblichiamo opinioni inventate.
+!nota **Hai già installato un kit?** [Racconta com'è andata](/blog#scrivi). Pubblichiamo solo esperienze vere, senza il nome di chi scrive.
 
 @calc
 !zona Molti centri storici e paesi di montagna del Nord-Est hanno **vincoli di paesaggio**. Prima di mettere un pannello sul balcone o sulla ringhiera chiedi al Comune se serve un'autorizzazione.
@@ -325,7 +325,7 @@ Le categorie sono nazionali, ma Trento, Bolzano e il Friuli Venezia Giulia hanno
 Per una CILA mancata c'è una sanzione di 1.000 €, ridotta se la presenti da solo a lavori in corso. Per lavori da SCIA o da permesso fatti senza titolo le sanzioni sono più pesanti. Si arriva all'ordine di rimettere tutto com'era e, nei casi gravi, al penale. In più: ==niente bonus e problemi il giorno della vendita.== Hai già fatto lavori da CILA senza presentarla? Si può rimediare con la **CILA in sanatoria**, pagando la sanzione.
 
 @calc
-!zona Le Province di Trento e di Bolzano e il Friuli Venezia Giulia hanno leggi proprie su edilizia e territorio. Nomi delle pratiche e moduli possono cambiare: chiedi al Comune. Lavoro per lavoro, con esempi, c'è la guida [CILA, SCIA o edilizia libera: che permesso serve](/blog/cila-scia-edilizia-libera-che-permesso-serve/).
+!zona Nomi delle pratiche e moduli possono cambiare da un Comune all'altro: prima di cominciare chiedi allo Sportello unico. Lavoro per lavoro, con esempi, c'è anche la guida [CILA, SCIA o edilizia libera: che permesso serve](/blog/cila-scia-edilizia-libera-che-permesso-serve/).
 
 faq:
 ? Rifare il bagno richiede la CILA?
