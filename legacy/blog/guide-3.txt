@@ -220,11 +220,11 @@ Nel 2024 nel Nord-Est sono state autorizzate circa **10.500 abitazioni nuove**. 
 
 ==Chiedi a tutti l'elenco di cosa è compreso e cosa no, con la stessa data di consegna.==
 
-## Le 9 voci che non stanno nel prezzo che ti dicono
+## Le 9 voci che spesso restano fuori dal prezzo
 
 1. **Terreno** e imposte d'acquisto: vedi [terreno edificabile](#terreno-edificabile-cosa-controllare).
 2. **Indagine geologica** e scavi, con le sorprese di roccia o falda.
-3. **Fondazioni**: molti costruttori in legno le escludono.
+3. **Fondazioni**: nelle offerte delle case in legno spesso non sono comprese.
 4. **Allacci**: luce, acqua, fognatura, dati.
 5. **Contributo di costruzione** al Comune.
 6. **Progetto, direzione lavori, sicurezza, collaudi**.
@@ -232,7 +232,7 @@ Nel 2024 nel Nord-Est sono state autorizzate circa **10.500 abitazioni nuove**. 
 8. **IVA**: ridotta al 4% per la prima casa con i requisiti, più alta negli altri casi.
 9. **Cucina e arredi**.
 
-@fig iceberg || Il prezzo che ti dicono è la punta. Il resto va chiesto prima.
+@fig iceberg || Il prezzo che vedi è la punta. Il resto va chiesto prima.
 
 !rischio Confrontare una casa in legno «chiavi in mano dal piano terra in su» con una in muratura «tutto compreso». Sembrano lontane, o vicine, per finta.
 

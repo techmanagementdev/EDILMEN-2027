@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 3, 3                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 4, 4                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -285,12 +285,36 @@ CODA = f'<script src="/js/edm-blog.js?v={JSV}" defer></script><script src="/js/c
 EDITORE = {'@type': 'Organization', 'name': 'EdilMen', 'url': BASE + '/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/img/icona-512.png'}}
 PUBBLICO = {'@type': 'Audience', 'audienceType': 'Chi ristruttura o costruisce casa', 'geographicArea': [{'@type': 'AdministrativeArea', 'name': z} for z in ZONE]}
 
-def tasto_wa(a, testo, cls='bl-wa'):
+def tasto_wa(a, testo, dove=''):
+    """Tasto verde che apre la chat WhatsApp con il messaggio già scritto e il codice della guida. «dove» dice in che punto della pagina si trova."""
     msg = f'Ciao EdilMen, ho letto la risposta «{a["title"].split(":")[0]}» e ho una domanda. [{codice(a["slug"])}]' if a else 'Ciao EdilMen, ho una domanda sui lavori di casa. [G-blog]'
-    return f'<a class="{cls}" href="{e(wa(msg))}" target="_blank" rel="noopener" data-wa>{ICO_WA if cls != "bl-wal" else ""}{testo}</a>'
+    return f'<a class="bl-wa" href="{e(wa(msg))}" target="_blank" rel="noopener" data-wa="{dove}">{ICO_WA}{testo}</a>'
+
+def banda_wa(a, domanda, dove, cls=''):
+    """Riquadro con il tasto WhatsApp: in cima alla risposta, nelle interruzioni del testo, nella pagina del blog."""
+    return (f'<aside class="bl-band{" " + cls if cls else ""}"><p><b>{domanda}</b> Scrivici per un consulto gratuito.</p>'
+            + tasto_wa(a, 'Scrivici su WhatsApp', dove) + '</aside>')
+
+def con_bande(a):
+    """Il testo della risposta con i tasti WhatsApp nelle interruzioni: uno a metà, due (a un terzo e a due terzi) nelle risposte lunghe.
+    Sempre prima di un titolo, mai attaccati al tasto del calcolatore né all'inizio o alla fine del testo."""
+    corpo = a['body']
+    tot = len(corpo)
+    pos = [m.start() for m in re.finditer(r'<h2 ', corpo)]
+    lung = len(re.sub(r'<[^>]+>', '', corpo))
+    quante = 2 if lung >= 4200 and len(pos) >= 5 else 1 if lung >= 1500 and len(pos) >= 2 else 0
+    cand = [p for p in pos[1:] if 0.15 <= p / tot <= 0.85 and 'bl-calc' not in corpo[max(0, p - 300):p]]
+    scelte = []
+    for obiettivo in {0: [], 1: [0.5], 2: [0.34, 0.67]}[quante]:
+        liberi = [p for p in cand if all(abs(p - x) > 0.18 * tot for x in scelte)]
+        if liberi: scelte.append(min(liberi, key=lambda p: abs(p / tot - obiettivo)))
+    testi = [('Un dubbio sul tuo caso?', 'meta'), ('Vuoi un parere sul tuo caso?', 'meta-2')]
+    for n, p in sorted(enumerate(sorted(scelte)), key=lambda x: -x[1]):
+        corpo = corpo[:p] + banda_wa(a, testi[n][0], testi[n][1]) + corpo[p:]
+    return corpo, len(scelte)
 
 MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Questo blog è nato per chi ristruttura o costruisce senza essere del mestiere. '
-            'In edilizia c\'è chi approfitta di chi non ha le informazioni: pochi minuti di lettura fanno risparmiare tempo e denaro. '
+            'Le imprese che lavorano bene sono tante, ma c\'è anche chi approfitta di chi non ha le informazioni: pochi minuti di lettura aiutano a distinguere, e fanno risparmiare tempo e denaro. '
             'Per questo risposte, calcolatore dei prezzi e chat su WhatsApp sono gratuiti: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
             '<a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>')
 
@@ -306,14 +330,7 @@ def pagina_guida(a, tutte):
     url = f'/blog/{a["slug"]}/'
     w, h = a['dim']
     per_slug = {x['slug']: x for x in tutte}
-    # banda WhatsApp a metà testo, prima del titolo più vicino alla metà
-    corpo = a['body']
-    pos = [m.start() for m in re.finditer(r'<h2 ', corpo)]
-    if len(pos) >= 3:
-        meta_ = min(pos[1:], key=lambda p: abs(p - len(corpo) / 2))
-        banda = ('<aside class="bl-band"><p><b>Un dubbio sul tuo caso?</b> Scrivici su WhatsApp per un consulto gratuito.</p>'
-                 + tasto_wa(a, 'Scrivici su WhatsApp') + '</aside>')
-        corpo = corpo[:meta_] + banda + corpo[meta_:]
+    corpo, a['bande'] = con_bande(a)
     indice = ''.join(f'<li><a href="#{k}">{e(t)}</a></li>' for k, t in a['indice'])
     if a['faq']: indice += '<li><a href="#domande-frequenti">Domande frequenti</a></li>'
     breve = ('<ul class="bl-breve">' + ''.join(f'<li>{b}</li>' for b in a['breve']) + '</ul>') if a['breve'] else ''
@@ -349,12 +366,12 @@ def pagina_guida(a, tutte):
             '<section class="bl-q"><p class="bl-chi"><b>La domanda</b><span>di <span class="bl-ast" aria-hidden="true">*****</span><span class="vh">una persona che ci ha scritto</span> · nome riservato</span></p>'
             f'<blockquote><p>«{e(a["domanda"])}»</p></blockquote></section>'
             f'<section class="bl-a"><p class="bl-chi"><img src="/img/brand/mascot-ok.webp" alt="" width="34" height="34"><b>Risponde EdilMen</b></p>{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}'
-            f'<p class="bl-dub">Hai un dubbio su questo? {tasto_wa(a, "Scrivici su WhatsApp", "bl-wal")}: il consulto è gratuito.</p></section>'
+            + banda_wa(a, 'Hai un dubbio su questo?', 'cima', 'su') + '</section>'
             f'<figure class="bl-cover"><img src="{a["cover"]}" alt="{e(a["alt"])}" width="{w}" height="{h}" fetchpriority="high"></figure>'
             + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
             + f'<div class="body" id="risposta">{corpo}</div>{faq}'
-            '<section class="bl-end"><div><h2>Hai ancora dei dubbi?</h2><p>Scrivici su WhatsApp per un consulto gratuito.</p></div>'
-            f'<div class="bl-end-a">{tasto_wa(a, "Scrivici su WhatsApp")}<a class="bl-btn" href="{e(cta(a))}">{e(a["calc"])} <span aria-hidden="true">→</span></a>'
+            '<section class="bl-end"><div><h2>Hai ancora dei dubbi?</h2><p>Scrivici per un consulto gratuito.</p></div>'
+            f'<div class="bl-end-a">{tasto_wa(a, "Scrivici su WhatsApp", "fondo")}<a class="bl-btn" href="{e(cta(a))}">{e(a["calc"])} <span aria-hidden="true">→</span></a>'
             '<a class="bl-lnk" href="/blog#scrivi">Oppure fai la tua domanda sul blog</a></div></section>'
             + MISSIONE + f'<section class="bl-src">{fonti}<p class="bl-agg">{agg} Sono informazioni generali: per il tuo caso senti un tecnico o un professionista.</p></section>'
             + rel + '</article></main>' + PIEDE + CODA)
@@ -389,13 +406,13 @@ def pagina_indice(tutte):
             + '<main class="bl-wrap" id="elenco-guide">'
             '<header class="bl-hero"><p class="bl-kick">Domande e risposte</p><h1>Come non farti fregare quando ristrutturi o costruisci</h1>'
             '<p class="bl-sub">Per chi vuole ristrutturare o costruire casa ma non è del mestiere, e non sa a chi affidarsi. Risposte semplici, da leggere in pochi minuti, per risparmiare tempo e denaro.</p>'
-            f'<div class="bl-hero-a"><a class="bl-btn" href="#scrivi">Fai la tua domanda</a>{tasto_wa(None, "Scrivici su WhatsApp")}</div></header>'
+            f'<div class="bl-hero-a"><a class="bl-btn" href="#scrivi">Fai la tua domanda</a>{tasto_wa(None, "Scrivici su WhatsApp", "apertura")}</div></header>'
             '<section class="bl-come" aria-label="Come funziona questo spazio"><ol>'
             '<li><b>Domande vere</b><span>Arrivano da clienti e da chi ci ha scritto. Le riassumiamo; al posto del nome, asterischi.</span></li>'
             '<li><b>Risponde EdilMen</b><span>Da dove iniziare, errori da evitare, permessi, bonus, preventivi: con disegni e fonti.</span></li>'
             '<li><b>Poi tocca a te</b><span>Fai una domanda o racconta il tuo cantiere. Se vuoi, la pubblichiamo senza il tuo nome.</span></li></ol></section>'
             '<aside class="bl-mis"><b>Perché esiste questo blog</b><p>È nato per chi vuole ristrutturare o costruire ma non è del mestiere, e non sa a chi affidarsi. '
-            'Troppi cantieri finiscono con soldi buttati e serenità rovinata: poche informazioni chiare, lette in pochi minuti, fanno risparmiare tempo e denaro. '
+            'Le imprese che lavorano bene sono tante, ma troppi cantieri finiscono ancora con soldi buttati e serenità rovinata. Poche informazioni chiare, lette in pochi minuti, aiutano a scegliere bene e a risparmiare tempo e denaro. '
             'È gratuito, come il calcolatore dei prezzi e la chat su WhatsApp: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
             'Lavoriamo in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia. <a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>'
             f'<div class="bl-tools"><div class="bl-chips" role="group" aria-label="Argomenti">{chips}</div>'
@@ -416,9 +433,9 @@ def pagina_indice(tutte):
             '<label class="bl-ck"><input type="checkbox" name="privacy" required><span>Ho letto l\'<a href="/#privacy" target="_blank" rel="noopener">informativa privacy</a>: usate i miei dati solo per rispondere a questa richiesta.</span></label>'
             '<label class="bl-ck"><input type="checkbox" name="pubblica"><span>Potete pubblicare domanda e risposta su questa pagina, senza il mio nome.</span></label>'
             '<p class="bl-err" id="blErr" role="alert" hidden></p>'
-            '<button class="bl-btn" type="submit">Invia a EdilMen</button>'
-            f'<p class="bl-alt">Preferisci la chat? {tasto_wa(None, "Scrivici su WhatsApp", "bl-wal")}.</p></form>'
-            '<div class="bl-ok" id="blOk" hidden tabindex="-1"><b>Ricevuta, grazie.</b><p>Ti rispondiamo al contatto che hai lasciato.</p></div></section>'
+            '<button class="bl-btn" type="submit">Invia a EdilMen</button></form>'
+            '<div class="bl-ok" id="blOk" hidden tabindex="-1"><b>Ricevuta, grazie.</b><p>Ti rispondiamo al contatto che hai lasciato.</p></div>'
+            + banda_wa(None, 'Preferisci la chat?', 'modulo') + '</section>'
             '</main>' + PIEDE + CODA)
 
 # ---------------------------------------------------------------- home e llms.txt

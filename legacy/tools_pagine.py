@@ -287,7 +287,7 @@ def imprese_citta(f, t):
              f'<a class="em-wa" href="{wa("Ciao EdilMen, cerco un\'impresa edile a " + c + ". [I-" + slug + "]")}" target="_blank" rel="noopener">Scrivici su WhatsApp</a></div></section>'
              f'<section class="em-cambia"><h2>Come funziona</h2>{PASSI}</section>'
              + (f'<section class="em-cambia"><h2>Quanto costa il tuo lavoro a {c}</h2><p class="muted">Scegli il lavoro: il calcolatore ti dà il prezzo sulle tue misure, in 2 minuti.</p><ul class="em-prov">{righe}</ul></section>' if righe else '')
-             + '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano?</h2><p>Convenzionati: ricevi lavori della tua zona già quotati, paghi solo sui lavori che fai.</p>'
+             + '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano che lavora bene?</h2><p>Convenzionati: entri in una rete di imprese verificate, ricevi lavori della tua zona già quotati e paghi solo sui lavori che fai.</p>'
              '<a class="em-btn em-btn-s" href="/#aziende">Convenzionati con EdilMen</a></section></div></main>')
     titolo = f'Imprese edili a {c}: prezzi dei lavori e sopralluogo gratuito | EdilMen'
     descr = f'Cerchi un\'impresa edile a {c}? Calcola il prezzo del tuo lavoro e prenota il sopralluogo gratuito con un\'impresa convenzionata EdilMen della provincia.'
@@ -304,7 +304,7 @@ def elenco_imprese(t):
              '<p class="em-ans">EdilMen lavora con <b>imprese convenzionate</b> in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia. Calcola il prezzo: al sopralluogo gratuito arriva un\'impresa della tua zona.</p>'
              f'<div class="em-acts"><a class="em-btn" href="{cta}">Calcola il tuo prezzo <span aria-hidden="true">→</span></a></div></section>'
              f'<section class="em-cambia"><h2>Come funziona</h2>{PASSI}</section><section class="em-cambia"><h2>Scegli la provincia</h2>{prov}</section>'
-             '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano?</h2><p>Convenzionati: ricevi lavori della tua zona già quotati, paghi solo sui lavori che fai.</p>'
+             '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano che lavora bene?</h2><p>Convenzionati: entri in una rete di imprese verificate, ricevi lavori della tua zona già quotati e paghi solo sui lavori che fai.</p>'
              '<a class="em-btn em-btn-s" href="/#aziende">Convenzionati con EdilMen</a></section></div></main>')
     titolo = 'Imprese edili in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia | EdilMen'
     descr = 'Imprese edili convenzionate nel Nord-Est: calcola il prezzo del tuo lavoro e prenota il sopralluogo gratuito con un\'impresa della tua provincia.'

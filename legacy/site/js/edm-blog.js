@@ -49,7 +49,7 @@ if (toc && window.matchMedia('(min-width:700px)').matches) toc.open = true;
 /* clic su WhatsApp: si conta solo se le statistiche sono accettate */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('[data-wa]');
-  if (a) track('contatto_whatsapp', { pagina: GUIDA });
+  if (a) track('contatto_whatsapp', { pagina: GUIDA, dove: a.getAttribute('data-wa') || '' });
 });
 
 /* elenco: argomenti e ricerca */

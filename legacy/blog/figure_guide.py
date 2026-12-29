@@ -197,8 +197,8 @@ FIG["bagno"] = ('<svg viewBox="0 0 360 240" role="img" aria-label="Pianta di un 
     + _leg([(1, "Rivestimento", "fn"), (2, "Scarichi", "fb"), (3, "Impianti", "fn"), (4, "Doccia", "fb"), (5, "Posa", "fn"), (6, "Prodotti", "fb")], 186, cols=((56, 0), (206, 0)))
     + '</svg>')
 
-FIG["iceberg"] = ('<svg viewBox="0 0 360 250" role="img" aria-label="Il prezzo che ti dicono è la punta: sotto restano nove voci, dal terreno alla cucina">'
-    + '<polygon points="150,62 182,12 214,62" class="fy"/>' + _t(226, 34, "Il prezzo", "ft ftb") + _t(226, 50, "che ti dicono", "ft ftb")
+FIG["iceberg"] = ('<svg viewBox="0 0 360 250" role="img" aria-label="Il prezzo che vedi è la punta: sotto restano nove voci, dal terreno alla cucina">'
+    + '<polygon points="150,62 182,12 214,62" class="fy"/>' + _t(226, 34, "Il prezzo", "ft ftb") + _t(226, 50, "che vedi", "ft ftb")
     + '<polygon points="40,62 320,62 350,150 262,240 98,240 10,150" class="fs"/>'
     + '<path d="M0 62h360" class="sb" stroke-width="2" stroke-dasharray="6 5"/>'
     + _t(180, 86, "Le 9 voci che restano sotto", "ft ftb", "middle")
