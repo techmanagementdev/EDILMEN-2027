@@ -77,6 +77,16 @@ if (grid) {
     });
   });
   if (cerca) cerca.addEventListener('input', applica);
+  /* la lente nella testata della chat apre il campo di ricerca; richiudendola la ricerca si azzera */
+  var lente = $('#blLente'), casella = $('#blCercaBox');
+  if (lente && casella && cerca) {
+    lente.hidden = false;
+    lente.addEventListener('click', function () {
+      var apri = casella.hidden;
+      casella.hidden = !apri; lente.setAttribute('aria-expanded', apri ? 'true' : 'false');
+      if (apri) cerca.focus(); else if (cerca.value) { cerca.value = ''; applica(); }
+    });
+  }
 }
 
 /* fai la tua domanda */

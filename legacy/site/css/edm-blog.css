@@ -282,3 +282,21 @@ button.bl-wa{cursor:pointer}
 .bc-x{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.45;color:var(--ink)}
 .bc-m{display:flex;justify-content:space-between;gap:10px}
 .bc-m em{font-style:normal;font-weight:800;color:var(--ch-nome);white-space:nowrap}
+/* essenziale (30/12/2026, 00:18): sotto il titolo partono subito domande e risposte; niente soprattitoli, sottotitoli e ripetizioni */
+.bl-hero{margin:4px 0 10px}
+.bl-hero h1{margin:0}
+.bl-head h1{margin:8px 0 12px}
+.ch-top .ch-ico{margin-left:auto;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:inline-grid;place-items:center;cursor:pointer}
+.ch-top .ch-ico[hidden]{display:none}
+.ch-top .ch-ico[aria-expanded=true]{background:#fff;color:var(--ch-top)}
+.ch-top .ch-fai{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:99px;background:var(--sun);color:var(--navy)!important;font:800 14.5px/1 var(--disp);text-decoration:none;white-space:nowrap}
+.ch-top .ch-ico:not([hidden]) + .ch-fai{margin-left:0}
+.bl-hub .ch-top{gap:8px}
+.bl-hub .ch-top p{flex:1 1 0}
+.ch-top p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-hub .bl-tools{margin:2px 0 10px;gap:8px}
+.bl-hub .bl-srch{flex:1 1 100%;max-width:none}
+.bl-hub .bl-srch[hidden]{display:none}
+.bl-hub .bl-chips{flex:1 1 100%}
+.ch-act{margin:10px 0}
+.bl-mis p{font-size:15px}

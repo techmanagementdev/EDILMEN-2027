@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 7, 7                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 8, 8                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -293,7 +293,6 @@ def tasto_wa(a, testo, dove=''):
 ICO_CALC = ('<svg class="wai" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/>'
             '<rect x="8" y="5.6" width="8" height="3.4" rx=".8" fill="currentColor"/>'
             + ''.join(f'<circle cx="{x}" cy="{y}" r="1.15" fill="currentColor"/>' for y in (12.6, 16.6) for x in (9, 12, 15)) + '</svg>')
-DUE = 'Scrivici per un consulto gratuito, o prova il calcolatore: in pochi minuti vedi quanto costano i lavori.'
 
 def tasto_calc(a, dove=''):
     """Tasto giallo verso il calcolatore. La scritta è sempre la stessa, breve, come nel tasto in testata;
@@ -302,8 +301,13 @@ def tasto_calc(a, dove=''):
     return f'<a class="bl-btn" href="{e(cta(a) if a else "/?da=G-blog#preventivo")}"{nome} data-calc="{dove}">{ICO_CALC}Calcola il prezzo</a>'
 
 ICO_INVIA = '<svg class="wai" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg>'
-CH_TOP = ('<div class="ch-top"><img src="/img/brand/mascot-ok.webp" alt="" width="38" height="38">'
-          '<p><b>EdilMen</b><span>Risponde a chi ristruttura o costruisce</span></p></div>')
+def ch_top(sotto='<span>Risponde a chi ristruttura o costruisce</span>', azioni=''):
+    """Testata della chat: mascotte, nome e una riga sotto; a destra, se servono, i tasti (nell'elenco: lente e «Fai una domanda»)."""
+    return ('<div class="ch-top"><img src="/img/brand/mascot-ok.webp" alt="" width="38" height="38">'
+            f'<p><b>EdilMen</b>{sotto}</p>{azioni}</div>')
+CH_TOP = ch_top()
+ICO_LENTE = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+             '<path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>')
 
 def msg(dentro, chi='ed', attr=''):
     """Un messaggio della chat: «me» è chi fa la domanda (a destra, verde), «ed» è EdilMen (a sinistra, bianco).
@@ -329,7 +333,7 @@ def messaggi(a):
         liberi = [p for p in cand if all(abs(p - x) > 0.18 * tot for x in scelte)]
         if liberi: scelte.append(min(liberi, key=lambda p: abs(p / tot - obiettivo)))
     scelte.sort()
-    testi = [('Un dubbio sul tuo caso?', 'meta'), ('Vuoi un parere sul tuo caso?', 'meta-2')]
+    testi = [('', 'meta'), ('', 'meta-2')]
     out = []
     for i, j in zip([0] + pos, pos + [tot]):
         if not corpo[i:j].strip(): continue
@@ -345,18 +349,17 @@ def barra_scrivi(a):
             '<label class="vh" for="chTesto">Scrivi la tua domanda</label>'
             '<textarea id="chTesto" name="text" rows="2" maxlength="900" placeholder="Scrivi qui la tua domanda…"></textarea>'
             f'<div class="bl-due"><button class="bl-wa" type="submit" data-wa="fondo">{ICO_WA}Scrivici su WhatsApp</button>{tasto_calc(a, "fondo")}</div>'
-            '<p class="ch-in-n">Si apre WhatsApp con il tuo messaggio già scritto. <a href="/blog#scrivi">Oppure lascia il numero: ti scriviamo noi</a>.</p></form>')
+            '<p class="ch-in-n"><a href="/blog#scrivi">Oppure lascia il numero: ti scriviamo noi</a></p></form>')
 
-MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Questo blog è nato per chi ristruttura o costruisce senza essere del mestiere. '
-            'Le imprese che lavorano bene sono tante, ma c\'è anche chi approfitta di chi non ha le informazioni: pochi minuti di lettura aiutano a distinguere, e fanno risparmiare tempo e denaro. '
-            'Per questo risposte, calcolatore dei prezzi e chat su WhatsApp sono gratuiti: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
+MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Per aiutare chi ristruttura o costruisce senza essere del mestiere: pochi minuti di lettura fanno risparmiare tempo e denaro. '
+            'È gratuito, come il calcolatore e la chat: EdilMen è pagata dall\'impresa, solo sui lavori confermati. '
             '<a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>')
 
 def scheda(a, grande=False):
     """Una voce dell'elenco: la domanda come messaggio (a destra) e, sotto, l'inizio della risposta di EdilMen con «Scopri di più»."""
     return (f'<a class="bl-card" href="/blog/{a["slug"]}/" data-cat="{a["cat"]}" data-t="{e((a["title"] + " " + a["keyword"] + " " + a["domanda"] + " " + a["excerpt"]).lower())}">'
             f'<span class="bc-q">{e(a["domanda"])}</span>'
-            f'<span class="bc-r"><b>EdilMen</b><span class="bc-x">{e(a["excerpt"])}</span><span class="bc-m">{CATN[a["cat"]]} · {a["read"]} min<em>Scopri di più <span aria-hidden="true">→</span></em></span></span></a>')
+            f'<span class="bc-r"><span class="bc-x">{e(a["excerpt"])}</span><span class="bc-m">{CATN[a["cat"]]} · {a["read"]} min<em>Scopri di più <span aria-hidden="true">→</span></em></span></span></a>')
 
 # ---------------------------------------------------------------- pagina di una guida
 def pagina_guida(a, tutte):
@@ -396,20 +399,19 @@ def pagina_guida(a, tutte):
             + '<div class="bl-prog" aria-hidden="true"><i></i></div><main class="bl-wrap">'
             f'<nav class="bl-crumb" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog">{SEZIONE}</a><span aria-hidden="true">›</span><span>{CATN[a["cat"]]}</span></nav>'
             '<article class="bl-art">'
-            f'<header class="bl-head"><h1>{e(a["title"])}</h1><p class="bl-meta"><span class="bl-cat">{CATN[a["cat"]]}</span><span class="bl-tempo">{ICO_ORA}Si legge in {minuti(a["read"])}</span></p></header>'
+            f'<header class="bl-head"><h1>{e(a["title"])}</h1></header>'
             '<div class="ch">' + CH_TOP + '<div class="ch-body">'
-            f'<p class="ch-day"><time datetime="{a["mod"] if a["nuova"] else a["date"]}">{data_it(a["mod"] if a["nuova"] else a["date"])}</time></p>'
             '<div class="ch-m me ch-q" role="group" aria-label="La domanda">'
             f'<div class="ch-b"><blockquote><p>{e(a["domanda"])}</p></blockquote>'
             '<p class="ch-who"><span class="vh">Domanda di una persona che ci ha scritto.</span><span class="bl-ast" aria-hidden="true">*****</span> · nome riservato</p></div></div>'
-            + msg(f'<b class="ch-n">EdilMen</b>{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}', 'ed', ' role="group" aria-label="Risponde EdilMen"')
+            + msg(f'{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}', 'ed', ' role="group" aria-label="Risponde EdilMen"')
             # modalità rapida: dopo la risposta diretta, «Scopri di più» apre i dettagli (che restano nella pagina, anche per Google)
             + f'<details class="ch-piu" id="dettagli"><summary><span class="piu-a">Scopri di più · {a["read"]} min di lettura</span><span class="piu-c">Chiudi i dettagli</span></summary>'
             + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
             + f'<div class="body" id="risposta">{corpo}</div></details>'
-            + tasti(a, 'cima', 'Hai un dubbio? Il consulto è gratuito.')
+            + tasti(a, 'cima')
             + faq
-            + msg(f'<p><b>Hai ancora dei dubbi?</b> {DUE}</p>')
+            + msg('<p><b>Hai ancora dei dubbi?</b> Scrivici: il consulto è gratuito.</p>')
             + '</div>' + barra_scrivi(a) + '</div>'
             + MISSIONE + f'<section class="bl-src">{fonti}<p class="bl-agg">{agg} Sono informazioni generali: per il tuo caso senti un tecnico o un professionista.</p></section>'
             + rel + '</article></main>' + PIEDE + CODA)
@@ -431,7 +433,7 @@ def pagina_indice(tutte):
     lettori = json.load(open(os.path.join(QUI, 'blog', 'domande.json'), encoding='utf-8'))
     voci = ''.join(msg(f'<blockquote><p>{e(d["testo"])}</p></blockquote><p class="ch-who"><span class="bl-ast" aria-hidden="true">{e(d.get("chi", "*****"))}</span> · nome riservato'
                        f'{" · " + e(d["dove"]) if d.get("dove") else ""}</p>', 'me ch-q')
-                   + (msg(f'<b class="ch-n">EdilMen</b><p>{d["risposta"]}</p>') if d.get('risposta') else '') for d in lettori)
+                   + (msg(f'<p>{d["risposta"]}</p>') if d.get('risposta') else '') for d in lettori)
     titolo = 'Ristrutturare casa: errori da evitare e consigli | EdilMen'
     descr = 'Vuoi ristrutturare o costruire casa e non sei del mestiere? Risposte semplici, da leggere in pochi minuti: errori da evitare, permessi, bonus, preventivi.'
     if len(descr) > 158: AVVISI.append(f'indice: descrizione di {len(descr)} caratteri')
@@ -442,18 +444,17 @@ def pagina_indice(tutte):
               {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': SEZIONE, 'item': BASE + '/blog'}]}]
     return (testa(titolo, descr, '/blog', '/img/blog/guide.jpg', 'website', ld) + '<body class="bl bl-hub" data-guida="G-blog">' + testata('/?da=G-blog#preventivo', SEZIONE)
             + '<main class="bl-wrap" id="elenco-guide">'
-            '<header class="bl-hero"><p class="bl-kick">Domande e risposte</p><h1>Come non farti fregare quando ristrutturi o costruisci</h1>'
-            '<p class="bl-sub">Per chi vuole ristrutturare o costruire casa ma non è del mestiere, e non sa a chi affidarsi. Risposte semplici, da leggere in pochi minuti, per risparmiare tempo e denaro.</p></header>'
-            '<div class="ch">' + CH_TOP + '<div class="ch-body">'
-            + msg('<b class="ch-n">EdilMen</b><p>Qui rispondiamo a chi ristruttura o costruisce senza essere del mestiere. Sono domande che ci sono arrivate davvero: le riportiamo in breve e senza nome.</p>')
-            + f'<div class="ch-act"><div class="bl-due"><a class="bl-btn" href="#scrivi">Fai la tua domanda</a>{tasto_wa(None, "Scrivici su WhatsApp", "apertura")}</div></div>'
-            f'<div class="bl-tools"><div class="bl-chips" role="group" aria-label="Argomenti">{chips}</div>'
-            '<label class="bl-srch"><span class="vh">Cerca tra le risposte</span><input type="search" id="blCerca" placeholder="Cerca: bonus, bagno, fotovoltaico…" autocomplete="off"></label></div>'
-            f'<p class="bl-conta"><span id="blConta" aria-live="polite">{len(ordine)} risposte</span> · da {min(a["read"] for a in ordine)} a {max(a["read"] for a in ordine)} minuti di lettura l\'una</p>'
+            '<header class="bl-hero"><h1>Come non farti fregare quando ristrutturi o costruisci</h1></header>'
+            # nella testata della chat: quante risposte ci sono (cambia con i filtri), la lente che apre la ricerca e «Fai una domanda»
+            '<div class="ch">' + ch_top(f'<span id="blConta" aria-live="polite">{len(ordine)} risposte</span>',
+                                        f'<button type="button" class="ch-ico" id="blLente" aria-label="Cerca tra le risposte" aria-expanded="false" aria-controls="blCercaBox" hidden>{ICO_LENTE}</button>'
+                                        '<a class="ch-fai" href="#scrivi">Fai una domanda</a>') + '<div class="ch-body">'
+            '<div class="bl-tools"><label class="bl-srch" id="blCercaBox" hidden><span class="vh">Cerca tra le risposte</span><input type="search" id="blCerca" placeholder="Cerca: bonus, bagno, fotovoltaico…" autocomplete="off"></label>'
+            f'<div class="bl-chips" role="group" aria-label="Argomenti">{chips}</div></div>'
             + voci +
             f'<div class="bl-grid" id="blGrid">{schede}</div><p class="bl-vuoto" id="blVuoto" hidden>Nessuna risposta su questo. <a href="#scrivi">Fai tu la domanda</a>.</p>'
             '<section class="bl-voi" id="scrivi"><h2 class="ch-day">Fai la tua domanda</h2>'
-            + msg('<b class="ch-n">EdilMen</b><p>Hai una domanda, o vuoi raccontare com\'è andato un lavoro? Scrivi qui sotto e lascia il numero: ti rispondiamo su WhatsApp.</p>')
+            + msg('<p>Una domanda, o un lavoro da raccontare? Scrivi qui e lascia il numero: ti rispondiamo su WhatsApp.</p>')
             + '<form class="bl-form" id="blForm" novalidate>'
             '<label class="bl-f"><span class="vh">La tua domanda</span><textarea name="testo" rows="3" maxlength="1400" required placeholder="Scrivi qui la tua domanda…"></textarea></label>'
             '<div class="bl-f2"><label class="bl-f"><span>Numero WhatsApp</span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required></label>'
@@ -465,9 +466,8 @@ def pagina_indice(tutte):
             '<div class="bl-ok" id="blOk" hidden tabindex="-1"><b>Ricevuta, grazie.</b><p>Ti scriviamo su WhatsApp al numero che hai lasciato.</p></div>'
             + f'<div class="ch-act"><p>Preferisci scriverci subito?</p><div class="bl-due">{tasto_wa(None, "Scrivici su WhatsApp", "modulo")}</div></div></section>'
             '</div></div>'
-            '<aside class="bl-mis"><b>Perché esiste questo blog</b><p>È nato per chi vuole ristrutturare o costruire ma non è del mestiere, e non sa a chi affidarsi. '
-            'Le imprese che lavorano bene sono tante, ma troppi cantieri finiscono ancora con soldi buttati e serenità rovinata. Poche informazioni chiare, lette in pochi minuti, aiutano a scegliere bene e a risparmiare tempo e denaro. '
-            'È gratuito, come il calcolatore dei prezzi e la chat su WhatsApp: EdilMen è pagata dall\'impresa, con una segnalazione commerciale, solo sui lavori confermati. '
+            '<aside class="bl-mis"><b>Perché esiste questo blog</b><p>Per chi vuole ristrutturare o costruire casa ma non è del mestiere, e non sa a chi affidarsi. '
+            'Le domande ci sono arrivate davvero: le riportiamo in breve e senza nome. È gratuito: EdilMen è pagata dall\'impresa, solo sui lavori confermati. '
             'Lavoriamo in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia. <a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>'
             '</main>' + PIEDE + CODA)
 
@@ -478,28 +478,33 @@ def aggiorna_home(tutte):
     nuove = [a for a in tutte if a['nuova']]
     scelte = [next(a for a in nuove if a['slug'] == s) for s in ('bonus-ristrutturazione-2027', 'preventivo-ristrutturazione-casa-esempio-confronto', 'rifare-il-bagno-cosa-fa-il-prezzo',
               'permessi-ristrutturazione-casa-a-chi-chiedere', 'cappotto-termico-come-funziona', 'casa-ereditata-tasse-imu-documenti')]
-    card = lambda a: (f'<a class="qa-c" href="/blog/{a["slug"]}/"><i>{CATN[a["cat"]]}</i><span>{e(a["domanda"])}</span><p><b>EdilMen</b>{e(a["excerpt"])}</p><small>{a["read"]} min di lettura<em>Scopri di più →</em></small></a>')
+    # ogni voce: la domanda (a destra, verde) e l'inizio della risposta di EdilMen, come nell'elenco delle guide
+    card = lambda a: (f'<a class="cq-voce" href="/blog/{a["slug"]}/"><span class="cq-q">{e(a["domanda"])}</span>'
+                      f'<span class="cq-r"><span>{e(a["excerpt"])}</span><small>{CATN[a["cat"]]} · {a["read"]} min<em>Scopri di più <span aria-hidden="true">→</span></em></small></span></a>')
+    # niente titolo, testo o tasti prima delle domande: sotto il titolo della pagina partono subito (30/12/2026)
     blocco = ('<!--EDM-QA-->'
-              '<style>.qa-h{margin:0 0 26px}.qa-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}'
-              '.qa-c{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE4F3;border-radius:16px;padding:14px 16px;text-decoration:none;color:#0B1B4A}'
-              '.qa-c:hover{border-color:#0066E6}.qa-c i{font:800 11px Manrope,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0066E6;font-style:normal}'
-              '.qa-c span{align-self:flex-end;max-width:94%;background:#DCF7D5;color:#0B2B1A;border-radius:14px 0 14px 14px;padding:8px 11px;font-size:15px;line-height:1.4;font-weight:600}.qa-c b{font:800 17px/1.25 Manrope,Inter,sans-serif;color:#001E6C}.qa-c small{font-size:13px;color:#5B6B94;margin-top:auto}'
-              '.qa-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.qa-a a{font-weight:700;color:#0066E6}@media(max-width:640px){.qa-l .qa-c:nth-child(n+4){display:none}}'
-              '.qa-a .qa-b{background:#FFC21A;color:#001E6C;text-decoration:none;font:800 15px Manrope,Inter,sans-serif;padding:12px 18px;border-radius:12px}'
-              '.qa-c p{margin:0;align-self:flex-start;background:#F4F7FC;border-radius:0 14px 14px 14px;padding:8px 11px;font-size:15px;line-height:1.45;color:#0B1B4A;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}'
-              '.qa-c p b{display:block;font:800 12.5px/1.3 Manrope,Inter,sans-serif;color:#0A7A5A}.qa-c small{display:flex;justify-content:space-between;gap:10px}.qa-c small em{font-style:normal;font-weight:800;color:#0A7A5A}'
-              '.qa-d{margin:4px 0 0}.qa-d summary{cursor:pointer;font-weight:700;color:#001E6C;padding:8px 0}.qa-d ul{columns:2 280px;margin:6px 0 0;padding-left:18px}.qa-d li{margin:5px 0;break-inside:avoid}.qa-d a{color:#0066E6}</style>'
-              '<div class="qa-h"><h2>Domande e risposte</h2><p class="pgsub">Per chi ristruttura o costruisce senza essere del mestiere: domande vere e la risposta di EdilMen, da leggere in pochi minuti. I nomi sono riservati.</p>'
+              '<style>.qa-l{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 18px}'
+              '.qa-l .cq-voce{display:grid;gap:5px;align-content:start;text-decoration:none;color:inherit}'
+              '.qa-l .cq-r > span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}'
+              '@media(max-width:640px){.qa-l .cq-voce:nth-child(n+4){display:none}}'
+              '.qa-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 0}.qa-a a{font-weight:800;color:#0066E6;padding:12px 0}'
+              '.qa-a .qa-b{background:#FFC21A;color:#001E6C;text-decoration:none;font:800 15px Manrope,Inter,sans-serif;padding:13px 18px;border-radius:12px}</style>'
+              f'<div class="gdl qa-l">{"".join(card(a) for a in scelte)}</div>'
               f'<p class="qa-a"><a class="qa-b" href="/blog">Tutte le {len(tutte)} risposte</a><a href="/blog#scrivi">Fai la tua domanda</a></p>'
-              f'<div class="qa-l">{"".join(card(a) for a in scelte)}</div>'
-              '<details class="qa-d"><summary>Tutte le domande</summary><ul>'
-              + ''.join(f'<li><a href="/blog/{a["slug"]}/">{e(a["title"])}</a></li>' for a in tutte) + '</ul></details></div><!--/EDM-QA-->')
-    if '<!--EDM-QA-->' in t:
-        t2 = re.sub(r'<!--EDM-QA-->.*?<!--/EDM-QA-->', lambda m: blocco, t, count=1, flags=re.S)
+              '<!--/EDM-QA-->')
+    # l'elenco completo, chiuso, sta in fondo alla pagina: porta Google (e chi vuole) a ogni risposta
+    lista = ('<!--EDM-QA-L--><style>.qa-d{margin:22px 0 0}.qa-d summary{cursor:pointer;font-weight:700;color:#001E6C;padding:10px 0}'
+             '.qa-d ul{columns:2 280px;margin:6px 0 0;padding-left:18px}.qa-d li{margin:5px 0;break-inside:avoid}.qa-d a{color:#0066E6}</style>'
+             f'<details class="qa-d"><summary>Tutte le {len(tutte)} domande</summary><ul>'
+             + ''.join(f'<li><a href="/blog/{a["slug"]}/">{e(a["title"])}</a></li>' for a in tutte) + '</ul></details><!--/EDM-QA-L-->')
+    if '<!--EDM-QA-->' not in t: sys.exit('home: manca il segnaposto <!--EDM-QA--> nella sezione #guide')
+    t2 = re.sub(r'<!--EDM-QA-->.*?<!--/EDM-QA-->', lambda m: blocco, t, count=1, flags=re.S)
+    if '<!--EDM-QA-L-->' in t2:
+        t2 = re.sub(r'<!--EDM-QA-L-->.*?<!--/EDM-QA-L-->', lambda m: lista, t2, count=1, flags=re.S)
     else:
-        punto = '<div class="pgin">\n<h2>Perché una ristrutturazione da 60.000 €'
-        if t.count(punto) != 1: sys.exit('home: punto di inserimento non trovato nella sezione #guide')
-        t2 = t.replace(punto, '<div class="pgin">\n' + blocco + '\n<h2>Perché una ristrutturazione da 60.000 €')
+        punto = '<div class="pgend"><div><h2>Vuoi sapere quanto costano i tuoi lavori?</h2>'
+        if t2.count(punto) != 1: sys.exit('home: punto di inserimento dell\'elenco completo non trovato nella sezione #guide')
+        t2 = t2.replace(punto, lista + '\n' + punto)
     if t2 != t: open(f, 'w', encoding='utf-8').write(t2)
     return t2 != t
 
