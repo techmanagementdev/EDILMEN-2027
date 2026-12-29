@@ -409,7 +409,9 @@ def pagina_guida(a, tutte):
             + f'<details class="ch-piu" id="dettagli"><summary><span class="piu-a">Scopri di più · {a["read"]} min di lettura</span><span class="piu-c">Chiudi i dettagli</span></summary>'
             + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
             + f'<div class="body" id="risposta">{corpo}</div></details>'
-            + tasti(a, 'cima')
+            # i due tasti subito sotto la risposta servono solo se dopo ci sono le domande frequenti:
+            # senza, il campo per scrivere (con gli stessi tasti) è già lì, e due righe uguali una sopra l'altra sono una ripetizione
+            + (tasti(a, 'cima') if a['faq'] else '')
             + faq
             + msg('<p><b>Hai ancora dei dubbi?</b> Scrivici: il consulto è gratuito.</p>')
             + '</div>' + barra_scrivi(a) + '</div>'

@@ -122,8 +122,8 @@ def nota_partenza(v):
     return ('Prezzo di partenza: listino EdilMen tarato sull\'Elenco prezzi della Provincia autonoma di Trento 2026'
             + (', con il 10% in meno per i lavori oltre 20.000 €' if v > SOGLIA_PICCOLI * 0.9 else '') + '. IVA esclusa.')
 
-PUNTI = ('<ul class="em-punti"><li>Gratis e senza impegno</li><li>Sulle tue misure, voce per voce</li>'
-         '<li>Sopralluogo gratuito con un\'impresa della zona</li><li>I tuoi dati restano a EdilMen</li></ul>')
+# 30/12/2026 · essenziale: sotto titolo e risposta vengono subito i tasti; l'elenco uguale su ogni pagina non c'è più
+PUNTI = ''
 
 def minus(s):
     return s[0].lower() + s[1:] if len(s) > 1 and s[1].islower() else s
@@ -322,7 +322,9 @@ def indice_prezzi(t):
     t = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Quanto costano 52 lavori edili: come si calcola il prezzo, che cosa lo fa cambiare e il calcolatore EdilMen per avere in 2 minuti il prezzo del tuo lavoro.">', t, count=1)
     if not MOSTRA_PARTENZA:
         t = re.sub(r'<p class="pz-sub">.*?</p>', '<p class="pz-sub">Per 52 lavori, dal bagno al tetto, dal cappotto al fotovoltaico: come si calcola il prezzo e che cosa lo fa cambiare.</p>', t, count=1, flags=re.S)
-        t = re.sub(r'<p class="pz-intro">.*?</p>', '<p class="pz-intro">Ogni pacchetto ha voci scritte prima, uguali per tutte le imprese: per questo le offerte si confrontano davvero. Scegli il lavoro, leggi i parametri che contano e calcola il prezzo sulle tue misure.</p>', t, count=1, flags=re.S)
+        # 30/12/2026 · essenziale: titolo e una riga, poi subito l'elenco dei lavori
+        t = re.sub(r'\s*<p class="pz-intro">.*?</p>', '', t, count=1, flags=re.S)
+        t = re.sub(r'\s*<ul class="pz-badge">.*?</ul>', '', t, count=1, flags=re.S)
         t = t.replace('Prezzi reali dalla community</li>', 'Calcolatore gratuito</li>')
     return t
 
