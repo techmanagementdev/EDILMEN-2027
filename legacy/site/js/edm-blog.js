@@ -48,7 +48,7 @@ if (toc && window.matchMedia('(min-width:700px)').matches) toc.open = true;
 
 /* clic su WhatsApp e sul calcolatore: si contano solo se le statistiche sono accettate */
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('[data-wa]');
+  var a = e.target.closest && e.target.closest('a[data-wa]');
   if (a) track('contatto_whatsapp', { pagina: GUIDA, dove: a.getAttribute('data-wa') || '' });
   var c = e.target.closest && e.target.closest('[data-calc]');
   if (c) track('apri_calcolatore', { pagina: GUIDA, dove: c.getAttribute('data-calc') || '' });
@@ -82,25 +82,19 @@ if (grid) {
 /* fai la tua domanda */
 var form = $('#blForm');
 if (form) {
-  var err = $('#blErr'), ok = $('#blOk'), btn = $('button[type=submit]', form), area = form.elements.testo;
-  var esempi = { domanda: 'Esempio: devo rifare il tetto di una casa del 1970. Da dove comincio?', esperienza: 'Esempio: abbiamo rifatto il bagno. Il preventivo era chiaro, ma…' };
-  $$('input[name=tipo]', form).forEach(function (r) { r.addEventListener('change', function () { area.placeholder = esempi[r.value] || ''; }); });
+  var err = $('#blErr'), ok = $('#blOk'), btn = $('button[type=submit]', form);
   var errore = function (msg, html) { err.hidden = false; if (html) err.innerHTML = msg; else err.textContent = msg; };
   form.addEventListener('submit', function (e) {
     e.preventDefault(); err.hidden = true;
-    var f = form.elements, tipo = f.tipo.value === 'esperienza' ? 'esperienza' : 'domanda';
-    var testo = f.testo.value.trim(), nome = f.nome.value.trim(), ct = f.contatto.value.trim(), comune = f.comune.value.trim();
-    var mail = /@/.test(ct), cifre = ct.replace(/\D/g, '');
-    if (testo.length < 12) { errore(tipo === 'domanda' ? 'Scrivi la tua domanda.' : 'Racconta la tua esperienza.'); f.testo.focus(); return; }
-    if (!nome) { errore('Scrivi il tuo nome: resta riservato.'); f.nome.focus(); return; }
-    if (mail ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct) : cifre.length < 8) { errore('Lascia un numero WhatsApp o una email, per risponderti.'); f.contatto.focus(); return; }
-    if (!f.privacy.checked) { errore('Per inviare serve la conferma sull\'informativa privacy.'); f.privacy.focus(); return; }
-    var nm = nome.split(/\s+/), pub = f.pubblica.checked;
+    var f = form.elements, testo = f.testo.value.trim(), nome = f.nome.value.trim(), tel = f.telefono.value.trim(), cifre = tel.replace(/\D/g, '');
+    if (testo.length < 12) { errore('Scrivi la tua domanda.'); f.testo.focus(); return; }
+    if (cifre.length < 8 || cifre.length > 15) { errore('Scrivi il tuo numero WhatsApp: ci serve per risponderti.'); f.telefono.focus(); return; }
+    var nm = nome.split(/\s+/).filter(Boolean);
     var dati = {
-      tipo: 'procedura', nome: nm[0] || '', cognome: nm.slice(1).join(' '), telefono: mail ? '' : ct, email: mail ? ct : '', canale_contatto: mail ? 'email' : 'whatsapp', comune: comune, regione: '',
-      lavoro: { origine: 'sito-2027', richiesta: 'informazioni', inizio: '', descrizione: (tipo === 'domanda' ? 'Domanda' : 'Esperienza') + ' dal blog «Come non farti fregare»', lavori: [], livello: '', indirizzo: '',
-        note: testo + '\n\nPubblicazione sul blog senza nome: ' + (pub ? 'sì' : 'no'), sopralluogo_richiesto: '', preferenze_impresa: [], consulenza: '', piano: '',
-        pagina: 'Blog · ' + tipo, documenti: [], importo: null, pagamento: '', non_sa_cosa_fare: false },
+      tipo: 'procedura', nome: nm[0] || 'Lettore del blog', cognome: nm.slice(1).join(' '), telefono: tel, email: '', canale_contatto: 'whatsapp', comune: '', regione: '',
+      lavoro: { origine: 'sito-2027', richiesta: 'informazioni', inizio: '', descrizione: 'Domanda dal blog «Come non farti fregare»', lavori: [], livello: '', indirizzo: '',
+        note: testo + '\n\nRispondere su WhatsApp. Pubblicazione sul blog: solo dopo aver chiesto il consenso, e senza nome.', sopralluogo_richiesto: '', preferenze_impresa: [], consulenza: '', piano: '',
+        pagina: 'Blog · domanda', documenti: [], importo: null, pagamento: '', non_sa_cosa_fare: false },
       quotazione: null, impresa_scelta: null, appuntamento: null, utm: ORIG, referrer: ORIG.referrer || document.referrer || '', pagina_ingresso: ORIG.ingresso || location.pathname,
       consensi: { privacy: true, condivisione_imprese: false, marketing: false }, sito_web: f.sito_web.value, meta_ads: null
     };
@@ -111,8 +105,8 @@ if (form) {
         track('generate_lead', { tipo: 'domanda_blog' });
         form.hidden = true; ok.hidden = false; ok.focus(); ok.scrollIntoView({ block: 'center' });
       } else {
-        var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent((tipo === 'domanda' ? 'Domanda per il blog EdilMen: ' : 'La mia esperienza, per il blog EdilMen: ') + testo.slice(0, 900) + ' [G-blog]');
-        errore('Invio non riuscito. Riprova tra poco, oppure <a href="' + esc(link) + '" target="_blank" rel="noopener" data-wa>mandala su WhatsApp</a>: il testo è già pronto.', true);
+        var link = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Domanda per il blog EdilMen: ' + testo.slice(0, 900) + ' [G-blog]');
+        errore('Invio non riuscito. Riprova tra poco, oppure <a href="' + esc(link) + '" target="_blank" rel="noopener" data-wa="riserva">mandala su WhatsApp</a>: il testo è già pronto.', true);
       }
     };
     fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
@@ -120,6 +114,18 @@ if (form) {
       .catch(function () { finito(false); });
   });
 }
+
+/* in fondo a ogni risposta: si scrive la domanda e il tasto apre WhatsApp con il testo già pronto e il codice della guida */
+$$('form[data-scrivi]').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = (f.elements.text.value || '').trim().slice(0, 900);
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent((t || f.getAttribute('data-scrivi')) + ' [' + GUIDA + ']');
+    track('contatto_whatsapp', { pagina: GUIDA, dove: 'fondo', con_testo: t ? 'si' : 'no' });
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (x) {} } else location.href = url;
+  });
+});
 
 /* anteprima di una bozza dell'area admin */
 var hub = document.body.classList.contains('bl-hub'), qs = new URLSearchParams(location.search), slug = qs.get('a');

@@ -7,7 +7,7 @@ cat: energia
 cover: fotovoltaico-2.webp
 alt: Casa con pannelli fotovoltaici sul tetto al tramonto
 lead: I kit da balcone sì, entro certi limiti. Fino a 350 W si collegano a una presa dedicata; da 350 a 800 W serve l'elettricista. In ogni caso va fatta la comunicazione al distributore. I kit da 3 o 6 kW con accumulo si possono comprare, ma non collegare da soli. Per evitare fregature guarda certificazioni, fissaggi e promesse.
-domanda: Ho visto i kit fotovoltaici da balcone e quelli da 3 kW con accumulo. Posso installarli da solo? Come evito le fregature?
+domanda: Ho visto i kit fotovoltaici da balcone e quelli da 3 kW con accumulo. Posso montarli da solo? Come faccio a non prendere una fregatura?
 calc: Calcola il prezzo di un impianto vero
 pk: fotovoltaico
 breve:
@@ -89,7 +89,7 @@ cat: regole
 cover: serramenti-1.webp
 alt: Soggiorno dopo la ristrutturazione, con finestre nuove in legno
 lead: Nel 2027 il bonus ristrutturazione non scende: 50% sulla prima casa in cui abiti, 36% sulla seconda casa e negli altri casi. Ecco cosa c'è di concreto, cosa cambia e gli errori che lo fanno perdere.
-domanda: Nel 2027 il bonus ristrutturazione resta al 50%? Che cosa comprende e che cosa devo fare per non perderlo?
+domanda: Scusate, nel 2027 il bonus ristrutturazione resta al 50%? Che cosa comprende e che cosa devo fare per non perderlo?
 vedi: bonus-ristrutturazione-2026, bonus-casa-cosa-controllare-prima-del-contratto, bandi-casa-trentino-veneto-dove-trovarli
 calc: Calcola il prezzo dei lavori
 breve:
@@ -186,7 +186,7 @@ cat: regole
 cover: involucro-1.webp
 alt: Casa ristrutturata con facciata in intonaco e legno, montagne sullo sfondo
 lead: No: nessuno ti obbliga a rifare casa entro una data. Non ci sono sanzioni per il proprietario che non ristruttura. E nessuna norma europea vieta di vendere o affittare una casa in classe G. Ma la direzione è segnata, e le case che consumano molto lo sentono già.
-domanda: Con la direttiva Case Green dal 2030 dovrò ristrutturare per forza? Ci sono sanzioni, e potrò ancora vendere la mia casa?
+domanda: Ho letto della direttiva Case Green e non ho capito: dal 2030 dovrò ristrutturare per forza? Ci sono sanzioni? E la mia casa potrò ancora venderla?
 calc: Calcola il prezzo dei lavori
 breve:
 - La direttiva fissa **obiettivi per gli Stati**, non obblighi per il singolo proprietario.
@@ -260,7 +260,7 @@ cat: regole
 cover: guide.jpg
 alt: Proprietario e tecnico con casco si stringono la mano in una casa da ristrutturare
 lead: Dipende dal lavoro: tinteggiare è libero, spostare un muro no. I permessi si chiedono allo Sportello unico per l'edilizia del Comune, e il tecnico serve per tutto ciò che tocca muri, strutture o volumi. Ecco come capire in due minuti che pratica ti serve.
-domanda: Devo ristrutturare casa: quali permessi servono, a chi li chiedo e quando è obbligatorio un tecnico?
+domanda: Devo ristrutturare casa e con i permessi non so da dove partire. Quali servono, a chi li chiedo e quando è obbligatorio un tecnico?
 vedi: cila-scia-edilizia-libera-che-permesso-serve
 calc: Calcola il prezzo dei lavori
 breve:
@@ -350,7 +350,7 @@ cat: regole
 cover: operaio.webp
 alt: Tecnico con casco e tablet davanti a un edificio con i ponteggi
 lead: Per legge non serve «l'architetto»: serve un tecnico abilitato quando c'è una pratica da firmare. Quale tecnico, dipende dal lavoro.
-domanda: Per ristrutturare casa è meglio un architetto o un geometra? Quando è obbligatorio e come si paga?
+domanda: Per ristrutturare casa mi serve un architetto o basta un geometra? Quando è obbligatorio, e come si paga?
 vedi: come-scegliere-impresa-edile
 calc: Calcola il prezzo dei lavori
 breve:
@@ -439,7 +439,7 @@ cat: regole
 cover: esterni-1.webp
 alt: Casa di campagna in zona agricola, con pergolato, giardino e ulivo
 lead: Sul terreno agricolo non si costruisce casa perché «è mio». Si può costruire ciò che serve a un'azienda agricola, con regole strette. E una casetta con le ruote non è una scorciatoia.
-domanda: Ho un terreno agricolo: posso costruirci una casa, o almeno metterci una casa mobile o un prefabbricato?
+domanda: Ho un terreno agricolo: posso costruirci una casa? O almeno metterci una casa mobile o un prefabbricato?
 calc: Calcola il prezzo dei lavori
 breve:
 - In zona agricola costruisce **chi fa agricoltura di mestiere**, per l'azienda. Le regole precise sono regionali e comunali.

@@ -7,7 +7,7 @@ cat: energia
 cover: involucro-0.webp
 alt: Casa a due piani con cappotto termico sulla facciata bianca e giardino
 lead: Meglio il cappotto termico esterno, quando si può: elimina i punti freddi e non ruba spazio. Interno solo se la facciata non si può toccare. Gli svantaggi veri sono ponteggi, spessori da adattare e una posa che non perdona errori. E due centimetri non fanno il lavoro di dodici.
-domanda: Voglio fare il cappotto termico: meglio esterno o interno? Quali sono gli svantaggi, e quelli sottili da 2 cm funzionano davvero?
+domanda: Buongiorno, vorrei fare il cappotto termico a casa ma non so se è meglio esterno o interno. Che svantaggi ha? E quelli sottili da 2 cm funzionano davvero?
 calc: Calcola il prezzo del cappotto
 breve:
 - È un **sistema** di cinque strati, non un semplice pannello.
@@ -107,7 +107,7 @@ cat: energia
 cover: impianti-0.webp
 alt: Quadro elettrico e caldaia a parete in un locale di servizio
 lead: Da solo puoi guardare tre cose. Nel quadro c'è il salvavita? C'è la messa a terra? Esistono i documenti dell'impianto elettrico? La certezza te la dà la verifica di un tecnico abilitato. Si rifà quando i cavi sono vecchi o sottili o manca la terra; se l'impianto è sano, si adegua.
-domanda: Ho comprato una casa con l'impianto elettrico vecchio. Come capisco se è a norma e che cosa devo rifare?
+domanda: Ciao, ho comprato una casa con l'impianto elettrico vecchio. Come faccio a capire se è a norma? Devo rifare tutto o solo una parte?
 calc: Calcola il prezzo dell'impianto elettrico
 breve:
 - Tre pezzi: **contatore**, **quadro** con le protezioni, **linee** verso luci e prese.
@@ -181,7 +181,7 @@ cat: energia
 cover: pavimenti-0.webp
 alt: Soggiorno con pavimento in legno posato a spina
 lead: Stesso caldo, due modi di darlo. Il pavimento scalda piano e con acqua tiepida. I termosifoni scaldano in fretta con acqua più calda. La scelta dipende da casa, lavori e generatore.
-domanda: Sto ristrutturando: meglio il riscaldamento a pavimento o i termosifoni? Quando conviene l'uno e quando l'altro?
+domanda: Sto ristrutturando casa e non so decidermi: riscaldamento a pavimento o termosifoni? Quando conviene l'uno e quando l'altro?
 calc: Calcola il prezzo dei lavori
 breve:
 - **Pavimento**: acqua a 30–35 °C, ideale con la pompa di calore, ma vanno rifatti i pavimenti.
@@ -254,7 +254,7 @@ cat: energia
 cover: impianti-1.webp
 alt: Locale tecnico con pompa di calore e serbatoio dell'acqua calda
 lead: La pompa di calore non brucia niente: sposta calore dall'aria di fuori all'acqua dell'impianto, tre o quattro kWh per ogni kWh di corrente. Con i termosifoni funziona se sono abbastanza grandi per lavorare a temperatura più bassa. Molte macchine lavorano anche a −15 o −20 °C, ma rendono meno quando fuori gela.
-domanda: Tutti mi parlano della pompa di calore. Come funziona, va bene con i termosifoni e scalda anche quando fuori gela?
+domanda: Tutti mi parlano della pompa di calore, ma non ho capito bene come funziona. Va bene anche con i termosifoni? E quando fuori gela scalda lo stesso?
 vedi: pompa-di-calore-conto-termico
 calc: Calcola il prezzo della pompa di calore
 pk: bolletta
@@ -333,7 +333,7 @@ cat: energia
 cover: fotovoltaico-1.webp
 alt: Casa con pannelli fotovoltaici sul tetto e garage con batteria
 lead: Si parte dai consumi, non dai metri quadri e nemmeno dal tetto. Per la pompa di calore dalla bolletta del gas, per il fotovoltaico dalla corrente che usi. Il risparmio lo fa l'energia che usi subito: quella ceduta alla rete vale molto meno. Qui sotto i tre conti, passo per passo.
-domanda: Vorrei mettere pompa di calore e fotovoltaico insieme. Come calcolo la potenza che mi serve e quanto risparmio in bolletta?
+domanda: Vorrei mettere insieme pompa di calore e fotovoltaico. Come faccio a capire che potenza mi serve? E in bolletta quanto si risparmia davvero?
 vedi: pompa-di-calore-conto-termico
 calc: Calcola il prezzo dell'impianto
 pk: bolletta
@@ -436,7 +436,7 @@ cat: energia
 cover: fotovoltaico-0.webp
 alt: Pannelli fotovoltaici su un tetto in tegole
 lead: Sì: puoi mettere i pannelli sul tetto comune per il tuo appartamento anche se gli altri non lo fanno, e non serve il voto dell'assemblea. Ma solo su una parte del tetto, e senza danneggiare nessuno. Oppure potete farlo insieme e dividervi l'energia.
-domanda: Abito in condominio: posso mettere il fotovoltaico sul tetto solo per il mio appartamento, senza aspettare l'assemblea?
+domanda: Abito in condominio e vorrei il fotovoltaico sul tetto solo per il mio appartamento. Posso farlo senza aspettare l'assemblea?
 vedi: bandi-casa-trentino-veneto-dove-trovarli
 calc: Calcola il prezzo del fotovoltaico
 pk: fotovoltaico

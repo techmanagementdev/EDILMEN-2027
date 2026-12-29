@@ -7,7 +7,7 @@ cat: costi
 cover: bagno-1.webp
 alt: Bagno ristrutturato con lavabo d'appoggio su mobile in legno e doccia
 lead: Rifare lo stesso bagno può costare il doppio a seconda di sei scelte. Ecco quali sono, cosa guardare nel preventivo e dove si risparmia senza pentirsi.
-domanda: Devo rifare il bagno. Da che cosa dipende il prezzo e come posso risparmiare senza pentirmene?
+domanda: Devo rifare il bagno. Da che cosa dipende il prezzo? E dove posso risparmiare senza pentirmene dopo?
 vedi: quanto-costa-ristrutturare-bagno-trentino
 calc: Calcola il prezzo del bagno
 pk: bagno
@@ -102,7 +102,7 @@ cat: costi
 cover: bonus.jpg
 alt: Uomo alla scrivania di sera tra fogli e preventivi
 lead: Non confrontare i totali. Riporta i preventivi sulle stesse voci, in una tabella unica: quantità, che cosa è compreso, livello dei materiali. Solo allora il prezzo più basso è davvero il più basso.
-domanda: Ho due preventivi per ristrutturare casa, scritti in modo diverso e con totali lontani. Come li confronto?
+domanda: Ho in mano due preventivi per ristrutturare casa: sono scritti in modo diverso e i totali sono lontani. Come faccio a confrontarli?
 vedi: come-leggere-preventivo-edile, come-scegliere-impresa-edile
 calc: Calcola il prezzo dei lavori
 breve:
@@ -190,7 +190,7 @@ cat: costi
 cover: nuova-1.webp
 alt: Casa nuova con facciata in legno e intonaco e giardino
 lead: Tra legno e muratura la differenza sul totale è più piccola di quanto si crede: pesano di più finiture, impianti, fondazioni e terreno. Il confronto vale solo allo stesso livello: grezzo, grezzo avanzato o chiavi in mano. O si confrontano le stesse cose, o non si confronta niente.
-domanda: Voglio costruire casa da zero: costa meno in legno o in muratura? Quali costi devo confrontare davvero?
+domanda: Vogliamo costruire casa da zero. Costa meno in legno o in muratura? Quali costi dobbiamo confrontare davvero?
 vedi: come-scegliere-impresa-edile
 calc: Calcola il prezzo della casa nuova
 pk: casa
@@ -279,7 +279,7 @@ cat: costruire
 cover: home-paesaggio.webp
 alt: Vallata alpina con lago, terreni e una casa sul pendio
 lead: Un terreno edificabile sulla carta può essere un pessimo affare nella realtà. Dieci controlli da fare prima di firmare, e i casi in cui è meglio lasciar perdere.
-domanda: Sto per comprare un terreno edificabile. Che cosa devo controllare prima di firmare?
+domanda: Sto per comprare un terreno edificabile. Che cosa devo controllare prima di firmare, per non avere sorprese?
 calc: Calcola il prezzo della casa nuova
 pk: casa
 breve:
@@ -369,7 +369,7 @@ cat: costruire
 cover: nuova-0.webp
 alt: Casa nuova a due piani appena finita
 lead: Casa prefabbricata non vuol dire scadente, e nemmeno per forza economica. Vuol dire costruita in fabbrica e montata in pochi giorni. Ecco quali sistemi costano meno, cosa li fa durare e cosa cambia da zona a zona.
-domanda: Una casa prefabbricata costa davvero meno? Meglio in legno o in cemento, e quanto dura?
+domanda: Una casa prefabbricata costa davvero meno? È meglio in legno o in cemento? E quanto dura?
 calc: Calcola il prezzo della casa nuova
 pk: casa
 breve:
@@ -451,7 +451,7 @@ cat: vivere
 cover: nuova-2.webp
 alt: Casa moderna con grandi vetrate e montagne sullo sfondo
 lead: Il futuro dell'abitare è già cominciato: meno case nuove, più case rifatte. Famiglie più piccole e più anziane, energia prodotta sul tetto, impianti elettrici al posto del gas. Sette tendenze già in corso, con i numeri.
-domanda: Come cambierà il modo di abitare in Italia nei prossimi anni? Su che cosa conviene puntare se sistemo casa adesso?
+domanda: Sto sistemando casa adesso e mi chiedo come cambierà il modo di abitare in Italia nei prossimi anni. Su che cosa conviene puntare?
 calc: Calcola il prezzo dei lavori
 breve:
 - Si costruirà poco e si rinnoverà molto: nel Nord-Est **più di sei case su dieci** sono di prima del 1981.

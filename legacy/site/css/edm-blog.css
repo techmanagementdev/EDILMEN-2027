@@ -2,8 +2,8 @@
    Si carica dopo edm-pagine.css (testata, piede, colori). Pagine scritte da tools_blog.py.
    Colori del sito: blu #001E6C, azzurro #0066E6, giallo #FFC21A. Titoli Manrope, testi Inter.
    Regola di lettura: una colonna, testo grande, un disegno per risposta.
-   Tasti WhatsApp: verdi e sempre tasti veri, in cima alla risposta, nelle interruzioni del testo e in fondo.
-   Accanto a ognuno il tasto giallo del calcolatore, con la stessa scritta breve della testata. */
+   Dal 30/12/2026 domanda e risposta sono messaggi di una chat (blocco «stile chat» in fondo a questo file).
+   Tasti: «Scrivici su WhatsApp» verde e «Calcola il prezzo» giallo, sempre insieme: in cima, nelle interruzioni, in fondo. */
 .bl{--navy:#001E6C;--blue:#0066E6;--blue-d:#0052BA;--sun:#FFC21A;--ink:#0B1B4A;--ink2:#34446E;--muted:#5B6B94;--line:#DCE4F3;--soft:#EEF4FF;--mark:#FFE566;
   --risk:#B3261E;--risk-soft:#FDECEA;--wa:#25D366;--wa-d:#1FC25C;--wa-soft:#E8FAEF;--wa-line:#B5EBCB;
   --disp:'Manrope',Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
@@ -54,23 +54,12 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-tempo svg{flex:none}
 
 /* la domanda e la risposta */
-.bl-q,.bl-a,.bl-let{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.bl-q{border-left:5px solid var(--sun);margin:0 0 10px}
-.bl-a{border-left:5px solid var(--blue);margin:0 0 18px}
-.bl-chi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font-size:13px;line-height:1.3;color:var(--muted)}
-.bl-chi b{font:800 12px/1.2 var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--navy)}
-.bl-chi img{width:34px;height:34px;border-radius:10px;flex:none}
 .bl-ast{font:800 15px/1 var(--disp);letter-spacing:.16em;color:var(--navy);vertical-align:-3px}
-.bl-q blockquote,.bl-let blockquote{margin:0}
-.bl-q blockquote p{margin:0;font:700 clamp(18px,4.7vw,21px)/1.4 var(--disp);color:var(--navy)}
 .bl-lead{margin:0 0 12px;font-size:18px;line-height:1.55}
 .bl-breve{margin:0 0 12px;padding:12px 14px 12px 34px;background:var(--soft);border-radius:12px;font-size:16px;line-height:1.5}
 .bl-breve li{margin:5px 0}
 .bl-breve li::marker{color:var(--blue)}
 .bl-avv{margin:0 0 12px;padding:10px 12px;background:#FFF7DB;border:1px solid #F0D686;border-radius:12px;font-size:15px;line-height:1.5}
-.bl-cover{margin:0 0 16px}
-.bl-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--soft)}
-@media (min-width:700px){.bl-cover img{aspect-ratio:auto;height:320px}}
 
 /* indice della risposta */
 .bl-toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px;margin:0 0 6px}
@@ -126,30 +115,12 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-calc{margin:22px 0}
 
 /* WhatsApp: in cima alla risposta (.su), nelle interruzioni del testo, sotto il modulo delle domande */
-.bl-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:30px 0 6px;padding:14px 16px;background:var(--wa-soft);border:1.5px solid var(--wa-line);border-radius:16px}
-.bl-band p{margin:0;flex:1 1 240px;font-size:16px;line-height:1.45;color:var(--ink)}
-.bl-band p b{display:block;font:800 17px/1.3 var(--disp);color:var(--navy)}
-.bl-band.su{margin:14px 0 0}
 .bl-due{display:flex;flex-wrap:wrap;gap:8px 10px}
 .bl-due .bl-btn,.bl-end-a .bl-btn{min-height:50px;font-size:16.5px;white-space:nowrap}
-.bl-voi .bl-band{margin:18px 0 0;max-width:640px}
 
 /* domande frequenti */
-.bl-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0}
-.bl-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;padding:13px 14px;font:700 16px/1.35 var(--disp);color:var(--navy)}
-.bl-faq summary::-webkit-details-marker{display:none}
-.bl-faq summary::after{content:"+";flex:none;font:800 20px/1 var(--disp);color:var(--blue)}
-.bl-faq details[open] summary::after{content:"−"}
-.bl-faq details p{margin:0;padding:0 14px 14px;font-size:16px;line-height:1.6}
 
 /* chiusura: dubbi, perché questo spazio, fonti, altre risposte */
-.bl-end{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin:34px 0 0}
-.bl-end h2{font:800 22px/1.15 var(--disp);color:#fff;margin:0 0 4px}
-.bl-end p{margin:0;color:#DCE6FF;font-size:16px;line-height:1.45}
-.bl-end > div:first-child{flex:1 1 260px}
-.bl-end-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bl-end .bl-wa,.bl-hero .bl-wa{box-shadow:none}
-.bl-end .bl-lnk{color:#fff;flex-basis:100%}
 .bl-mis{margin:16px 0 0;padding:14px 16px;border:1.5px solid var(--navy);border-radius:16px;background:#fff}
 .bl-mis b{display:block;font:800 12px/1.2 var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
 .bl-mis p{margin:0;font-size:16px;line-height:1.55;color:var(--ink2)}
@@ -163,29 +134,15 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
 .bl-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit!important}
 .bl-card:hover{border-color:var(--blue)}
-.bl-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft)}
-.bc-b{display:flex;flex-direction:column;gap:7px;padding:12px 14px 14px;min-width:0;flex:1}
 .bc-q{font-size:15px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .bc-t{font:800 17px/1.22 var(--disp);color:var(--navy);text-wrap:balance}
 .bc-m{font-size:13px;color:var(--muted);margin-top:auto;padding-top:2px}
-@media (min-width:760px){.bl-card.big{grid-column:span 2;flex-direction:row}.bl-card.big img{width:46%;aspect-ratio:auto;min-height:230px}.bl-card.big .bc-b{justify-content:center;padding:20px}
-  .bl-card.big .bc-t{font-size:24px}.bl-card.big .bc-q{font-size:17px}}
-@media (max-width:599px){.bl-card:not(.big) img{display:none}.bl-card:not(.big){border-left:4px solid var(--sun)}.bl-grid{gap:10px}}
-.bl-rel .bl-card img{display:none}
-.bl-rel .bl-card{border-left:4px solid var(--sun)}
 
 /* pagina del blog: apertura, come funziona, filtri */
 .bl-hero{background:linear-gradient(160deg,#001E6C 0%,#0A3AA8 100%);color:#fff;border-radius:22px;border:3px solid var(--sun);padding:20px 22px 20px;margin:2px 0 14px}
 .bl-kick{margin:0;font:800 13px/1.2 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#C9D8FF}
 .bl-hero h1{font:800 clamp(27px,7vw,44px)/1.08 var(--disp);letter-spacing:-.02em;color:#fff;margin:8px 0 8px;text-wrap:balance;max-width:20em}
 .bl-sub{margin:0 0 14px;color:#DCE6FF;font-size:16px;line-height:1.5;max-width:46em}
-.bl-hero-a{display:flex;flex-wrap:wrap;gap:10px}
-@media (max-width:599px){.bl-hero{padding:16px 16px 16px;border-radius:18px}.bl-hero-a > *{flex:1 1 100%}}
-.bl-come ol{list-style:none;counter-reset:p;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
-.bl-come li{counter-increment:p;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 54px}
-.bl-come li::before{content:counter(p);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--navy);font:800 16px/30px var(--disp);text-align:center}
-.bl-come b{display:block;font:800 16px/1.3 var(--disp);color:var(--navy)}
-.bl-come span{display:block;font-size:15px;line-height:1.45;color:var(--ink2)}
 .bl-hub .bl-mis{margin:0 0 22px}
 .bl-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 8px}
 .bl-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 320px;padding:2px 0}
@@ -203,18 +160,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* fai la tua domanda */
 .bl-voi{margin:40px 0 0;padding:20px;background:#fff;border:1.5px solid var(--navy);border-radius:20px;scroll-margin-top:76px}
 .bl-voi h2{font:800 clamp(22px,5.4vw,28px)/1.15 var(--disp);color:var(--navy);margin:0 0 6px;text-wrap:balance}
-.bl-voi-t p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--ink2);max-width:44em}
-.bl-lettori{display:grid;gap:10px;margin:0 0 16px}
-.bl-let{border-left:5px solid var(--sun)}
-.bl-let blockquote p{margin:0;font:700 17px/1.45 var(--disp);color:var(--navy)}
-.bl-ris{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.55}
 .bl-form{display:grid;gap:12px;max-width:640px}
-.bl-tipo{display:flex;gap:8px;border:0;margin:0;padding:0;min-width:0}
-.bl-tipo label{flex:1}
-.bl-tipo input{position:absolute;opacity:0;width:1px;height:1px}
-.bl-tipo span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:700 15px/1.2 var(--body);color:var(--navy);cursor:pointer;text-align:center;padding:6px 10px}
-.bl-tipo input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
-.bl-tipo input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
 .bl-f{display:grid;gap:5px;min-width:0}
 .bl-f > span{font:700 14px/1.3 var(--body);color:var(--navy)}
 .bl-f input,.bl-f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;font-size:16px;line-height:1.45}
@@ -222,8 +168,6 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-f input:focus,.bl-f textarea:focus{border-color:var(--blue);outline:0}
 .bl-f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .bl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.bl-ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--ink2)}
-.bl-ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy)}
 .bl-err{margin:0;font-size:15px;font-weight:600;color:var(--risk)}
 .bl-form .bl-btn{justify-self:start;min-width:220px}
 .bl-form .bl-btn[disabled]{opacity:.6;cursor:default}
@@ -235,4 +179,93 @@ button,input,textarea{font:inherit;color:inherit}
 /* anteprima di una bozza scritta dall'area admin (indirizzo /blog?a=...) */
 .bl-bozza{background:#FFF7DB;border:1px solid #F0D686;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 14px}
 
-@media print{.em-top,.bl-prog,.bl-band,.bl-end,.bl-rel,.ftr{display:none!important}body.bl{background:#fff!important;font-size:12pt}.bl-faq details p{display:block}}
+@media print{.em-top,.bl-prog,.ch-act,.ch-in,.bl-rel,.ftr{display:none!important}body.bl{background:#fff!important;font-size:12pt}.bl-faq details p{display:block}}
+
+/* ================= stile chat (30/12/2026) =================
+   Domanda e risposta come in una chat: la domanda a destra, verde; EdilMen a sinistra, bianco, un messaggio per argomento.
+   Niente orari, spunte o stati «online»: sono domande vere riportate in breve, non la copia di una chat. */
+.bl{--ch-bg:#F2EDE5;--ch-me:#DCF7D5;--ch-top:#0B5D4D;--ch-nome:#0A7A5A;--ch-meta:#5A6B62;--ch-ink:#0B2B1A}
+.bl-hub .bl-wrap{max-width:900px}
+.bl-head h1{margin:10px 0 8px}
+.bl-head .bl-meta{margin:0 0 12px}
+.ch{border:1px solid #E2DACE;border-radius:18px;overflow:hidden;background:var(--ch-bg)}
+.ch-top{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--ch-top);color:#fff}
+.ch-top img{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover}
+.ch-top p{margin:0;display:grid;line-height:1.25;min-width:0}
+.ch-top b{font:800 16px/1.2 var(--disp)}
+.ch-top span{font-size:13px;color:#CDE8DF}
+.ch-body{padding:8px 12px 14px;background:var(--ch-bg) radial-gradient(rgba(11,93,77,.06) 1.2px,transparent 1.4px) 0 0/18px 18px}
+.ch-day{display:block;width:max-content;max-width:100%;margin:6px auto 10px;padding:5px 12px;border-radius:99px;background:#fff;color:var(--ch-meta);font:600 13px/1.25 var(--body);box-shadow:0 1px 1px rgba(11,27,74,.08)}
+h2.ch-day{margin:22px auto 10px;font-weight:700;font-size:13px}
+.ch-m{display:flex;margin:7px 0}
+.ch-m.me{justify-content:flex-end}
+.ch-b{position:relative;min-width:0;max-width:100%;padding:10px 13px 11px;background:#fff;border-radius:0 16px 16px 16px;box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.ch-b::before{content:"";position:absolute;top:0;left:-8px;border-top:11px solid #fff;border-left:8px solid transparent}
+.ch-m.me .ch-b{max-width:92%;background:var(--ch-me);border-radius:16px 0 16px 16px;color:var(--ch-ink)}
+.ch-m.me .ch-b::before{left:auto;right:-8px;border-top-color:var(--ch-me);border-left:0;border-right:8px solid transparent}
+.ch-m.ed + .ch-m.ed .ch-b{border-radius:16px}
+.ch-m.ed + .ch-m.ed .ch-b::before{display:none}
+.ch-b > :first-child{margin-top:0}
+.ch-b > :last-child{margin-bottom:0}
+.ch-n{display:block;margin:0 0 4px;font:800 13.5px/1.2 var(--disp);color:var(--ch-nome)}
+.ch-q .ch-b{padding:11px 14px 8px}
+.ch-q blockquote{margin:0}
+.ch-q blockquote p{margin:0;font:700 clamp(18px,4.9vw,21px)/1.38 var(--disp);color:var(--ch-ink)}
+.ch-who{margin:6px 0 0;text-align:right;font-size:13px;line-height:1.2;color:var(--ch-meta)}
+.ch-who .bl-ast{font-size:13px;letter-spacing:.12em;color:var(--ch-meta);vertical-align:-2px}
+.ch-m.me h3{margin:0;font:700 16.5px/1.4 var(--disp);color:var(--ch-ink)}
+.ch-b p{margin:8px 0}
+.ch-b .bl-lead{margin:0 0 10px}
+.ch-b .bl-breve{margin:0}
+.bl .body .ch-m.ed .ch-b{width:100%}
+.bl .body .ch-b h2{margin:2px 0 8px;font-size:clamp(19px,5vw,22px)}
+.bl .body .ch-b > :first-child{margin-top:0}
+.bl .body .ch-b > :last-child{margin-bottom:0}
+.ch .bl-toc{margin:8px 0;border:0;border-radius:14px;box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+/* riga dei tasti tra un messaggio e l'altro */
+.ch-act{display:grid;justify-items:center;gap:6px;margin:12px 0}
+.ch-act > p{margin:0;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ch-meta);font:600 13px/1.3 var(--body);text-align:center}
+.ch .bl-due{justify-content:center;gap:8px;width:100%}
+.ch .bl-due > *{flex:0 1 auto}
+.ch .bl-wa,.ch .bl-btn{min-height:48px;padding:9px 16px;border-radius:99px;font-size:15.5px;white-space:nowrap;box-shadow:0 1px 2px rgba(11,27,74,.18)}
+.ch .bl-wa .wai,.ch .bl-btn .wai{width:20px;height:20px}
+button.bl-wa{cursor:pointer}
+@media (max-width:479px){.ch .bl-due > *{flex:1 1 100%}}
+/* in fondo alla risposta: si scrive la domanda */
+.ch-in{display:grid;gap:8px;margin:0;padding:10px 12px 12px;background:#E9E2D7;border-top:1px solid #DDD3C4}
+.ch-in textarea{display:block;width:100%;min-height:52px;resize:vertical;border:0;border-radius:22px;padding:13px 16px;background:#fff;font-size:16px;line-height:1.4;box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.ch-in textarea:focus{outline:2px solid var(--wa);outline-offset:0}
+.ch-in-n{margin:0;text-align:center;font-size:13px;line-height:1.45;color:var(--ch-meta)}
+.ch-in-n a{color:var(--ch-nome)!important;font-weight:700}
+/* elenco: ogni voce è una domanda con la risposta di EdilMen sotto */
+.bl-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px 18px;margin:8px 0 4px}
+.bl-card,.bl-card:not(.big),.bl-rel .bl-card{display:grid;gap:5px;align-content:start;background:none;border:0;border-radius:0;overflow:visible}
+.bc-q{justify-self:end;display:block;max-width:92%;overflow:visible;-webkit-line-clamp:unset;padding:9px 12px;border-radius:16px 0 16px 16px;background:var(--ch-me);color:var(--ch-ink);font:700 16px/1.4 var(--disp);box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.bc-r{justify-self:start;display:grid;gap:3px;max-width:94%;padding:9px 12px;border-radius:0 16px 16px 16px;background:#fff;box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.bc-r b{font:800 13px/1.2 var(--disp);color:var(--ch-nome)}
+.bc-t{font:700 15.5px/1.3 var(--disp);color:var(--navy);text-decoration:underline;text-decoration-color:#B9C8EA;text-underline-offset:3px}
+.bl-card:hover .bc-t{text-decoration-color:var(--blue)}
+.bc-m{margin:0;padding:0;font-size:13px;color:var(--ch-meta)}
+.bl-rel{margin-top:26px}
+.bl-rel .bl-grid{padding:12px;border-radius:16px;background:var(--ch-bg)}
+/* pagina del blog */
+.bl-hero{background:none;color:var(--ink);border:0;border-radius:0;padding:0;margin:6px 0 14px}
+.bl-kick{color:var(--ch-nome)}
+.bl-hero h1{color:var(--navy);font-size:clamp(26px,6.4vw,38px);margin:6px 0 8px}
+.bl-sub{margin:0;color:var(--ink2)}
+.bl-tools{margin:14px 0 6px}
+.bl-conta{color:var(--ch-meta)}
+.bl-hub .bl-mis{margin:18px 0 0}
+/* modulo: domanda, numero WhatsApp, nome facoltativo */
+.bl-voi{margin:8px 0 0;padding:0;background:none;border:0;border-radius:0}
+.bl-form{gap:10px;max-width:none;margin:8px 0 0;padding:12px;border-radius:16px;background:#E9E2D7}
+.bl-f > span{color:var(--ch-ink)}
+.bl-f > span i{font-style:normal;font-weight:500;color:var(--ch-meta)}
+.bl-f input,.bl-f textarea{border:0;border-radius:14px;box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.bl-f textarea{min-height:86px;border-radius:18px;padding:13px 16px}
+.bl-f input:focus,.bl-f textarea:focus{outline:2px solid var(--wa);outline-offset:0}
+.bl-form .bl-btn{justify-self:stretch;min-width:0}
+.bl-nota{margin:0;font-size:13px;line-height:1.45;color:var(--ch-meta)}
+.bl-ok{margin:8px 0 0}
+@media (min-width:600px){.bl-form .bl-btn{justify-self:start;min-width:240px}}
+@media print{.ch-act,.ch-in,.bl-rel,.ftr{display:none!important}.ch,.ch-body,.ch-top{background:none!important;border:0}}

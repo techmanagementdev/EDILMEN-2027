@@ -7,7 +7,7 @@ cat: vivere
 cover: interni-1.webp
 alt: Soggiorno luminoso con divano e pavimento in legno
 lead: Il telesoccorso è un buon inizio, ma da solo non basta: va indossato, e chi sviene non lo preme. Rendono la casa più sicura pochi dispositivi che lavorano da soli: sensori di caduta, luci notturne, sensori di gas, fumo e acqua. Con la domotica per anziani l'obiettivo non è la casa intelligente: è che mamma o papà restino a casa loro in sicurezza.
-domanda: I miei genitori sono anziani e vivono da soli. Quali soluzioni rendono la casa più sicura? Il telesoccorso basta?
+domanda: I miei genitori sono anziani e vivono da soli. Che cosa posso mettere in casa per renderla più sicura? Il telesoccorso basta?
 calc: Calcola il prezzo dei lavori
 breve:
 - Parti dai **rischi veri**: cadute, notte, gas e acqua dimenticati, porta di casa.
@@ -84,7 +84,7 @@ cat: vivere
 cover: cucina-0.webp
 alt: Cucina bianca e luminosa con finestra
 lead: Smaltire tutto da soli non si può: bruciare o interrare i rifiuti è vietato. Ma con una compostiera e qualche regola una buona parte si può ridurre e gestire in casa, pagando anche meno tassa.
-domanda: Posso smaltire da solo i rifiuti di casa e i calcinacci di un piccolo lavoro? La compostiera conviene?
+domanda: Posso smaltire da solo i rifiuti di casa e i calcinacci di un piccolo lavoro? E la compostiera conviene?
 calc: Calcola il prezzo dei lavori
 breve:
 - In casa puoi gestire l'**organico** e ridurre il resto.
@@ -160,7 +160,7 @@ cat: vivere
 cover: interni-2.webp
 alt: Soggiorno con arredamento completo, divano chiaro e pavimento in legno
 lead: Spesso sì: i pacchetti di arredamento completo fanno risparmiare tempo, e spesso soldi, se sai che cosa c'è dentro. Il prezzo lo fanno cucina, elettrodomestici, trasporto e montaggio.
-domanda: Ho finito i lavori e devo arredare tutta la casa. I pacchetti di arredamento completo convengono?
+domanda: Ho finito i lavori e adesso devo arredare tutta la casa. I pacchetti di arredamento completo convengono davvero?
 calc: Calcola il prezzo dei lavori
 breve:
 - Cinque strade: pacchetto di catena, pacchetto di showroom, progetto d'interni, su misura, noleggio.
@@ -240,7 +240,7 @@ cat: vivere
 cover: esterni-0.webp
 alt: Striscia di giardino con prato accanto a un vialetto
 lead: Per un orto sul balcone bastano pochi vasi. Con dieci metri di giardino o uno scaffale con le luci giuste fai di più. Così porti in tavola insalata, erbe e pomodori per buona parte dell'anno.
-domanda: Ho solo un balcone e pochi metri di giardino. Che cosa posso coltivare, e l'idroponica in casa funziona?
+domanda: Ho solo un balcone e pochi metri di giardino. Che cosa posso coltivare? E l'idroponica in casa funziona davvero?
 calc: Calcola il prezzo dei lavori esterni
 breve:
 - **Fuori**: cassoni rialzati e orto verticale rendono molto in poco spazio.
@@ -323,7 +323,7 @@ cat: immobili
 cover: permessi.jpg
 alt: Uomo al telefono in una casa vecchia da sistemare
 lead: Su una casa ereditata ci sono subito tre imposte: quella di successione, spesso zero tra genitori e figli, più ipotecaria e catastale. Poi, ogni anno, l'IMU sulle case in cui non si abita. Per vendere serve l'accordo di tutti: se manca, ogni erede può chiedere al giudice la divisione.
-domanda: Abbiamo ereditato una casa in due fratelli. Che tasse si pagano, che documenti servono, e che cosa succede se uno non vuole vendere?
+domanda: Io e mio fratello abbiamo ereditato una casa. Che tasse si pagano e che documenti servono? E se uno dei due non vuole vendere?
 calc: Calcola il prezzo dei lavori
 breve:
 - **Subito**: imposta di successione, spesso zero tra genitori e figli, più ipotecaria e catastale.
@@ -422,7 +422,7 @@ cat: immobili
 cover: prezzi.jpg
 alt: Uomo di spalle guarda il panorama da un soggiorno luminoso
 lead: Non esiste la zona giusta per tutti. Esistono cinque criteri che separano le zone che terranno il valore da quelle che rischiano di perderlo. Qui li trovi con i dati per leggerli.
-domanda: Vorrei comprare casa, al mare o in montagna, anche come investimento. Dove conviene guardando ai prossimi anni?
+domanda: Vorrei comprare casa, al mare o in montagna, anche come investimento. Dove conviene, guardando ai prossimi anni?
 calc: Calcola il prezzo dei lavori
 breve:
 - Il mercato regge: **767 mila compravendite** nel 2025, prezzi a **+4%** nel terzo trimestre 2026.
