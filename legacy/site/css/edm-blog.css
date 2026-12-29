@@ -2,7 +2,8 @@
    Si carica dopo edm-pagine.css (testata, piede, colori). Pagine scritte da tools_blog.py.
    Colori del sito: blu #001E6C, azzurro #0066E6, giallo #FFC21A. Titoli Manrope, testi Inter.
    Regola di lettura: una colonna, testo grande, un disegno per risposta.
-   Tasti WhatsApp: verdi e sempre tasti veri, in cima alla risposta, nelle interruzioni del testo e in fondo. */
+   Tasti WhatsApp: verdi e sempre tasti veri, in cima alla risposta, nelle interruzioni del testo e in fondo.
+   Accanto a ognuno il tasto giallo del calcolatore, con la stessa scritta breve della testata. */
 .bl{--navy:#001E6C;--blue:#0066E6;--blue-d:#0052BA;--sun:#FFC21A;--ink:#0B1B4A;--ink2:#34446E;--muted:#5B6B94;--line:#DCE4F3;--soft:#EEF4FF;--mark:#FFE566;
   --risk:#B3261E;--risk-soft:#FDECEA;--wa:#25D366;--wa-d:#1FC25C;--wa-soft:#E8FAEF;--wa-line:#B5EBCB;
   --disp:'Manrope',Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
@@ -35,6 +36,8 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:14px;border:0;cursor:pointer;
   background:var(--sun);color:var(--navy)!important;font:800 16px/1.2 var(--disp);text-decoration:none;text-align:center}
 .bl-btn:hover{filter:brightness(.96)}
+.bl-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.bl-btn .wai{flex:none;width:22px;height:22px}
 .bl-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:11px 20px;border-radius:14px;border:0;
   background:var(--wa);color:var(--navy)!important;font:800 16.5px/1.2 var(--disp);text-decoration:none;text-align:center;white-space:nowrap;box-shadow:0 5px 14px rgba(18,140,74,.26)}
 .bl-wa:hover{background:var(--wa-d)}
@@ -127,6 +130,8 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-band p{margin:0;flex:1 1 240px;font-size:16px;line-height:1.45;color:var(--ink)}
 .bl-band p b{display:block;font:800 17px/1.3 var(--disp);color:var(--navy)}
 .bl-band.su{margin:14px 0 0}
+.bl-due{display:flex;flex-wrap:wrap;gap:8px 10px}
+.bl-due .bl-btn,.bl-end-a .bl-btn{min-height:50px;font-size:16.5px;white-space:nowrap}
 .bl-voi .bl-band{margin:18px 0 0;max-width:640px}
 
 /* domande frequenti */
@@ -225,7 +230,7 @@ button,input,textarea{font:inherit;color:inherit}
 .bl-ok{background:#E8F5EC;border:1px solid #BFE3CB;border-radius:14px;padding:14px 16px;color:#14532D}
 .bl-ok b{font:800 18px/1.2 var(--disp)}
 .bl-ok p{margin:4px 0 0;font-size:16px}
-@media (max-width:599px){.bl-voi{padding:16px}.bl-form .bl-btn{width:100%}.bl-end-a > .bl-btn,.bl-end-a > .bl-wa,.bl-band .bl-wa{flex:1 1 100%}}
+@media (max-width:599px){.bl-voi{padding:16px}.bl-form .bl-btn{width:100%}.bl-end-a > .bl-btn,.bl-end-a > .bl-wa,.bl-band .bl-wa,.bl-due,.bl-due .bl-btn{flex:1 1 100%}}
 
 /* anteprima di una bozza scritta dall'area admin (indirizzo /blog?a=...) */
 .bl-bozza{background:#FFF7DB;border:1px solid #F0D686;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 14px}

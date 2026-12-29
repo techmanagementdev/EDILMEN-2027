@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 4, 4                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 5, 5                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -140,7 +140,7 @@ def blocchi(righe, a):
             if nome not in FIG: sys.exit(f'{slug}: disegno mancante: {nome}')
             out.append(f'<figure class="fig">{FIG[nome]}<figcaption>{inline(dida, slug)}</figcaption></figure>'); i += 1
         elif ln.startswith('@calc'):
-            out.append(f'<p class="bl-calc"><a class="bl-btn" href="{e(cta(a))}">{e(a["calc"])} <span aria-hidden="true">→</span></a></p>'); i += 1
+            out.append(f'<p class="bl-calc">{tasto_calc(a, "testo")}</p>'); i += 1
         elif ln.startswith('@gate'):
             i += 1                      # il blocco di registrazione della simulazione non è online
         else:
@@ -290,10 +290,25 @@ def tasto_wa(a, testo, dove=''):
     msg = f'Ciao EdilMen, ho letto la risposta «{a["title"].split(":")[0]}» e ho una domanda. [{codice(a["slug"])}]' if a else 'Ciao EdilMen, ho una domanda sui lavori di casa. [G-blog]'
     return f'<a class="bl-wa" href="{e(wa(msg))}" target="_blank" rel="noopener" data-wa="{dove}">{ICO_WA}{testo}</a>'
 
-def banda_wa(a, domanda, dove, cls=''):
-    """Riquadro con il tasto WhatsApp: in cima alla risposta, nelle interruzioni del testo, nella pagina del blog."""
-    return (f'<aside class="bl-band{" " + cls if cls else ""}"><p><b>{domanda}</b> Scrivici per un consulto gratuito.</p>'
-            + tasto_wa(a, 'Scrivici su WhatsApp', dove) + '</aside>')
+ICO_CALC = ('<svg class="wai" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/>'
+            '<rect x="8" y="5.6" width="8" height="3.4" rx=".8" fill="currentColor"/>'
+            + ''.join(f'<circle cx="{x}" cy="{y}" r="1.15" fill="currentColor"/>' for y in (12.6, 16.6) for x in (9, 12, 15)) + '</svg>')
+DUE = 'Scrivici per un consulto gratuito, o prova il calcolatore: in pochi minuti vedi quanto costano i lavori.'
+
+def tasto_calc(a, dove=''):
+    """Tasto giallo verso il calcolatore. La scritta è sempre la stessa, breve, come nel tasto in testata;
+    il nome completo («Calcola il prezzo del cappotto») resta per chi usa un lettore di schermo."""
+    nome = f' aria-label="{e(a["calc"])}"' if a and a.get('calc', '').startswith('Calcola il prezzo ') else ''
+    return f'<a class="bl-btn" href="{e(cta(a) if a else "/?da=G-blog#preventivo")}"{nome} data-calc="{dove}">{ICO_CALC}Calcola il prezzo</a>'
+
+def banda_wa(a, domanda, dove, cls='', calc=True):
+    """Riquadro con i due tasti: WhatsApp e, accanto, il calcolatore. In cima alla risposta e nelle interruzioni del testo.
+    Con calc=False resta solo WhatsApp (sotto il modulo delle domande)."""
+    if not calc:
+        return (f'<aside class="bl-band{" " + cls if cls else ""}"><p><b>{domanda}</b> Scrivici per un consulto gratuito.</p>'
+                + tasto_wa(a, 'Scrivici su WhatsApp', dove) + '</aside>')
+    return (f'<aside class="bl-band{" " + cls if cls else ""}"><p><b>{domanda}</b> {DUE}</p>'
+            f'<div class="bl-due">{tasto_wa(a, "Scrivici su WhatsApp", dove)}{tasto_calc(a, dove)}</div></aside>')
 
 def con_bande(a):
     """Il testo della risposta con i tasti WhatsApp nelle interruzioni: uno a metà, due (a un terzo e a due terzi) nelle risposte lunghe.
@@ -302,7 +317,7 @@ def con_bande(a):
     tot = len(corpo)
     pos = [m.start() for m in re.finditer(r'<h2 ', corpo)]
     lung = len(re.sub(r'<[^>]+>', '', corpo))
-    quante = 2 if lung >= 4200 and len(pos) >= 5 else 1 if lung >= 1500 and len(pos) >= 2 else 0
+    quante = 2 if lung >= 4100 and len(pos) >= 5 else 1 if lung >= 1500 and len(pos) >= 2 else 0
     cand = [p for p in pos[1:] if 0.15 <= p / tot <= 0.85 and 'bl-calc' not in corpo[max(0, p - 300):p]]
     scelte = []
     for obiettivo in {0: [], 1: [0.5], 2: [0.34, 0.67]}[quante]:
@@ -370,8 +385,8 @@ def pagina_guida(a, tutte):
             f'<figure class="bl-cover"><img src="{a["cover"]}" alt="{e(a["alt"])}" width="{w}" height="{h}" fetchpriority="high"></figure>'
             + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
             + f'<div class="body" id="risposta">{corpo}</div>{faq}'
-            '<section class="bl-end"><div><h2>Hai ancora dei dubbi?</h2><p>Scrivici per un consulto gratuito.</p></div>'
-            f'<div class="bl-end-a">{tasto_wa(a, "Scrivici su WhatsApp", "fondo")}<a class="bl-btn" href="{e(cta(a))}">{e(a["calc"])} <span aria-hidden="true">→</span></a>'
+            f'<section class="bl-end"><div><h2>Hai ancora dei dubbi?</h2><p>{DUE}</p></div>'
+            f'<div class="bl-end-a">{tasto_wa(a, "Scrivici su WhatsApp", "fondo")}{tasto_calc(a, "fondo")}'
             '<a class="bl-lnk" href="/blog#scrivi">Oppure fai la tua domanda sul blog</a></div></section>'
             + MISSIONE + f'<section class="bl-src">{fonti}<p class="bl-agg">{agg} Sono informazioni generali: per il tuo caso senti un tecnico o un professionista.</p></section>'
             + rel + '</article></main>' + PIEDE + CODA)
@@ -435,7 +450,7 @@ def pagina_indice(tutte):
             '<p class="bl-err" id="blErr" role="alert" hidden></p>'
             '<button class="bl-btn" type="submit">Invia a EdilMen</button></form>'
             '<div class="bl-ok" id="blOk" hidden tabindex="-1"><b>Ricevuta, grazie.</b><p>Ti rispondiamo al contatto che hai lasciato.</p></div>'
-            + banda_wa(None, 'Preferisci la chat?', 'modulo') + '</section>'
+            + banda_wa(None, 'Preferisci la chat?', 'modulo', calc=False) + '</section>'
             '</main>' + PIEDE + CODA)
 
 # ---------------------------------------------------------------- home e llms.txt

@@ -46,10 +46,12 @@ if (bar && art) {
 var toc = $('.bl-toc');
 if (toc && window.matchMedia('(min-width:700px)').matches) toc.open = true;
 
-/* clic su WhatsApp: si conta solo se le statistiche sono accettate */
+/* clic su WhatsApp e sul calcolatore: si contano solo se le statistiche sono accettate */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('[data-wa]');
   if (a) track('contatto_whatsapp', { pagina: GUIDA, dove: a.getAttribute('data-wa') || '' });
+  var c = e.target.closest && e.target.closest('[data-calc]');
+  if (c) track('apri_calcolatore', { pagina: GUIDA, dove: c.getAttribute('data-calc') || '' });
 });
 
 /* elenco: argomenti e ricerca */
