@@ -80,6 +80,18 @@ if (grid) {
 }
 
 /* fai la tua domanda */
+/* modalità rapida: «Scopri di più» apre i dettagli; un link a un titolo interno li apre da solo */
+var piu = $('#dettagli');
+if (piu) {
+  var apriDettagli = function () {
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (x) {}
+    var el = id && document.getElementById(id);
+    if (el && piu.contains(el) && !piu.open) { piu.open = true; el.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', apriDettagli); apriDettagli();
+  piu.addEventListener('toggle', function () { if (piu.open) track('apri_dettagli', { pagina: GUIDA }); });
+}
+
 var form = $('#blForm');
 if (form) {
   var err = $('#blErr'), ok = $('#blOk'), btn = $('button[type=submit]', form);

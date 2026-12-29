@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 6, 6                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 7, 7                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -353,10 +353,10 @@ MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Ques
             '<a href="/#chi-siamo">Chi siamo</a> · <a href="/#guide">Perché costa meno</a></p></aside>')
 
 def scheda(a, grande=False):
-    """Una voce dell'elenco: la domanda come messaggio (a destra) e, sotto, la risposta di EdilMen con titolo, argomento e minuti."""
+    """Una voce dell'elenco: la domanda come messaggio (a destra) e, sotto, l'inizio della risposta di EdilMen con «Scopri di più»."""
     return (f'<a class="bl-card" href="/blog/{a["slug"]}/" data-cat="{a["cat"]}" data-t="{e((a["title"] + " " + a["keyword"] + " " + a["domanda"] + " " + a["excerpt"]).lower())}">'
             f'<span class="bc-q">{e(a["domanda"])}</span>'
-            f'<span class="bc-r"><b>EdilMen</b><span class="bc-t">{e(a["title"])}</span><span class="bc-m">{CATN[a["cat"]]} · {a["read"]} min di lettura</span></span></a>')
+            f'<span class="bc-r"><b>EdilMen</b><span class="bc-x">{e(a["excerpt"])}</span><span class="bc-m">{CATN[a["cat"]]} · {a["read"]} min<em>Scopri di più <span aria-hidden="true">→</span></em></span></span></a>')
 
 # ---------------------------------------------------------------- pagina di una guida
 def pagina_guida(a, tutte):
@@ -403,9 +403,12 @@ def pagina_guida(a, tutte):
             f'<div class="ch-b"><blockquote><p>{e(a["domanda"])}</p></blockquote>'
             '<p class="ch-who"><span class="vh">Domanda di una persona che ci ha scritto.</span><span class="bl-ast" aria-hidden="true">*****</span> · nome riservato</p></div></div>'
             + msg(f'<b class="ch-n">EdilMen</b>{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}', 'ed', ' role="group" aria-label="Risponde EdilMen"')
-            + tasti(a, 'cima', 'Hai un dubbio? Il consulto è gratuito.')
+            # modalità rapida: dopo la risposta diretta, «Scopri di più» apre i dettagli (che restano nella pagina, anche per Google)
+            + f'<details class="ch-piu" id="dettagli"><summary><span class="piu-a">Scopri di più · {a["read"]} min di lettura</span><span class="piu-c">Chiudi i dettagli</span></summary>'
             + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
-            + f'<div class="body" id="risposta">{corpo}</div>{faq}'
+            + f'<div class="body" id="risposta">{corpo}</div></details>'
+            + tasti(a, 'cima', 'Hai un dubbio? Il consulto è gratuito.')
+            + faq
             + msg(f'<p><b>Hai ancora dei dubbi?</b> {DUE}</p>')
             + '</div>' + barra_scrivi(a) + '</div>'
             + MISSIONE + f'<section class="bl-src">{fonti}<p class="bl-agg">{agg} Sono informazioni generali: per il tuo caso senti un tecnico o un professionista.</p></section>'
@@ -475,7 +478,7 @@ def aggiorna_home(tutte):
     nuove = [a for a in tutte if a['nuova']]
     scelte = [next(a for a in nuove if a['slug'] == s) for s in ('bonus-ristrutturazione-2027', 'preventivo-ristrutturazione-casa-esempio-confronto', 'rifare-il-bagno-cosa-fa-il-prezzo',
               'permessi-ristrutturazione-casa-a-chi-chiedere', 'cappotto-termico-come-funziona', 'casa-ereditata-tasse-imu-documenti')]
-    card = lambda a: (f'<a class="qa-c" href="/blog/{a["slug"]}/"><i>{CATN[a["cat"]]}</i><span>{e(a["domanda"])}</span><b>{e(a["title"])}</b><small>Risponde EdilMen · {a["read"]} min di lettura</small></a>')
+    card = lambda a: (f'<a class="qa-c" href="/blog/{a["slug"]}/"><i>{CATN[a["cat"]]}</i><span>{e(a["domanda"])}</span><p><b>EdilMen</b>{e(a["excerpt"])}</p><small>{a["read"]} min di lettura<em>Scopri di più →</em></small></a>')
     blocco = ('<!--EDM-QA-->'
               '<style>.qa-h{margin:0 0 26px}.qa-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}'
               '.qa-c{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #DCE4F3;border-radius:16px;padding:14px 16px;text-decoration:none;color:#0B1B4A}'
@@ -483,6 +486,8 @@ def aggiorna_home(tutte):
               '.qa-c span{align-self:flex-end;max-width:94%;background:#DCF7D5;color:#0B2B1A;border-radius:14px 0 14px 14px;padding:8px 11px;font-size:15px;line-height:1.4;font-weight:600}.qa-c b{font:800 17px/1.25 Manrope,Inter,sans-serif;color:#001E6C}.qa-c small{font-size:13px;color:#5B6B94;margin-top:auto}'
               '.qa-a{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px}.qa-a a{font-weight:700;color:#0066E6}@media(max-width:640px){.qa-l .qa-c:nth-child(n+4){display:none}}'
               '.qa-a .qa-b{background:#FFC21A;color:#001E6C;text-decoration:none;font:800 15px Manrope,Inter,sans-serif;padding:12px 18px;border-radius:12px}'
+              '.qa-c p{margin:0;align-self:flex-start;background:#F4F7FC;border-radius:0 14px 14px 14px;padding:8px 11px;font-size:15px;line-height:1.45;color:#0B1B4A;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}'
+              '.qa-c p b{display:block;font:800 12.5px/1.3 Manrope,Inter,sans-serif;color:#0A7A5A}.qa-c small{display:flex;justify-content:space-between;gap:10px}.qa-c small em{font-style:normal;font-weight:800;color:#0A7A5A}'
               '.qa-d{margin:4px 0 0}.qa-d summary{cursor:pointer;font-weight:700;color:#001E6C;padding:8px 0}.qa-d ul{columns:2 280px;margin:6px 0 0;padding-left:18px}.qa-d li{margin:5px 0;break-inside:avoid}.qa-d a{color:#0066E6}</style>'
               '<div class="qa-h"><h2>Domande e risposte</h2><p class="pgsub">Per chi ristruttura o costruisce senza essere del mestiere: domande vere e la risposta di EdilMen, da leggere in pochi minuti. I nomi sono riservati.</p>'
               f'<p class="qa-a"><a class="qa-b" href="/blog">Tutte le {len(tutte)} risposte</a><a href="/blog#scrivi">Fai la tua domanda</a></p>'

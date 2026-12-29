@@ -269,3 +269,16 @@ button.bl-wa{cursor:pointer}
 .bl-ok{margin:8px 0 0}
 @media (min-width:600px){.bl-form .bl-btn{justify-self:start;min-width:240px}}
 @media print{.ch-act,.ch-in,.bl-rel,.ftr{display:none!important}.ch,.ch-body,.ch-top{background:none!important;border:0}}
+/* modalità rapida (30/12/2026): domanda, risposta diretta, poi «Scopri di più» apre i dettagli */
+.ch-piu{margin:8px 0}
+.ch-piu > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 16px;border-radius:14px;background:#fff;color:var(--ch-nome);font:800 16px/1.2 var(--disp);box-shadow:0 1px 1.5px rgba(11,27,74,.14)}
+.ch-piu > summary::-webkit-details-marker{display:none}
+.ch-piu > summary::after{content:"";flex:none;width:9px;height:9px;margin-top:-5px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}
+.ch-piu[open] > summary::after{margin-top:4px;transform:rotate(-135deg)}
+.ch-piu .piu-c,.ch-piu[open] .piu-a{display:none}
+.ch-piu[open] .piu-c{display:inline}
+.ch-piu[open] > summary{margin-bottom:8px;min-height:44px;background:rgba(255,255,255,.8);color:var(--ch-meta);font-weight:700;font-size:14.5px}
+.ch-piu[open] + .ch-act{display:none}
+.bc-x{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.45;color:var(--ink)}
+.bc-m{display:flex;justify-content:space-between;gap:10px}
+.bc-m em{font-style:normal;font-weight:800;color:var(--ch-nome);white-space:nowrap}
