@@ -303,3 +303,34 @@ button.bl-wa{cursor:pointer}
 /* blog vero (30/12/2026, 09:54): sotto il titolo due frasi dirette, poi solo domande e risposte */
 .bl-intro{margin:8px 0 0;max-width:46em;font-size:15.5px;line-height:1.5;color:var(--ink2)}
 .bl-intro a{font-weight:700;white-space:nowrap}
+/* domanda, risposta, altre domande (30/12/2026, 14:57): tre parti con inizio e fine chiari; la risposta è tutta in vista, senza «Scopri di più»; i due tasti stanno nella fascia verde */
+.bl-art .ch-top{flex-wrap:wrap;row-gap:8px}
+.bl-art .ch-top p{flex:1 1 0}
+.ch-cta{display:flex;gap:8px;margin-left:auto}
+.ch .ch-cta .bl-wa,.ch .ch-cta .bl-btn{min-height:44px;padding:8px 14px;font-size:15px;box-shadow:none}
+.ch .ch-cta .wai{width:19px;height:19px}
+@media (max-width:659px){
+  .ch-cta{flex:1 0 100%;margin:0 0 3px}
+  .ch .ch-cta .bl-wa{flex:1 1 0;justify-content:center}
+  .ch .ch-cta .bl-btn{flex:1.45 1 0;justify-content:center}
+  .ch-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+.ch-sez{display:flex;align-items:center;gap:10px;margin:20px 0 9px;font:800 12.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.ch-sez::before,.ch-sez::after{content:"";flex:1;height:2px;border-radius:2px;background:currentColor;opacity:.3}
+.ch-sez span{flex:none;padding:6px 13px;border-radius:99px;color:#fff}
+.ch-sez.q{color:var(--ch-nome)}.ch-sez.q span{background:var(--ch-nome)}
+.ch-sez.r{color:var(--navy)}.ch-sez.r span{background:var(--navy)}
+.ch-sez.x{color:var(--ch-meta)}.ch-sez.x span{background:var(--ch-meta)}
+.ch-body > .ch-sez:first-child{margin-top:6px}
+.ch-ris{margin:0 0 4px;background:#fff;border-radius:16px;border-top:5px solid var(--navy);box-shadow:0 1px 2px rgba(11,27,74,.16);overflow:hidden}
+.ch-ris .ch-m{margin:0}
+.ch-ris .ch-b{width:100%;max-width:none;padding:14px 14px 15px;border-radius:0!important;box-shadow:none;background:none}
+.ch-ris .ch-b::before{display:none}
+.ch-ris .body > .ch-m{border-top:1px solid #E4E8F1}
+.ch .ch-ris .bl-toc{margin:0 14px 13px;border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.ch-ris .ch-act{margin:0;padding:12px 14px;border-top:1px solid #E4E8F1;background:#F6F3EE}
+.ch-fine{margin:0;padding:11px 14px 12px;border-top:2px solid var(--navy);background:#EEF2FA;color:var(--navy);font:700 13.5px/1.4 var(--body)}
+@media print{.ch-cta{display:none!important}}
+.ch-top .ch-cta span{font:inherit;color:inherit}
+@media (max-width:659px){.ch-cta{flex-wrap:wrap}}
+@media (max-width:389px){.ch .ch-cta .bl-wa,.ch .ch-cta .bl-btn{padding:8px 10px;font-size:14.5px;gap:6px}}
