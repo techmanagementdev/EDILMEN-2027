@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 10, 8                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 11, 8                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]
@@ -309,10 +309,26 @@ def ch_top(sotto='<span>Risponde a chi ristruttura o costruisce</span>', azioni=
             f'<p><b>EdilMen</b>{sotto}</p>{azioni}</div>')
 CH_TOP = ch_top()
 
+ETI_WA = '<span><span class="ch-l">Scrivici su </span>WhatsApp</span>'   # sul telefono si legge «WhatsApp»: i due tasti stanno su una riga
+
+def impila(corpo):
+    """Tabelle leggibili sul telefono: da tre colonne in su ogni riga diventa una scheda (la prima cella fa da titolo,
+    le altre hanno davanti il nome della colonna). Qui si scrive in ogni cella il nome della sua colonna; il resto lo fa il foglio di stile."""
+    def tab(m):
+        t = m.group(0)
+        teste = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<th[^>]*>([\s\S]*?)</th>', t)]
+        if len(teste) < 3: return t
+        def riga(r):
+            celle = re.findall(r'<td[^>]*>[\s\S]*?</td>', r.group(0))
+            if len(celle) != len(teste): return r.group(0)
+            return '<tr>' + celle[0] + ''.join(c.replace('<td', f'<td data-th="{e(teste[i])}"', 1) for i, c in enumerate(celle[1:], 1)) + '</tr>'
+        return re.sub(r'<tr>[\s\S]*?</tr>', riga, t).replace('<table', '<table data-pila', 1)
+    return re.sub(r'<table[\s\S]*?</table>', tab, corpo)
+
 def tasti_testata(a):
     """I due tasti dentro la fascia verde scuro della chat, sempre in vista in cima alla risposta.
     Sul telefono la scritta del primo è «WhatsApp» (le parole «Scrivici su» restano per i lettori di schermo), così stanno su una riga."""
-    return ('<div class="ch-cta">' + tasto_wa(a, '<span><span class="ch-l">Scrivici su </span>WhatsApp</span>', 'testata') + tasto_calc(a, 'testata') + '</div>')
+    return ('<div class="ch-cta">' + tasto_wa(a, ETI_WA, 'testata') + tasto_calc(a, 'testata') + '</div>')
 
 def sez(testo, tipo):
     """Etichetta che dice dove comincia una parte della pagina: domanda, risposta, altre domande."""
@@ -328,12 +344,12 @@ def msg(dentro, chi='ed', attr=''):
 def tasti(a, dove, etichetta=''):
     """Riga compatta con i due tasti, tra un messaggio e l'altro: WhatsApp e calcolatore."""
     return ('<div class="ch-act">' + (f'<p>{etichetta}</p>' if etichetta else '')
-            + f'<div class="bl-due">{tasto_wa(a, "Scrivici su WhatsApp", dove)}{tasto_calc(a, dove)}</div></div>')
+            + f'<div class="bl-due">{tasto_wa(a, ETI_WA, dove)}{tasto_calc(a, dove)}</div></div>')
 
 def messaggi(a):
     """Il testo della risposta diviso in messaggi, uno per titolo. Tra i messaggi, nelle interruzioni, la riga dei tasti:
     una a metà, due (a un terzo e a due terzi) nelle risposte lunghe; mai subito dopo il tasto del calcolatore né all'inizio o alla fine."""
-    corpo = a['body']
+    corpo = impila(a['body'])
     tot = len(corpo)
     pos = [m.start() for m in re.finditer(r'<h2 ', corpo)]
     lung = len(re.sub(r'<[^>]+>', '', corpo))
@@ -359,7 +375,7 @@ def barra_scrivi(a):
     return (f'<form class="ch-in" action="https://wa.me/{WA}" method="get" target="_blank" rel="noopener" data-scrivi="{e(pronto)}">'
             '<label class="vh" for="chTesto">Scrivi la tua domanda</label>'
             '<textarea id="chTesto" name="text" rows="2" maxlength="900" placeholder="Scrivi qui la tua domanda…"></textarea>'
-            f'<div class="bl-due"><button class="bl-wa" type="submit" data-wa="fondo">{ICO_WA}Scrivici su WhatsApp</button>{tasto_calc(a, "fondo")}</div>'
+            f'<div class="bl-due"><button class="bl-wa" type="submit" data-wa="fondo">{ICO_WA}{ETI_WA}</button>{tasto_calc(a, "fondo")}</div>'
             '<p class="ch-in-n"><a href="/blog#scrivi">Oppure lascia il numero: ti scriviamo noi</a></p></form>')
 
 MISSIONE = ('<aside class="bl-mis"><b>Perché rispondiamo in pubblico</b><p>Per aiutare chi ristruttura o costruisce senza essere del mestiere: pochi minuti di lettura fanno risparmiare tempo e denaro. '
@@ -378,8 +394,6 @@ def pagina_guida(a, tutte):
     w, h = a['dim']
     per_slug = {x['slug']: x for x in tutte}
     corpo, a['bande'] = messaggi(a)
-    indice = ''.join(f'<li><a href="#{k}">{e(t)}</a></li>' for k, t in a['indice'])
-    if a['faq']: indice += '<li><a href="#domande-frequenti">Altre domande</a></li>'
     breve = ('<ul class="bl-breve">' + ''.join(f'<li>{b}</li>' for b in a['breve']) + '</ul>') if a['breve'] else ''
     faq = ''
     if a['faq']:
@@ -417,7 +431,6 @@ def pagina_guida(a, tutte):
             + sez('Risposta', 'r')
             + '<section class="ch-ris" aria-label="La risposta di EdilMen">'
             + msg(f'{nota}<p class="bl-lead">{e(a["excerpt"])}</p>{breve}')
-            + (f'<details class="bl-toc"><summary>In questa risposta</summary><nav aria-label="In questa risposta"><ol>{indice}</ol></nav></details>' if len(a['indice']) > 2 else '')
             + f'<div class="body" id="risposta">{corpo}</div>'
             + f'<p class="ch-fine">{agg}</p></section>'
             + faq
