@@ -1,6 +1,7 @@
 // Richieste dal sito (sopralluogo, computo, convenzione, accesso, informazioni): un solo punto di arrivo.
 // Per ogni richiesta, in parallelo:
-//   1. salvataggio nel vecchio sistema (Supabase, tramite LEGACY_ORIGIN/api/lead): si vede in edilmen.it/app
+//   1. salvataggio nel vecchio sistema (Supabase, tramite LEGACY_ORIGIN/api/lead): si vede in edilmen.it/app.
+//      Solo per le richieste di sopralluogo: le altre il vecchio sistema le rifiuta (vedi salvaVecchio)
 //   2. salvataggio nel Postgres di Railway, se c'è DATABASE_URL (tabella edilmen_richieste)
 //   3. email di avviso: con RESEND_API_KEY (consigliato su Railway) oppure GMAIL_USER + GMAIL_APP_PASSWORD
 //   4. messaggio Telegram: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_IDS (uno o più id separati da virgola)
@@ -103,8 +104,12 @@ async function salvaDb(b, r) {
   return true;
 }
 
-async function salvaVecchio(raw, req, origin) {
+async function salvaVecchio(raw, req, origin, b) {
   if (!origin) return false;
+  // Verificato il 30/12/2026 sul sito vero: il vecchio gestionale accetta solo le richieste con il consenso a condividere
+  // i contatti con le imprese (errore 422, campo consenso_condivisione_imprese). Quel consenso c'è nel sopralluogo e non
+  // nelle altre richieste (convenzione, accesso, informazioni, domande del blog): quelle non gliele mandiamo, e il consenso non si inventa.
+  if (!(b && b.consensi && b.consensi.condivisione_imprese === true)) return false;
   const res = await fetch(origin + '/api/lead', {
     method: 'POST', signal: AbortSignal.timeout(20000),
     headers: { 'Content-Type': 'application/json', 'x-edilmen-proxy': '1', 'x-forwarded-for': req.ip || '', 'user-agent': req.headers['user-agent'] || '' },
@@ -127,7 +132,7 @@ export async function gestisciLead(req, res, origin) {
   const contatto = clean(b.telefono) || clean(b.email);
   if (!contatto) return res.status(400).json({ ok: false, error: 'Manca un contatto' });
   const r = riassunto(b), raw = JSON.stringify(b);
-  const esiti = await Promise.allSettled([salvaVecchio(raw, req, origin), salvaDb(b, r), inviaEmail(r), inviaTelegram(r)]);
+  const esiti = await Promise.allSettled([salvaVecchio(raw, req, origin, b), salvaDb(b, r), inviaEmail(r), inviaTelegram(r)]);
   const nomi = ['vecchio sistema', 'database', 'email', 'telegram'];
   esiti.forEach((e, i) => { if (e.status === 'rejected') console.error('[lead]', nomi[i], e.reason && e.reason.message); });
   const riuscito = (i) => esiti[i].status === 'fulfilled' && esiti[i].value === true;
