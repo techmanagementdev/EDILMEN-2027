@@ -303,3 +303,102 @@ button.bl-wa{cursor:pointer}
 /* blog vero (30/12/2026, 09:54): sotto il titolo due frasi dirette, poi solo domande e risposte */
 .bl-intro{margin:8px 0 0;max-width:46em;font-size:15.5px;line-height:1.5;color:var(--ink2)}
 .bl-intro a{font-weight:700;white-space:nowrap}
+/* domanda, risposta, altre domande (30/12/2026, 14:57): tre parti con inizio e fine chiari; la risposta è tutta in vista, senza «Scopri di più»; i due tasti stanno nella fascia verde */
+.bl-art .ch-top{flex-wrap:wrap;row-gap:8px}
+.bl-art .ch-top p{flex:1 1 0}
+.ch-cta{display:flex;gap:8px;margin-left:auto}
+.ch .ch-cta .bl-wa,.ch .ch-cta .bl-btn{min-height:44px;padding:8px 14px;font-size:15px;box-shadow:none}
+.ch .ch-cta .wai{width:19px;height:19px}
+@media (max-width:659px){
+  .ch-cta{flex:1 0 100%;margin:0 0 3px}
+  .ch .ch-cta .bl-wa{flex:1 1 0;justify-content:center}
+  .ch .ch-cta .bl-btn{flex:1.45 1 0;justify-content:center}
+  .ch-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+.ch-sez{display:flex;align-items:center;gap:10px;margin:20px 0 9px;font:800 12.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.ch-sez::before,.ch-sez::after{content:"";flex:1;height:2px;border-radius:2px;background:currentColor;opacity:.3}
+.ch-sez span{flex:none;padding:6px 13px;border-radius:99px;color:#fff}
+.ch-sez.q{color:var(--ch-nome)}.ch-sez.q span{background:var(--ch-nome)}
+.ch-sez.r{color:var(--navy)}.ch-sez.r span{background:var(--navy)}
+.ch-sez.x{color:var(--ch-meta)}.ch-sez.x span{background:var(--ch-meta)}
+.ch-body > .ch-sez:first-child{margin-top:6px}
+.ch-ris{margin:0 0 4px;background:#fff;border-radius:16px;border-top:5px solid var(--navy);box-shadow:0 1px 2px rgba(11,27,74,.16);overflow:hidden}
+.ch-ris .ch-m{margin:0}
+.ch-ris .ch-b{width:100%;max-width:none;padding:14px 14px 15px;border-radius:0!important;box-shadow:none;background:none}
+.ch-ris .ch-b::before{display:none}
+.ch-ris .body > .ch-m{border-top:1px solid #E4E8F1}
+.ch .ch-ris .bl-toc{margin:0 14px 13px;border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.ch-ris .ch-act{margin:0;padding:12px 14px;border-top:1px solid #E4E8F1;background:#F6F3EE}
+.ch-fine{margin:0;padding:11px 14px 12px;border-top:2px solid var(--navy);background:#EEF2FA;color:var(--navy);font:700 13.5px/1.4 var(--body)}
+@media print{.ch-cta{display:none!important}}
+.ch-top .ch-cta span{font:inherit;color:inherit}
+@media (max-width:659px){.ch-cta{flex-wrap:wrap}}
+@media (max-width:389px){.ch .ch-cta .bl-wa,.ch .ch-cta .bl-btn{padding:8px 10px;font-size:14.5px;gap:6px}}
+/* massima semplicità e leggibilità (30/12/2026, 15:35), dentro la risposta: un solo stile calmo.
+   Il grassetto è scuro (il blu resta ai link), i riquadri non hanno fondo ma una riga colorata a sinistra, le tabelle sul telefono diventano schede, i tasti stanno su una riga */
+.bl-art .bl-head h1{font-size:clamp(22px,5.7vw,34px);line-height:1.15}
+.bl-art .ch-ris .ch-b{padding:18px 16px 19px}
+.bl-art .ch-ris .ch-b p{margin:12px 0}
+.bl-art .ch-ris .ch-b > :first-child{margin-top:0}
+.bl-art .ch-ris .ch-b > :last-child{margin-bottom:0}
+.bl-art .ch-ris .ch-b h2{margin:0 0 10px;font-size:clamp(19.5px,5.1vw,23px)}
+.bl-art .ch-ris .bl-lead{margin:0 0 12px;font:600 18.5px/1.5 var(--body);color:var(--navy)}
+.bl-art .ch-ris .bl-breve{margin:0;padding:0 0 0 22px;background:none;border-radius:0;font-size:inherit;line-height:inherit}
+.bl-art .ch-ris .bl-breve li{margin:8px 0}
+.bl-art .ch-ris li{margin:8px 0}
+.bl-art .ch-ris b.k,.bl-art .ch-ris strong.kw{color:inherit;font-weight:700;box-shadow:none}
+.bl-art .ch-ris mark{background:none;padding:0;font-weight:700}
+.bl-art .ch-ris .co,.bl-art .ch-ris .body .note{margin:18px 0;padding:1px 0 1px 14px;background:none;border:0;border-left:4px solid var(--line);border-radius:0;color:inherit}
+.bl-art .ch-ris .co p{margin:0}
+.bl-art .ch-ris .co p + p{margin-top:8px;padding-top:0;border-top:0}
+.bl-art .ch-ris .col{display:block;margin:0 0 4px;padding:0;border-radius:0;background:none;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.bl-art .ch-ris .trucco{border-left-color:var(--sun)}.bl-art .ch-ris .trucco .col{color:#855A00}
+.bl-art .ch-ris .rischio{border-left-color:var(--risk)}.bl-art .ch-ris .rischio .col{color:var(--risk)}
+.bl-art .ch-ris .nota,.bl-art .ch-ris .body .note{border-left-color:var(--blue)}.bl-art .ch-ris .nota .col{color:var(--blue-d)}
+.bl-art .ch-ris .zona{border-left-color:var(--navy)}.bl-art .ch-ris .zona .col{color:var(--navy)}
+.bl-art .ch-ris .mito{border-left-color:var(--navy)}
+.bl-art .ch-ris .mito p:first-child{color:var(--ink2)}
+.bl-art .ch-ris .mito .col{display:inline;margin:0 6px 0 0;color:var(--muted)}
+.bl-art .ch-ris .mito .col.v{background:none;color:#0A7A5A}
+.bl-art .ch-ris .mito a{color:var(--blue-d)}
+.bl-art .ch-ris .num{display:block;border-left-color:var(--blue)}
+.bl-art .ch-ris .num strong{display:block;margin-bottom:4px;font-size:26px}
+.bl-art .ch-ris .fig{margin:18px 0;padding:0;border:0;border-radius:0}
+.bl-art .ch-ris .tw{margin:16px 0}
+.bl-art .ch-ris .ch-act{padding:12px;background:none;justify-items:stretch}
+.bl-art .ch .bl-due{gap:8px}
+.bl-art .ch-ris .ch-act .bl-due{justify-content:center}
+.bl-art .ch .bl-due .bl-wa,.bl-art .ch .bl-due .bl-btn{min-height:46px;padding:8px 15px;font-size:15.5px}
+.bl-art .ch-in .ch-l{position:static;width:auto;height:auto;clip-path:none}
+@media (max-width:659px){
+  .bl-art .ch .bl-due .bl-wa{flex:1 1 auto;justify-content:center}
+  .bl-art .ch .bl-due .bl-btn{flex:1.45 1 auto;justify-content:center}
+  .bl-art .ch-in .bl-due .bl-wa,.bl-art .ch-in .bl-due .bl-btn{flex:1 1 100%}
+}
+/* i due tasti nel testo su una riga da 360 px in su; se non ci stanno vanno a capo interi, mai tagliati */
+@media (max-width:429px){.bl-art .ch .ch-act .bl-wa,.bl-art .ch .ch-act .bl-btn{padding:8px 10px;font-size:15px;gap:6px}.bl-art .ch .ch-act .wai{width:19px;height:19px}}
+@media (max-width:389px){.bl-art .ch .ch-act .bl-wa,.bl-art .ch .ch-act .bl-btn{padding:8px 9px;font-size:14px;gap:5px}.bl-art .ch .ch-act .wai{width:17px;height:17px}}
+/* misure di lettura: sul computer il testo sale a 18 px (circa 70 caratteri per riga); le scritte piccole non scendono sotto 14,5 px */
+@media (min-width:660px){
+  .bl-art .ch-ris .ch-b{font-size:18px;padding:22px 26px 23px}
+  .bl-art .ch-ris .bl-lead{font-size:20px}
+  .bl-art .ch-ris .tw table{font-size:16px}
+  .bl-art .ch-ris .tw th{font-size:14px}
+  .bl-art .ch-ris .ch-act{padding:14px 26px}
+  .bl-art .ch-fine{padding:13px 26px 14px}
+}
+.bl-art .ch-fine{font-size:14.5px}
+.bl-art .ch-ris .fig figcaption{font-size:15px}
+.bl-art .bl-agg{font-size:14px}
+/* tabelle da tre colonne in su, sul telefono: una scheda per riga, niente scorrimento laterale */
+@media (max-width:659px){
+  .bl-art .ch-ris .tw:has(table[data-pila]){overflow:visible;border:0;border-radius:0;background:none}
+  .bl-art .ch-ris table[data-pila]{display:block;min-width:0;font-size:inherit;line-height:1.5}
+  .bl-art .ch-ris table[data-pila] thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .bl-art .ch-ris table[data-pila] tbody,.bl-art .ch-ris table[data-pila] tr,.bl-art .ch-ris table[data-pila] td{display:block}
+  .bl-art .ch-ris table[data-pila] tr{padding:11px 0;border-top:1px solid var(--line)}
+  .bl-art .ch-ris table[data-pila] tr:last-child{border-bottom:1px solid var(--line)}
+  .bl-art .ch-ris table[data-pila] td{padding:1px 0;border:0}
+  .bl-art .ch-ris table[data-pila] td:first-child{margin-bottom:3px;font:800 17px/1.3 var(--disp);color:var(--navy)}
+  .bl-art .ch-ris table[data-pila] td[data-th]::before{content:attr(data-th) ": ";font-weight:600;color:var(--muted)}
+}
