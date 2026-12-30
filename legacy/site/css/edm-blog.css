@@ -300,3 +300,6 @@ button.bl-wa{cursor:pointer}
 .bl-hub .bl-chips{flex:1 1 100%}
 .ch-act{margin:10px 0}
 .bl-mis p{font-size:15px}
+/* blog vero (30/12/2026, 09:54): sotto il titolo due frasi dirette, poi solo domande e risposte */
+.bl-intro{margin:8px 0 0;max-width:46em;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.bl-intro a{font-weight:700;white-space:nowrap}
