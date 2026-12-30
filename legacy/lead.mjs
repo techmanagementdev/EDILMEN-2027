@@ -29,7 +29,8 @@ export function riassunto(b) {
   const kind = clean(L.richiesta || b.tipo, 40) || 'informazioni';
   const nome = [clean(b.nome, 80), clean(b.cognome, 80)].filter(Boolean).join(' ') || 'Senza nome';
   const tel = clean(b.telefono, 40), mail = clean(b.email, 120);
-  const zona = [clean(b.comune, 80), clean(b.regione, 80)].filter(Boolean).join(', ');
+  const REG = { taa: 'Trentino-Alto Adige', ven: 'Veneto', fvg: 'Friuli-Venezia Giulia' };   // codici del vecchio gestionale
+  const zona = [clean(b.comune, 80), REG[b.regione] || clean(b.regione, 80), L.zona_prezzi && 'prezzi zona ' + clean(L.zona_prezzi, 40)].filter(Boolean).join(', ');
   const wa = tel.replace(/\D/g, '').replace(/^00/, '');
   const waLink = wa ? 'https://wa.me/' + (/^3\d{8,9}$/.test(wa) ? '39' + wa : wa) : '';
   const righe = [
