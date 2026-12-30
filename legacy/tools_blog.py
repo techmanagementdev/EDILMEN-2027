@@ -301,7 +301,7 @@ def tasto_calc(a, dove=''):
     return f'<a class="bl-btn" href="{e(cta(a) if a else "/?da=G-blog#preventivo")}"{nome} data-calc="{dove}">{ICO_CALC}Calcola il prezzo</a>'
 
 ICO_INVIA = '<svg class="wai" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg>'
-INTRO = 'Domande arrivate da chi ristruttura o costruisce, in breve e senza nome. Rispondiamo gratis: ci pagano le imprese, solo sui lavori confermati.'
+INTRO = 'Il blog dove se ne discute: i temi più spinosi, le esperienze di chi ci è passato e i consigli degli esperti, per evitare i problemi prima che arrivino.'
 
 def ch_top(sotto='<span>Risponde a chi ristruttura o costruisce</span>', azioni=''):
     """Testata della chat: mascotte, nome e una riga sotto; a destra, se servono, i tasti (nell'elenco: lente e «Fai una domanda»)."""
@@ -460,14 +460,14 @@ def pagina_indice(tutte):
     titolo = 'Ristrutturare casa: errori da evitare e consigli | EdilMen'
     descr = 'Vuoi ristrutturare o costruire casa e non sei del mestiere? Risposte semplici, da leggere in pochi minuti: errori da evitare, permessi, bonus, preventivi.'
     if len(descr) > 158: AVVISI.append(f'indice: descrizione di {len(descr)} caratteri')
-    ld = [{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Come non farti fregare quando ristrutturi o costruisci', 'url': BASE + '/blog', 'inLanguage': 'it-IT',
+    ld = [{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Come non rimanere fregato quando ristrutturi o costruisci casa', 'url': BASE + '/blog', 'inLanguage': 'it-IT',
            'description': descr, 'publisher': EDITORE, 'audience': PUBBLICO,
            'blogPost': [{'@type': 'BlogPosting', 'headline': a['title'], 'url': f'{BASE}/blog/{a["slug"]}/', 'datePublished': a['date'], 'dateModified': a['mod']} for a in ordine]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': SEZIONE, 'item': BASE + '/blog'}]}]
     return (testa(titolo, descr, '/blog', '/img/blog/guide.jpg', 'website', ld) + '<body class="bl bl-hub" data-guida="G-blog">' + testata('/?da=G-blog#preventivo', SEZIONE)
             + '<main class="bl-wrap" id="elenco-guide">'
-            '<header class="bl-hero"><h1>Come non farti fregare quando ristrutturi o costruisci</h1>'
+            '<header class="bl-hero"><h1>Come non rimanere fregato quando ristrutturi o costruisci casa</h1>'
             f'<p class="bl-intro">{INTRO} <a href="/#chi-siamo">Chi siamo</a></p></header>'
             # nella testata della chat: quante risposte ci sono (cambia con i filtri), la lente che apre la ricerca e «Fai una domanda»
             '<div class="ch">' + ch_top(f'<span id="blConta" aria-live="polite">{len(ordine)} risposte</span>',
