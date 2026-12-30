@@ -5,7 +5,9 @@
 //   3. email di avviso: con RESEND_API_KEY (consigliato su Railway) oppure GMAIL_USER + GMAIL_APP_PASSWORD
 //   4. messaggio Telegram: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_IDS (uno o più id separati da virgola)
 // Variabili: NOTIFY_EMAILS (destinatari, separati da virgola; predefinito edilmen.info@gmail.com), MAIL_FROM.
-// La richiesta è accettata se almeno un canale l'ha ricevuta; altrimenti il sito mostra «Invio non riuscito» e l'email pronta.
+// La richiesta è accettata se l'ha ricevuta almeno un canale che qualcuno guarda (vecchio sistema, email, Telegram);
+// altrimenti il sito mostra «Invio non riuscito» e l'email pronta. Il database da solo non basta: è la copia di sicurezza,
+// da cui una richiesta si recupera sempre (30/12/2026: tre richieste rifiutate dal vecchio sistema erano andate perse).
 
 const TIPI = {
   sopralluogo: 'Sopralluogo da fissare',
@@ -108,9 +110,11 @@ async function salvaVecchio(raw, req, origin) {
     headers: { 'Content-Type': 'application/json', 'x-edilmen-proxy': '1', 'x-forwarded-for': req.ip || '', 'user-agent': req.headers['user-agent'] || '' },
     body: raw,
   });
-  if (!res.ok) throw new Error('legacy ' + res.status);
+  // il motivo del rifiuto va nel registro, senza indirizzi né numeri: serve per correggere il formato che mandiamo
+  const pulito = (t) => String(t || '').replace(/\s+/g, ' ').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '‹email›').replace(/\d{5,}/g, '‹n›').slice(0, 400);
+  if (!res.ok) { let perche = ''; try { perche = pulito(await res.text()); } catch {} throw new Error('legacy ' + res.status + (perche ? ' · ' + perche : '')); }
   let j = {}; try { j = await res.json(); } catch {}
-  if (j.ok === false) throw new Error('legacy rifiutata');
+  if (j.ok === false) throw new Error('legacy rifiutata' + (j.error || j.message ? ' · ' + pulito(j.error || j.message) : ''));
   return true;
 }
 
@@ -126,7 +130,8 @@ export async function gestisciLead(req, res, origin) {
   const esiti = await Promise.allSettled([salvaVecchio(raw, req, origin), salvaDb(b, r), inviaEmail(r), inviaTelegram(r)]);
   const nomi = ['vecchio sistema', 'database', 'email', 'telegram'];
   esiti.forEach((e, i) => { if (e.status === 'rejected') console.error('[lead]', nomi[i], e.reason && e.reason.message); });
-  const ok = esiti.some((e) => e.status === 'fulfilled' && e.value === true);
-  console.log('[lead]', r.kind, ok ? 'ricevuta' : 'NON ricevuta', esiti.map((e, i) => nomi[i] + ':' + (e.status === 'fulfilled' ? (e.value ? 'ok' : 'off') : 'errore')).join(' '));
+  const riuscito = (i) => esiti[i].status === 'fulfilled' && esiti[i].value === true;
+  const ok = riuscito(0) || riuscito(2) || riuscito(3);   // il database (1) è solo la copia di sicurezza
+  console.log('[lead]', r.kind, ok ? 'ricevuta' : (riuscito(1) ? 'NON ricevuta (salvata nel database)' : 'NON ricevuta'), esiti.map((e, i) => nomi[i] + ':' + (e.status === 'fulfilled' ? (e.value ? 'ok' : 'off') : 'errore')).join(' '));
   return res.status(ok ? 200 : 502).json({ ok });
 }

@@ -2360,7 +2360,7 @@ body[data-page=gd] .top:not(.mopen) .links .lcalc,body[data-page=ga] .top:not(.m
 <div class="pgh pg1"><div class="pghin"><div class="pght"><h1 id="acT">Accedi a <span class="h4u nb">EdilMen</span></h1></div></div></div>
 <div class="pgin"><div class="acg">
 <article class="acc"><div class="kicker">Agenzie, operatori immobiliari, privati</div><h2>Area clienti</h2>
-<ul><li><b>Storico</b> di quotazioni, ricerche e computi acquistati</li><li><b>Studio di fattibilità</b> di un’operazione immobiliare: basta il link di Google Maps · 29 € IVA inclusa</li><li><b>Stima del costo di costruzione</b> · 29 € IVA inclusa</li><li><b>Sopralluogo</b> per un nuovo lavoro: proponi tu data e luogo</li><li><b>Documenti</b>: carichi piante, foto e preventivi</li></ul>
+<ul><li><b>Storico</b> di quotazioni, ricerche e computi richiesti</li><li><b>Studio di fattibilità</b> di un’operazione immobiliare: basta il link di Google Maps · 29 € IVA inclusa</li><li><b>Stima del costo di costruzione</b> · 29 € IVA inclusa</li><li><b>Sopralluogo</b> per un nuovo lavoro: proponi tu data e luogo</li><li><b>Documenti</b>: carichi piante, foto e preventivi</li></ul>
 <div class="aca"><button type="button" class="cta2go" data-lead="accesso">Richiedi l’accesso</button><small>Bastano nome e numero WhatsApp.</small></div></article>
 <article class="acc"><div class="kicker">Imprese convenzionate</div><h2>Area imprese</h2>
 <ul><li><b>Nuovi lavori</b> nella tua zona, da confermare</li><li><b>Il tuo piano</b>: Start, Pro o Premium</li><li><b>EdilManager</b>: commesse, scadenze, documenti e stati di avanzamento</li></ul>
@@ -6045,9 +6045,10 @@ function renderPacchetti(){const box=$('pacchetti');if(!box)return;const D=pkxDa
 /* ---------- contatti: un solo punto di invio. Per attivarlo: window.EM_LEADS={endpoint:'https://…'} (POST JSON) prima di questo script ---------- */
 const LEADS=Object.assign({endpoint:'',email:'edilmen.info@gmail.com'},window.EM_LEADS||{});
 const SITO=/(^|\.)edilmen\.it$|^edilmen-identico[\w-]*\.up\.railway\.app$/.test(location.hostname);   // sito vero (non l'anteprima)
-function legacyLead(kind,d){const nm=String(d.nome||'').trim().split(/\s+/),ct=String(d.contatto||d.whatsapp||'').trim(),em=/@/.test(ct),can=String(d.canale||'WhatsApp').toLowerCase(),pz=+d.prezzo||+d.prezzo_lavori||0;
-  return {tipo:'procedura',nome:nm[0]||'',cognome:nm.slice(1).join(' '),telefono:em?'':ct,email:em?ct:'',canale_contatto:em?'email':/whats/.test(can)?'whatsapp':'telefono',comune:d.comune||'',regione:d.zona||'',
-   lavoro:{origine:'sito-2027',richiesta:kind,inizio:d.inizio||'',descrizione:d.lavoro||'',lavori:d.lavori||[],livello:d.livello||'',indirizzo:d.indirizzo||'',note:d.note||'',sopralluogo_richiesto:d.sopralluogo||'',preferenze_impresa:d.preferenze||[],consulenza:d.consulenza||'',piano:d.piano||'',pagina:d.pagina||'',documenti:d.documenti||[],importo:d.importo||null,pagamento:d.pagamento||'',non_sa_cosa_fare:false},
+function legacyLead(kind,d){const rs=String(d.ragioneSociale||'').trim(),nm=String(d.nome||rs).trim().split(/\s+/),ct=String(d.contatto||d.whatsapp||d.telefono||d.email||'').trim(),em=/@/.test(ct),can=String(d.canale||'WhatsApp').toLowerCase(),pz=+d.prezzo||+d.prezzo_lavori||0,
+    az=[rs&&'Ragione sociale: '+rs,d.partitaIva&&'Partita IVA: '+d.partitaIva,d.sede&&'Sede: '+d.sede,d.attivita&&d.attivita.length&&'Attività: '+d.attivita.join(', ')].filter(Boolean).join(' · ');
+  return {tipo:'procedura',nome:nm[0]||'',cognome:nm.slice(1).join(' '),telefono:em?String(d.telefono||'').trim():ct,email:em?ct:String(d.email||'').trim(),canale_contatto:em?'email':/whats/.test(can)?'whatsapp':'telefono',comune:d.comune||'',regione:d.zona||'',
+   lavoro:{origine:'sito-2027',richiesta:kind,inizio:d.inizio||'',descrizione:d.lavoro||'',lavori:d.lavori||[],livello:d.livello||'',indirizzo:d.indirizzo||'',note:[d.note,az].filter(Boolean).join(' · '),sopralluogo_richiesto:d.sopralluogo||'',preferenze_impresa:d.preferenze||[],consulenza:d.consulenza||'',piano:d.piano||'',pagina:d.pagina||'',documenti:d.documenti||[],importo:d.importo||null,pagamento:d.pagamento||'',non_sa_cosa_fare:false},
    quotazione:pz?{tipo:'reale',min:pz,media:pz,max:pz,offerta:pz}:null,impresa_scelta:null,appuntamento:d.sopralluogo?{modalita:'sopralluogo',giorno:null,ora:null,da_fissare:true}:null,
    utm:ORIG,referrer:ORIG.referrer||document.referrer||'',pagina_ingresso:ORIG.ingresso||location.pathname,consensi:{privacy:true,condivisione_imprese:kind==='sopralluogo',marketing:!!d.marketing},sito_web:'',meta_ads:null}}
 /* 27/12/2026 · origine di ogni richiesta: utm, codice di zona o di campagna (?z= ?c=), pagina EdilMen di provenienza (?da=) */
@@ -6281,8 +6282,8 @@ function proBlock(){
   if(!state.unlocked){
     const prev=S.rows.slice(0,3);
     return intro+`<div class="lockwrap"><ul class="lkl" aria-hidden="true">${prev.map(()=>'<li><i class="a"></i><i class="b"></i><i class="c"></i></li>').join('')}</ul><p class="lkmsg">+ altre ${Math.max(0,S.rows.length-prev.length)} lavorazioni, con quantità e prezzi, nel computo completo</p>
-    <div class="lockbox"><div><b>Computo completo · su WhatsApp al ${WA_EM_TXT}</b><p>Ricevi due versioni: una con i prezzi di ogni lavorazione e una in bianco, da mandare alle imprese che scegli tu per confrontare i loro prezzi tra loro e con i nostri.</p></div>
-    <a class="btn next" id="unlockBtn" href="${esc(waComputo())}" target="_blank" rel="noopener noreferrer">💬 Chiedi il computo su WhatsApp</a></div><div id="payBox"></div></div>${dayBlock(false)}</section>`}
+    <div class="lockbox"><div><b>Computo completo: in giornata, se ci scrivi prima delle 18</b><p>Ricevi due versioni: una con i prezzi di ogni lavorazione e una in bianco, da mandare alle imprese che scegli tu per confrontare i loro prezzi tra loro e con i nostri.</p></div>
+    <a class="btn next" id="unlockBtn" href="${esc(waComputo())}" target="_blank" rel="noopener noreferrer">💬 Scrivici su WhatsApp</a></div><div id="payBox"></div></div>${dayBlock(false)}</section>`}
   let n=0;const body=S.caps.map((cap,i)=>{const rr=S.rows.filter(r=>r.cap===cap),sub=rr.reduce((s,r)=>s+r.tot,0);
     return `<tr class="ccap"><td colspan="7">${String(i+1).padStart(2,'0')} · ${esc(cap)}</td></tr>`+rr.map(r=>{n++;const p=r.pat;
       const ref=p?`<div class="pref">EPPAT 2026: ${p.refs.map(x=>`${x.c}`).join(' + ')}${p.pat?` · ${eu2(p.pat)}/${esc(r.u)}`:''}${p.nota?` <span>(${esc(p.nota)})</span>`:''}</div>`:'<div class="pref none">Nessuna voce PAT equivalente</div>';
@@ -7085,8 +7086,8 @@ const BUY_INFO=[['📊','Il prezzo medio','A partire da ciò che hai scelto, il 
  ['🔎','Contro l’opacità','Ci teniamo a combattere l’opacità in edilizia e a favorire un confronto reale. Diffida di chi dice che non si può fare.'],
  ['✏️','Voci semplici','Descrizioni più chiare di quelle dei prezzari pubblici, non sempre comprensibili per artigiani e cittadini.']];
 function buyBox(){const B=state.buy,done=state.unlocked,p=SBLOCCO.prezzo;
-  return `<section class="cbx" id="buyBox" aria-labelledby="cbxT"><div class="cbxh"><div><div class="kicker">Computo completo · su WhatsApp</div><h3 id="cbxT">Vuoi confrontare altre imprese per conto tuo?</h3></div>
-  <div class="cbxa"><a class="btn next" href="${esc(waComputo())}" target="_blank" rel="noopener noreferrer">💬 Chiedi il computo su WhatsApp</a><small>Scrivici al ${WA_EM_TXT}</small></div></div>
+  return `<section class="cbx" id="buyBox" aria-labelledby="cbxT"><div class="cbxh"><div><div class="kicker">Computo completo</div><h3 id="cbxT">Vuoi il computo? Lo ricevi in giornata</h3></div>
+  <div class="cbxa"><a class="btn next" href="${esc(waComputo())}" target="_blank" rel="noopener noreferrer">💬 Scrivici su WhatsApp</a><small>In giornata, se ci scrivi prima delle 18</small></div></div>
   <ul class="cbxi">${BUY_INFO.map(([e,t,d])=>`<li><i aria-hidden="true">${e}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul></section>`}
 function buyPhases(){const S=compSummary(state.finish),z=geoCoef().n,R=S.rows,one=a=>a.length?a:['…'];
   return [['Lavori scelti',6,one(activeKeys().map(k=>workPackages[k].name))],
