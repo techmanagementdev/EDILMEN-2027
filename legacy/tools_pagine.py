@@ -57,7 +57,7 @@ def testata(cta, corrente=''):
 
 PIEDE = ('<footer class="ftr em-ftr"><div class="wrap"><span>EdilMen: prezzi dei lavori edili e imprese convenzionate in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia.</span>'
          '<span><a href="/prezzi/">Prezzi dei lavori</a>, <a href="/blog">Guide</a>, <a href="/imprese">Imprese</a>, <a href="/#chi-siamo">Chi siamo</a>, '
-         '<a href="/#aziende">Per le imprese</a>, <a href="/app#/login">Area riservata</a>, <a href="/#privacy">Privacy</a>, <a href="/cookie">Cookie</a>, '
+         '<a href="/#aziende">Per le imprese</a>, <a href="/#accedi">Area riservata</a>, <a href="/#privacy">Privacy</a>, <a href="/cookie">Cookie</a>, '
          '<a href="/#condizioni">Condizioni del servizio</a>, <a href="#" data-cookie>Preferenze cookie</a></span>'
          '<small class="em-soc">European Management Institute S.r.l. (business unit EdilMen), Via dei Solteri 74, 38121 Trento, C.F. e P.IVA 02604960225, PEC emi@pec.decaminada.it</small></div></footer>')
 
@@ -244,8 +244,8 @@ def pagina_prezzo(f, t):
               + (f' Per capire prima di decidere: <a href="/blog/{_R[RISPOSTE[slug]][0]}/">{_R[RISPOSTE[slug]][1]}</a>.' if slug in RISPOSTE else '') + '</p>'
               f'<h3>Mettilo in pratica</h3><div class="em-acts2"><a class="em-btn em-btn-s" href="{cta}">Calcola il prezzo del tuo lavoro</a>'
               f'<a class="em-wa2" href="{wa(msg)}" target="_blank" rel="noopener">Oppure scrivici su WhatsApp</a></div></section>')
-    fonte = (f'<p class="em-fonte">{nota_partenza(da) + " " if da else ""}Pagina rivista il {OGGI} dalla redazione EdilMen. I prezzi del calcolatore vengono dai listini delle imprese convenzionate, '
-             'costruiti sui loro lavori reali e confrontati con l\'Elenco prezzi della Provincia autonoma di Trento 2026.</p>')
+    fonte = (f'<p class="em-fonte">{nota_partenza(da) + " " if da else ""}Pagina rivista il {OGGI} dalla redazione EdilMen. I prezzi del calcolatore vengono dal listino EdilMen, '
+             'confrontato con l\'Elenco prezzi della Provincia autonoma di Trento 2026 e adattato alla zona.</p>')
     t = re.sub(r'<section class="em-cambia">.*?</section>|<p class="em-fonte">.*?</p>', '', t, flags=re.S)
     t = re.sub(r'<p class="pz-nota-p[^"]*">.*?</p>', lambda _: cambia + fonte, t, count=1, flags=re.S)
     return t
