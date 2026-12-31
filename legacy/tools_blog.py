@@ -32,7 +32,7 @@ from tools_pagine import testata, PIEDE
 BASE = 'https://www.edilmen.it'
 WA = '393929979051'
 AGGIORNATE = '2026-12-29'          # data delle 24 guide nuove
-CSSV, JSV = 11, 8                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
+CSSV, JSV = 12, 8                   # versione di foglio di stile e script: si alza a ogni modifica, così la cache non serve i vecchi
 SEZIONE = 'Come non farti fregare'
 CATS = [('energia', 'Energia e impianti'), ('regole', 'Bonus e permessi'), ('costi', 'Costi e preventivi'),
         ('costruire', 'Costruire casa'), ('vivere', 'Casa e vita'), ('immobili', 'Immobili ed eredità')]

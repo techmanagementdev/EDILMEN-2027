@@ -2244,6 +2244,24 @@ body[data-page=gd] .top:not(.mopen) .links .lcalc,body[data-page=ga] .top:not(.m
 .cq-chip a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:99px;background:#fff;border:1px solid rgba(11,43,26,.10);font:700 14px/1.2 Manrope,Inter,sans-serif;color:#0A7A5A;text-decoration:none}
 .pzc:not(.pzl) .pzpr{padding-top:4px}
 @media(max-width:760px){.pzl .pzpr{border-top:0;padding-top:0}.pzl .pzpr .pzgo{flex:1;text-align:center}}
+
+/* 31/12/2026 · ogni domanda con la sua risposta è una scheda a sé */
+.gdl a.cq-voce,.gdl a.cq-voce:hover{display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;background:#fff;border:1px solid #D5E2DA;border-radius:18px;box-shadow:0 2px 8px rgba(11,43,26,.07);overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.gdl a.cq-voce:hover{border-color:#0A7A5A;box-shadow:0 6px 18px rgba(11,43,26,.14);transform:translateY(-2px)}
+.gdl a.cq-voce:focus-visible{outline:3px solid #FFC21A;outline-offset:2px}
+.gdl a.cq-voce[hidden]{display:none}
+.gdl a.cq-voce .cq-q{align-self:flex-end;max-width:94%;box-shadow:none}
+.gdl a.cq-voce .cq-r{align-self:stretch;flex:1;display:flex;flex-direction:column;gap:7px;max-width:none;padding:0;background:none;box-shadow:none;border-radius:0}
+.gdl a.cq-voce .cq-r::before{content:"EdilMen risponde";font:800 11.5px/1 Manrope,Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#0A7A5A}
+.gdl a.cq-voce .cq-r > span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gdl a.cq-voce .cq-r small{margin-top:auto;padding-top:10px;border-top:1px solid #E4EDE7;align-items:center}
+.gdl a.cq-voce .cq-r small{font-size:12.5px;gap:6px}
+.gdl a.cq-voce .cq-r small em{padding:8px 11px;border-radius:99px;background:#E4F5EA;font-size:13px}
+.gdl .cq-chip{grid-column:1/-1}
+.cq-met .cq-body{display:grid;gap:14px}
+.cq-met .cq-qa{margin:0!important;padding:12px;background:#fff;border:1px solid #D5E2DA;border-radius:18px;box-shadow:0 2px 8px rgba(11,43,26,.07)}
+.cq-met .cq-qa .cq-m.ed .cq-b{background:#F3F7F5;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.gdl a.cq-voce{transition:none}.gdl a.cq-voce:hover{transform:none}}
 </style>
 </head>
 <body>

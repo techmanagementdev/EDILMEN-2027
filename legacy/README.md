@@ -42,3 +42,6 @@
 
 - Indicazione di Ermete: il computo non si compra sul sito. Nel risultato del calcolatore il riquadro «Computo completo» ha il tasto verde «💬 Scrivici su WhatsApp» (chat diretta, messaggio già scritto con lavoro, comune e livello) e la riga «In giornata, se ci scrivi prima delle 18». Stesso tasto nella scheda delle voci. Nessun prezzo del computo in pagina.
 - La finestra di acquisto con Satispay (`openBuyOld`, `drawBuy`) resta nel codice ma non è richiamata da nessun tasto.
+
+## Schede domanda-risposta (dal 31/12/2026)
+- Richiesta di Ermete: grafica del blog più chiara, distinzione netta tra una chat e l'altra, uso più semplice. Negli elenchi (blog, «Leggi anche», pagina «Come non farti fregare», guide, «Come funziona EdilMen») ogni domanda con la sua risposta è una scheda bianca a sé, con bordo e ombra: domanda nel messaggio verde, etichetta «EdilMen risponde», tre righe di risposta, in fondo argomento, minuti e «Scopri di più» come tasto. Tutta la scheda si tocca. Solo CSS (`site/css/edm-blog.css`, blocco del 31/12; `site/index.html`, stile `edm-chat-guide`); `CSSV` 12.
