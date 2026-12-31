@@ -69,7 +69,12 @@ async function inviaEmail(r) {
       headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: process.env.MAIL_FROM || 'EdilMen <onboarding@resend.dev>', to, subject: r.titolo, text: r.testo }),
     });
-    if (!res.ok) throw new Error('resend ' + res.status);
+    if (!res.ok) {
+      // motivo del rifiuto nel registro, con gli indirizzi email coperti (ab***@dominio)
+      const m = await res.json().catch(() => ({}));
+      const motivo = String([m.name, m.message].filter(Boolean).join(': ')).replace(/([\w.+-]{1,2})[\w.+-]*@/g, '$1***@').slice(0, 300);
+      throw new Error('resend ' + res.status + (motivo ? ' ' + motivo : ''));
+    }
     return true;
   }
   if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
