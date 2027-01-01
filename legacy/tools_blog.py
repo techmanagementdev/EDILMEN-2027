@@ -279,7 +279,7 @@ def testa(titolo, descr, canonico, img, tipo, ld, extra=''):
             f'<meta property="og:type" content="{tipo}"><meta property="og:site_name" content="EdilMen"><meta property="og:locale" content="it_IT"><meta property="og:title" content="{e(titolo)}">'
             f'<meta property="og:description" content="{e(descr)}"><meta property="og:url" content="{BASE}{canonico}"><meta property="og:image" content="{BASE}{img}"><meta name="twitter:card" content="summary_large_image">'
             + extra + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
-            f'<link rel="stylesheet" href="/css/edm-pagine.css?v=4"><link rel="stylesheet" href="/css/edm-blog.css?v={CSSV}"></head>')
+            f'<link rel="stylesheet" href="/css/edm-pagine.css?v=5"><link rel="stylesheet" href="/css/edm-blog.css?v={CSSV}"></head>')
 
 CODA = f'<script src="/js/edm-blog.js?v={JSV}" defer></script><script src="/js/consenso.js" defer></script></body></html>\n'
 EDITORE = {'@type': 'Organization', 'name': 'EdilMen', 'url': BASE + '/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/img/icona-512.png'}}
