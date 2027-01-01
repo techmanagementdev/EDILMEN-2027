@@ -288,7 +288,7 @@ def imprese_citta(f, t):
              f'<section class="em-cambia"><h2>Come funziona</h2>{PASSI}</section>'
              + (f'<section class="em-cambia"><h2>Quanto costa il tuo lavoro a {c}</h2><p class="muted">Scegli il lavoro: il calcolatore ti dà il prezzo sulle tue misure, in 2 minuti.</p><ul class="em-prov">{righe}</ul></section>' if righe else '')
              + '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano che lavora bene?</h2><p>Convenzionati: entri in una rete di imprese verificate, ricevi lavori della tua zona già quotati e paghi solo sui lavori che fai.</p>'
-             '<div class="em-acts"><a class="em-wa" href="https://wa.me/393929979051?text=Ciao%20EdilMen%2C%20ho%20un%E2%80%99impresa%20e%20vorrei%20la%20convenzione." target="_blank" rel="noopener">Chiedi la convenzione su WhatsApp</a><a href="/#aziende">Come funziona</a></div></section></div></main>')
+             '<a class="em-btn em-btn-s" href="/#aziende">Convenzionati con EdilMen</a></section></div></main>')
     titolo = f'Imprese edili a {c}: prezzi dei lavori e sopralluogo gratuito | EdilMen'
     descr = f'Cerchi un\'impresa edile a {c}? Calcola il prezzo del tuo lavoro e prenota il sopralluogo gratuito con un\'impresa convenzionata EdilMen della provincia.'
     return (testa_html(titolo, descr, f'/imprese-edili/{slug}') + '<body class="pz">' + testata(cta) + corpo + PIEDE
@@ -305,7 +305,7 @@ def elenco_imprese(t):
              f'<div class="em-acts"><a class="em-btn" href="{cta}">Calcola il tuo prezzo <span aria-hidden="true">→</span></a></div></section>'
              f'<section class="em-cambia"><h2>Come funziona</h2>{PASSI}</section><section class="em-cambia"><h2>Scegli la provincia</h2>{prov}</section>'
              '<section class="em-cambia em-imp-box"><h2>Sei un\'impresa o un artigiano che lavora bene?</h2><p>Convenzionati: entri in una rete di imprese verificate, ricevi lavori della tua zona già quotati e paghi solo sui lavori che fai.</p>'
-             '<div class="em-acts"><a class="em-wa" href="https://wa.me/393929979051?text=Ciao%20EdilMen%2C%20ho%20un%E2%80%99impresa%20e%20vorrei%20la%20convenzione." target="_blank" rel="noopener">Chiedi la convenzione su WhatsApp</a><a href="/#aziende">Come funziona</a></div></section></div></main>')
+             '<a class="em-btn em-btn-s" href="/#aziende">Convenzionati con EdilMen</a></section></div></main>')
     titolo = 'Imprese edili in Trentino-Alto Adige, Veneto e Friuli Venezia Giulia | EdilMen'
     descr = 'Imprese edili convenzionate nel Nord-Est: calcola il prezzo del tuo lavoro e prenota il sopralluogo gratuito con un\'impresa della tua provincia.'
     return (testa_html(titolo, descr, '/imprese') + '<body class="pz">' + testata(cta) + corpo + PIEDE
