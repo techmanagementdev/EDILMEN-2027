@@ -2143,6 +2143,7 @@ body[data-page=cd] #condizioni{display:block}
 #ldmsg{font-size:19px;line-height:1.2;margin:4px 0 10px;min-height:2.4em;display:flex;align-items:center;justify-content:center}
 .ldn{background:#f2f6ff;border-radius:14px;padding:8px 10px}.ldn small{display:block;font-size:12px;color:#5B6B8C}
 #ldv{display:block;font-size:34px;font-weight:900;color:#001E6C;font-variant-numeric:tabular-nums;letter-spacing:-.02em}#ldv.ldpop{animation:ldpop .25s ease}
+#ldx .ldn s{white-space:nowrap}#ldx .ldn .ldq{font-size:11.5px;opacity:.85}
 #ldd{display:block;font-style:normal;font-size:13px;font-weight:700;color:#159447;min-height:1.2em}
 .ldb{height:8px;border-radius:9px;background:#e6ecf7;margin:12px 0 8px;overflow:hidden}.ldb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0066E6,#FFC21A);border-radius:9px}
 .ldl{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:3px;font-size:13px;color:#9aa8c4}.ldl li::before{content:"○ ";color:#c5d0e4}
@@ -7221,24 +7222,27 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector
 
 /* v7.39 · calcolo del prezzo: qualche secondo di attesa, con la mascotte che gira e un muro di mattoni che si riempie.
    Durata in window.EM_CALC.ms (0 = nessuna attesa); con «riduci animazioni» attivo dura poco e non gira nulla. */
-/* ===== v7.41 (19/12/2026): attesa a tema prima dei prezzi; dal 31/12/2026 il numero sale fino al prezzo vero, senza ribassi, in circa 4 s ===== */
-const LDS=['Leggiamo i lavori che hai scelto','Applichiamo i prezzi della tua zona','Sommiamo le voci','Prepariamo le 3 soluzioni'];
+/* ===== v7.41 (19/12/2026): attesa a tema prima dei prezzi; dal 02/01/2027 circa 7,5 s: dal prezzo con general contractor a quello EdilMen ===== */
+/* 02/01/2027 · ribasso nell'attesa (chiesto da Ermete): parte dal prezzo con il ricarico medio di un general contractor (+35%)
+   e scende al prezzo EdilMen (+6%), come nell'esempio 67.500 → 53.000 € del metodo. LDG = 1,35/1,06; il confronto è scritto in chiaro. */
+const LDG=1.35/1.06,LDK=[[0,1],[.12,1],[.2,.78],[.3,.7],[.38,.66],[.48,.45],[.56,.4],[.66,.36],[.76,.17],[.85,.12],[.94,.02],[1,0]];
+const LDS=['Leggiamo i lavori che hai scelto','Applichiamo i prezzi della tua zona','Togliamo il ricarico dell’intermediario','Prepariamo le 3 soluzioni'];
 function goCompare(){
   if(state.view==='compare'||document.getElementById('ldx')){showCompare();return}
-  const fin=Math.max(10,Math.round(total(state.finish)/10)*10),T=4000,lab=jobLabel();
+  const fin=Math.max(10,Math.round(total(state.finish)/10)*10),T=6500,gc=Math.round(fin*LDG/10)*10,lab=jobLabel();
   const o=document.createElement('div');o.id='ldx';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
   o.innerHTML=`<div class="ldc"><div class="ldart" aria-hidden="true"><svg viewBox="0 0 220 150"><path class="ldcr" d="M40 142V22M40 22h150M40 40l22-18M58 22v120" /><line class="ldrope" x1="160" y1="22" x2="160" y2="58"/><rect class="ldbl" x="146" y="58" width="28" height="18" rx="3"/><g class="ldst"><rect x="92" y="124" width="54" height="18" rx="3"/><rect x="98" y="104" width="44" height="18" rx="3"/><rect x="104" y="84" width="34" height="18" rx="3"/></g><path d="M8 142h204" class="ldgr"/></svg><img src="${IMG_B}mascot.webp" alt="" width="74" height="74"></div>
   <div class="ldk">${esc(lab)} · ${esc(LEVELS[state.finish])}</div><h3 id="ldmsg">${LDS[0]}</h3>
-  <div class="ldn"><small>Prezzo in calcolo</small><b id="ldv">${money(0)}</b></div>
+  <div class="ldn"><small>Con un general contractor <s>${money(gc)}</s></small><b id="ldv">${money(gc)}</b><em id="ldd"></em><small class="ldq">Stima sul ricarico medio del 35%</small></div>
   <div class="ldb"><i id="ldp"></i></div><ol class="ldl">${LDS.map((t,i)=>`<li data-i="${i}">${t}</li>`).join('')}</ol></div>`;
   document.body.appendChild(o);document.body.classList.add('ldon');
-  const v=$('ldv'),pb=$('ldp'),msg=$('ldmsg'),li=[...o.querySelectorAll('.ldl li')],t0=performance.now();let last=-1,shown=0,ns=0;
-  const at=f=>1-(1-f)**3;
+  const v=$('ldv'),dd=$('ldd'),pb=$('ldp'),msg=$('ldmsg'),li=[...o.querySelectorAll('.ldl li')],t0=performance.now();let last=-1,shown=gc,ns=0;
+  const at=f=>{for(let i=1;i<LDK.length;i++)if(f<=LDK[i][0]){const [a,x]=LDK[i-1],[b,y]=LDK[i];return 1+(LDG-1)*(x+(y-x)*(f-a)/(b-a))}return 1},giu=n=>{dd.textContent=n>0?'−'+money(n)+' con EdilMen':''};
   const tick=now=>{const f=Math.max(0,Math.min(1,(now-t0)/T)),val=Math.round(fin*at(f)/10)*10;
-    if(val!==shown&&now>=ns){shown=val;v.textContent=money(val);v.classList.remove('ldpop');void v.offsetWidth;v.classList.add('ldpop');ns=now+(f<.5?90:f<.85?160:260)}
+    if(val!==shown&&now>=ns){shown=val;v.textContent=money(val);giu(gc-val);v.classList.remove('ldpop');void v.offsetWidth;v.classList.add('ldpop');ns=now+(f<.5?90:f<.85?160:260)}
     const fp=f<.3?f*1.6:f<.6?.48+(f-.3)*.6:f<.85?.66+(f-.6)*1.04:.92+(f-.85)*.533;pb.style.width=Math.min(100,fp*100)+'%';
     const st=Math.min(LDS.length-1,Math.floor(f*LDS.length));if(st!==last){last=st;msg.textContent=LDS[st];li.forEach((x,i)=>{x.classList.toggle('ok',i<st);x.classList.toggle('on',i===st)})}
-    if(f<1)requestAnimationFrame(tick);else{v.textContent=money(fin);li.forEach(x=>x.classList.add('ok'));setTimeout(()=>{o.classList.add('ldout');setTimeout(()=>{o.remove();document.body.classList.remove('ldon')},260);showCompare();scrollTo(0,0)},350)}};
+    if(f<1)requestAnimationFrame(tick);else{v.textContent=money(fin);giu(gc-fin);li.forEach(x=>x.classList.add('ok'));setTimeout(()=>{o.classList.add('ldout');setTimeout(()=>{o.remove();document.body.classList.remove('ldon')},260);showCompare();scrollTo(0,0)},1100)}};
   requestAnimationFrame(tick)}
 function calcShow(){const C=window.EM_CALC||{};if(C.ms===0){showCompare();return}goCompare();return;const rm=0,ms=3800;
   const T=['Sommo le voci dei tuoi lavori','Applico i prezzi della tua zona','Preparo le tre soluzioni'],o=document.createElement('div');o.className='clc';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
